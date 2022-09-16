@@ -562,8 +562,6 @@ class StarLabel {
 
 			}
 
-			ssettings.set( 'information', 'labelpalette', cbFriendly );
-
 		}
 
 	}
@@ -793,6 +791,11 @@ StarLabel.constellationFontSize = 21; // was 22
 StarLabel.starFontSize = baseFontSize; // was 18
 StarLabel.planetFontSize = 15;
 StarLabel.moonFontSize = 14;
+
+ssettings.addListener(
+	'information', 'labelpalette',
+	labelpalette => StarLabel.setColorScheme( labelpalette ) );
+
 
 export default StarLabel;
 export {

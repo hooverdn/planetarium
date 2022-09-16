@@ -469,6 +469,25 @@ class SSettings {
 
 	}
 
+	restoreOptionDefaults() {
+
+		for ( let section in ssettingsOptions ) {
+
+			let sectionOptions = ssettingsOptions[ section ];
+
+			sectionOptions.forEach(
+				option => {
+
+					if ( section !== 'information' || option !== 'controlpanel' )
+						this.set( section, option, defaultSettings[ section ][ option ] );
+
+				}
+			);
+
+		}
+
+	}
+
 }
 
 // Jaunt speeds

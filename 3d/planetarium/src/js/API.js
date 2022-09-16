@@ -301,7 +301,7 @@ class API {
 
 	static setColorScheme( labelpalette ) {
 
-		StarLabel.setColorScheme( labelpalette );
+		ssettings.set( 'information', 'labelpalette', labelpalette );
 
 	}
 
@@ -337,11 +337,19 @@ class API {
 		}
 
 	}
+
+	static restoreOptionDefaults() {
+
+		ssettings.restoreOptionDefaults();
+
+	}
+
 	static restoreDefaults( section ) {
 
 		ssettings.restoreDefaults( section );
 
 	}
+
 	static geolocate() {
 
 		if ( ssettings.get( 'location', 'planet' ) === 'earth' &&
@@ -798,11 +806,7 @@ class API {
 
 	}
 
-	static cycleAudio() {
-
-		audioState = ( audioState + 1 ) % 3;
-		chordSets.stars.setActive( [], 0.05 );
-		chordSets.planets.setActive( [], 0.05 );
+	static setAudioState( audioState ) {
 
 		if ( audioState === DISABLED ) {
 
@@ -813,6 +817,16 @@ class API {
 			audioCtx.resume();
 
 		}
+
+	}
+
+	static cycleAudio() {
+
+		audioState = ( audioState + 1 ) % 3;
+		chordSets.stars.setActive( [], 0.05 );
+		chordSets.planets.setActive( [], 0.05 );
+
+		API.setAudioState( audioState );
 
 		return audioState;
 
@@ -902,4 +916,4 @@ API.changeTimeComponent = function () {
 }();
 
 export default API;
-export { time };
+export { DISABLED, time };

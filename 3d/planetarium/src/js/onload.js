@@ -819,6 +819,10 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		addListenerById( 'restoreInformationDefaults', 'click',
 						 HC.restoreInformationDefaults );
+
+		addListenerById( 'restoreOptionDefaults', 'click',
+						 HC.restoreOptionDefaults );
+
 		addListenerById( 'dismiss', 'click',
 						 HC.dismissContextMenu );
 		addListenerById( 'restoreDefaults', 'click', HC.restoreAllDefaults );

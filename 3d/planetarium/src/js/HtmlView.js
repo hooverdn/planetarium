@@ -473,6 +473,11 @@ class HtmlView {
 			Thizz.setTimeValues
 		);
 
+		API.addSettingsListener(
+			'audio', 'show_audio',
+			Thizz.showAudio
+		);
+
 	}
 
 	// static setOsControls( osControlsOn ) {
@@ -1312,6 +1317,25 @@ class HtmlView {
 		// document.getElementById( 'roll-number' ).disabled = API.getNoRoll();
 		document.getElementById( 'bearing-range' ).disabled = API.getNoRoll();
 		document.getElementById( 'bearing-number' ).disabled = API.getNoRoll();
+
+	}
+
+	static showAudio( show ) {
+
+		let elem = document.getElementById( 'show_audio' );
+		if ( show ) {
+
+			elem.value = 'Enabled';
+			document.getElementById( 'audio' ).style.display = 'block';
+			document.getElementById( 'audio_heading' ).style.display = 'block';
+
+		} else {
+
+			document.getElementById( 'audio' ).style.display = 'none';
+			document.getElementById( 'audio_heading' ).style.display = 'none';
+			elem.value = 'Disabled';
+
+		}
 
 	}
 

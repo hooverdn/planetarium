@@ -22,7 +22,7 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-import API from './API.js';
+import API, { DISABLED } from './API.js';
 import Utils from './Utils.js';
 import { MOUSE } from '../../js/three.js/three.module.js';
 
@@ -482,17 +482,15 @@ class HtmlController {
 		let elem = document.getElementById( 'show_audio' );
 		if ( elem.value === 'Disabled' ) {
 
-			document.getElementById( 'audio' ).style.display = 'block';
-			document.getElementById( 'audio_heading' ).style.display = 'block';
-			elem.value = 'Enabled';
 			API.setSetting( 'audio', 'show_audio', true );
 
 		} else {
 
-			document.getElementById( 'audio' ).style.display = 'none';
-			document.getElementById( 'audio_heading' ).style.display = 'none';
-			elem.value = 'Disabled';
 			API.setSetting( 'audio', 'show_audio', false );
+			API.setAudioState( DISABLED );
+
+			let elem2 = document.getElementById( 'audio_enabled' );
+			elem2.value = 'Disabled';
 
 		}
 
@@ -903,6 +901,12 @@ class HtmlController {
 	static restoreInformationDefaults() {
 
 		API.restoreInformationDefaults();
+
+	}
+
+	static restoreOptionDefaults() {
+
+		API.restoreOptionDefaults();
 
 	}
 
