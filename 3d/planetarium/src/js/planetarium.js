@@ -1379,24 +1379,24 @@ function init2( window ) {
 				let fromName = DecoratedPlanet.homePlanet.name;
 				let toName = ( planets[ planetName ] || moons[ planetName ] ).name;
 
-				if ( fromName === toName ) {
+				jauntTimeout = window.setTimeout( function () {
 
-					Annotation.error(
-						'Long touch &ndash; cannot jaunt to current home planet.'
-					);
+					jauntTimeout = undefined;
 
-				} else {
+					if ( fromName === toName ) {
 
-					jauntTimeout = window.setTimeout( function () {
+						Annotation.error(
+							'Long touch &ndash; cannot jaunt to current home planet.'
+						);
 
-						jauntTimeout = undefined;
+					} else {
 
 						API.setHomePlanet( planetName, true, true );
 						showInfo( pageX, pageY );
 
-					}, 400 );
+					}
 
-				}
+				}, 400 );
 
 			}
 
@@ -1429,8 +1429,9 @@ function init2( window ) {
 			ev.preventDefault();
 			//ev.stopPropagation();
 
-			if ( Math.abs( downX - pageX ) > 20 ||
-				 Math.abs( downY - pageY ) > 20 ) {
+			if ( Math.abs( downX - pageX ) + Math.abs( downY - pageY ) > 20 ) {
+
+				lastTouch = 0;
 
 				if ( jauntTimeout !== undefined ) {
 
