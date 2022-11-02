@@ -582,13 +582,13 @@ class Viewer {
 		if ( touch ) {
 
 			Annotation.annotate(
-				`Left-click &ndash; jaunt from ${fromName} to ${toName}.`
+				`Long touch &ndash; jaunt from ${fromName} to ${toName}.`
 			);
 
 		} else {
 
 			Annotation.annotate(
-				`Long touch &ndash; jaunt from ${fromName} to ${toName}.`
+				`Left-click &ndash; jaunt from ${fromName} to ${toName}.`
 			);
 
 		}
