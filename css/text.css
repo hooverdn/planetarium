@@ -113,20 +113,22 @@ button.enterbutton {
 	margin-top: 1ex;
 	margin-bottom: 3ex;
 	vertical-align: middle;
-	background-color: rgb( 106, 99, 91 );//rgb(20, 20, 90);
+	background-color: rgb( 106, 99, 91 );
 
-	color: yellow;
+	color: rgb(252,231,0);
 	border: none;
 	border-radius: 1ex;
-	box-shadow: 0 0.3ex 0px hsl(98, 17%, 44.5), 0px 3px 15px rgba(0,0,0,0.4); //rgb(0, 51, 102);
+	box-shadow: 0 0.3ex 0px hsl(98, 17%, 44.5), 0px 3px 15px rgba(0,0,0,0.4); 
 	-webkit-transition-duration: 0.4s; /* Safari */
 	transition-duration: 0.4s;
 }
 
 button.enterbutton:hover {
-	background-color: rgb( 126, 119, 109 );//rgb(40, 40, 180);
+	background-color: hsl(98, 17.2%, 40% );
 }
 button.enterbutton:active {
+	color:  rgb( 95, 88, 81 );
+	background-color: rgb(252,231,0);
 	transform: translateY(4px);
 	box-shadow: 0 0.2ex 0px rgb(0, 51, 102);
 }

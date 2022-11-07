@@ -26,7 +26,11 @@
     <div class="header">
 
       <div class="topcenter">
-        <a href="../index.html">3-D</a>&nbsp;&nbsp;&nbsp;
+		<script>
+		if ( document.location.pathname.length > 11 ) {
+			document.write( ' <a href="../index.html">3-D</a>&nbsp;&nbsp;&nbsp; ' );
+		}
+		</script>
         <a href="requirements.html">Requirements</a>&nbsp;&nbsp;&nbsp;
         <a href="quickref.html">Quick Reference</a>&nbsp;&nbsp;&nbsp;
         <a href="technical.html">Technical Background</a>&nbsp;&nbsp;&nbsp;
@@ -40,11 +44,10 @@
 
 	  <div style="text-align: center;">
 		"<b><i>Dog-you-LEE-an</i></b>"
-		<p>Explore the Solar System
 	  </div>
 
 
-	  <div class="topcenter" style="margin-top: 2ex;">
+	  <div class="topcenter" style="margin-top: .5ex;">
 		<button class="enterbutton2"
 				onclick="document.location.href=resolveRelativeURL('heliocentric.html');">
 		  <table style="border-spacing: 0.5em;">
@@ -53,8 +56,10 @@
 			  <td>
 				&nbsp;<span style="font-size: 1.5em; margin-top: 1.5ex;">
 				  <b>Press Here To</b></span><br><br>
-				&nbsp;<span style="font-size: 2.8em; margin-top: 1ex; margin-bottom: 0; text-align: center;"><b>Explore!</b></span>
-			  </td>
+				&nbsp;&nbsp;<span style="font-size: 2.8em; margin-top: 1ex; margin-bottom: 0; text-align: center;"><b>Explore!</b></span><br><br>
+				&nbsp;<span style="font-size: 1.4em; margin-top: 1.5ex;">
+				  <b>the Solar System</b></span>
+	  		  </td>
 			</tr>
 		  </table>
 
@@ -132,18 +137,25 @@
 
 	</ol>
 	
-	<h3>Tutorial Videos</h3>
-	<p><b>
-		<a href="intro-3.0.html">
-		  Introduction to the Dogulean Planetarium</a></b>.
+	<h3>Tutorial Videos (On YouTube)</h3>
+	<p><b>The Elements</b>.  Everything that you can do just by
+	  dragging, clicking, pinching, etc., without using the Control
+	  Panel.
+	  <ul>
+		<li>For <b><a href="https://youtu.be/bgqyq_oO9X8" target="_blank">Mouse or Touchpad</a></b>.
+		<li>For <b><a href="https://youtu.be/PHrwmnNVo2A" target="_blank">Touchscreen</a></b>.
+	  </ul>
+
+	  <p><b><a href="https://youtu.be/zIMAxhyTwkg" target="_blank">The Basics</a></b>.
 	  Demonstrates everything covered on the Basic level of the
-	  <a href="quickref.html">Quick Reference</a>.
+	  <b><a href="quickref.html" target="_blank">Quick Reference</a></b>.  That's
+	  everything that you can see on the Control Panel without
+	  expanding anything.
 
-	<p><b><a href="stargazing-3.0.html">Stargazing</a></b>.  Using the
-	  Planetarium to find out what will be in the sky when &mdash;
-	  that has been pushed into the background in this version of the
-	  Planetarium, but you can still do it.
-
+	<p><b><a href="https://youtu.be/nkAa00ggBps" target="_blank">Advanced</a></b>.  Covers the
+	  Advanced level of the <b><a href="quickref.html" target="_blank">Quick
+	  Reference</a></b>.  That's everything initially hidden on the
+	  Control Panel.  Except a few Easter eggs.
 
 	<h3>Adventure Videos</h3>
 
