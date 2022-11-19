@@ -362,10 +362,16 @@ function init2( window ) {
 		unixtime = unixtime || time.getTime();
 
 		// planets
+
+		// Doing this twice irons out jitters during long-distance jaunts.
+		if ( viewer ) viewer.updateCameraPosition();
 		DecoratedPlanet.updatePlanetPositionsAndRotations( unixtime );
+		DecoratedPlanet.updatePlanetRadii();
 
 		if ( viewer ) viewer.updateCameraPosition();
+		DecoratedPlanet.updatePlanetPositionsAndRotations( unixtime );
 		DecoratedPlanet.updatePlanetRadii();
+
 		if ( viewer ) viewer.updatePositionAndView();
 
 		updateSunColor();

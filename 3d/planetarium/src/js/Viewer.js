@@ -703,6 +703,9 @@ class Viewer {
 		let smoother = null;
 		let lastMillis = Date.now();
 
+		this.setLatLongAltFromWorldPosition( curCameraWPos );
+		this.setCameraPosition();
+
 		this.slowJauntIntervalId = setInterval( () => {
 
 			let jauntSpeed =
@@ -1769,6 +1772,9 @@ Viewer.prototype.distanceToCamera = function () {
 	const cameraWPos = new Vector3();
 
 	return function ( planet ) {
+
+		planet.updateWorldMatrix( true );
+		//this.camera.updateWorldMatrix( true );
 
 		planet.getWorldPosition( planetWPos );
 		this.camera.getWorldPosition( cameraWPos );
