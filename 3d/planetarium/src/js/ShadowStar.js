@@ -613,8 +613,13 @@ ShadowStar.prototype.updatePositionEtc = function () {
 
 		// project a position at distance distance from camera
 		let parent = this.planet.parentPlanet || planets.sun;
+		parent.updateWorldMatrix( true );
 		parent.getWorldPosition( parentWPos );
+
+		this.planet.updateWorldMatrix( true );
 		this.planet.getWorldPosition( planetWPos );
+
+		this.camera.updateWorldMatrix( true );
 		this.camera.getWorldPosition( cameraWPos );
 
 		let diffLen0 = diff.subVectors( planetWPos, cameraWPos ).length();
@@ -670,9 +675,14 @@ ShadowStar.prototype.updatePositionEtc = function () {
 			if ( parentNPole.dot( this.xVtr ) <= 0 )
 				parentNPole.multiplyScalar( - 1 );
 			parentNPole.projectOnPlane( this.normal );
+
 			const len = parentNPole.length();
 			this.xVtr.multiplyScalar( 1 - len );
 			this.xVtr.add( parentNPole ).normalize();
+
+			// if ( this.planet.name === 'Saturn' )
+			// 	console.log( this.planet.name, dot, len, parentNPole, this.xVtr,
+			// 				 this.xVtr.projectOnPlane( this.normal ).normalize() );
 
 		}
 
