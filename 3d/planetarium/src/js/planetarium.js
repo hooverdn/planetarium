@@ -1521,7 +1521,8 @@ function init2( window ) {
 
 				let elapsed = Date.now() - lastTouch;
 				// Without lower bound we get spurious double touches after a pinch.
-				if ( elapsed < 300 ) {
+				// With this value we don't get spurious double touches on rapidly repeated drags.
+				if ( elapsed < 250 ) {
 
 					lastTouch = 0;
 					Annotation.annotate( 'Double-touch' );
