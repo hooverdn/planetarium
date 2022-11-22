@@ -54,7 +54,6 @@ class TouchCircles {
 					circle.style.display = 'block';
 
 					const rect2 = circle.getBoundingClientRect();
-					console.log( idx, touch.pageX, touch.pageY, rect2 );
 
 					circle.style.left = ( touch.pageX - rect.left - rect2.width / 2 ) + 'px';
 					circle.style.top = ( touch.pageY - rect.top - rect2.height / 2 ) + 'px';
