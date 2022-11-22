@@ -137,8 +137,12 @@ let CameraControl = function ( viewer, renderer ) {
 			crossedBounds = false;
 			inHomePlanet = undefined;
 
-			let crosshairs = document.getElementById( 'crosshairs' );
-			if ( crosshairs ) crosshairs.style.display = 'block';
+			if ( ssettings.get( 'information', 'crosshairs' ) ) {
+
+				let crosshairs = document.getElementById( 'crosshairs' );
+				if ( crosshairs ) crosshairs.style.display = 'block';
+
+			}
 
 			break;
 
