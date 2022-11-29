@@ -93,7 +93,7 @@ class ShadowStar {
 		const fontSize = this.isMoon ? StarLabel.moonFontSize : StarLabel.planetFontSize;
 		this.label = new StarLabel(
 			colorCode, planet.name, fontSize,
-			undefined, undefined, undefined, undefined, undefined,
+			undefined, undefined, 'bold small-caps', undefined, undefined,
 			true
 		);
 

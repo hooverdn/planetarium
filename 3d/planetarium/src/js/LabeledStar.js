@@ -58,7 +58,7 @@ class LabeledStar extends DecoratedStar {
 		if ( shortName )
 			this.label = new StarLabel(
 				colorCode, shortName,
-				undefined, undefined, undefined, undefined,
+				undefined, undefined, undefined, 'italic',
 				this.mesh.position, starData );
 
 		this.name = this.getLongName();

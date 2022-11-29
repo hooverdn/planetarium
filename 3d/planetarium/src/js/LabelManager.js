@@ -269,11 +269,11 @@ LabelManager.prototype.addConstellationLabels = function () {
 				labelObj = new ConstellationLabel(
 					cstl,
 					constell.color,
-					constell.nom.toUpperCase(),
+					constell.nom,
 					StarLabel.constellationFontSize,
 					baseOpacity - 0.2,
 					split,
-					'italic',
+					'bold italic small-caps',
 					pos
 				);
 

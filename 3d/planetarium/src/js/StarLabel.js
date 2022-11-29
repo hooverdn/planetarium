@@ -150,7 +150,7 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex, isPla
 
 	fontStyle = fontStyle || '';
 	if ( fontStyle ) fontStyle += ' ';
-	let font = fontStyle + fontSize + 'px sans-serif';
+	let font = fontStyle + fontSize + 'px DejaVu Serif';
 	let key = JSON.stringify( { labels: labels, font: font, opacity: opacity } );
 
 	let textureData = isPlanetLabel ? undefined : textureCache[ key ];
@@ -787,7 +787,7 @@ StarLabel.prototype.setDegrees = function () {
 
 }();
 
-StarLabel.constellationFontSize = 21; // was 22
+StarLabel.constellationFontSize = 23; // was 22
 StarLabel.starFontSize = baseFontSize; // was 18
 StarLabel.planetFontSize = 15;
 StarLabel.moonFontSize = 14;
