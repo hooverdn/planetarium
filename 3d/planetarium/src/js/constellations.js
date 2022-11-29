@@ -271,7 +271,7 @@ let constellations =
 				'longitude': 16
 			}
 		],
-		'explan': 'Sea Monster<br>One his way to a dinner date with Andromeda.'
+		'explan': 'Sea Monster<br>On his way to a dinner date with Andromeda.'
 	},
 	'Cha': {
 		'abbr': 'Cha',

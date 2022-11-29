@@ -163,7 +163,7 @@ const constellations = {
 	Cet: { abbr: 'Cet', nom: 'Cetus', gen: 'Cetus',
 		   color: 4,
 		   labelPos: [ { latitude: -15, longitude: 16 } ],
-		   explan: 'Sea Monster<br>One his way to a dinner date with Andromeda.',
+		   explan: 'Sea Monster<br>On his way to a dinner date with Andromeda.',
 		   neighbors: [ 'Aqr', 'Ari', 'Eri', 'For', 'Psc', 'Scl', 'Tau', ] },
 	Cha: { abbr: 'Cha', nom: 'Chamae- leon', gen: 'Chamaeleon',
 		   color: 1,
