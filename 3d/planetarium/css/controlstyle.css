@@ -579,10 +579,22 @@ input[type=range]::-ms-thumb {
 .touch-circle {
 	position: absolute;
 	z-index: 990;
-	border: 4px solid white;
+	border: 3px solid white;
+	width: auto; //calc(2ex + 3px);
+	height: auto; //calc(2ex + 3px);
+	border-radius: calc(2ex + 3px);
+	-webkit-border-radius: calc(2ex + 3px);
+	background: transparent;
+	display: none;
+}
+
+.touch-circle-inner {
+	position: relative;
+	border: 3px solid black;
 	width: 2ex;
 	height: 2ex;
 	border-radius: 2ex;
+	-webkit-border-radius: 2ex;
 	background: transparent;
-	display: none;
+	display: block;
 }
