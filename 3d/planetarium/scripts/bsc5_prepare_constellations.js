@@ -119,7 +119,7 @@ const constellations = {
 		   neighbors: [ 'CMi', 'Gem', 'Hya', 'Leo', 'LMi', 'Lyn', ] },
 	CVn: { abbr: 'CVn', nom: 'Canes Venatici', gen: 'Canum Venatici',
 		   color: 0,
-		   labelPos: [ { latitude: 45, longitude: 198 } ],
+		   labelPos: [ { latitude: 46, longitude: 198 } ],
 		   explan: 'Hunting Dogs',
 		   neighbors: [ 'Boo', 'Com', 'UMa', ] },
 	CMa: { abbr: 'CMa', nom: 'Canis Major', gen: 'Canis Major',

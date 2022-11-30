@@ -787,7 +787,7 @@ StarLabel.prototype.setDegrees = function () {
 
 }();
 
-StarLabel.constellationFontSize = 23; // was 22
+StarLabel.constellationFontSize = 25; // was 22
 StarLabel.starFontSize = baseFontSize; // was 18
 StarLabel.planetFontSize = 15;
 StarLabel.moonFontSize = 14;
