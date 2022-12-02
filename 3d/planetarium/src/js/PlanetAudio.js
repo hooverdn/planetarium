@@ -56,6 +56,7 @@ import {
 	CHROMATIC,
 	DIATONIC,
 	PENTATONIC,
+	HEXATONIC,
 	BLUES_MAJOR,
 	BLUES_MINOR,
 } from './Music.js';

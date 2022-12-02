@@ -105,6 +105,18 @@ const bluesMajor = [
 
 ];
 
+const HEXATONIC = 'WN'; // whole note scale.
+const hexatonic = [
+
+	doh,
+	re,
+	mi,
+	Gf / C,
+	Af / C,
+	Bf / C,
+
+];
+
 const BLUES_MAJOR = '6';
 
 const bluesMinor = [
@@ -157,6 +169,7 @@ export {
 	CHROMATIC,
 	DIATONIC,
 	PENTATONIC,
+	HEXATONIC,
 	BLUES_MAJOR,
 	BLUES_MINOR,
 };

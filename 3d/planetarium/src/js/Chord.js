@@ -60,6 +60,7 @@ import {
 	bluesMinor,
 	NO_SCALE,
 	CHROMATIC,
+	HEXATONIC,
 	DIATONIC,
 	PENTATONIC,
 	BLUES_MAJOR,
@@ -306,6 +307,9 @@ class Chord {
 		case DIATONIC:
 			return this.roundToDiatonic( pitch );
 
+		case HEXATONIC:
+			return this.roundToTone( pitch );
+
 		case BLUES_MAJOR:
 			return this.roundToBluesMajor( pitch );
 
@@ -322,6 +326,15 @@ class Chord {
 	roundToSemitone( pitch ) {
 
 		let steps = Math.round( Math.log2( pitch / notes[ 0 ] ) * 12 );
+		//return this._refTone *
+		return notes[ ( steps + 120 ) % 12 ] *
+			Math.pow( 2, Math.floor( steps / 12 ) );
+
+	}
+
+	roundToTone( pitch ) {
+
+		let steps = 2 * Math.round( Math.log2( pitch / notes[ 0 ] ) * 6 );
 		//return this._refTone *
 		return notes[ ( steps + 120 ) % 12 ] *
 			Math.pow( 2, Math.floor( steps / 12 ) );
