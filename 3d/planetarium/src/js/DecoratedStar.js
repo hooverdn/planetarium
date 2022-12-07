@@ -113,7 +113,7 @@ class DecoratedStar extends Star {
 
 		zoom = zoom === undefined ? ssettings.get( 'view', 'zoom' ) : zoom;
 		baseBrightness = baseBrightness || ssettings.get( 'stars', 'starbrightness' );
-		baseRadius = baseRadius || defaultStarRadius;
+		baseRadius = baseRadius || 1000 * defaultStarRadius;
 		let planet = ssettings.get( 'location', 'planet' );
 		let alt = planet === 'earth' ? ssettings.get( 'location', 'altitude' ) : 2.0;
 		const color = this.getColor( colorLevel, alt, this.mesh.material.color );
@@ -121,17 +121,21 @@ class DecoratedStar extends Star {
 
 		let intrinsicBrightness = ( color.r + color.g + color.b ) / 3.0;
 
-		//brightness *= baseBrightness * Math.log( Math.E + zoom ) / intrinsicBrightness;
-		brightness *= baseBrightness * zoom * zoom / intrinsicBrightness;
+		// As zoom goes up, increase brightness, not radius, until it get brightness gets to 1.
+		// Grow stars slower than Sun and planets with both brightness (boost) and zoom.
 
-		// zoom doesn't increase radius until brightness goes over 1.0
-		let radius = baseRadius / zoom;
+		brightness *= baseBrightness * zoom * zoom * zoom * zoom / intrinsicBrightness;
+
+		let radius = baseRadius / ( zoom * zoom );
 
 		// if brightness is bigger than limit for emissive intensity,
 		// increase radius so intensity * area == pi * brightness.
 		if ( brightness > 1.0 ) {
 
-			radius *= Math.sqrt( brightness );
+			// 0.4 instead of 0.5 so stars don't grow as fast as zoom.
+			// Could we zoom eat away at brightness, as it does with planets?
+			// This seems nicer.
+			radius *= Math.pow( brightness, 0.4 );
 			brightness = 1.0;
 
 		}
