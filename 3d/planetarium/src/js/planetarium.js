@@ -1275,7 +1275,7 @@ function init2( window ) {
 			window.clearTimeout( contextEventTimeout );
 			contextEventTimeout = undefined;
 			toggleControlPanel();
-			Annotation.annotate( 'Double right-click' );
+			Annotation.annotate( 'Right-click' );
 
 		}
 
@@ -1404,15 +1404,20 @@ function init2( window ) {
 
 				}, 400 );
 
+			} else {
+
+				jauntTimeout = window.setTimeout( function () {
+
+					jauntTimeout = undefined;
+
+					Annotation.annotate( 'Long touch &ndash; toggle control panel.' );
+					toggleControlPanel();
+
+				}, 1000 );
+
 			}
 
 			showInfo( pageX, pageY, true );
-			break;
-
-		case 3:
-			Annotation.annotate( 'Three-finger touch' );
-			toggleControlPanel();
-			singleTouch = false;
 			break;
 
 		default:
