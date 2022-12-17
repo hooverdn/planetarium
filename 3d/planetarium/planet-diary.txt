@@ -18364,14 +18364,1584 @@ Aug 1/22
 Should there be a different way to determine jaunt endpoint, at least for slow?
 What if we change jaunt speed to instant?
 
-Should be able to change jaunt speed to instant during jaunt.
-Annotate new speed.
+Should be able to change jaunt speed to instant during jaunt. x
+Annotate new speed. x
 Should we remember initial or intended final altitude to use in a a planet
 change that interrupts a jaunt?
 
-Could changing height above non-home planets be made do work?  Maybe
+Could changing height above non-home planets be made to work?  Maybe
 within a certain distance, within a local system.
 
 What about changing planets without changing world position?
 Equiv to: Free mode - change planets - back to prev mode.
 Again, would probably be interesting only withing a local system.
+
+
+Simple planetarium
+
+Dragging
+
+Position
+Direction of view - roll
+Annotations are on - normally off.
+
+Size
+Mouse wheel off planet.
+Mouse wheel on planet.
+Crosshairs
+
+Info
+Lines
+Info bars
+RA, D, equator, ecliptic, prime meridian and opposite.
+Labels
+Direction markers
+
+
+Trackball
+Big blue dot, dim blue dot
+Little blue dots
+Big white dot
+Little white dots
+
+
+Clock
+Real time
+Float vs fixed
+
+
+Space travel
+Uranus
+Note that the lines changed.
+Its moons
+Back off
+
+
+Use short info bars as default? x
+Don't put up (short star) info bars if (star) labels on?
+Because they will show the same info. (No)
+Give distance for planets? and mag. x
+
+Should there be a miles vs km option?
+
+Prevent position change during jaunt. x
+- test view and clock change during jaunt.
+
+
+Aug 2/22
+
+Double click to toggle CP?
+Standard (Earth-centric) RA and Dec on CP and potentially on info bars.
+Trackball doesn't have Moon. x
+
+After ordinary planet change, Sun doesn't display until change alt. x
+
+
+Aug 3/22
+
+Always show distance (and mag) for planet, even when close.
+When close (km) distance should be distance to surface, as for jaunt. x
+
+Make star labels turn on more slowly?  Seems like all are on by 2.5. x
+
+Make default label palette colorblind? No, I think.
+
+No clock change during jaunt.
+
+KB-only control.
+Open ctrl panel x
+
+Choice of palette on waiver page? ??
+
+
+Aug 4/22
+
+Palette for "simple".
+No clock change during jaunt.
+- or should we recompute "newPos" at each step?
+Reorg kb tab order.
+
+
+Aug 5/22
+
+Use "P" to toggle between palettes?
+Anything for touch?
+
+Zoom? + - keys?
+Change alt when crosshairs are on planet?
+
+Show crosshairs during while moving screen with kb?
+
+How to do with kb?
+Change lat, long.
+Jaunt
+Info bars
+
+
+Aug 9/22
+Shadowing as if both Sun and shadowing entity unmagnified.
+Does zoom count?
+
+
+
+Aug 10/22
+
+DOGULEAN PLANETARIUM - ELEMENTS
+With Mouse or Touchpad
+
+The Dogulean Planetarium is ... 
+
+Initially, our Home Planet is Earth.
+It says so at the top near the right.
+
+----------------
+If we put the mouse over our home planet, press the left button down and drag,
+our home planet appears to turn around.
+Actually, we are flying around our home planet. 
+
+(With a touchpad, press with one finger and drag another finger
+over the touchpad.)
+
+--------------------------
+Left-drag somewhere else and we change the direction
+we are looking in.
+
+Left-drag along the bottom of the window and we roll.
+
+(The annotations at lower left won't appear for you -
+I turned them on for this demo.)
+
+----------------
+If we put the mouse over our home planet and turn the mouse wheel,
+we go up or down - farther from or closer to our home planet.
+
+If we put the mouse somewhere else and turn the mouse wheel,
+we zoom in or out.  Everything appears to get bigger or smaller.
+
+We can't zoom out any farther than zoom 1, which is where we started.
+
+With a touchpad or a mouse with no wheel, get the effect of the mouse
+wheel by stroking to or away from you with two fingers.
+
+--------------
+
+You can also change altitude by pressing the down and up buttons
+beside the home planet's name at upper right.
+
+---------------------------------------
+
+When we left-drag,
+a set of crosshairs appears in the middle of the planetarium window.
+
+If you want to zoom in on something for a better look, drag it over to
+the crosshairs first and then zoom.
+
+------------------------------------------------
+
+
+Put the mouse over a star.
+An info bar about the star will appear.
+
+Designator
+Constellation
+Name, if it has a well-known one.
+Magnitude - the lower the magnitude is, the brighter the star is.
+
+Info bars disappear after three seconds.
+
+----------------------------
+
+Put the mouse over a planet or a moon.
+The info bar will show:
+
+Name
+Distance in KM or AU (astronomical units).
+Magnification
+
+----------------------
+
+1 AU is the average distance from the Earth to the Sun.
+
+The Planetarium magnifies planets, moons and the Sun to make them
+easier to see or make them look "right".
+
+The Planetarium automatically reduces magnification as zoom increases
+or as we get closer to a planet.
+
+------------------------------
+
+Double-click the left mouse button (or touchpad) and labels for stars,
+constellations and planets will appear.
+
+Stars are color-coded by constellation.
+If you don't like this set of colors, you can
+try another set by pressing "C" on the keyboard.
+
+------------------
+
+Double-click again for planet labels only.
+
+Double-click again for no labels.
+
+Usually it is good to have just planet labels.
+
+----------------------
+
+The grey ball at top left is a trackball.
+Turning it is another way to
+change the direction you are looking.
+
+The big blue dot shows where your home planet is.
+There is a dim blue dot on the opposite side of the trackball from
+the dark big blue dot.
+It can help if we lose our home planet and are trying to find it.
+
+Any small blue dots show where its moons are.
+The Earth, has just one moon.
+
+----------------------------
+A big white dot shows where our parent planet is.
+For Earth, that is the Sun.
+
+Little white dots show where our planet's siblings are.
+For Earth, those are the other planets.
+
+A dark black dot shows our planet's north celestial pole.
+
+----------------------------
+
+//The same goes for the big white and black dots.
+
+----------------------------
+
+You can travel to a planet by finding it and clicking on it.
+We call that "Jaunting".
+
+Let's jaunt to Jupiter.
+--------------------
+
+Jaunting changes our home planet.
+After jaunting we will usually be the about same distance from
+our new home planet as we were from our old one.
+
+Because Jupiter is so much bigger than Earth, it ends up looking much closer.
+Let's back off a bit.
+
+----------------------------------
+
+Jupiter is not magnified.
+Its moons are magnified about 5x
+so we can see them better.
+
+---------------------------------
+
+These things at top right are the Onscreen Controls.
+Most of them have to do with the Date and Time.
+
+------------------------------------------
+
+You can change a date or element by pressing the an arrow
+above or below it.
+Hold to repeat.
+
+Press the "Real Time" button to set the clock back to NOW (*the* NOW, to you).
+
+-------------------------------------
+
+Position Mode
+
+The button that says "Fixed" controls the position mode.
+Click it to change to "Floating".
+Now change time again to see the difference.
+
+------------------------------------
+
+Jaunt to a moon
+
+Amalthea.
+In Floating mode, changing time looks like this.
+
+In Fixed mode, it looks like this.
+That seems better.
+The black dot on Jupiter was the shadow of a moon passing by.
+
+
+Those are the Elements.
+Now go explore for yourself.
+
+
+=========================================
+
+Altitude as distance to surface, or think of a reason why not.
+
+
+Aug 11/22
+
+
+
+ELEMENTARY DOGULEAN PLANETARIUM
+With Touchscreen
+
+
+Here are a some basic concepts you need to get around
+in the planetarium:
+
+LOCATION
+
+Home planet
+
+Our Home Planet is Earth.
+The name of our home planet is given over here at the top near the right.
+
+
+Position
+
+Our position is where we are relative to our home planet.
+- The point below us on our home planet.
+- How far we are above our home planet.
+
+To change the point below us,
+touch your home planet with one finger and drag.
+
+When I do things with touch, an
+annotation will appear at the lower left.
+
+If you are following along, the annotation will not appear for you.
+I have turned it on in my Planetarium so you can see what I am doing.
+
+
+Altitude
+To change how high you are above your home planet (altitude),
+touch your home planet with two fingers.
+Move the fingers together closer.
+Move them apart to move farther away.
+
+If you have a touchpad or a funny kind of mouse, you might get the
+effect of turning the mouse wheel by stroking the touchpad or the
+middle of the mouse with two fingers.
+
+You can also change altitude by pressing the "down" or "up" buttons
+beside the name of your home planet at upper right.
+
+That is important if your planet is too small to get two fingers on it.
+
+
+VIEW
+
+Direction
+
+Change the direction you are looking by dragging one finger
+anywhere *off* your Home Planet.
+
+
+Orientation
+
+Currently, North is toward the top.
+
+Left drag in the bottom 10% of the screen to change your orientation.
+
+
+Zoom
+
+Touch with two fingers anywhere off your home planet.
+Spread the fingers to zoom in.
+Pinch them together to zoom out.
+
+You can zoom in all you want, but you can only zoom out to zoom 1,
+which is where we started.
+
+
+Zoom and Altitude
+
+Changing zoom works a lot like changing altitude, but -
+
+Changing zoom changes the size of everything.
+Changing altitude mainly changes the size of only your home planet.
+
+Crosshairs
+
+When we change direction, a set of crosshairs appears in the middle
+of the planetarium window.
+
+If you want to zoom in on something for a better look, put it on
+the crosshairs first.
+
+Then, as you zoom in, it will tend to stay in the middle.
+
+
+INFORMATION
+
+Lines
+
+To give a sense of  orientation and scale, then Planetarium shows lines of
+- Sky Latitude (currently horizontal),
+- Sky Longitude (currently vertical), and
+- the Ecliptic.
+
+The Ecliptic shows the plane of
+your home planet's orbit around the sun.
+
+Other planets will normally be
+found near the Ecliptic.
+
+The horizontal gold line is the sky equator.
+The vertical gold line has sky longitude 0.
+The line of sky longitude 180 is also gold.
+
+Lines of Sky Latitude are 10d apart.
+Lines of Sky Longitude are 15d apart, as far as the Earth turns in one hour.
+
+
+Info Bars
+
+Touch a star with one finger and then pull it away.
+An info bar with a designator and a constellation name will appear.
+The designator may be a Greek letter, a number, or something more complicated.
+
+
+The number in brackets at the end is the star's Magnitude.
+Magnitude is a number that indicates a star's brightness
+- the smaller the brighter.
+For very bright stars, it will be negative.
+
+If you put the mouse over a planet, the info bar will show:
+
+- The planet's name.
+
+- The distance to the planet's surface, either
+  in Astronomical Units (AU) or kilometers (km).
+  1 AU is the average distance from the Earth to the Sun,
+  about 93 million miles or 150 million km.
+
+- How much the planet is magnified.
+  The Planetarium has to magnify planets so we can see them.
+  As you get close to a planet or zoom in, the Planetarium
+  automatically reduces magnification.
+
+If the mouse is near several objects, info for all of them will appear.
+
+
+Labels
+
+Touch twice quickly and labels for stars,
+constellations and planets will appear.
+
+Stars are color-coded by constellation.
+If you don't like these colors, you can
+toggle with another set by pressing "C" on the keyboard.
+
+
+Double-touch again for planet labels only.
+
+Double-touch again for no labels.
+
+Most of the time it is good to have just the planet labels.
+
+
+The Trackball
+
+The grey ball at top left is a trackball.
+You can turn it by dragging one finger on it.
+
+Turning it is a faster, but less accurate, way to
+change the direction you are looking.
+
+The big blue dot shows where your home plant is.
+
+Any small blue dots show where its moons are.
+The Earth, has just one moon.
+
+
+A big white dot shows where our parent planet is.
+For Earth, that is the Sun.
+
+Little white dots show where our planet's siblings are.
+For Earth, those are other planets.
+
+A dark black dot shows our planet's north celestial pole.
+
+
+A dim blue dot shows we are on the opposite side of the trackball from
+the dark blue dot.
+
+The same goes for the big white and black dots.
+
+
+SPACE TRAVEL - JAUNTING
+
+To Jaunt is to travel to a planet by finding it and touching it until
+the "Jaunting" message appears at lower right.
+
+/*
+A Jaunt to the Moon
+
+Find the Moon, and click on it.
+At the beginning of the jaunt lines change so they are the lines for
+our new planet, the Moon.
+
+It takes a while to arrive, at finite speed.
+
+You can do other things, but you can't change position yourself until
+after the jaunt finishes.
+
+When we get there, our distance from our new planet will normally be
+the same as it was from the old planet, before we jaunted.
+
+If that is too close or too far, adjust the altitude.
+
+On the Moon, there is a big blue dot, but no little ones, because the
+Moon has no moons of its own.
+
+There is a big white dot for the Earth, but no little ones, because
+the Moon is the Earth's only moon.
+*/
+
+A Jaunt to Jupiter
+
+Find Jupiter and click on it
+
+Because it is so much bigger than Earth, it ends up looking much closer.
+Let's back off a bit.
+
+We see some moons.
+Jupiter is its proper size, but the moons are magnified about 5x
+so we can see them better.
+
+
+ONSCREEN CONTROLS
+
+The things at top right are the onscreen controls.
+Most of them have to do with date and time.
+
+
+The Clock
+
+You can change an element of date/time by touching the up and down arrows
+above and below it.  Hold a button to repeat.
+
+Press the "Real Time" button to set the clock back to NOW (*the* NOW, to you).
+
+
+Position Mode
+
+The "Fixed" button controls the position mode.
+Click it to change to "Floating" and change time again.
+Is that better?
+
+
+Jaunt to a moon
+
+Amalthea.
+In Floating mode, it looks like this through time.
+
+In Fixed mode, it looks like this.
+That seems better.
+If you see a black dot on Jupiter, that is the shadow of one of the bigger moons
+passing by.
+
+
+Enough!
+Go and Play!!
+
+=================================
+
+Aug 12/22
+
+Jupiter and moon are in the wrong place.
+Ecliptic is wrong.  Or becomes wrong after travel?
+Wrong after travel and restore location defaults.  Fixed. x
+
+
+Aug 13/22
+
+Would like to make UTC an option (not local time and gmtoffset == 0),
+but it seems complicated.
+
+==============================================================
+
+DOGULEAN PLANETARIUM - ELEMENTS
+With Touchscreen
+
+The Dogulean Planetarium is ... 
+
+Initially, our Home Planet is Earth.
+It says so at the top near the right.
+
+----------------
+If we touch our home planet, and drag,
+our home planet appears to turn around.
+Actually, we are moving around our home planet.
+
+The ring appears when I touch the screen.
+The rings and the  annotations at lower left won't appear for you,
+if you follow along -
+I turned them on for this demo.
+
+Touch-drag somewhere else and we change the direction
+we are looking in.
+
+Touch-drag along the bottom of the window and we roll.
+
+
+----------------
+If we touch our home planet with two fingers and move them together or apart, 
+we go up or down - farther from or closer to our home planet.
+
+If do that with two fingers somewhere else,
+we zoom in or out.  Everything appears to get bigger or smaller.
+
+We can't zoom out any farther than zoom 1, which is where we started.
+
+--------------
+
+You can also change altitude by touching the down and up buttons
+beside the home planet's name at upper right.
+That is useful if your home planet's image is too small to fit two fingers on it.
+
+---------------------------------------
+
+When we touch-drag,
+a set of crosshairs appears in the middle of the planetarium window.
+
+If you want to zoom in on something for a better look, put it on
+the crosshairs first.
+
+------------------------------------------------
+
+Touch a star, then take your finger away..
+An info bar about the star will appear.
+
+Designator
+Constellation
+Name, if it has a well-known name.
+Magnitude - the lower the magnitude is, the brighter the star is.
+
+Info bars disappear after three seconds.
+
+----------------------------
+
+Briefly touch a planet or a moon and
+the info bar will show:
+
+Name
+Distance to its surface in KM or AU (astronomical units).
+Magnification
+
+----------------------
+
+1 AU is the average distance from the Earth to the Sun.
+
+The Planetarium magnifies planets, moons and the Sun to make them
+easier to see or make them look a reasonable size onscreen.
+
+The Planetarium automatically reduces magnification as zoom increases
+or as we get closer to a planet.
+
+------------------------------
+
+Double-touch the screen and labels for stars,
+constellations and planets will appear.
+
+Star labels are color-coded by constellation.
+If you don't like this set of colors, you can
+switch to another set by pressing "C" on the keyboard.
+
+------------------
+
+Double-touch again for planet labels only.
+
+Double-touch again for no labels.
+
+Most of the time it is good to have just the planet labels.
+
+----------------------
+
+The grey ball at top left is a trackball.
+You can turn it by dragging on it.
+That is another way to
+change the direction you are looking.
+
+The big blue dot shows where your home plant is.
+There is a dim blue dot shows on the opposite side of the trackball from
+the big blue dot.
+That can help if we lose our home planet and are trying to find it.
+
+
+Any small blue dots show where its moons are.
+The Earth, has just one moon.
+
+----------------------------
+
+A big white dot shows where our parent planet is.
+For Earth, that is the Sun.
+
+//Little white dots show where our planet's siblings are.
+//For Earth, those are other planets.
+
+A dark black dot shows our planet's north celestial pole.
+
+----------------------------
+
+You can travel to another planet by touching it and holding for a few seconds.
+We call this kind of travel "Jaunting".
+
+Let's jaunt to Jupiter.
+--------------------
+
+Jaunting changes our home planet.
+After jaunting we usually are the about same distance from
+our new home planet as we used to be from our old one.
+
+Because Jupiter is so much bigger than Earth, it ends up looking much closer.
+Let's back off a bit.
+
+----------------------------------
+
+Jupiter is its proper size, 1x.
+Its moons are magnified about 5x
+so we can see them better.
+
+---------------------------------
+
+The things at top right are the Onscreen Controls.
+Most of them have to do with the Date and Time.
+
+------------------------------------------
+
+You can change an element of date/time by touching the up or down arrows
+above and below it.  Hold to repeat.
+
+Touch the "Real Time" button to set the clock back to NOW (*the* NOW, to you).
+
+-------------------------------------
+
+Position Mode
+
+The button that says "Fixed" controls the position mode.
+Touch it to change to "Floating" and change time again.
+Is that better?
+
+------------------------------------
+
+Jaunt to a moon
+
+Amalthea.
+In Floating mode, it looks like this through time.
+
+In Fixed mode, it looks like this.
+That seems better.
+The black dot on Jupiter was the shadow of a moon passing by.
+
+
+Those are the Elements!
+Go try them out!
+Explore the Solar System!
+
+
+=========================================
+
+
+Stop click on unfocussed screen from jaunting.
+
+
+--------------------------------
+
+Aug 20/22
+
+The Dogulean Planetarium
+Basics
+
+By now, you should have worked through one of the "Elements" videos
+(mouse or touchscreen, link in
+description) and will have tried the things it shows you how to do.
+
+=========================================
+The Dogulean Planetarium
+Basics
+
+This video demonstrates everything covered in the
+Basic Mode of the Quick Reference page.
+
+Mostly that means learning about half the things that one can do with
+the Control Panel, because the Elements videos covered the things we
+can do without it.
+
+First ...
+
+==================================
+
+Activating and Dismissing the control panel.
+
+- Double right click.
+- Escape key
+- Three-finger screen touch.  (Sorry, the screen I am using only supports
+  two-finger touch.)
+- The "Controls" tab/"Hide Controls" button on the Control Panel
+
+============================
+
+Dragging on the Control Panel scrolls it up or down.
+So does turning the mouse wheel.
+
+=================================================
+
+Press
+
+  Restore all defaults
+
+This puts the Planetarium back in its original state.
+Or almost - more later.
+
+=====================================================
+
+
+The control panel gives you a more
+precise way of doing everythings that you can do with just touch or
+the mouse - everything except jaunting - plus many other things.
+
+Let's start in the middle...
+
+=============================================
+
+Information
+
+There are two buttons to click.
+
+===================
+Lines/No Lines  Button
+
+Turns lines on and off.
+
+=============
+Labels Button
+Cycle through None, All (stars and planets), and Planets only.  Same
+as double click or double touch.
+
+Set "All Labels" for now.
+
+=================
+
+Now let's look at three "advanced" settings which will improve this
+video and show you how to set the yourself.
+
+"Advanced" = not visible without expanding a section.
+
+
+Click or touch the "+" button beside the title  "Information".
+
+=================
+Annotations = "All"
+
+means you can see what I am 
+doing with mouse, touch or keyboard.N
+
+"Warn" means that an annotation will tell you when you start or finish
+jaunting and if you have tried to do something that is not allowed,
+such as jaunt to your current home planet.
+
+"None" means no annotations at all.
+
+================================================
+
+Note: in case you feel tempted to turn "Controls Tab" off...
+
+...that made the "Controls" tab that used to be at the left disappear.
+But the tab is just transparent.
+If you touch or click the right place, the Control Panel will reappear.
+
+=============================
+Touch or click the "-" button to close the "advanced" part of Information.
+
+=======================================
+Scroll down to
+
+	   Options
+
+at the bottom.
+
+"Options" = settings that are not reset by Restore All Defaults.
+
+========================
+Label Colors
+Clicking this button sets the star label color scheme.
+Use whichever you like best.
+
+But we won't be using star labels any more in this demo, so we will turn the
+star labels off now.
+
+========================
+
+Onscreen Controls
+
+Clicking the button cycles through: "Maybe", "Yes", or "No"
+
+"Maybe" means Onscreen Controls are visible when the Control Panel is
+not.
+"Yes" means Onscreen Controls are always visible.
+"No" means they are never 
+
+We set "Yes" so we can compare the Onscreen Controls to the Control Panel.
+
+Close Options and scroll back to the top of the control panel.
+
+================================
+
+Location
+- Long, lat in heading
+- "Fixed/Floating" same as in Onscreen Controls.
+
+- Altitude
+  - Unit: one home planet "average" radius.
+  - Altitude 0 means "on surface", or at least close to it.
+    - one average radius from center.
+	
+  - Change with slider or number input.
+  - Number input has little buttons that work well with a mouse,
+    but not with touch.
+	- iOS and Android don't have them.
+	- You can type in the box if you need to set a precise
+      number.
+  
+	- Moving slider 1/5 of the way multiplies (or divides) altitude by 10.
+
+"Home" Drop Menu
+- Another way to change Home Planet.
+- Preserves:
+  - altitude
+  - rough direction to home planet
+  - rough direction to Sun - except when you change to or from the Sun..
+
+"Planets" on drop menu
+- Sun and planets (except home planet)
+- Moons of home planet.
+  - Possibly other locations associated with
+    your home planet.
+	- "Pseudoplanets"
+  	- Earth-Moon Barycenter
+	- Earth's L2 Lagrange point (James Webb Space Telescope moves around it
+	  in an oval orbit)
+  	- Barycenter of Solar System.
+- Moons of other planets may be listed if they are visible or nearly so.
+
+
+View
+
+Heading shows:
+- RA (Right Asccension = sky longitude)
+- Dec (Declination = sky latitude)
+
+of point in center of planetarium window (where the crosshairs may
+appear).
+
+I am using MY OWN MADE-UP VERSION or RA for planets and moons other
+than Earth.  
+- In my version, Spring equinox always has RA = 0.
+  (Spring equinox = point where the planet's ecliptic crosses its
+  equator from south to north.)
+
+- Zoom slider and number input.
+  - Min zoom = 1 = "not zoomed in at all".
+  - Moving the slider 1/4 of the way to the right multiplies zoom by 10.
+
+- Roll
+  - Like dragging close to the bottom of the screen.
+
+
+"Look At" drop menu
+- Move selected planet or moon to center of planetarium window, with
+  its north pole pointing up.
+- Doesn't change our position, only our orientation - direction and roll.
+- Note: The object we look at might be behind something, such as our
+  home planet, one of its moons, or the Sun.
+
+"Track" drop menu
+- Keep the selected moon or planet or the stars in the same place on
+  - or off - screen as time changes or our position changes.
+- Works when changing home planet and when jaunting.
+- We can still change direction.
+- And tracked things don't stay put when we zoom.
+
+"Look At" and "Track" menus have same contents as "Home", except that
+they include the Home Planet and "Track" also includes "Stars".
+
+
+Date and Time
+
+Like Date-Time on Onscreen Controls, but ...
+
+There is a button to toggle between your computer's local
+time and UTC (current official term for GMT).
+
+Changing UTC <-> Local doesn't change the time, just how planetarium reports it.
+
+When sharing settings, give the time in UTC.
+
+Note: Use Real Time does not change the time zone.
+
+
+Planet Max Magnification
+
+We would rather not magnify planets, but we do it to make them easier
+to see.
+Max magnification depends on these three settings, but it will be
+reduced depending on distance/zoom.
+Details are subject to adjustment.
+
+At zoom 1:
+
+If you are close to a planet, it will not be magnified.
+
+<<< At "interplanetary distance", a proper planet (Mercury-Neptune and
+Earth's Moon)
+will be magnified this much..
+
+At interplanetary distances, Sun will be magnified this many times.
+At Earth-Moon distance, Earth and Moon will be magnified this many times
+- From Earth, Sun and Moon will appear about the same size.
+
+At typical distance of a moon from its home planet other moons (not
+the Moon) this many times.
+
+In between these distances, a planet or moon's magnification gradually
+changes.
+
+==================================
+
+Good heavens!
+That finishes the Basics!
+Explore!
+
+But don't forget to reset the "Onscreen Controls" option.
+
+
+Aug 21/22
+
+Mention that a planet will be at one end of its label, usually the end
+close to the ecliptic.
+
+=================================
+
+Do we need Control button on/off
+And crosshairs?
+Info bars.
+Annotation errors.
+
+Or click, or something, for info bars.
+
+Adapt jaunt alt ratio to 0-based alt. x (done)
+
+Should I adjust longitude when altitude changes, so that current
+longitude is the position that appears to be below us on the planet? x (done)
+
+
+Aug 25/22
+
+Should we balance zoom and distance when determining mag? x
+(now dividing dist by zoom)
+
+
+Aug 27/22
+
+Mode where we set soem new settings (e.g. position, direction, zoom )
+then press a button to transition to those new settings, perhaps slow
+with a given timing.
+
+For looking, do we want to pass in a rate or pass in whether to use a rate?
+
+Should I just do a fade instead of a slow "look at" or other transition?
+
+Slow look at might be better if we did the pan first and then the roll.
+
+
+Aug 31/22
+
+On Touch
+- spread-squeeze for alt needs retake. x extracted from orig
+
+
+Sept 3/22
+
+Dogulean Planetarium
+"Advanced"
+
+This video demonstrates the controls described in the "Advanced" mode of
+the Quick Reference page.
+
+These are Control Panel settings that you won't see unless you expand
+a section of the control panel.
+
+
+Location
+
+Long., Lat.
+
+Decimals -
+To support finer tuning of location.
+
+Jaunt speed
+In case you think default jaunt speed is too slow or too fast.
+You CAN change speed during a jaunt.
+
+Earth only
+- set your current lat, long from GPS
+- First time you do this in the Planetarium, your browser will ask for
+  permission.  If it is the first time in this browser, the system will ask for
+  permission, first.
+
+
+View
+
+RA, Decl - point you are looking at (center of screen).
+To look at a particular point, useful mainly from Earth, since there
+are no star atlases from other planets.
+
+Digits - helpful for locating an object precisely in the middle, so it
+will stay put longer when zooming in.
+
+
+Information
+
+Except for "Annotations", the advanced settings turn off bits of
+information that are helpful for ordinary use of the planetarium, but
+that you might not want if you are making a video.
+
+NESW toggles direction indicators that you can see near the surface of
+a planet (altitude < 0.01).
+
+Info bars - all (stars and planets), planets only, or none.
+
+Controls Tab "off" just makes it transparent.  If you touch or click
+in the right place (feel around for it), you show the control panel.
+
+
+Date and Time
+
+Time Rate - can be negative.
+Clock Running/Stopped
+- Stopping and starting the clock does not change the time rate.
+
+15 minute time zones
+- They are not all real time zones.
+- Reset to local by pressing "Toggle UTC" twice, so it says "local".
+  That way the planetarium will get any winter-summer time change from
+  your system.
+
+
+
+Planet Max Mag
+
+Sun Brightness
+- Making it brighter will make it easier to see distant planets, but
+  washes out colors.
+
+(Ok, not actually magnification.)
+
+
+Stars
+
+Brightness
+- Makes stars get as bright as they can, then makes
+- It is just a number.  Brightness 1.0 is not "true brightness".
+
+Color Level
+- Or actually intensity.
+
+0 = all stars white.
+10 = fully red, blue, yellow, etc.
+
+Turn Color Level up to 10.
+
+You may notice that there are a lot of blue stars and that stars that
+you know are red are not very red.
+
+That is because on Earth, the atmosphere scatters about half of a star's
+blue light.  (That half of the Sun's light makes the sky blue.)  In
+space, it doesn't.  So except on or near the surface of Earth, stars
+tend to blue.
+
+The colors of the stars in the Big Dipper in Ursa Major compare well
+to a photo taken from the international space station.
+
+Some stars are still pretty red, like Antares.
+
+
+Options
+
+Label Colors
+- Changes star label color scheme.
+
+Onscreen Controls
+- Do they appear always, never, only when Control Panel is not
+  visible.
+
+Jaunt Altitude Factor
+- after a jaunt, the altitude setting (units of planet radii) will
+  have changed by at most this factor.
+- Set to 1 for no change, same as using Home Planet drop menu.
+
+Audio Controls
+Experimental and under development.
+Planets and stars can make sounds, according to their color.
+Yes, there is no sound in space, so audio is sadly fake.
+
+There are to modes:
+- Mouse Only - Make sound from point under the mouse.
+- Center - Make sound from the point under the crosshairs.
+
+Making sound from a point being touch wouldn't work well because you
+tend to end up jaunting unintentionally.  With touch devices you have
+to use "Center" mode.
+
+Turn audio off and disable audio controls again.
+
+
+Good heavens, we are done!
+There are a couple of "Easter Eggs", maybe more, that I have not
+explained.
+
+Explore!
+
+
+====================================================
+
+Sept 10/22
+
+Adjusting mag
+- base on alt - 1 (what the user sees), not on distance.
+- go back to dividing by fractional power of zoom, as dividing
+  distance disturbs endpoints of adjustment.
+- adjust limits so there can't be any increase in size as you go up.121
+121
+
+Sept 13/22
+
+Disable audio when we hide its CP section.
+Add restore defaults button for Settings.
+
+
+Sept 24/22
+
+Things to do:
+- Review & revise videos
+- Pick color for button and regularize pages
+  - Try CMa again?
+- Make prefix segment
+
+Is that all?
+
+
+---------------------
+
+
+Oct 17/22
+
+Notes on
+Elements - Mouse121
+
+0:57  Caption crowds "controls" button.
+1:01
+
+1:05  zoom out to "no zoom".  We don't do negative zoom.
+
+2:25ff  crowding
+
+3:50  Use narrower para. breaks.
+
+
+Oct 19/22
+
+This eve and tomorrow:
+Basics:
+- Explain white rings?
+- Better way to explain planet mag?
+- Do I need to redo video to get rid of "can't jaunt to home planet"?
+  (watch whole thing)
+
+Watch advanced to see what needs to be done.
+- Demonstrate fine adjustment on rings of Saturn.
+
+Basics 
+- several early panels too short.
+- probably ok to just replace a few (one or two?) sections with
+  inappropriate "can't jaunt".
+- Cut too much of "hide controls and restore any way"
+
+
+Oct 20/22
+
+Elements - Mouse
+- after 1:20, glitch in transforms
+
+
+Oct 21/22
+
+Rewording for info bars for touch.
+
+
+Oct 26/22
+
+Sept 12/22 19 17 27
+Brightness 169.2
+
+
+Oct 30/22
+
+Make off-pages more like index.html, with Explore button, incl logo,
+at left and links spread across.
+
+Make sure "3-D" link doesn't appear in dogulean.com
+
+
+Nov 2/22
+
+elements-mouse-slower
+1:07
+
+
+Nov 8/22
+
+Index adjustments
+Promotion - talks
+
+Sound more musical?
+- How random -> musical?
+
+
+Nov 20/22
+
+Jaunt Around Solar System
+00:00 Title
+00:04 Setup
+01:03 Sun
+01:20 Mercury
+01:42 Venus
+02:05 Earth
+02:31 Moon
+03:16 Mars
+03:40 Phobos
+04:14 Jupiter
+04:28 Europa
+05:11 Saturn
+05:57 Uranus
+06:22 Cordelia
+07:10 Neptune
+07:35 Proteus
+08:01 Sun
+
+
+Nov 22/22
+
+Jaunt Around ... - Touch
+00:00 Title
+06:00 Setup
+00:43 Sun
+00:54 Mercury
+01:22 Venus
+01:43 Earth
+02:11 Moon
+02:52 Mars
+03:09 Phobos
+03:54 Jupiter
+04:24 Io
+05:14 Saturn
+06:16 Uranus
+06:45 Cordelia
+07:29 Neptune
+08:10 Larissa
+08:35 Sun
+
+
+Nov 23/22
+
+Audio:
+Shouldn't each planet/moon have an identifiable sound (chord, chord
+progression, motif, or something evolving and non-repeating but still
+distinctive; or some repeating minimalist sequence))
+audible even on its dark side.  That sound could have a halo, like
+star sounds.  The color-specific sound could be heard over that.
+
+How make the sound less tiring? and depressing sounding?
+Make it intermittent.  Length of a segment based on size of planet?
+
+What if we played a tune specific to the planet and altered the
+key/mode and volume depending on the color?
+
+
+Nov 29/22
+
+Whole note scale rounding.
+- Makes a noticeable but rather slight difference.  Does the scale
+  business really matter all that much.
+
+Constellation name size.
+
+
+Nov 30/22
+
+New touch tour.
+
+Short
+00:00 Title
+00:05 Sun
+00:15 Mercury
+00:35 Venus
+00:58 Earth
+01:17 Moon
+01:58 Mars
+02:24 Deimos
+02:47 Jupiter
+03:18 Io
+04:09 Saturn
+04:44 Uranus
+05:12 Cordelia
+05:52 Neptune
+06:26 Proteus
+06:53 Sun
+
+
+Long
+00:00 Title
+00:05 Setup
+00:50 Sun
+01:02 Mercury
+01:21 Venus
+01:44 Earth
+02:04 Moon
+02:44 Mars
+03:10 Deimos
+03:33 Jupiter
+04:04 Io
+04:56 Saturn
+05:30 Uranus
+05:59 Cordelia
+06:38 Neptune
+07:13 Proteus
+07:40 Sun
+
+https://youtu.be/y0UZNjevHAo
+
+
+        location /yt/jaunt-touch {
+                rewrite ^/yt/jaunt-touch$ https://youtu.be/c4c_NW5Fbwc redirect;
+        }
+
+
+Dec 1/22
+
+Now mouse jaunt
+
+Short
+00:00 Title
+00:05 Sun
+00:17 Mercury
+00:46 Venus
+01:06 Earth
+01:25 Moon
+02:15 Mars
+02:37 Phobos
+03:06 Jupiter
+03:37 Europa
+04:25 Saturn
+04:58 Uranus
+05:20 Cordelia
+05:55 Neptune
+06:23 Proteus
+06:41 Sun
+
+Long
+00:00 Title
+00:05 Setup
+01:07 Mercury
+01:36 Venus
+01:56 Earth
+02:16 Moon
+03:05 Mars
+03:28 Phobos
+03:56 Jupiter
+04:28 Europa
+05:16 Saturn
+05:50 Uranus
+06:10 Cordelis
+06:46 Neptune
+07:14 Proteus
+07:32 Sun
+
+
+        location /yt/jaunt-mouse {
+                rewrite ^/yt/jaunt-mouse$ https://youtu.be/fJ-_hFSlriY redirect;
+        }
+        location /yt/jaunt-mouse-long {
+                rewrite ^/yt/jaunt-mouse-long$ https://youtu.be/RRqGcS38v-4 redirect;
+        }
+
+        location /3d/planetarium/yt/jaunt-mouse {
+                rewrite ^/3d/planetarium/yt/jaunt-mouse$ https://youtu.be/fJ-_hFSlriY redirect;
+        }
+        location /3d/planetarium/yt/jaunt-mouse-long {
+                rewrite ^/3d/planetarium/yt/jaunt-mouse-long$ https://youtu.be/RRqGcS38v-4 redirect;
+        }
+
+
+Dec 10/22
+
+New Basics
+https://youtu.be/6EgR0amBbBQ
+
+New Advanced
+https://youtu.be/JemSVAQ5pjg
+
+Dogulean
+        location /yt/elements-mouse {
+                rewrite ^/yt/elements-mouse$ https://youtu.be/bgqyq_oO9X8 redirect;
+        }
+        location /yt/elements-touch {
+                rewrite ^/yt/elements-touch$ https://youtu.be/PHrwmnNVo2A redirect;
+        }
+        location /yt/basics {
+                rewrite ^/yt/basics$ https://youtu.be/6EgR0amBbBQ redirect;
+        }
+        location /yt/advanced {
+                rewrite ^/yt/advanced$ https://youtu.be/JemSVAQ5pjg redirect;
+        }
+
+Doguleez
+
+        location /3d/planetarium/yt/elements-mouse {
+                rewrite ^/3d/planetarium/yt/elements-mouse$ https://youtu.be/bgqyq_oO9X8 redirect;
+        }
+        location /3d/planetarium/yt/elements-touch {
+                rewrite ^/3d/planetarium/yt/elements-touch$ https://youtu.be/PHrwmnNVo2A redirect;
+        }
+        location /3d/planetarium/yt/basics {
+                rewrite ^/3d/planetarium/yt/basics$ https://youtu.be/6EgR0amBbBQ redirect;
+        }
+        location /3d/planetarium/yt/advanced {
+                rewrite ^/3d/planetarium/yt/advanced$ https://youtu.be/JemSVAQ5pjg redirect;
+        }
+
+
+Dec 12/22
+
+Could planet sounds be done using synthetic sounds based on a
+particular note, one for each planet?  What about the more numerous
+moons.
+Maybe not - it has an odd howl.
+
+W@hat causes the fly-buzzing sound?
+
+
+Dec 14/22
+
+If we can change speed during jaunt, would it be reasonable to have
+one settable speed, arc up to that speed and then down, so that speed
+gets higher when going a longer distance?
+
+
+Could adding specular light give better perception of 3-D.
+
+
+Dec 15/22
+
+Jonsson
+Venus, Jupiter, Saturn, Neptune, Io, Europa, Ganymede, Callisto, and
+for the color aspect of Rhea.
