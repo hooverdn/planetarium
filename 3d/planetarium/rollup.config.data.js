@@ -1,6 +1,8 @@
 import { eslint } from 'rollup-plugin-eslint';
 import cleanup from 'rollup-plugin-cleanup';
 import { terser } from 'rollup-plugin-terser';
+import banner from 'rollup-plugin-banner';
+import path from 'path';
 
 export default [
 	{
@@ -27,6 +29,10 @@ export default [
 			//	exclude: 'node_modules/**',
 			//}),
 			terser(),
+			banner({
+				file: path.join( __dirname, 'LICENSE2' ),
+				encoding: 'utf-8',
+			}),
 			cleanup(),
 		],
 	}
