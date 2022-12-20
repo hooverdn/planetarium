@@ -42,6 +42,7 @@ const v3tmp = new Vector3();
 const frustum = new Frustum();
 const defaultStarRadius = 0.6;
 
+let labelSet = new Set();
 
 class LabeledStar extends DecoratedStar {
 
@@ -54,12 +55,23 @@ class LabeledStar extends DecoratedStar {
 		let letter = this.getLetter();
 		let colorCode = this.getLabelColorCode();
 
+		// Avoid duplicate labels.  This should really be done before
+		// or when label angles are computed.
+
 		let shortName = this.getShortName() || letter;
-		if ( shortName )
+		let longName = this.getLongName() || letter;
+		if ( shortName &&
+			 starData[ StarData.labelDegrees ] !== undefined &&
+			 ! labelSet.has( longName )
+		   ) {
+
 			this.label = new StarLabel(
 				colorCode, shortName,
 				undefined, undefined, undefined, 'italic',
 				this.mesh.position, starData );
+			labelSet.add( longName );
+
+		}
 
 		this.name = this.getLongName();
 
@@ -225,16 +237,16 @@ class LabeledStar extends DecoratedStar {
 
 			if ( end < allStars.length ) {
 
-				if ( render ) render();
 				setTimeout( () => init100( end ), 100 );
 
 			} else {
 
 				allStars.length = starCt;
+				labelSet.clear();
 
 			}
 
-			LabeledStar.updateLabels = true;
+			if ( render ) render();
 
 		}
 

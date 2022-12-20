@@ -258,7 +258,9 @@ function init2( window ) {
 	bands.setZoom( zoom );
 
 	StarLabel.setColorScheme( ssettings.get( 'information', 'labelpalette' ) );
-	LabeledStar.initStars( group, viewer.camera, render );
+
+	// Use scheduleRefresh to make sure star labels get drawn.
+	LabeledStar.initStars( group, viewer.camera, scheduleRefresh );
 
 	let labelManager
 		= LabelManager.createLabelManager( viewer.camera, group );
