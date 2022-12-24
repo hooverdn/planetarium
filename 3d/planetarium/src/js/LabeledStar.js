@@ -460,15 +460,15 @@ LabeledStar.getStarsNearRay = function () {
 
 	const pos = new Vector3();
 	const distSq = distance * distance;
-	const rayPoint = new Vector3();
+	//const rayPoint = new Vector3();
 
 	return function ( ray, tol, starsNearRay ) {
 
 		starsNearRay = starsNearRay || [];
 
 		// Point on the ray that is near the sphere of fixed stars.
-		rayPoint.copy( ray.direction );
-		rayPoint.multiplyScalar( distance ).add( ray.origin );
+		//rayPoint.copy( ray.direction );
+		//rayPoint.multiplyScalar( distance ).add( ray.origin );
 
 		for ( let idx = 0; idx < allStars.length; idx ++ ) {
 
@@ -476,7 +476,13 @@ LabeledStar.getStarsNearRay = function () {
 			if ( star.getPosition ) { // && star.getBrightness() > .01 &&
 
 				star.getPosition( pos );
-				let rayDistSq = rayPoint.distanceToSquared( pos );
+
+				/*
+				 *  rayPoint is point on the ray that intersects sphere of stars.
+				 *  That must be the point nearest any nearby star.
+				 */
+				//let rayDistSq = rayPoint.distanceToSquared( pos );
+				let rayDistSq = ray.distanceSqToPoint( pos );
 				let starRadius = star.getRadius();
 
 				if ( rayDistSq < starRadius * starRadius + distSq * tol * tol ) {
@@ -498,16 +504,15 @@ LabeledStar.getStarsNearRay = function () {
 LabeledStar.getStarsNearRayRel = function () {
 
 	const pos = new Vector3();
-	const distSq = distance * distance;
-	const rayPoint = new Vector3();
+	//const rayPoint = new Vector3();
 
 	return function ( ray, tol, starsNearRay ) {
 
 		starsNearRay = starsNearRay || [];
 
 		// Point on the ray that is near the sphere of fixed stars.
-		rayPoint.copy( ray.direction );
-		rayPoint.multiplyScalar( distance ).add( ray.origin );
+		//rayPoint.copy( ray.direction );
+		//rayPoint.multiplyScalar( distance ).add( ray.origin );
 
 		for ( let idx = 0; idx < allStars.length; idx ++ ) {
 
@@ -515,7 +520,8 @@ LabeledStar.getStarsNearRayRel = function () {
 			if ( star.getPosition ) {
 
 				star.getPosition( pos );
-				let rayDistSq = rayPoint.distanceToSquared( pos );
+				let rayDistSq = ray.distanceSqToPoint( pos );
+				//let rayDistSq = rayPoint.distanceToSquared( pos );
 				let starRadius = star.getRadius();
 
 				if ( rayDistSq < starRadius * starRadius * ( 1 + tol ) * ( 1 * tol ) ) {
