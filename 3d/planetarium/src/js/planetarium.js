@@ -42,6 +42,7 @@ import HtmlController from './HtmlController.js';
 import API, { time } from './API.js';
 import Bands from './Bands.js';
 import Viewer from './Viewer.js';
+import Utils from './Utils.js';
 import DirectionText from './DirectionText.js';
 import TouchCircles from './TouchCircles.js';
 import Script from './Script.js';
@@ -996,7 +997,8 @@ function init2( window ) {
 				msgHTML += star.name; // long name //star.getDataString();
 				if ( star.magnitude ) {
 
-					msgHTML += ' (' + star.magnitude + ')';
+					msgHTML += ' (' + star.magnitude + ', ' +
+						Utils.roundTo4( 100 * star.intensity ) + ')';
 
 				}
 
