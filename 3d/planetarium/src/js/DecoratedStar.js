@@ -119,6 +119,7 @@ class DecoratedStar extends Star {
 		const color = this.getColor( colorLevel, alt, this.mesh.material.color );
 		let brightness = this.intensity; // brightness as a star
 
+		baseBrightness = baseBrightness / Math.min( baseBrightness, Math.pow( zoom, 0.33 ) );
 		let intrinsicBrightness = ( color.r + color.g + color.b ) / 3.0;
 
 		// As zoom goes up, increase brightness, not radius, until it get brightness gets to 1.
@@ -135,7 +136,7 @@ class DecoratedStar extends Star {
 			// 0.4 instead of 0.5 so stars don't grow as fast as zoom.
 			// Could we zoom eat away at brightness, as it does with planets?
 			// This seems nicer.
-			radius *= Math.pow( brightness, 0.4 );
+			radius *= Math.pow( brightness, 0.5 ) / Math.pow( zoom, 0.5 );
 			brightness = 1.0;
 
 		}
