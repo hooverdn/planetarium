@@ -998,7 +998,7 @@ function init2( window ) {
 				if ( star.magnitude ) {
 
 					msgHTML += ' (' + star.magnitude + ', ' +
-						Utils.roundTo4( 100 * star.intensity ) + ')';
+						Utils.roundTo2( 100 * star.intensity ) + ')';
 
 				}
 

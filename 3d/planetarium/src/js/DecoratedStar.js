@@ -109,9 +109,25 @@ class DecoratedStar extends Star {
 
 	}
 
+	static setZoom( zoom ) {
+
+		DecoratedStar.zoom =
+			zoom === undefined ? ssettings.get( 'view', 'zoom' ) : zoom;
+
+		DecoratedStar.zoom2 = DecoratedStar.zoom * DecoratedStar.zoom;
+		DecoratedStar.zoom4 = DecoratedStar.zoom2 * DecoratedStar.zoom2;
+		DecoratedStar.zoom33 = Math.pow( DecoratedStar.zoom, 0.33 );
+		DecoratedStar.zoom5 = Math.sqrt( DecoratedStar.zoom );
+
+	}
+
 	updateBrightnessAndRadius( zoom, colorLevel, baseBrightness, baseRadius ) {
 
-		zoom = zoom === undefined ? ssettings.get( 'view', 'zoom' ) : zoom;
+		let zoom2 = zoom === undefined ? DecoratedStar.zoom2 : zoom * zoom;
+		let zoom4 = zoom === undefined ? DecoratedStar.zoom4 : zoom2 * zoom2;
+		let zoom33 = zoom === undefined ? DecoratedStar.zoom33 : Math.pow( zoom, 0.33 );
+		let zoom5 = zoom === undefined ? DecoratedStar.zoom5 : Math.sqrt( zoom );
+
 		baseBrightness = baseBrightness || ssettings.get( 'stars', 'starbrightness' );
 		baseRadius = baseRadius || 1000 * defaultStarRadius;
 		let planet = ssettings.get( 'location', 'planet' );
@@ -119,24 +135,22 @@ class DecoratedStar extends Star {
 		const color = this.getColor( colorLevel, alt, this.mesh.material.color );
 		let brightness = this.intensity; // brightness as a star
 
-		baseBrightness = baseBrightness / Math.min( baseBrightness, Math.pow( zoom, 0.33 ) );
+		baseBrightness = baseBrightness / Math.min( baseBrightness, zoom33 );
 		let intrinsicBrightness = ( color.r + color.g + color.b ) / 3.0;
 
 		// As zoom goes up, increase brightness, not radius, until it get brightness gets to 1.
 		// Grow stars slower than Sun and planets with both brightness (boost) and zoom.
 
-		brightness *= baseBrightness * zoom * zoom * zoom * zoom / intrinsicBrightness;
+		brightness *= baseBrightness * zoom4 / intrinsicBrightness;
 
-		let radius = baseRadius / ( zoom * zoom );
+		let radius = baseRadius / zoom2;
 
 		// if brightness is bigger than limit for emissive intensity,
 		// increase radius so intensity * area == pi * brightness.
 		if ( brightness > 1.0 ) {
 
-			// 0.4 instead of 0.5 so stars don't grow as fast as zoom.
-			// Could we zoom eat away at brightness, as it does with planets?
-			// This seems nicer.
-			radius *= Math.pow( brightness, 0.5 ) / Math.pow( zoom, 0.5 );
+
+			radius *= Math.pow( brightness, 0.5 ) / zoom5;
 			brightness = 1.0;
 
 		}

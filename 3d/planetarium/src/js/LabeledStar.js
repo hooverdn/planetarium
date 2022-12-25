@@ -265,13 +265,14 @@ class LabeledStar extends DecoratedStar {
 		baseRadius = baseRadius || 1000 * defaultStarRadius;
 		colorLevel = colorLevel || ssettings.get( 'stars', 'colorlevel' );
 
+		DecoratedStar.setZoom( zoom );
 		for ( let idx = 0; idx < allStars.length; idx ++ ) {
 
 			let star = allStars[ idx ];
 			if ( star.updateBrightnessAndRadius ) {
 
 				star.updateBrightnessAndRadius(
-					zoom,
+					undefined,
 					colorLevel,
 					baseBrightness,
 					baseRadius
@@ -560,7 +561,8 @@ LabeledStar.prototype.computeLabelVectors = function () {
 		let bestDegrees = undefined;
 		let bestDistance = 0;
 
-		this.updateBrightnessAndRadius( zoom );
+		DecoratedStar.setZoom( zoom );
+		this.updateBrightnessAndRadius();
 
 		let dist;
 
@@ -591,7 +593,7 @@ LabeledStar.prototype.computeLabelVectors = function () {
 				if ( star === this ) continue;
 				if ( ! this.isNearbyStar( star ) ) continue;
 
-				star.updateBrightnessAndRadius( zoom );
+				star.updateBrightnessAndRadius();
 				if ( star.label && star.label.degreesDefined() ) star.label.setZoom( zoom );
 
 				star.getPosition( otherPos );
@@ -702,6 +704,7 @@ LabeledStar.prototype.setLabelVisibility = function () {
 		let starList = allStars;
 
 		let starLen = limit ? Math.min( limit, starList.length ) : starList.length;
+		DecoratedStar.setZoom( zoom );
 		for ( let idx = 0; idx < starLen && visible; idx ++ ) {
 
 			let star = starList[ idx ];
@@ -710,7 +713,7 @@ LabeledStar.prototype.setLabelVisibility = function () {
 			// precedence - if no higher priority star prevents it, we are visible.
 			if ( star === this ) break;
 
-			star.updateBrightnessAndRadius( zoom );
+			star.updateBrightnessAndRadius();
 			star.label.setZoom( zoom );
 
 			if ( ! this.isNearbyStar( star ) ) continue;
