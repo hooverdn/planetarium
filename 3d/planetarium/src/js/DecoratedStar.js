@@ -23,11 +23,12 @@
  */
 
 import {
-	CircleBufferGeometry,
+	//CircleBufferGeometry,
 	FrontSide,
 	GammaEncoding,
 	Mesh,
 	MeshBasicMaterial,
+	SphereGeometry,
 	Spherical,
 	TextureLoader,
 } from '../../js/three.js/three.module.js';
@@ -37,7 +38,7 @@ import { unit, distance, bvToColor } from './StarBase.js';
 import Star from './Star.js';
 import Utils from './Utils.js';
 
-const starGeom = new CircleBufferGeometry( unit, 32 );
+const starGeom = new SphereGeometry( unit, 32, 16, 0, Math.PI );
 
 const defaultStarRadius = 0.6;
 
@@ -87,7 +88,7 @@ class DecoratedStar extends Star {
 		var material = new MeshBasicMaterial( {
 			color: 0xffffff,
 			// In MeshBasicMaterial, alphaMap doesn't work but color is superimposed on map.
-			map: gradientTexture,
+			// map: gradientTexture,
 			// for experiments with non-basic materials
 			//emissive: color.multiplyScalar(brightness),
 			//emissiveIntensity: 1.0,
