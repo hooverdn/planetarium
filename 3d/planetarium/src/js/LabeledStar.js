@@ -33,6 +33,7 @@ import { ssettings, } from './SSettings.js';
 import StarData from './StarData.js';
 import { distance } from './Star.js';
 import DecoratedStar from './DecoratedStar.js';
+import DoubleStar from './DoubleStar.js';
 import StarLabel, { noConstellationColorCode } from './StarLabel.js';
 import ConstellationLabel from './ConstellationLabel.js';
 import ShadowStar from './ShadowStar.js';
@@ -214,6 +215,8 @@ class LabeledStar extends DecoratedStar {
 				//star.index = idx;
 				allStars[ starCt ++ ] = star;
 
+				DoubleStar.tryAddStar( star );
+
 				//if ( star.getBrightness() >= .01 ) {
 
 				if ( star.label ) {
@@ -245,6 +248,8 @@ class LabeledStar extends DecoratedStar {
 				labelSet.clear();
 
 			}
+
+			DoubleStar.adjustAll();
 
 			if ( render ) render();
 
@@ -291,6 +296,8 @@ class LabeledStar extends DecoratedStar {
 			}
 
 		}
+
+		DoubleStar.adjustAll();
 
 	}
 
@@ -619,6 +626,8 @@ LabeledStar.prototype.computeLabelVectors = function () {
 				// }
 
 			}
+
+			DoubleStar.adjustAll();
 
 			if ( dist > bestDistance ) {
 

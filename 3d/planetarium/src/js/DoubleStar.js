@@ -83,6 +83,7 @@ class DoubleStar {
 					this.pos1, this.pos2, radius2 / ( radius1 + radius2 ) );
 
 			this.dir = new Vector3().subVectors( this.pos1, this.pos2 ).normalize();
+			this.dist = this.pos1.distanceTo( this.pos2 );
 
 		}
 
@@ -90,13 +91,26 @@ class DoubleStar {
 
 	adjust() {
 
-		dirTmp.copy( this.dir );
-		this.star1.mesh.position().addVectors(
-			this.barycenter, this.dir.multiplyScalar( this.star2.radius ) );
+		if ( ! this.pos1 || ! this.pos2 ) return;
 
-		dirTmp.copy( this.dir );
-		this.star2.mesh.position().subVectors(
-			this.barycenter, this.dir.multiplyScalar( this.star1.radius ) );
+		let radius1 = this.star1.getRadius() * 0.8;
+		let radius2 = this.star2.getRadius() * 0.8;
+		if ( this.dist >= radius1 + radius2 ) {
+
+			this.star1.mesh.position.copy( this.pos1 );
+			this.star2.mesh.position.copy( this.pos2 );
+
+		} else {
+
+			dirTmp.copy( this.dir );
+			this.star1.mesh.position.addVectors(
+				this.barycenter, dirTmp.multiplyScalar( radius2 ) );
+
+			dirTmp.copy( this.dir );
+			this.star2.mesh.position.subVectors(
+				this.barycenter, dirTmp.multiplyScalar( radius1 ) );
+
+		}
 
 	}
 
@@ -125,13 +139,15 @@ class DoubleStar {
 }
 
 
-DoubleStar.create( 4730, 4731 );
-DoubleStar.create( 5489, 5460 );
-DoubleStar.create( 2891, 2890 );
-DoubleStar.create( 7417, 7418 );
-DoubleStar.create( 7056, 7057 );
-DoubleStar.create( 7754, 7747 );
-DoubleStar.create( 5054, 5055 );
+DoubleStar.create( 4730, 4731 ); // alpha crucis
+DoubleStar.create( 5459, 5460 ); // alpha centauri
+DoubleStar.create( 2891, 2890 ); // alpha geminorum
+DoubleStar.create( 7417, 7418 ); // beta cygni
+DoubleStar.create( 7056, 7057 ); // zeta lyri
+DoubleStar.create( 7754, 7747 ); // alpha capricorni
+DoubleStar.create( 5054, 5055 ); // zeta ursae majoris
+DoubleStar.create( 4825, 4826 ); // gamma virginis
+DoubleStar.create( 4057, 4058 ); // gamma leonis
 
 
 export default DoubleStar;
