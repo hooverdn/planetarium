@@ -143,11 +143,13 @@ DoubleStar.create( 4730, 4731 ); // alpha crucis
 DoubleStar.create( 5459, 5460 ); // alpha centauri
 DoubleStar.create( 2891, 2890 ); // alpha geminorum
 DoubleStar.create( 7417, 7418 ); // beta cygni
+DoubleStar.create( 7139, 7131 ); // delta lyri
 DoubleStar.create( 7056, 7057 ); // zeta lyri
 DoubleStar.create( 7754, 7747 ); // alpha capricorni
 DoubleStar.create( 5054, 5055 ); // zeta ursae majoris
 DoubleStar.create( 4825, 4826 ); // gamma virginis
 DoubleStar.create( 4057, 4058 ); // gamma leonis
+DoubleStar.create( 7947, 7948 ); // gamma delphinis
 
 
 export default DoubleStar;
