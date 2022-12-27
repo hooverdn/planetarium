@@ -146,12 +146,13 @@ class DecoratedStar extends Star {
 
 		let radius = baseRadius / zoom2;
 
-		// if brightness is bigger than limit for emissive intensity,
-		// increase radius so intensity * area == pi * brightness.
+		// If brightness is bigger than limit for emissive intensity,
+		// increase radius so intensity * area == pi * brightness.  Or
+		// a bit less.
 		if ( brightness > 1.0 ) {
 
 
-			radius *= Math.pow( brightness, 0.5 ) / zoom5;
+			radius *= Math.pow( brightness, 0.47 ) / zoom5;
 			brightness = 1.0;
 
 		}
