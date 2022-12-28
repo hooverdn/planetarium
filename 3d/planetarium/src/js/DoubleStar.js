@@ -30,6 +30,7 @@ let dirTmp = new Vector3();
 
 let doubleStarMap = new Map();
 let doubleStars = [];
+let doubleNumbers = new Set();
 
 class DoubleStar {
 
@@ -57,6 +58,9 @@ class DoubleStar {
 
 		}
 
+		doubleNumbers.add( this.bsNo1 );
+		doubleNumbers.add( this.bsNo2 );
+
 	}
 
 	addStar( star ) {
@@ -70,6 +74,10 @@ class DoubleStar {
 
 			this.star2 = star;
 			this.pos2 = star.mesh.position.clone();
+
+		} else {
+
+			return;
 
 		}
 
@@ -133,6 +141,12 @@ class DoubleStar {
 	static adjustAll() {
 
 		doubleStars.forEach( doubleStar => doubleStar.adjust() );
+
+	}
+
+	static isDoubleNo( bsNo ) {
+
+		return doubleNumbers.has( bsNo );
 
 	}
 
