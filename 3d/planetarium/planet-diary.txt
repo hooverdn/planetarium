@@ -19945,3 +19945,63 @@ Dec 15/22
 Jonsson
 Venus, Jupiter, Saturn, Neptune, Io, Europa, Ganymede, Callisto, and
 for the color aspect of Rhea.
+
+
+Dec 20/22
+
+Fix accidental double touches again. x (I think)
+
+
+Dec 21/22
+
+What is our criterion for success in adjusting star brightness?
+- all stars visible at a reasonable zoom
+- should be reasonably obvious which are going to be labeled stars in
+  a constellation.
+- bright stars not too big.
+
+Do something about summing the brightnesses of double stars?
+- would adding a mag 5 star really do all that much for Albireo?
+
+What if I put in intensity instead of magnitude?
+
+Are there issues about stars all being the same distance? (streaks) x (yes)
+Just running out of graphic capacity? (no)
+
+Implicitly decrease BB as zoom increases?
+
+Make stars invisible and don't show info (?) if below a some limit of
+effective brightness?
+Lower limit for info, to help find?
+
+
+Dec 24/22
+
+Push close doubles apart so they just touch along axis between them?
+Preferably so center of gravity is in center of line.
+
+
+Dec 25/22
+
+Double stars in Planetarium
+
+A short list - need a program to find all.
+
+Gamma Virgo
+Alpha Centaurus
+Alpha Gemini
+Delta Lyra
+Zeta Lyra
+Beta Cygnus
+Gamma Delphinis
+ALpha Capricornis
+Zeta Ursa Major
+Gamma leo
+Theta Eridanus
+Alpha Crux
+
+Alternate way to handle double stars would be to make star behind
+bigger so the amount showing is the same as its area.
+How hard would it be to compute that?
+Are we already doing an approximation in the shaders?
+
