@@ -102,6 +102,7 @@ class DecoratedStar extends Star {
 			dithering: true,
 		};
 
+		if ( ! isDouble ) materialSpec.map = gradientTexture;
 		let material = new MeshBasicMaterial( materialSpec );
 
 		this.mesh = new Mesh( starGeom, material );
