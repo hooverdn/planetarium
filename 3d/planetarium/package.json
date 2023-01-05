@@ -61,13 +61,12 @@
     "rollup-plugin-postprocess": "latest",
     "rollup-plugin-terser": "latest",
     "rollup-plugin-uglify-es": "latest",
-    "rollup-watch": "latest",
     "uglify-js-es6": "latest"
   },
   "dependencies": {
     "canvas": "^2.6.1",
     "ccapture.js": "^1.1.0",
-    "marked": "^0.7.0",
+    "marked": "^4.2.5",
     "numericjs": "^1.2.6",
     "quadprog": "^1.5.1"
   }
