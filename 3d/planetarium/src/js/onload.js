@@ -348,6 +348,8 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		addListenerById(
 			'planet', 'change', () => HC.updateValue( 'location', 'planet' ) );
+		addListenerById(
+			'oscplanet', 'change', ( ev ) => HC.updateValue( 'location', 'planet', ev ) );
 
 		//addListenerById(
 		//	'floating', 'change', () => HC.updateValue( 'location', 'floating' ) );

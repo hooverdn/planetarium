@@ -650,8 +650,7 @@ class HtmlView {
 			planet === 'earth' ? '' : 'none';
 
 		document.getElementById( 'planet' ).value = planet;
-		document.getElementById( 'os-planet-span' ).innerHTML =
-				API.getPlanetOrMoon( planet ).name;
+		document.getElementById( 'oscplanet' ).value = planet;
 
 		let sunMag = document.getElementById( 'sun_mag' );
 		switch ( planet ) {
@@ -701,6 +700,7 @@ class HtmlView {
 		// Thizz.setPlanetSelectOptionVisibility( 'os-view-planet' );
 		// Thizz.setPlanetSelectOptionVisibility( 'os-tracking' );
 		Thizz.setPlanetSelectOptionVisibility( 'planet' );
+		Thizz.setPlanetSelectOptionVisibility( 'oscplanet' );
 		Thizz.setPlanetSelectOptionVisibility( 'view-planet' );
 		Thizz.setPlanetSelectOptionVisibility( 'tracking' );
 
