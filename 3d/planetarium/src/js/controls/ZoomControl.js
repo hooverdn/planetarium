@@ -171,14 +171,14 @@ let ZoomControl = function ( viewer, domElement ) {
 				if ( ! viewer.slowJauntInProgress ) {
 
 					let newAltitude =
-						scope.viewer.altitude * Math.pow( scale, 2 * delta );
+						scope.viewer.altitude * Math.pow( scale, delta / 4 );
 					scope.viewer.setAltitude( Math.max( newAltitude, 1.0 ) );
 
 				}
 
 			} else {
 
-				scope.zoomCallback( Math.pow( scale, - delta ) );
+				scope.zoomCallback( Math.pow( scale, - delta / 4 ) );
 
 			}
 
