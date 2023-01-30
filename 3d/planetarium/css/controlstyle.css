@@ -400,7 +400,6 @@ input[type=range]::-ms-thumb {
 	padding-bottom: 0px;
 	padding-left: auto;
 	padding-right: auto;
-	//font-size: 24px;
 	text-align: center;
 	color: hsl(200, 43%, 60%);
 }
@@ -410,16 +409,12 @@ input[type=range]::-ms-thumb {
 	background-color: transparent;
 	font-size: 24px;
     z-index: 500;
-	//height: auto;
 	position: absolute;
-	//width: auto;
-	//display: none;
 }
 
 .onscreen_controls input {
 	display: block;
 	margin: auto;
-	//font-size: 24px;
 	color: hsl(200, 43%, 47%);
 	background-color: transparent;
 	border: 0px solid hsl(0, 0%, 47%);
@@ -431,10 +426,8 @@ input[type=range]::-ms-thumb {
 }
 
 .onscreen_controls input[type=button]:hover {
-	//background-color: hsl(120, 30%, 25%);
 	background-color: hsl(60, 30%, 25%);
 	color: hsl(200, 43%, 60%);
-	//border: 1px solid hsl(200, 50%, 60%);
 }
 
 .onscreen_controls input[type=button]:focus {
@@ -451,10 +444,28 @@ input[type=range]::-ms-thumb {
 	color: hsl(60, 53%, 59%);
 	text-align: center;
 }
-#os-planet input[type=button] {
-	//font-size: 20px;
+
+.oscselect {
 	display: inline;
-	margin: auto;
+	border: 1px solid hsl(60, 53%, 59%);
+	color: hsl(60, 53%, 59%);
+    background-color: black;
+	margin: 0;
+	width: auto;
+    font-size: 20px;
+    -webkit-border-radius: 0;
+    -moz-border-radius: 0;
+    border-radius: 0;
+	text-align-last: center;
+}
+
+.oscselect .moonItem {
+    color: hsl(75, 100%, 50%);
+}
+
+
+#os-planet input[type=button] {
+	display: inline;
 	padding: 0;
 	color: hsl(60, 53%, 59%);
 	background-color: transparent;
@@ -462,10 +473,8 @@ input[type=range]::-ms-thumb {
 	margin: 0px;
 }
 #os-planet input[type=button]:hover {
-	//background-color: hsl(120, 30%, 25%);
 	background-color: hsl(60, 30%, 25%);
 	color: hsl(60, 53%, 69%);
-	//border: 1px solid hsl(60, 53%, 69%);
 }
 
 #os-planet input[type=button]:focus {
@@ -479,22 +488,18 @@ input[type=range]::-ms-thumb {
 
 
 #os-floating {
-	margin: 2px 1em;
+	margin: auto;
 	width: 5em;
 	color: hsl(60, 53%, 59%);
 	background-color: transparent;
 	border: 1px solid hsl(60, 53%, 59%);
 }
 #os-real-time {
-	margin: 2px 1em;
+	margin: auto;
 	width: 5em;
 	color: hsl(200, 43%, 60%);
 	background-color: transparent;
 	border: 1px solid hsl(200, 43%, 60%);
-	//color: hsl(120, 70%, 59%);
-	//background-color: transparent;
-	//border: 1px solid hsl(120, 70%, 59%);
-
 }
 
 #os-real-time:focus {
@@ -515,9 +520,6 @@ input[type=range]::-ms-thumb {
 #os-floating:active {
 	background-color: hsl(60, 30%, 40%);
 }
-//.onscreen_controls input[type=button] {
-//	border: 1px solid #48a;
-//}
 
 .top_left {
 	left: 0.4ex;
