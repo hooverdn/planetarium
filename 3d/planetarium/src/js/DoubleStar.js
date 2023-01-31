@@ -25,8 +25,7 @@
 import {
 	Vector3,
 } from '../../js/three.js/three.module.js';
-
-let dirTmp = new Vector3();
+import Geometry from './Geometry.js';
 
 let doubleStarMap = new Map();
 let doubleStars = [];
@@ -101,22 +100,26 @@ class DoubleStar {
 
 		if ( ! this.pos1 || ! this.pos2 ) return;
 
-		let radius1 = this.star1.getRadius() * 0.8;
-		let radius2 = this.star2.getRadius() * 0.8;
-		if ( this.dist >= radius1 + radius2 ) {
+		let r1 = this.star1.getRadius();
+		let r2 = this.star2.getRadius();
 
-			this.star1.mesh.position.copy( this.pos1 );
-			this.star2.mesh.position.copy( this.pos2 );
+		if ( this.dist >= r1 + r2 ) {
+
+			return;
 
 		} else {
 
-			dirTmp.copy( this.dir );
-			this.star1.mesh.position.addVectors(
-				this.barycenter, dirTmp.multiplyScalar( radius2 ) );
+			if ( r1 >= r2 ) {
 
-			dirTmp.copy( this.dir );
-			this.star2.mesh.position.subVectors(
-				this.barycenter, dirTmp.multiplyScalar( radius1 ) );
+				this.star1.radius = Geometry.overlapCompensatedRadius( r1, r2, this.dist );
+				this.star1.setMeshScale();
+
+			} else {
+
+				this.star2.radius = Geometry.overlapCompensatedRadius( r2, r1, this.dist );
+				this.star2.setMeshScale();
+
+			}
 
 		}
 

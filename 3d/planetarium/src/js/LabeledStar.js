@@ -246,10 +246,9 @@ class LabeledStar extends DecoratedStar {
 
 				allStars.length = starCt;
 				labelSet.clear();
+				DoubleStar.adjustAll();
 
 			}
-
-			DoubleStar.adjustAll();
 
 			if ( render ) render();
 

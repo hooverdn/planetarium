@@ -355,6 +355,15 @@ class Geometry {
 
 	}
 
+	static overlapCompensatedRadius( r1, r2, dist ) {
+
+		let olap = Geometry.overlap( r1, r2, dist );
+		let newR1 = Math.sqrt( r1 * r1 + olap / Math.PI );
+
+		return Math.sqrt( r1 * r1 + olap / Math.PI );
+
+	}
+
 	/**
 	 *  Find the area of overlap of two circles of radii r1 and r2 with
 	 *  centers distance dist apart.

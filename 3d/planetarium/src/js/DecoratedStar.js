@@ -23,13 +23,11 @@
  */
 
 import {
-	//CircleBufferGeometry,
 	FrontSide,
 	CircleGeometry,
 	GammaEncoding,
 	Mesh,
 	MeshBasicMaterial,
-	SphereGeometry,
 	Spherical,
 	TextureLoader,
 } from '../../js/three.js/three.module.js';
@@ -40,7 +38,6 @@ import Star from './Star.js';
 import DoubleStar from './DoubleStar.js';
 import Utils from './Utils.js';
 
-const sphereGeom = new SphereGeometry( unit, 32, 16, 0, Math.PI );
 const circleGeom = new CircleGeometry( unit, 32 );
 
 const defaultStarRadius = 0.6;
@@ -88,24 +85,20 @@ class DecoratedStar extends Star {
 
 		this.group = null;
 
-		let isDouble = DoubleStar.isDoubleNo( this.bsNo );
-		let starGeom = isDouble ? sphereGeom : circleGeom;
-
 		let materialSpec = {
 			color: 0xffffff,
 			// In MeshBasicMaterial, alphaMap doesn't work but color is superimposed on map.
 			// for experiments with non-basic materials
-			//map: gradientTexture;
+			map: gradientTexture,
 			//emissive: color.multiplyScalar(brightness),
 			//emissiveIntensity: 1.0,
 			side: FrontSide,
 			dithering: true,
 		};
 
-		if ( ! isDouble ) materialSpec.map = gradientTexture;
 		let material = new MeshBasicMaterial( materialSpec );
 
-		this.mesh = new Mesh( starGeom, material );
+		this.mesh = new Mesh( circleGeom, material );
 		this.mesh.star = this;
 
 		var theta = this.longitude * Math.PI / 180;
@@ -166,8 +159,6 @@ class DecoratedStar extends Star {
 
 		}
 
-		this.mesh.scale.set( radius, radius, radius );
-
 		// Sets mesh material color.  Allow color components to
 		// increase up to 1.
 		const colorMax = Math.max( color.r, color.g, color.b );
@@ -175,6 +166,15 @@ class DecoratedStar extends Star {
 
 		this.radius = radius * unit;
 		this.brightness = brightness;
+
+		this.setMeshScale();
+
+	}
+
+	setMeshScale() {
+
+		let radius = this.radius / unit;
+		this.mesh.scale.set( radius , radius, radius );
 
 	}
 
