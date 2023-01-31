@@ -111,13 +111,15 @@ class DoubleStar {
 
 			if ( r1 >= r2 ) {
 
-				this.star1.radius = Geometry.overlapCompensatedRadius( r1, r2, this.dist );
-				this.star1.setMeshScale();
+				this.star1.setRadius(
+					Geometry.overlapCompensatedRadius( r1, r2, this.dist )
+				);
 
 			} else {
 
-				this.star2.radius = Geometry.overlapCompensatedRadius( r2, r1, this.dist );
-				this.star2.setMeshScale();
+				this.star2.setRadius(
+					Geometry.overlapCompensatedRadius( r2, r1, this.dist )
+				);
 
 			}
 

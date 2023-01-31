@@ -163,17 +163,16 @@ class DecoratedStar extends Star {
 		// increase up to 1.
 		const colorMax = Math.max( color.r, color.g, color.b );
 		color.multiplyScalar( Math.min( brightness, 1.0 / colorMax ) );
-
-		this.radius = radius * unit;
 		this.brightness = brightness;
 
-		this.setMeshScale();
+		this.setRadius ( radius * unit );
 
 	}
 
-	setMeshScale() {
+	setRadius( radius ) {
 
-		let radius = this.radius / unit;
+		this.radius = radius;
+		radius /= unit;
 		this.mesh.scale.set( radius , radius, radius );
 
 	}

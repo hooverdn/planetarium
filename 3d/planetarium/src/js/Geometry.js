@@ -355,6 +355,18 @@ class Geometry {
 
 	}
 
+	/**
+	 *  Given two circles of radius r1 and r2, r1 >= r2, with centers
+	 *  dist distance apart, find an r1' so that if the first circle's
+	 *  radius is increased to r1', then the area not overlapped by
+	 *  the second circle will be the same as the original area of
+	 *  circle 1.
+	 *
+	 *  <p> This computation is only a first approximation since
+	 *  increasing r1 may increase overlap.  For a more accurate
+	 *  answer, we should repeat the process with the original r1 and
+	 *  the increased overlap, until there is no further improvement.
+	 */
 	static overlapCompensatedRadius( r1, r2, dist ) {
 
 		let olap = Geometry.overlap( r1, r2, dist );
