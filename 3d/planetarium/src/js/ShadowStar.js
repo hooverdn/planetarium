@@ -159,10 +159,6 @@ class ShadowStar {
 
 		}
 
-		// LabeledStar.shadows = allShadows;
-		// LabeledStar.shadows =
-		// 	allShadows.filter( shadow => shadow.planet !== planets.moon );
-
 	}
 
 	// Has to be done after first time update so planets have a real position.
@@ -292,65 +288,7 @@ class ShadowStar {
 
 	}
 
-	orientLabel( cameraWPos, frustum, up ) {
-
-		if ( frustum.containsPoint( this.position ) ) {
-
-			this.label.lookAt( cameraWPos, up );
-
-		}
-
-	}
-
-	static orientLabels( cameraWPos, frustum, up ) {
-
-		for ( let idx = 0; idx < ShadowStar.allShadows.length; idx ++ ) {
-
-			ShadowStar.allShadows[ idx ].orientLabel( cameraWPos, frustum, up );
-
-		}
-
-	}
-
 }
-
-// ShadowStar.prototype.distance = function ( otherShadow, zoom, minLimit, useLine ) {
-
-// 	const closestPoint = new Vector3();
-// 	const max = Math.max;
-// 	const min = Math.min;
-
-// 	let dist1 = 10000;
-// 	let dist2 = 10000;
-
-// 	// Other shadnows that are on the other side of the sky are "far away".
-// 	// We need to eliminate them lest antipodal shadows project to near this one.
-// 	if ( this.position.dot( otherShadow.position ) <= 0 ) return 10000;
-
-// 	// line to disk dist
-// 	this.line.closestPointToPoint( otherShadow.projectedPos, true, closestPoint );
-// 	dist1 = closestPoint.distanceTo( otherShadow.projectedPos );
-// 	dist1 = max( 0, dist1 - this.getRadius( zoom ) - otherShadow.getRadius( zoom ) );
-
-// 	if ( dist1 <= minLimit ) return dist1;
-
-// 	if ( useLine && otherShadow.projectedLine ) {
-
-// 		// line to line dist
-// 		dist2 =
-// 			Math.sqrt(
-// 				this.line.planarDistanceToLineSq(
-// 					otherShadow.projectedLine,
-// 					this.xVtr, this.yVtr
-// 				)
-// 			) - ( this.label.getLabelHeight() + otherShadow.label.getLabelHeight() ) / 2;
-
-// 	}
-
-// 	return min( dist1, dist2 );
-
-// };
-
 
 ShadowStar.prototype.computeLabelVectors = function () {
 

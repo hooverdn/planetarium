@@ -328,8 +328,6 @@ class LabeledStar extends DecoratedStar {
 		Utils.getCameraFrustum( camera, frustum );
 		camera.getWorldPosition( v3tmp );
 
-		ShadowStar.orientLabels( v3tmp, frustum, up );
-
 		for ( let idx = allStars.length - 1; idx >= 0; idx -- ) {
 
 			let star = allStars[ idx ];
