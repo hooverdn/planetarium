@@ -35,7 +35,6 @@ import {
 import { ssettings } from './SSettings.js';
 import { unit, distance, bvToColor } from './StarBase.js';
 import Star from './Star.js';
-import DoubleStar from './DoubleStar.js';
 import Utils from './Utils.js';
 
 const circleGeom = new CircleGeometry( unit, 32 );
@@ -131,8 +130,14 @@ class DecoratedStar extends Star {
 		let zoom33 = zoom === undefined ? DecoratedStar.zoom33 : Math.pow( zoom, 0.33 );
 		let zoom5 = zoom === undefined ? DecoratedStar.zoom5 : Math.sqrt( zoom );
 
-		baseBrightness = baseBrightness || ssettings.get( 'stars', 'starbrightness' );
+		// Defaults
+		// Factor 10 / 6 is to compensate for the gradientTexture that
+		// dims the outer edge of a star.
+		baseBrightness = baseBrightness || ssettings.get( 'stars', 'starbrightness' ) * 10 / 6;
+		// Define what this 1000 is somewhere.
 		baseRadius = baseRadius || 1000 * defaultStarRadius;
+		colorLevel = colorLevel || ssettings.get( 'stars', 'colorlevel' );
+
 		let planet = ssettings.get( 'location', 'planet' );
 		let alt = planet === 'earth' ? ssettings.get( 'location', 'altitude' ) : 2.0;
 		const color = this.getColor( colorLevel, alt, this.mesh.material.color );
@@ -165,7 +170,7 @@ class DecoratedStar extends Star {
 		color.multiplyScalar( Math.min( brightness, 1.0 / colorMax ) );
 		this.brightness = brightness;
 
-		this.setRadius ( radius * unit );
+		this.setRadius( radius * unit );
 
 	}
 
@@ -173,7 +178,7 @@ class DecoratedStar extends Star {
 
 		this.radius = radius;
 		radius /= unit;
-		this.mesh.scale.set( radius , radius, radius );
+		this.mesh.scale.set( radius, radius, radius );
 
 	}
 

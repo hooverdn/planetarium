@@ -155,7 +155,7 @@ class LabeledStar extends DecoratedStar {
 	static initStars( group, camera, render, zoom, colorLevel, baseBrightness, baseRadius, initAll ) {
 
 		zoom = zoom || ssettings.get( 'view', 'zoom' );
-		baseBrightness = baseBrightness || ssettings.get( 'stars', 'starbrightness' );
+
 		// what is this 1000 in terms of distance?
 		baseRadius = baseRadius || 1000 * defaultStarRadius;
 		colorLevel = colorLevel || ssettings.get( 'stars', 'colorlevel' );
@@ -262,12 +262,6 @@ class LabeledStar extends DecoratedStar {
 	// Could perhaps be in DecoratedStar, but is a mate with initStars,
 	// which is better here.
 	static updateStars( group, zoom, colorLevel, baseBrightness, baseRadius ) {
-
-		zoom = zoom || ssettings.get( 'view', 'zoom' );
-		baseBrightness = baseBrightness || ssettings.get( 'stars', 'starbrightness' );
-		// what is this 1000 in terms of distance?
-		baseRadius = baseRadius || 1000 * defaultStarRadius;
-		colorLevel = colorLevel || ssettings.get( 'stars', 'colorlevel' );
 
 		DecoratedStar.setZoom( zoom );
 		for ( let idx = 0; idx < allStars.length; idx ++ ) {
