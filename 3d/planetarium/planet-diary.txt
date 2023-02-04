@@ -20005,3 +20005,55 @@ bigger so the amount showing is the same as its area.
 How hard would it be to compute that?
 Are we already doing an approximation in the shaders?
 
+
+Dec 29/22
+
+Make zoom follow cursor, when using wheel?
+
+
+Dec 30/22
+
+Need to invesstigate variable stars to see we really should display them.  (Like T CrB.)
+
+
+Jan 25/23
+
+Size of info bar text. - browser zoom
+
+Speed of mouse wheel. x done
+
+Make OSC home planet a drop menu.
+- Make planet/moon drop menus work properly for safari.
+  - Can't be done?
+
+Graphic to show what we are doing with mouse, instead of verbal annotation
+- highlight a button or wheel
+- show a number for double touch.
+- depict a finger for touch?
+
+Indicate planet names (initials) on Trackball?
+
+Videos "for" children? 10+? 12+?
+Can I make them HD only?
+
+
+Jan 29/23
+
+Handle double stars by making the "main" star (brighter, lower number)
+enough bigger to compensate for overlap by smaller star.  One
+iteration of this is probably enough.
+
+
+Jan 30/23
+
+How can we check that we are getting the right sizes for double stars at render?
+
+
+Feb 3/23
+
+When do planet labels flip?
+
+
+Feb 4/23
+
+Something is funny about computing how much sun is eclipsed by shadowing planet.
