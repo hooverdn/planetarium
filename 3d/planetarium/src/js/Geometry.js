@@ -380,7 +380,7 @@ class Geometry {
 	 *  Find the area of overlap of two circles of radii r1 and r2 with
 	 *  centers distance dist apart.
 	 */
-	static overlap( r1, r2, dist ) {
+	static oldoverlap( r1, r2, dist ) {
 
 		// Imagine that circle 1 has center at vec2( 0, 0 ) and circle 2 has origin at
 		// vec2( dist, 0 ).
@@ -456,7 +456,7 @@ class Geometry {
 	 *
 	 *  <p>From https://mathworld.wolfram.com/Circle-CircleIntersection.html
 	 */
-	static diskOverlapArea( r1, r2, dist ) {
+	static overlap( r1, r2, dist ) {
 
 		if ( r1 + r2 <= dist ) return 0;
 
@@ -627,9 +627,9 @@ Geometry.proportionShadowed = function () {
 		let dist = shadowedPos.distanceTo( shadowCenter ) / shadowedRadius;
 
 		let penumbraProportion =
-			Geometry.diskOverlapArea( 1, shadowRadius / shadowedRadius, dist ) / Math.PI;
+			Geometry.overlap( 1, shadowRadius / shadowedRadius, dist ) / Math.PI;
 		let umbraProportion =
-			Geometry.diskOverlapArea( 1, u / shadowedRadius, dist ) / Math.PI;
+			Geometry.overlap( 1, u / shadowedRadius, dist ) / Math.PI;
 
 		return ( penumbraProportion + umbraProportion ) / 2;
 

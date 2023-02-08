@@ -166,14 +166,14 @@ float distanceSqFromLine( in vec3 p, in vec3 q, in vec3 r, float radiusSq ) {
 }
 
 
-// Return t such that dot( ( 1 - t ) * start + t * end ), normal ) = c.
+// Return t such that dot( ( 1 - t ) * start + t * end, normal ) = c.
 float planeIntersectionParam( in vec3 normal, in float c, in vec3 start, in vec3 end ) {
 
-	//vec3 direction = end - start;
-	//float denom = dot( normal, direction );
+	vec3 direction = end - start;
+	float denom = dot( normal, direction );
 
-	//if ( denom == 0.0 ) return 0.0;  // no solution unless dot( normal, start ) == c
-	return ( c - dot( normal, start ) ) / dot( normal, end - start);
+	if ( denom == 0.0 ) return 0.0;  // no solution
+	return ( c - dot( normal, start ) ) / denom;
 
 }
 
@@ -191,19 +191,23 @@ float areaAboveArc( in float r, in float alpha, in float x, in float y ) {
 // Find the area of overlap of two circles of radii r1 and r2 with centers distance dist apart.
 float overlap( in float r1, in float r2, in float dist ) {
 
-	// Imagine that circle 1 has center at vec2( 0, 0 ) and circle 2 has origin at
-	// vec2( dist, 0 ).
-	if ( r2 - dist >= r1 ) return PI * r1 * r1;
-	else if ( r1 - dist >= r2 ) return PI * r2 * r2;
+	if ( r1 + r2 <= dist ) return 0.0;
+	if ( r1 >= r2 + dist - 0.05 || r2 >= r1 + dist - 0.05 ) return 1.0;
 
-	float x = 0.5 * ( dist + ( r1 * r1 - r2 * r2 ) / dist );
-	if ( x < - r1 || x > r1 || ( dist - x ) < -r2 || ( dist - x ) > r2 ) return 0.0;
+	float s1 = ( dist * dist + r1 * r1 - r2 * r2 ) / ( 2.0 * dist * r1 );
+	float s2 = ( dist * dist + r2 * r2 - r1 * r1 ) / ( 2.0 * dist * r2 );
+	float s3 =
+		( - dist + r1 + r2 ) *
+		( dist - r1 + r2 ) *
+		( dist + r1 - r2 ) *
+		( dist + r1 + r2 );
 
-	float y = sqrt( r1 * r1 - x * x );
-	float alpha = acos( x / r1 );
-	float beta = acos( ( dist - x ) / r2 );
+	float t1 = r1 * r1 * acos( clamp( s1, - 1.0, 1.0 ) );
+	float t2 = r2 * r2 * acos( clamp( s2, - 1.0, 1.0 ) );
+	float t3 = 0.5 * sqrt( max( 0.0, s3 ) );
 
-	return areaAboveArc( r1, 2.0 * alpha, x, y ) + areaAboveArc( r2, 2.0 * beta, dist - x, y );
+	float A = t1 + t2 - t3;
+	return A;
 
 }
 
@@ -221,31 +225,32 @@ float proportionEclipsed( in vec3 pos, in vec3 sunCenter, in float sunRadius,
 	// First reduce to a plane orthogonal to the line from pos to sunCenter, with const 1.
 	sunCenter = sunCenter - pos;
 	float sunDist = length( sunCenter );
-	sunCenter = sunCenter / sunDist;
-	sunRadius = sunRadius / sunDist;
+	vec3 normal = sunCenter / sunDist;
 
 	for (int idx = 0; idx < NUM_SHADOW_PLANETS; idx++) {
 
 		vec3 planetCenter = planetCenters[idx];
 		float planetRadius = planetRadii[idx];
 
-		if (planetRadius != 0.0 ) {
+		if (planetRadius > 0.0 ) {
 
-			 planetCenter -= pos;
+			planetCenter -= pos;
 
-			float t = planeIntersectionParam( sunCenter, 1.0, vec3( 0.0 ), planetCenter);
+			float t = planeIntersectionParam( normal, sunDist, vec3( 0.0 ), planetCenter);
 			// unless planet and sun are in the same direction, there can't be any eclipse.
 			if ( t <= 0.0 ) continue;
 
-			planetCenter = t * planetCenter;
+			planetCenter *= t;
 			planetRadius *= t;
 
 			float dist = length( sunCenter - planetCenter );
 
-			eclipsed += overlap( sunRadius, planetRadius, dist ) / ( PI * sunRadius * sunRadius );
+			eclipsed += overlap( sunRadius, planetRadius, dist );
 		}
 	}
-	return clamp( eclipsed, 0.0, 1.0 );
+	eclipsed /= PI * sunRadius * sunRadius;
+
+	return clamp( eclipsed , 0.0, 1.0 );
 
 }
 #endif	// NUM_SHADOW_PLANETS > 0
@@ -409,6 +414,7 @@ IncidentLight directLight;
 		lightFraction -= proportionEclipsed(geometry.position,
 											pointLight.position, sunRadius,
 											sPlanetCenters, sPlanetRadii);
+		lightFraction = clamp( lightFraction, 0.0, 1.0 );
 #endif // NUM_SHADOW_PLANETS;
 
 		float c = 1.0;
@@ -510,10 +516,14 @@ IncidentLight directLight;
 	float sunDist = length( toSun );
 
 	float angle = acos( dot( toPlanet, toSun ) / ( sunDist * planetDist ) );
-		shinebackLight.position = shinebackCenter;
+	shinebackLight.position = shinebackCenter;
 
 	// The shineback fudge factor is to make old-moon-in-the-new-moon's-arms
 	// look about right.  The Earth equivalent is barely visible.
+	// The angle business is a rough estimate of what proportion of the visible
+	// side of the shineback planet is visible.
+	float horizonAngle = asin( min( 1.0, shinebackRadius / planetDist ) );
+	angle = max( 0.0, angle - horizonAngle );
 	shinebackLight.color = shinebackColor * ( angle / PI ) * ( 1.0 - shinebackEclipsed ) *
 					   shinebackRadius * shinebackRadius * sunIntensity * SHINE_BACK_FF;
 	// PointLight.distance is cutoff distance, not distance of light.  0.0 = infinite.
@@ -661,7 +671,6 @@ class MaterialBuilder {
 			DISTANCE: '',
 			NUM_POINT_LIGHTS: '1',
 			USE_LOGDEPTHBUF: '',
-			DOUBLE_SIDED: '',
 			NUM_SHADOW_PLANETS: '0',
 		};
 
@@ -669,8 +678,8 @@ class MaterialBuilder {
 			emissive: { value: Utils.black },
 			diffuse: { value: new Color( 0xffffff ) },
 			opacity: { value: 1.0 },
-			roughness: { value: 1.0 },
-			metalness: { value: 0.0 },
+			roughness: { value: 0.0 },
+			metalness: { value: 1.0 },
 			uvTransform: { value: new Matrix3() },
 			sunRadius: { value: 0.0 },
 			brightnessFactor: { value: 3.0 },
