@@ -32,11 +32,10 @@ import {
 	Mesh,
 	MeshBasicMaterial,
 	MeshStandardMaterial,
-	ParametricBufferGeometry,
 	Quaternion,
-	RingBufferGeometry,
+	RingGeometry,
 	//TorusBufferGeometry,
-	SphereBufferGeometry,
+	SphereGeometry,
 	Spherical,
 	TextureLoader,
 	Vector3,
@@ -73,7 +72,7 @@ import {
 	julianCenturiesSinceEpoch,
 } from './Planet.js';
 
-const planetGeom = new SphereBufferGeometry( 1, 180, 90 );
+const planetGeom = new SphereGeometry( 1, 180, 90 );
 
 const sunBaseBrightness = 2.0;
 const refPlaneNormal = new Spherical();
@@ -738,7 +737,7 @@ class DecoratedPlanet {
 		const outerRadius = rings.outerRadius * unit / AU;
 
 		const ringGeom =
-			  new RingBufferGeometry(
+			  new RingGeometry(
 				  innerRadius,
 				  outerRadius,
 				  720, 1
@@ -756,7 +755,7 @@ class DecoratedPlanet {
 
 		const uvs = ringGeom.attributes.uv.array;
 
-		// loop and initialization taken from RingBufferGeometry
+		// loop and initialization taken from RingGeometry
 		const phiSegments = ringGeom.parameters.phiSegments || 8;
 		const thetaSegments = ringGeom.parameters.thetaSegments || 8;
 
@@ -979,13 +978,7 @@ class DecoratedPlanet {
 		let material = builder.build();
 
 		let geometry;
-		if ( textureData.param ) {
-
-			geometry =
-				new ParametricBufferGeometry(
-					textureData.param( 1 / 72 ), 71, 37 );
-
-		} else if ( textureData.model ) {
+		if ( textureData.model ) {
 
 			this.hasModel = true;
 			let model = textureData.model;
