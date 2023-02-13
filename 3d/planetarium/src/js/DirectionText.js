@@ -104,7 +104,7 @@ function createLabelPlane( label, fontSize, fontStyle, opacity, color ) {
 
 	let width = canvas.width / fontFactor;
 	let height = canvas.height / fontFactor;
-	mesh.scale.set( width / 5000, height / 5000, 1 );
+	mesh.scale.set( width / 6000, height / 6000, 1 );
 
 	return mesh;
 
@@ -118,12 +118,12 @@ class DirectionText {
 
 		const fontSize = 12;
 		const fontStyle = '';
-		const opacity = 0.2;
+		const opacity = 0.25;
 		const color = new Color( 0xffffff );
 
 		const tmE = createLabelPlane( 'E', fontSize, fontStyle, opacity, color );
 		tmE.position.x = 0.00;
-		tmE.position.y = 0.003;
+		tmE.position.y = 0.002;
 		tmE.position.z = - 0.05;
 		tmE.lookAt( Utils.origin ); //this.camera.position );
 		group.add( tmE );
