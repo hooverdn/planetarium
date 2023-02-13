@@ -25,139 +25,174 @@
 import {
 	Mesh,
 	MeshBasicMaterial,
-	TextGeometry,
+	CanvasTexture,
+	Color,
+	FrontSide,
+	PlaneGeometry,
 } from '../../js/three.js/three.module.js';
 
+import Text from './Text.js';
 import Utils from './Utils.js';
+import { distance } from './Star.js';
+
+const stringAscends = Text.stringAscends;
+const stringDescends = Text.stringDescends;
+
+const fontFactor = 4;
+const planeGeometry = new PlaneGeometry( 1, 1 );
+
+/**
+ *  Make a label with transparent background, having "label" written on
+ *  in in the specified font and color.
+ *  Adapted from getTextureData in StarLabel.js .
+ */
+function getCanvas( label, fontSize, fontStyle, opacity ) {
+
+	fontStyle = fontStyle || '';
+	if ( fontStyle ) fontStyle += ' ';
+	const font = fontStyle + fontSize + 'px sans';
+
+	const canvas = document.createElement( 'canvas' );
+	const context = canvas.getContext( '2d' );
+
+	const ascends = stringAscends( [ label ] );
+	const descends = stringDescends( [ label ] );
+	const ascent = ascends ? fontSize / 8 : 0;
+	const descent = descends ? 3 * fontSize / 16 : fontSize / 16;
+	const height = fontSize + ascent + descent;
+
+	let width = context.measureText( label ).width;
+
+	canvas.width = width * 9;
+	canvas.height = height;
+
+	context.fillStyle =
+		'rgb(' +
+		Math.round( 255 * opacity ) + ',' +
+		Math.round( 255 * opacity ) + ',' +
+		Math.round( 255 * opacity ) + ')';
+
+	context.font = font;
+	context.textAlign = 'center';
+	context.fillText( label, canvas.width / 2, height - descent );
+
+	return canvas;
+
+}
+
+function getMaterial( canvas, color ) {
+
+	let material = new MeshBasicMaterial( {
+		alphaMap: new CanvasTexture( canvas ),
+		transparent: true,
+		color: color,
+		fog: false,
+		side: FrontSide,
+	} );
+
+	return material;
+
+}
+
+function createLabelPlane( label, fontSize, fontStyle, opacity, color ) {
+
+	let canvas = getCanvas( label, fontFactor * fontSize, fontStyle, opacity );
+	let material = getMaterial( canvas, color );
+
+	let mesh = new Mesh( planeGeometry, material );
+	mesh.name = label;
+
+	let width = canvas.width / fontFactor;
+	let height = canvas.height / fontFactor;
+	mesh.scale.set( width / 5000, height / 5000, 1 );
+
+	return mesh;
+
+}
 
 class DirectionText {
 
-	constructor( font, group ) {
+	constructor( group ) {
 
-		const material = new MeshBasicMaterial( {
-			color: 0x444444,
-			transparent: true,
-			opacity: 0.5,
-		} );
+		const sqrt2 = Math.sqrt( 2 );
 
-		let sqrt2 = Math.sqrt( 2 );
+		const fontSize = 12;
+		const fontStyle = '';
+		const opacity = 0.2;
+		const color = new Color( 0xffffff );
 
-		const tgE = new TextGeometry( 'E', {
-			font: font,
-			size: 0.001,
-			height: 0.001,
-		} );
-		const tmE = new Mesh( tgE, material );
-		tmE.position.x = - 0.00035;
-		tmE.position.y = 0.001;
+		const tmE = createLabelPlane( 'E', fontSize, fontStyle, opacity, color );
+		tmE.position.x = 0.00;
+		tmE.position.y = 0.003;
 		tmE.position.z = - 0.05;
 		tmE.lookAt( Utils.origin ); //this.camera.position );
 		group.add( tmE );
 
-		const tgNE = new TextGeometry( 'NE', {
-			font: font,
-			size: 0.001,
-			height: 0.001,
-		} );
-		const tmNE = new Mesh( tgNE, material );
+		const tmNE = createLabelPlane( 'NE', fontSize, fontStyle, opacity, color );
 		// for tmNE, tmNW, tmSE, tmSW, we should probably adjust x and
 		// z together
 		tmNE.position.x = - 0.0515 / sqrt2;
-		tmNE.position.y = - 0.00;
+		tmNE.position.y = 0.000;
 		tmNE.position.z = - 0.05 / sqrt2;
 		tmNE.lookAt( Utils.origin );
 		group.add( tmNE );
 
-		const tgN = new TextGeometry( 'N', {
-			font: font,
-			size: 0.001,
-			height: 0.001,
-		} );
-		const tmN = new Mesh( tgN, material );
+		const tmN = createLabelPlane( 'N', fontSize, fontStyle, opacity, color );
 		tmN.position.x = - 0.05;
-		tmN.position.y = - 0.00;
-		tmN.position.z = 0.0004;
+		tmN.position.y = 0.0;
+		tmN.position.z = - 0.000;
 		tmN.lookAt( Utils.origin );
 		group.add( tmN );
 
-		const tgNW = new TextGeometry( 'NW', {
-			font: font,
-			size: 0.001,
-			height: 0.001,
-		} );
-		const tmNW = new Mesh( tgNW, material );
+		const tmNW = createLabelPlane( 'NW', fontSize, fontStyle, opacity, color );
 		tmNW.position.x = - 0.0477 / sqrt2;
-		tmNW.position.y = - 0.00;
+		tmNW.position.y = 0.0;
 		tmNW.position.z = 0.05 / sqrt2;
 		tmNW.lookAt( Utils.origin );
 		group.add( tmNW );
 
-		const tgW = new TextGeometry( 'W', {
-			font: font,
-			size: 0.001,
-			height: 0.001,
-		} );
-		const tmW = new Mesh( tgW, material );
-		tmW.position.x = 0.0007;
-		tmW.position.y = - 0.00;
+		const tmW = createLabelPlane( 'W', fontSize, fontStyle, opacity, color );
+		tmW.position.x = - 0.00;
+		tmW.position.y = 0.0;
 		tmW.position.z = 0.05;
 		tmW.lookAt( Utils.origin );
 		group.add( tmW );
 
-		const tgSW = new TextGeometry( 'SW', {
-			font: font,
-			size: 0.001,
-			height: 0.001,
-		} );
-		const tmSW = new Mesh( tgSW, material );
+		const tmSW = createLabelPlane( 'SW', fontSize, fontStyle, opacity, color );
 		tmSW.position.x = 0.05215 / sqrt2;
 		tmSW.position.y = - 0.00;
 		tmSW.position.z = 0.05 / sqrt2;
 		tmSW.lookAt( Utils.origin );
 		group.add( tmSW );
 
-		const tgS = new TextGeometry( 'S', {
-			font: font,
-			size: 0.001,
-			height: 0.001,
-		} );
-		const tmS = new Mesh( tgS, material );
+		const tmS = createLabelPlane( 'S', fontSize, fontStyle, opacity, color );
 		tmS.position.x = 0.05;
-		tmS.position.y = - 0.00;
-		tmS.position.z = - 0.0003;
+		tmS.position.y = 0.0;
+		tmS.position.z = 0.00005;
 		tmS.lookAt( Utils.origin );
 		group.add( tmS );
 
-		const tgSE = new TextGeometry( 'SE', {
-			font: font,
-			size: 0.001,
-			height: 0.001,
-		} );
-		const tmSE = new Mesh( tgSE, material );
+		const tmSE = createLabelPlane( 'SE', fontSize, fontStyle, opacity, color );
 		tmSE.position.x = 0.0479 / sqrt2;
-		tmSE.position.y = - 0.00;
+		tmSE.position.y = 0.0;
 		tmSE.position.z = - 0.05 / sqrt2;
 		tmSE.lookAt( Utils.origin );
 		group.add( tmSE );
 
-		const nameGeom = new TextGeometry(
-			'\u0394\u039F\u0393\u039F\u03A5\u039B\u0397\u03A3', {
-				font: font,
-				size: 0.00065,
-				height: 0.0003,
-			} );
-		const nameMesh = new Mesh( nameGeom, material );
-		nameMesh.position.x = - 0.0024;
-		nameMesh.position.y = - 0.0002;
+		const nameMesh = createLabelPlane(
+			'\u0394\u039F\u0393\u039F\u03A5\u039B\u0397\u03A3',
+			9, fontStyle, opacity, color );
+		nameMesh.position.x = 0.0;
+		nameMesh.position.y = 0.0;
 		nameMesh.position.z = - 0.05;
 		nameMesh.lookAt( Utils.origin );
 		group.add( nameMesh );
 
 	}
 
-	static create( font, group ) {
+	static create( group ) {
 
-		DirectionText.instance = new DirectionText( font, group );
+		DirectionText.instance = new DirectionText( group );
 
 	}
 

@@ -29,7 +29,7 @@ import {
 	//Line3,
 	Mesh,
 	MeshBasicMaterial,
-	PlaneBufferGeometry,
+	PlaneGeometry,
 	Vector3,
 } from '../../js/three.js/three.module.js';
 
@@ -94,17 +94,17 @@ const planetColorCode = colors.length - 3;
 const moonColorCode = colors.length - 2;
 const noConstellationColorCode = colors.length - 1;
 
-let stringAscends = Text.stringAscends;
-let stringDescends = Text.stringDescends;
+const stringAscends = Text.stringAscends;
+const stringDescends = Text.stringDescends;
 
 // A number to reduce font points to our dimensions; not sure
 // what it really should be.  A bigger number makes the text clearer,
 // but 2 seems to be enough.
-let fontFactor = 2;
-let baseOpacity = 1.0;
-let baseFontSize = 17;
+const fontFactor = 2;
+const baseOpacity = 1.0;
+const baseFontSize = 17;
 
-const geometry = new PlaneBufferGeometry( 1, 1 );
+const geometry = new PlaneGeometry( 1, 1 );
 function createLabelPlane(
 	colorIndex, label, fontSize, opacity, split, fontData, isPlanetLabel ) {
 
@@ -173,7 +173,7 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex, isPla
 		let ascent = ascends ? fontSize / 8 : 0;
 		let descent = descends ? 3 * fontSize / 16 : fontSize / 16;
 
-		// I don't understand why we need toadd ascent instead of
+		// I don't understand why we need to add ascent instead of
 		// subtracting coascent here, but if we don't, the top gets
 		// lopped off capital letters.
 		let lineHeight = fontSize + ascent + descent;

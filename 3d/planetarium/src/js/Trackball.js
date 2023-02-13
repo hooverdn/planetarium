@@ -23,7 +23,7 @@
  */
 
 import {
-	CylinderBufferGeometry,
+	CylinderGeometry,
 	Group,
 	Mesh,
 	MeshBasicMaterial,
@@ -31,7 +31,7 @@ import {
 	OrthographicCamera,
 	Quaternion,
 	Scene,
-	SphereBufferGeometry,
+	SphereGeometry,
 	Spherical,
 	Vector3,
 } from '../../js/three.js/three.module.js';
@@ -71,24 +71,24 @@ class Trackball {
 
 		this.trackball =
 			new Mesh(
-				new SphereBufferGeometry( 50, 32, 16 ),
+				new SphereGeometry( 50, 32, 16 ),
 				new MeshBasicMaterial( {
 					color: 0x2f2f2f,
 				} )
 			);
 
 		const pointerGeometryHome =
-			  new SphereBufferGeometry( 51, 16, 3, 0, Math.PI * 2, 0, Math.PI / 20 );
+			  new SphereGeometry( 51, 16, 3, 0, Math.PI * 2, 0, Math.PI / 20 );
 		const pointerGeometryMoon =
-			  new SphereBufferGeometry( 51.1, 16, 1, 0, Math.PI * 2, 0, Math.PI / 37 );
+			  new SphereGeometry( 51.1, 16, 1, 0, Math.PI * 2, 0, Math.PI / 37 );
 		const pointerGeometryParent =
-			  new SphereBufferGeometry( 50.5, 16, 4, 0, Math.PI * 2, 0, Math.PI / 17 );
+			  new SphereGeometry( 50.5, 16, 4, 0, Math.PI * 2, 0, Math.PI / 17 );
 		const pointerGeometrySibling =
-			  new SphereBufferGeometry( 50.7, 16, 3, 0, Math.PI * 2, 0, Math.PI / 35 );
+			  new SphereGeometry( 50.7, 16, 3, 0, Math.PI * 2, 0, Math.PI / 35 );
 
 		const pointerGeometryPole = pointerGeometryHome;
 
-		const bandGeometry = new CylinderBufferGeometry( 50.1, 50.1, 2, 32, 1, true );
+		const bandGeometry = new CylinderGeometry( 50.1, 50.1, 2, 32, 1, true );
 
 		function createPointerGroup( color, colorDim, pointerGeometry ) {
 

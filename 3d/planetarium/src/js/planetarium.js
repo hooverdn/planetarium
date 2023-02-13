@@ -25,8 +25,7 @@
 import {
 	//AmbientLight,
 	Color,
-	FontLoader,
-	GammaEncoding,
+	sRGBEncoding,
 	Group,
 	PointLight,
 	Raycaster,
@@ -36,6 +35,7 @@ import {
 	WebGLRenderer,
 	WebGLRenderTarget,
 } from '../../js/three.js/three.module.js';
+
 import { ssettings, } from './SSettings.js';
 import HtmlView from './HtmlView.js';
 import HtmlController from './HtmlController.js';
@@ -188,13 +188,13 @@ function init2( window ) {
 	renderer.debug.checkShaderErrors = false;
 	renderer.setClearColor( new Color( 0x000000, 1.0 ), 0 );
 	renderer.setSize( window.innerWidth, window.innerHeight );
-	renderer.outputEncoding = GammaEncoding;
+	renderer.outputEncoding = sRGBEncoding;
 	// so title page can render on top of planetarium
 	renderer.autoClear = false;
 	let titlePage = new TitlePage( renderer );
 	//renderer.physicallyCorrectLights = true;
 
-	let renderTarget = new WebGLRenderTarget( 1, 1, { encoding: GammaEncoding } );
+	let renderTarget = new WebGLRenderTarget( 1, 1, { encoding: sRGBEncoding } );
 
 	//let planetInfoGroup = new Group();
 	//planetInfoGroup.name = 'planetInfoGroup';
@@ -431,31 +431,8 @@ function init2( window ) {
 
 	}, false );
 
-	const loadFont = function () {
+	DirectionText.create( viewer.cameraInnerGroup );
 
-		let loader = new FontLoader();
-
-		return function () {
-
-			loader.load(
-				'js/three.js/fonts/helvetiker_regular.typeface.json',
-				function ( font ) {
-
-					if ( font ) {
-
-						DirectionText.create( font, viewer.cameraInnerGroup );
-						scheduleRefresh();
-
-					}
-
-				}
-			);
-
-		};
-
-	}();
-
-	loadFont();
 	// sprites on background don't appear
 	// if we load the milky way texture as it stands
 	//loadMilkyWayTexture();
@@ -1686,6 +1663,8 @@ function init2( window ) {
 	ssettings.addListener( 'time', 'realtime', timeUpdate );
 	ssettings.addListener( 'time', 'timeset', timeUpdate );
 	ssettings.addListener( 'time', 'restore', timeUpdate );
+
+	scheduleRefresh();
 
 }
 

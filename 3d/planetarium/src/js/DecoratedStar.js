@@ -25,7 +25,7 @@
 import {
 	FrontSide,
 	CircleGeometry,
-	GammaEncoding,
+	sRGBEncoding,
 	Mesh,
 	MeshBasicMaterial,
 	Spherical,
@@ -63,7 +63,7 @@ class DecoratedStar extends Star {
 						 function ( texture ) {
 
 							 gradientTexture = texture;
-							 texture.encoding = GammaEncoding;
+							 texture.encoding = sRGBEncoding;
 							 cb();
 
 						 }

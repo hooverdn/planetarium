@@ -42,9 +42,8 @@ const fragmentShader = `
 #define STANDARD
 
 #ifdef PHYSICAL
-	#define REFLECTIVITY
-	#define CLEARCOAT
-	#define TRANSPARENCY
+	#define IOR
+	#define SPECULAR
 #endif
 
 uniform vec3 diffuse;
@@ -52,6 +51,7 @@ uniform vec3 emissive;
 uniform float roughness;
 uniform float metalness;
 uniform float opacity;
+
 uniform float sunRadius;
 #if NUM_SHADOW_PLANETS > 0
 	uniform vec3 sPlanetCenters[NUM_SHADOW_PLANETS];
@@ -108,19 +108,6 @@ float lightFraction;
 
 varying vec3 vViewPosition;
 
-#ifndef FLAT_SHADED
-
-	varying vec3 vNormal;
-
-	#ifdef USE_TANGENT
-
-		varying vec3 vTangent;
-		varying vec3 vBitangent;
-
-	#endif
-
-#endif
-
 #include <common>
 #include <packing>
 #include <dithering_pars_fragment>
@@ -129,7 +116,6 @@ varying vec3 vViewPosition;
 #include <uv2_pars_fragment>
 #include <map_pars_fragment>
 #include <alphamap_pars_fragment>
-#include <aomap_pars_fragment>
 #include <lightmap_pars_fragment>
 #include <emissivemap_pars_fragment>
 #include <bsdfs>
@@ -138,32 +124,16 @@ varying vec3 vViewPosition;
 #include <envmap_physical_pars_fragment>
 #include <fog_pars_fragment>
 #include <lights_pars_begin>
+#include <normal_pars_fragment>
 #include <lights_physical_pars_fragment>
 #include <shadowmap_pars_fragment>
 #include <bumpmap_pars_fragment>
 #include <normalmap_pars_fragment>
+#include <clearcoat_pars_fragment>
 #include <roughnessmap_pars_fragment>
 #include <metalnessmap_pars_fragment>
 #include <logdepthbuf_pars_fragment>
 #include <clipping_planes_pars_fragment>
-
-float distanceSqFromLine( in vec3 p, in vec3 q, in vec3 r, float radiusSq ) {
-
-	vec3 u = q - p;
-	vec3 v = r - p;
-	float d = dot(u, v);
-	if ( d <= 0.0 ) return 1.0;
-
-	float dotSq = d * d;
-	float uSq = dot(u, u);
-	float vSq = dot(v, v);
-	float distSq = vSq - dotSq / uSq;
-
-	if ( distSq < radiusSq )
-		return 0.0;
-	else
-		return 1.0;
-}
 
 
 // Return t such that dot( ( 1 - t ) * start + t * end, normal ) = c.
@@ -177,22 +147,16 @@ float planeIntersectionParam( in vec3 normal, in float c, in vec3 start, in vec3
 
 }
 
-// Given angle alpha, 0 <= alpha < 2*PI and radius r, return the area above an arc
-// subtended by angle alpha.
-float areaAboveArc( in float r, in float alpha, in float x, in float y ) {
-
-	float sectionArea = (alpha / 2.0) * r * r;
-	float triangleArea = x * y;
-
-	return sectionArea - triangleArea;
-
-}
-
 // Find the area of overlap of two circles of radii r1 and r2 with centers distance dist apart.
+// Wolfram algorithm.
 float overlap( in float r1, in float r2, in float dist ) {
 
 	if ( r1 + r2 <= dist ) return 0.0;
-	if ( r1 >= r2 + dist - 0.05 || r2 >= r1 + dist - 0.05 ) return 1.0;
+    // The - 0.05 is to remove a glittering edge-of-night that we get otherwise.
+	if ( r1 >= r2 + dist - 0.02 || r2 >= r1 + dist - 0.02 ) {
+		float r = min( r1, r2 );
+		return PI * r * r;
+	}
 
 	float s1 = ( dist * dist + r1 * r1 - r2 * r2 ) / ( 2.0 * dist * r1 );
 	float s2 = ( dist * dist + r2 * r2 - r1 * r1 ) / ( 2.0 * dist * r2 );
@@ -290,7 +254,9 @@ float computeLightFraction( in vec3 normal, in vec3 center, in vec3 pos, in vec3
 	float u = ( radius - ringInner ) / ( ringOuter - ringInner );
 
 	vec4 texelColor = texture2D( ringAlphaMap, vec2( 0.5, u ) );
-	texelColor = mapTexelToLinear( texelColor );
+
+	// XXX: NEED NEW VERSION ?
+	//texelColor = mapTexelToLinear( texelColor );
 
 	float scatterCoeff = cosTheta < 0.001
 		? 0.0 : pow( 1.0 - texelColor.g, 1.0 / ( 2.0 * cosTheta ) );
@@ -342,7 +308,7 @@ void getPointDirectLightIrradianceWithPos( const in PointLight pointLight,
 		float lightDistance = length( lVector );
 
 		directLight.color = pointLight.color;
-		directLight.color *= punctualLightIntensityToIrradianceFactor( lightDistance, pointLight.distance, pointLight.decay );
+		directLight.color *= getDistanceAttenuation( lightDistance, pointLight.distance, pointLight.decay );
 		directLight.visible = ( directLight.color != vec3( 0.0 ) );
 
 	}
@@ -364,13 +330,18 @@ void main() {
 	#include <metalnessmap_fragment>
 	#include <normal_fragment_begin>
 	#include <normal_fragment_maps>
+	#include <clearcoat_normal_fragment_begin>
+	#include <clearcoat_normal_fragment_maps>
 	#include <emissivemap_fragment>
 
 	// accumulation
-	//#include <lights_physical_fragment>
-	PhysicalMaterial material;
-	//#include <lights_fragment_begin>
-GeometricContext geometry;
+	#include <lights_physical_fragment>
+	#include <lights_fragment_begin>
+	#include <lights_fragment_maps>
+	#include <lights_fragment_end>
+
+	// modulation
+	#include <aomap_fragment>
 
 geometry.position = - vViewPosition;
 geometry.normal = normal;
@@ -382,17 +353,17 @@ geometry.viewDir = normalize( vViewPosition );
 
 #endif
 
-IncidentLight directLight;
-
 #if ( NUM_POINT_LIGHTS > 0 ) && defined( RE_Direct )
 
-	PointLight pointLight;
 	vec3 com;
 	float proportion;
 
 #ifdef FWD_SCATTER
 	vec4 alphaTexelColor = texture2D( alphaMap, vec2( 0.5, vUv ) );
-	alphaTexelColor = mapTexelToLinear( alphaTexelColor );
+
+	// XXX: NEED NEW VERSION ?
+	//alphaTexelColor = mapTexelToLinear( alphaTexelColor );
+
 	vec4 fwdScatterTexelColor = texture2D( map, vec2( 0.5, vUv ) );
 	//fwdScatterTexelColor = mapTexelToLinear( fwdScatterTexelColor );
 	//fwdScatterTexelColor /= alphaTexelColor.g * alphaTexelColor.g;
@@ -402,7 +373,6 @@ IncidentLight directLight;
 	material.diffuseColor = diffuseColor.rgb;
 #endif // FWD_SCATTER
 
-	#pragma unroll_loop_start
 	for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) {
 
 		pointLight = pointLights[ i ];
@@ -411,7 +381,7 @@ IncidentLight directLight;
 
 #if NUM_SHADOW_PLANETS > 0
 		// Must compute light fraction with original pointLight.position.
-		lightFraction -= proportionEclipsed(geometry.position,
+		lightFraction *= 1.0 -  proportionEclipsed(geometry.position,
 											pointLight.position, sunRadius,
 											sPlanetCenters, sPlanetRadii);
 		lightFraction = clamp( lightFraction, 0.0, 1.0 );
@@ -485,11 +455,9 @@ IncidentLight directLight;
 		}
 #endif // HAS_OPP_SURGE
 
-		//getPointDirectLightIrradianceWithPos(
-		getPointDirectLightIrradiance(
+		getPointLightInfo(
 			pointLight,
 			geometry,
-			//com,
 			directLight
 		);
 
@@ -529,94 +497,22 @@ IncidentLight directLight;
 	// PointLight.distance is cutoff distance, not distance of light.  0.0 = infinite.
 	shinebackLight.distance = 0.0;
 	shinebackLight.decay = 1.0;
-	getPointDirectLightIrradiance( shinebackLight, geometry, directLight );
+	getPointLightInfo( shinebackLight, geometry, directLight );
 	RE_Direct( directLight, geometry, material, reflectedLight );
 #endif // SHINE_BACK
 
 #endif // ( NUM_POINT_LIGHTS > 0 ) && defined( RE_Direct )
 
-
-#if ( NUM_SPOT_LIGHTS > 0 ) && defined( RE_Direct )
-
-	SpotLight spotLight;
-
-	#pragma unroll_loop_start
-	for ( int i = 0; i < NUM_SPOT_LIGHTS; i ++ ) {
-
-		spotLight = spotLights[ i ];
-
-		getSpotDirectLightIrradiance( spotLight, geometry, directLight );
-
-		#if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_SPOT_LIGHT_SHADOWS )
-		directLight.color *= all( bvec3( spotLight.shadow, directLight.visible, receiveShadow ) ) ? getShadow( spotShadowMap[ i ], spotLight.shadowMapSize, spotLight.shadowBias, spotLight.shadowRadius, vSpotShadowCoord[ i ] ) : 1.0;
-		#endif
-
-		RE_Direct( directLight, geometry, material, reflectedLight );
-
-	}
-
-#endif // ( NUM_SPOT_LIGHTS > 0 ) && defined( RE_Direct )
-
-#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )
-
-	DirectionalLight directionalLight;
-
-	#pragma unroll_loop_start
-	for ( int i = 0; i < NUM_DIR_LIGHTS; i ++ ) {
-
-		directionalLight = directionalLights[ i ];
-
-		getDirectionalDirectLightIrradiance( directionalLight, geometry, directLight );
-
-		#if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_DIR_LIGHT_SHADOWS )
-		directLight.color *= all( bvec3( directionalLight.shadow, directLight.visible, receiveShadow ) ) ? getShadow( directionalShadowMap[ i ], directionalLight.shadowMapSize, directionalLight.shadowBias, directionalLight.shadowRadius, vDirectionalShadowCoord[ i ] ) : 1.0;
-		#endif
-
-		RE_Direct( directLight, geometry, material, reflectedLight );
-
-	}
-
-#endif // ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )
-
-#if ( NUM_RECT_AREA_LIGHTS > 0 ) && defined( RE_Direct_RectArea )
-
-	RectAreaLight rectAreaLight;
-
-	#pragma unroll_loop_start
-	for ( int i = 0; i < NUM_RECT_AREA_LIGHTS; i ++ ) {
-
-		rectAreaLight = rectAreaLights[ i ];
-		RE_Direct_RectArea( rectAreaLight, geometry, material, reflectedLight );
-
-	}
-
-#endif
-
+// Not used?
 #if defined( RE_IndirectDiffuse )
 
-	vec3 iblIrradiance = vec3( 0.0 );
+	//vec3 iblIrradiance = vec3( 0.0 );
 
-	vec3 irradiance = getAmbientLightIrradiance( ambientLightColor );
+	//vec3 irradiance = getAmbientLightIrradiance( ambientLightColor );
 
-	irradiance += getLightProbeIrradiance( lightProbe, geometry );
-
-	#if ( NUM_HEMI_LIGHTS > 0 )
-
-		#pragma unroll_loop_start
-		for ( int i = 0; i < NUM_HEMI_LIGHTS; i ++ ) {
-
-			irradiance += getHemisphereLightIrradiance( hemisphereLights[ i ], geometry );
-
-		}
-
-	#endif
-
-#endif
-
-#if defined( RE_IndirectSpecular )
-
-	vec3 radiance = vec3( 0.0 );
-	vec3 clearcoatRadiance = vec3( 0.0 );
+	// getLightProbeIrradiance is in lights_pars_begin.glsl.js,
+	// but compiler is not finding it.
+	//irradiance += getLightProbeIrradiance( lightProbe, geometry );
 
 #endif
 
@@ -626,15 +522,24 @@ IncidentLight directLight;
 	// modulation
 	#include <aomap_fragment>
 
-	vec3 outgoingLight = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse + reflectedLight.directSpecular + reflectedLight.indirectSpecular + totalEmissiveRadiance;
+	vec3 totalDiffuse = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;
+	vec3 totalSpecular = reflectedLight.directSpecular + reflectedLight.indirectSpecular;
 
-	// this is a stub for the transparency model
-	#ifdef TRANSPARENCY
-		diffuseColor.a *= saturate( 1. - transparency + linearToRelativeLuminance( reflectedLight.directSpecular + reflectedLight.indirectSpecular ) );
+	#include <transmission_fragment>
+
+	vec3 outgoingLight = totalDiffuse;// + totalSpecular + totalEmissiveRadiance;
+
+	#ifdef USE_CLEARCOAT
+
+		float dotNVcc = saturate( dot( geometry.clearcoatNormal, geometry.viewDir ) );
+
+		vec3 Fcc = F_Schlick( material.clearcoatF0, material.clearcoatF90, dotNVcc );
+
+		outgoingLight = outgoingLight * ( 1.0 - clearcoat * Fcc ) + clearcoatSpecular * clearcoat;
+
 	#endif
 
-	gl_FragColor = vec4( outgoingLight, diffuseColor.a );
-
+	#include <output_fragment>
 	#include <tonemapping_fragment>
 	#include <encodings_fragment>
 	#include <fog_fragment>

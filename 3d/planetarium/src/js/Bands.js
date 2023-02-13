@@ -25,7 +25,7 @@
 import {
 	BackSide,
 	Group,
-	CylinderBufferGeometry,
+	CylinderGeometry,
 	Mesh,
 	MeshBasicMaterial,
 	Spherical,
@@ -52,7 +52,7 @@ class Bands {
 		this.visible = false;
 		this.bandwidth = 1400 * unit; //isMobile ? 1400 * unit : 850 * unit;
 		this.bandGeom =
-			new CylinderBufferGeometry( 1, 1, this.bandwidth, 128, 1, true );
+			new CylinderGeometry( 1, 1, this.bandwidth, 128, 1, true );
 
 		this._createBands();
 		this._createEcliptic();

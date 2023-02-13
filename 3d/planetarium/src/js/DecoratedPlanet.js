@@ -27,7 +27,7 @@ import {
 	Color,
 	Float32BufferAttribute,
 	FrontSide,
-	GammaEncoding,
+	sRGBEncoding,
 	Group,
 	Mesh,
 	MeshBasicMaterial,
@@ -2153,7 +2153,7 @@ DecoratedPlanet.loadTextures = function ( next ) {
 				function ( texture ) {
 
 					count --;
-					texture.encoding = GammaEncoding;
+					texture.encoding = sRGBEncoding;
 					loadedTextures[ path ] = texture;
 					if ( count === 0 ) next();
 
