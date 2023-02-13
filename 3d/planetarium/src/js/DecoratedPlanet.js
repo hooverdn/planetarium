@@ -27,7 +27,7 @@ import {
 	Color,
 	Float32BufferAttribute,
 	FrontSide,
-	sRGBEncoding,
+	LinearEncoding,
 	Group,
 	Mesh,
 	MeshBasicMaterial,
@@ -1376,8 +1376,8 @@ const textures = {
 	},
 	'Phobos': {
 		path: 'images/usgs/phoboscyl1a.jpg', // USGS
-		color: 0xd47a3e,
-		//color: 0xa88770, // orig
+		//color: 0xd47a3e,
+		color: 0xa88770, // orig
 		rotationDegrees: 0,
 		rotationOffset: - 90,
 		model: phobosModel,
@@ -2153,7 +2153,12 @@ DecoratedPlanet.loadTextures = function ( next ) {
 				function ( texture ) {
 
 					count --;
-					texture.encoding = sRGBEncoding;
+					if ( texture.encoding !== LinearEncoding ) {
+
+						console.log( path, texture.encoding );
+
+					}
+
 					loadedTextures[ path ] = texture;
 					if ( count === 0 ) next();
 

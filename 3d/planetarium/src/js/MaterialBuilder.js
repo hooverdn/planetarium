@@ -152,10 +152,18 @@ float planeIntersectionParam( in vec3 normal, in float c, in vec3 start, in vec3
 float overlap( in float r1, in float r2, in float dist ) {
 
 	if ( r1 + r2 <= dist ) return 0.0;
-    // The - 0.05 is to remove a glittering edge-of-night that we get otherwise.
-	if ( r1 >= r2 + dist - 0.02 || r2 >= r1 + dist - 0.02 ) {
-		float r = min( r1, r2 );
-		return PI * r * r;
+    // The border is to remove a glittering edge-of-night that we get otherwise.
+	float border = 0.2;
+	if ( r1 >= r2 + dist - border ) {
+
+		//float r = r1 - dist + border / 1.8;
+		return PI * r2 * r2;
+
+	} else if ( r2 >= r1 + dist - border ) {
+
+		//float r = r2 - dist + border / 1.8;
+		return PI * r1 * r1;
+
 	}
 
 	float s1 = ( dist * dist + r1 * r1 - r2 * r2 ) / ( 2.0 * dist * r1 );
@@ -254,9 +262,6 @@ float computeLightFraction( in vec3 normal, in vec3 center, in vec3 pos, in vec3
 	float u = ( radius - ringInner ) / ( ringOuter - ringInner );
 
 	vec4 texelColor = texture2D( ringAlphaMap, vec2( 0.5, u ) );
-
-	// XXX: NEED NEW VERSION ?
-	//texelColor = mapTexelToLinear( texelColor );
 
 	float scatterCoeff = cosTheta < 0.001
 		? 0.0 : pow( 1.0 - texelColor.g, 1.0 / ( 2.0 * cosTheta ) );
@@ -361,12 +366,8 @@ geometry.viewDir = normalize( vViewPosition );
 #ifdef FWD_SCATTER
 	vec4 alphaTexelColor = texture2D( alphaMap, vec2( 0.5, vUv ) );
 
-	// XXX: NEED NEW VERSION ?
-	//alphaTexelColor = mapTexelToLinear( alphaTexelColor );
-
 	vec4 fwdScatterTexelColor = texture2D( map, vec2( 0.5, vUv ) );
-	//fwdScatterTexelColor = mapTexelToLinear( fwdScatterTexelColor );
-	//fwdScatterTexelColor /= alphaTexelColor.g * alphaTexelColor.g;
+	fwdScatterTexelColor /= alphaTexelColor.g * alphaTexelColor.g;
 	material.diffuseColor = diffuseColor.rgb;
 	if ( ringAlphaPremult ) material.diffuseColor /= alphaTexelColor.g;
 #else
@@ -527,7 +528,7 @@ geometry.viewDir = normalize( vViewPosition );
 
 	#include <transmission_fragment>
 
-	vec3 outgoingLight = totalDiffuse;// + totalSpecular + totalEmissiveRadiance;
+	vec3 outgoingLight = totalDiffuse; // + totalSpecular + totalEmissiveRadiance;
 
 	#ifdef USE_CLEARCOAT
 
@@ -582,9 +583,10 @@ class MaterialBuilder {
 		this.myUniforms = {
 			emissive: { value: Utils.black },
 			diffuse: { value: new Color( 0xffffff ) },
+			// needed for rings
 			opacity: { value: 1.0 },
 			roughness: { value: 0.0 },
-			metalness: { value: 1.0 },
+			metalness: { value: 1.1 },
 			uvTransform: { value: new Matrix3() },
 			sunRadius: { value: 0.0 },
 			brightnessFactor: { value: 3.0 },
