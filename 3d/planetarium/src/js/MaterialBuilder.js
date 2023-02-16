@@ -147,39 +147,15 @@ float planeIntersectionParam( in vec3 normal, in float c, in vec3 start, in vec3
 
 }
 
-// Find the area of overlap of two circles of radii r1 and r2 with centers distance dist apart.
-// Wolfram algorithm.
+// Approximate the proportion of overlap of two circles of
+// radii r1 and r2, r1 <= r2, with centers distance dist apart.
+// Algorithm is a simple hack.  Actually computing the area gave bad results.
 float overlap( in float r1, in float r2, in float dist ) {
 
 	if ( r1 + r2 <= dist ) return 0.0;
-    // The border is to remove a glittering edge-of-night that we get otherwise.
-	float border = 0.2;
-	if ( r1 >= r2 + dist - border ) {
-
-		//float r = r1 - dist + border / 1.8;
-		return PI * r2 * r2;
-
-	} else if ( r2 >= r1 + dist - border ) {
-
-		//float r = r2 - dist + border / 1.8;
-		return PI * r1 * r1;
-
-	}
-
-	float s1 = ( dist * dist + r1 * r1 - r2 * r2 ) / ( 2.0 * dist * r1 );
-	float s2 = ( dist * dist + r2 * r2 - r1 * r1 ) / ( 2.0 * dist * r2 );
-	float s3 =
-		( - dist + r1 + r2 ) *
-		( dist - r1 + r2 ) *
-		( dist + r1 - r2 ) *
-		( dist + r1 + r2 );
-
-	float t1 = r1 * r1 * acos( clamp( s1, - 1.0, 1.0 ) );
-	float t2 = r2 * r2 * acos( clamp( s2, - 1.0, 1.0 ) );
-	float t3 = 0.5 * sqrt( max( 0.0, s3 ) );
-
-	float A = t1 + t2 - t3;
-	return A;
+	if (r1 >= r2 + dist ) return 1.0;
+	if ( r1 - dist <= r2 && r1 <= r2 + dist )
+		 return (r1 - dist) / r2;  // cyan
 
 }
 
@@ -192,7 +168,7 @@ float proportionEclipsed( in vec3 pos, in vec3 sunCenter, in float sunRadius,
 						  in vec3[NUM_SHADOW_PLANETS] planetCenters,
 						  in float[NUM_SHADOW_PLANETS] planetRadii ) {
 
-	float eclipsed = 0.0;
+	float uneclipsed = 1.0;
 
 	// First reduce to a plane orthogonal to the line from pos to sunCenter, with const 1.
 	sunCenter = sunCenter - pos;
@@ -217,12 +193,11 @@ float proportionEclipsed( in vec3 pos, in vec3 sunCenter, in float sunRadius,
 
 			float dist = length( sunCenter - planetCenter );
 
-			eclipsed += overlap( sunRadius, planetRadius, dist );
+			uneclipsed *= 1.0 -  overlap( planetRadius, sunRadius, dist );
 		}
 	}
-	eclipsed /= PI * sunRadius * sunRadius;
 
-	return clamp( eclipsed , 0.0, 1.0 );
+	return clamp( 1.0 - uneclipsed , 0.0, 1.0 );
 
 }
 #endif	// NUM_SHADOW_PLANETS > 0
