@@ -147,6 +147,13 @@ float planeIntersectionParam( in vec3 normal, in float c, in vec3 start, in vec3
 
 }
 
+float smin = 0.5;
+float smax = 1.0 / ( 1.0 + exp( - 1.0 ) );
+float sigmoid( float x ) {
+	if ( x == 0.0 || x == 1.0 ) return x;
+	return ( 1.0 / ( 1.0 + exp( - x ) ) - smin ) / (smax - smin);
+}
+
 // Approximate the proportion of overlap of two circles of
 // radii r1 and r2, r1 <= r2, with centers distance dist apart.
 // Algorithm is a simple hack.  Actually computing the area gave bad results.
@@ -155,7 +162,7 @@ float overlap( in float r1, in float r2, in float dist ) {
 	if ( r1 + r2 <= dist ) return 0.0;
 	if (r1 >= r2 + dist ) return 1.0;
 	if ( r1 - dist <= r2 && r1 <= r2 + dist )
-		 return (r1 - dist) / r2;  // cyan
+		 return sigmoid( (r1 - dist) / r2 );
 
 }
 
@@ -175,6 +182,7 @@ float proportionEclipsed( in vec3 pos, in vec3 sunCenter, in float sunRadius,
 	float sunDist = length( sunCenter );
 	vec3 normal = sunCenter / sunDist;
 
+	#pragma unroll_loop_start
 	for (int idx = 0; idx < NUM_SHADOW_PLANETS; idx++) {
 
 		vec3 planetCenter = planetCenters[idx];
@@ -196,6 +204,7 @@ float proportionEclipsed( in vec3 pos, in vec3 sunCenter, in float sunRadius,
 			uneclipsed *= 1.0 -  overlap( planetRadius, sunRadius, dist );
 		}
 	}
+	#pragma unroll_loop_end
 
 	return clamp( 1.0 - uneclipsed , 0.0, 1.0 );
 
@@ -239,7 +248,7 @@ float computeLightFraction( in vec3 normal, in vec3 center, in vec3 pos, in vec3
 	vec4 texelColor = texture2D( ringAlphaMap, vec2( 0.5, u ) );
 
 	float scatterCoeff = cosTheta < 0.001
-		? 0.0 : pow( 1.0 - texelColor.g, 1.0 / ( 2.0 * cosTheta ) );
+		? 0.0 : pow( 1.0 - texelColor.g / 3.7, 1.0 / ( 2.0 * cosTheta ) );
 	return scatterCoeff;
 
 }
@@ -277,25 +286,10 @@ float proportionAboveHorizonAndCom(
 
 }
 
-void getPointDirectLightIrradianceWithPos( const in PointLight pointLight,
-		  const in GeometricContext geometry,
-		  const in vec3 lightPos,
-		  out IncidentLight directLight ) {
-
-		vec3 lVector = lightPos - geometry.position;
-		directLight.direction = normalize( lVector );
-
-		float lightDistance = length( lVector );
-
-		directLight.color = pointLight.color;
-		directLight.color *= getDistanceAttenuation( lightDistance, pointLight.distance, pointLight.decay );
-		directLight.visible = ( directLight.color != vec3( 0.0 ) );
-
-	}
 
 void main() {
 
-	#include <clipping_planes_fragment>
+	//#include <clipping_planes_fragment>
 
 	vec4 diffuseColor = vec4( diffuse, opacity );
 	ReflectedLight reflectedLight = ReflectedLight( vec3( 0.0 ), vec3( 0.0 ), vec3( 0.0 ), vec3( 0.0 ) );
@@ -309,32 +303,33 @@ void main() {
 	#include <roughnessmap_fragment>
 	#include <metalnessmap_fragment>
 	#include <normal_fragment_begin>
-	#include <normal_fragment_maps>
-	#include <clearcoat_normal_fragment_begin>
-	#include <clearcoat_normal_fragment_maps>
-	#include <emissivemap_fragment>
+	//#include <normal_fragment_maps>
+	//#include <clearcoat_normal_fragment_begin>
+	//#include <clearcoat_normal_fragment_maps>
+	//#include <emissivemap_fragment>
 
 	// accumulation
 	#include <lights_physical_fragment>
-	#include <lights_fragment_begin>
-	#include <lights_fragment_maps>
-	#include <lights_fragment_end>
 
 	// modulation
-	#include <aomap_fragment>
+	//#include <aomap_fragment>
 
+// Replaces
+//#include <lights_fragment_begin
+
+vec3 radiance = vec3( 0.0 );;
+vec3 iblIrradiance = vec3( 0.0 );;
+vec3 clearcoatRadiance = vec3( 0.0 );
+
+GeometricContext geometry;
 geometry.position = - vViewPosition;
 geometry.normal = normal;
 geometry.viewDir = normalize( vViewPosition );
 
-#ifdef CLEARCOAT
-
-	geometry.clearcoatNormal = clearcoatNormal;
-
-#endif
-
+	IncidentLight directLight;
 #if ( NUM_POINT_LIGHTS > 0 ) && defined( RE_Direct )
 
+	PointLight pointLight;
 	vec3 com;
 	float proportion;
 
@@ -349,6 +344,7 @@ geometry.viewDir = normalize( vViewPosition );
 	material.diffuseColor = diffuseColor.rgb;
 #endif // FWD_SCATTER
 
+	#pragma unroll_loop_start
 	for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) {
 
 		pointLight = pointLights[ i ];
@@ -400,9 +396,6 @@ geometry.viewDir = normalize( vViewPosition );
 		// is, we don't get any ring shadows on Saturn.
 		lightFraction *= computeLightFraction(ringNormal, ringCenter, geometry.position,
 											 pointLight.position, ringInnerRadius, ringOuterRadius );
-		// The division is a hack because I haven't figured out why things come out
-		//	too bright with a ShaderMaterial that imitates MeshStandardMaterial.
-
 #endif // HAS_RINGS
 
 		// The division is a hack because I haven't figured out why things come out
@@ -431,21 +424,18 @@ geometry.viewDir = normalize( vViewPosition );
 		}
 #endif // HAS_OPP_SURGE
 
-		getPointLightInfo(
-			pointLight,
-			geometry,
-			directLight
-		);
+		getPointLightInfo( pointLight, geometry, directLight );
 
-		#if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_POINT_LIGHT_SHADOWS )
-		directLight.color *= all( bvec3( pointLight.shadow, directLight.visible, receiveShadow ) ) ? getPointShadow( pointShadowMap[ i ], pointLight.shadowMapSize, pointLight.shadowBias, pointLight.shadowRadius, vPointShadowCoord[ i ], pointLight.shadowCameraNear, pointLight.shadowCameraFar ) : 1.0;
-		#endif
+		// #if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_POINT_LIGHT_SHADOWS )
+		// directLight.color *= all( bvec3( pointLight.shadow, directLight.visible, receiveShadow ) ) ? getPointShadow( pointShadowMap[ i ], pointLight.shadowMapSize, pointLight.shadowBias, pointLight.shadowRadius, vPointShadowCoord[ i ], pointLight.shadowCameraNear, pointLight.shadowCameraFar ) : 1.0;
+		// #endif
 
 		RE_Direct( directLight, geometry, material, reflectedLight );
 #ifdef FWD_SCATTER
 		geometry.normal *= - 1.0;
 #endif // FWD_SCATTER
 	}
+	#pragma unroll_loop_end
 
 #ifdef SHINE_BACK
 
@@ -469,7 +459,7 @@ geometry.viewDir = normalize( vViewPosition );
 	float horizonAngle = asin( min( 1.0, shinebackRadius / planetDist ) );
 	angle = max( 0.0, angle - horizonAngle );
 	shinebackLight.color = shinebackColor * ( angle / PI ) * ( 1.0 - shinebackEclipsed ) *
-					   shinebackRadius * shinebackRadius * sunIntensity * SHINE_BACK_FF;
+					   shinebackRadius * shinebackRadius * sunIntensity * 7.0 * SHINE_BACK_FF;
 	// PointLight.distance is cutoff distance, not distance of light.  0.0 = infinite.
 	shinebackLight.distance = 0.0;
 	shinebackLight.decay = 1.0;
@@ -479,48 +469,51 @@ geometry.viewDir = normalize( vViewPosition );
 
 #endif // ( NUM_POINT_LIGHTS > 0 ) && defined( RE_Direct )
 
-// Not used?
+// From lights_fragment_begin - compiler errors if we don't include them.
 #if defined( RE_IndirectDiffuse )
 
 	//vec3 iblIrradiance = vec3( 0.0 );
 
-	//vec3 irradiance = getAmbientLightIrradiance( ambientLightColor );
+	vec3 irradiance = getAmbientLightIrradiance( ambientLightColor );
+	irradiance += getLightProbeIrradiance( lightProbe, geometry.normal );
 
-	// getLightProbeIrradiance is in lights_pars_begin.glsl.js,
-	// but compiler is not finding it.
-	//irradiance += getLightProbeIrradiance( lightProbe, geometry );
+#endif // RE_IndirectDiffuse
+#if defined( RE_IndirectSpecular )
 
-#endif
+	//vec3 radiance = vec3( 0.0 );
+	//vec3 clearcoatRadiance = vec3( 0.0 );
 
-	#include <lights_fragment_maps>
+#endif // RE_IndirectSpecular
+
+	//#include <lights_fragment_maps>
 	#include <lights_fragment_end>
 
 	// modulation
-	#include <aomap_fragment>
+	//#include <aomap_fragment>
 
 	vec3 totalDiffuse = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;
 	vec3 totalSpecular = reflectedLight.directSpecular + reflectedLight.indirectSpecular;
 
-	#include <transmission_fragment>
+	//#include <transmission_fragment>
 
 	vec3 outgoingLight = totalDiffuse; // + totalSpecular + totalEmissiveRadiance;
 
-	#ifdef USE_CLEARCOAT
+	// #ifdef USE_CLEARCOAT
 
-		float dotNVcc = saturate( dot( geometry.clearcoatNormal, geometry.viewDir ) );
+	// 	float dotNVcc = saturate( dot( geometry.clearcoatNormal, geometry.viewDir ) );
 
-		vec3 Fcc = F_Schlick( material.clearcoatF0, material.clearcoatF90, dotNVcc );
+	// 	vec3 Fcc = F_Schlick( material.clearcoatF0, material.clearcoatF90, dotNVcc );
 
-		outgoingLight = outgoingLight * ( 1.0 - clearcoat * Fcc ) + clearcoatSpecular * clearcoat;
+	// 	outgoingLight = outgoingLight * ( 1.0 - clearcoat * Fcc ) + clearcoatSpecular * clearcoat;
 
-	#endif
+	// #endif // USE_CLEARCOAT
 
 	#include <output_fragment>
-	#include <tonemapping_fragment>
-	#include <encodings_fragment>
-	#include <fog_fragment>
-	#include <premultiplied_alpha_fragment>
-	#include <dithering_fragment>
+	//#include <tonemapping_fragment>
+	//#include <encodings_fragment>
+	//#include <fog_fragment>
+	//#include <premultiplied_alpha_fragment>
+	//#include <dithering_fragment>
 
 }
 `;
@@ -564,7 +557,7 @@ class MaterialBuilder {
 			metalness: { value: 1.1 },
 			uvTransform: { value: new Matrix3() },
 			sunRadius: { value: 0.0 },
-			brightnessFactor: { value: 3.0 },
+			brightnessFactor: { value: 3.2 },
 		};
 
 		this.materialParams = {

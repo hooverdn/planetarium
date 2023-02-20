@@ -1263,7 +1263,7 @@ const textures = {
 		shadowingPlanets: [ 'Earth' ],
 		shinebackPlanet: 'Earth',
 		shinebackFF: '4000.0',
-		oppositionSurge: { angle: 4, amount: 0.4 },
+		oppositionSurge: { angle: 4, amount: 0.2 },
 	},
 	'Mars': {
 		path: 'images/mars_1k_color.jpg',
@@ -1291,8 +1291,8 @@ const textures = {
 				alphaMap: 'images/saturnringpattern.gif',
 				fwdScatterMap: 'images/Backlit_Saturn_Ring_Section2.jpg',
 				fwdScatterPremult: true,
-				fwdScatterFF: 32.0,
-				oppositionSurge: { angle: 4, amount: 2.0 },
+				fwdScatterFF: 64.0,
+				oppositionSurge: { angle: 4, amount: 1.5 },
 				shadowingPlanets: [ 'Saturn', 'Pan', 'Pandora', 'Atlas', 'Pan', 'Daphnis' ],
 				innerRadius: 74500,
 				outerRadius: 140040, // CBAF, in KM, adjusted
