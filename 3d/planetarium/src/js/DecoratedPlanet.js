@@ -1263,7 +1263,7 @@ const textures = {
 		shadowingPlanets: [ 'Earth' ],
 		shinebackPlanet: 'Earth',
 		shinebackFF: '4000.0',
-		oppositionSurge: { angle: 4, amount: 0.2 },
+		oppositionSurge: { angle: 5, amount: 0.5 },
 	},
 	'Mars': {
 		path: 'images/mars_1k_color.jpg',
@@ -1291,8 +1291,8 @@ const textures = {
 				alphaMap: 'images/saturnringpattern.gif',
 				fwdScatterMap: 'images/Backlit_Saturn_Ring_Section2.jpg',
 				fwdScatterPremult: true,
-				fwdScatterFF: 64.0,
-				oppositionSurge: { angle: 4, amount: 1.5 },
+				fwdScatterFF: 20.0,
+				oppositionSurge: { angle: 0.5, amount: 1.5 },
 				shadowingPlanets: [ 'Saturn', 'Pan', 'Pandora', 'Atlas', 'Pan', 'Daphnis' ],
 				innerRadius: 74500,
 				outerRadius: 140040, // CBAF, in KM, adjusted
@@ -1301,12 +1301,12 @@ const textures = {
 			{	// Janus-Epimetheus ring
 				map: 'images/grey.jpg',
 				alphaMap: 'images/grey.jpg',
-				fwdScatterFF: 1.0,
+				fwdScatterFF: 10.0,
 				shadowingPlanets: [ 'Saturn', ],
 				dusty: true,
 				innerRadius: 149000,
 				outerRadius: 154000, // Janus-Epimetheus
-				alphaFF: '1.5',
+				alphaFF: '4.5',
 				shadowingPlanets: [ 'Saturn', ],
 			},
 			{	// G-ring
@@ -1314,31 +1314,32 @@ const textures = {
 				color: 0xA7B3F5, //0x353952,
 				alphaMap: 'images/grey.jpg',
 				shadowingPlanets: [ 'Saturn', ],
-				fwdScatterFF: 1.0,
+				fwdScatterFF: 10.0,
 				dusty: true,
 				innerRadius: 166000,
 				outerRadius: 175000, // G-ring
 				shadowingPlanets: [ 'Saturn', ],
-				alphaFF: '2.5',
+				alphaFF: '3.0',
 			},
 			{	// Pallene-ring
 				map: 'images/white.jpg',
 				color: 0xA7B3F5, //0x353952,
 				alphaMap: 'images/grey.jpg',
 				shadowingPlanets: [ 'Saturn', ],
-				fwdScatterFF: 1.0,
+				fwdScatterFF: 10.0,
 				dusty: true,
 				innerRadius: 211000,
 				outerRadius: 213000, // Pallene ring
 				shadowingPlanets: [ 'Saturn', ],
-				alphaFF: '2.5',
+				alphaFF: '4.0',
 			},
 			{	// E-ring
 				map: 'images/white.jpg',
 				color: 0xA7BDF5, // 0x333e5a,
+				//color: 0x333e5a,
 				alphaMap: 'images/grey.jpg',
 				shadowingPlanets: [ 'Saturn', ],
-				fwdScatterFF: 1.0,
+				fwdScatterFF: 10.0,
 				dusty: true,
 				innerRadius: 180000,
 				outerRadius: 480000, // E-ring
@@ -1359,9 +1360,9 @@ const textures = {
 			fwdScatterMap: 'images/uranusringcolour1.jpg',
 			alphaMap: 'images/uranus-rings-fwd.png',
 			fwdScatterAlphaMap: 'images/uranusringtrans1.gif',
-			oppositionSurge: { angle: 10, amount: 10.0 },
+			oppositionSurge: { angle: 10, amount: 5.0 },
 			shadowingPlanets: [ 'Uranus', 'Ophelia', 'Cordelia' ],
-			fwdScatterFF: 16.0,
+			fwdScatterFF: 3.0,
 			innerRadius: 26839.6,
 			outerRadius: 51197.2, /* 52245.4, */ // epsilon
 			// ring + avg(?) width//97700 }, // in KM

@@ -47,7 +47,6 @@ const fragmentShader = `
 #endif
 
 uniform vec3 diffuse;
-uniform vec3 emissive;
 uniform float roughness;
 uniform float metalness;
 uniform float opacity;
@@ -106,6 +105,7 @@ float lightFraction;
 	uniform float sunIntensity;
 #endif
 
+// Use for position of current vertex.
 varying vec3 vViewPosition;
 
 #include <common>
@@ -248,7 +248,7 @@ float computeLightFraction( in vec3 normal, in vec3 center, in vec3 pos, in vec3
 	vec4 texelColor = texture2D( ringAlphaMap, vec2( 0.5, u ) );
 
 	float scatterCoeff = cosTheta < 0.001
-		? 0.0 : pow( 1.0 - texelColor.g / 3.7, 1.0 / ( 2.0 * cosTheta ) );
+		? 0.0 : pow( 1.0 - texelColor.g, 1.0 / ( 2.0 * cosTheta ) );
 	return scatterCoeff;
 
 }
@@ -293,7 +293,6 @@ void main() {
 
 	vec4 diffuseColor = vec4( diffuse, opacity );
 	ReflectedLight reflectedLight = ReflectedLight( vec3( 0.0 ), vec3( 0.0 ), vec3( 0.0 ), vec3( 0.0 ) );
-	vec3 totalEmissiveRadiance = emissive;
 
 	#include <logdepthbuf_fragment>
 	#include <map_fragment>
@@ -303,28 +302,21 @@ void main() {
 	#include <roughnessmap_fragment>
 	#include <metalnessmap_fragment>
 	#include <normal_fragment_begin>
-	//#include <normal_fragment_maps>
-	//#include <clearcoat_normal_fragment_begin>
-	//#include <clearcoat_normal_fragment_maps>
-	//#include <emissivemap_fragment>
 
 	// accumulation
 	#include <lights_physical_fragment>
 
-	// modulation
-	//#include <aomap_fragment>
+	// Replaces
+	//#include <lights_fragment_begin
 
-// Replaces
-//#include <lights_fragment_begin
+	vec3 radiance = vec3( 0.0 );;
+	vec3 iblIrradiance = vec3( 0.0 );;
+	vec3 clearcoatRadiance = vec3( 0.0 );
 
-vec3 radiance = vec3( 0.0 );;
-vec3 iblIrradiance = vec3( 0.0 );;
-vec3 clearcoatRadiance = vec3( 0.0 );
-
-GeometricContext geometry;
-geometry.position = - vViewPosition;
-geometry.normal = normal;
-geometry.viewDir = normalize( vViewPosition );
+	GeometricContext geometry;
+	geometry.position = - vViewPosition;
+	geometry.normal = normal;
+	geometry.viewDir = normalize( vViewPosition );
 
 	IncidentLight directLight;
 #if ( NUM_POINT_LIGHTS > 0 ) && defined( RE_Direct )
@@ -335,9 +327,6 @@ geometry.viewDir = normalize( vViewPosition );
 
 #ifdef FWD_SCATTER
 	vec4 alphaTexelColor = texture2D( alphaMap, vec2( 0.5, vUv ) );
-
-	vec4 fwdScatterTexelColor = texture2D( map, vec2( 0.5, vUv ) );
-	fwdScatterTexelColor /= alphaTexelColor.g * alphaTexelColor.g;
 	material.diffuseColor = diffuseColor.rgb;
 	if ( ringAlphaPremult ) material.diffuseColor /= alphaTexelColor.g;
 #else
@@ -362,34 +351,46 @@ geometry.viewDir = normalize( vViewPosition );
 		float c = 1.0;
 #ifdef FWD_SCATTER
 		vec3 diff = pointLight.position - geometry.position;
+		vec3 diffDir = normalize( diff );
 		c = dot( geometry.normal, diff );
-		float d = dot( normalize( geometry.position ), normalize( diff ) );
+		float d = dot( normalize( geometry.position ), diffDir );
+		float cameraDot = dot( diffDir, normalize( cameraPosition - geometry.position ) );
+
 		if ( c < 0.0 ) {
 
-			diff = diff - 2.0 * c * geometry.normal;
-			pointLight.position = geometry.position + diff;
+			//diff = diff - 2.0 * c * geometry.normal;
+			//pointLight.position = geometry.position - diff;
+			pointLight.position -= 2.0 * c * geometry.normal;
 
 			float scatterCoeff = cosTheta < 0.001
 				? 0.0 : pow( 1.0 - alphaTexelColor.g, 1.0 / ( fwdScatterFF * cosTheta ) );
 
+			material.diffuseColor *= ( 1.0 - alphaTexelColor.g ) * fwdScatterFF * cosTheta;
 			pointLight.color *= scatterCoeff;
 
 		}
+		pointLight.color *= fwdScatterFF / 8.0;
+
 #ifdef DUST_RING
-	if ( c > 0.0 ) {
+		if ( c >= 0.0 || cameraDot >= 0.0 ) {
 
-		material.diffuseColor *= 0.0;
-		diffuseColor *= 0.0;
+			material.diffuseColor *= 0.0;
+			diffuseColor *= 0.0;
+			//emissive = vec3( 0.0 );
 
-	} else {
-		float radius = length( geometry.position - ringCenter );
-		float uu =
-			( radius - ringInnerRadius ) / ( ringOuterRadius - ringInnerRadius );
-		uu -= 0.5;
-		diffuseColor.a = d * ALPHA_FF * ( 0.25 - uu * uu );
-	}
+		} else {
+			//c = c / length( diff );
+			float radius = length( geometry.position - ringCenter );
+			float uu =
+				( radius - ringInnerRadius ) / ( ringOuterRadius - ringInnerRadius );
+			uu -= 0.5;
+			//diffuseColor *= vec4( vec3( d * ALPHA_FF * ( 0.25 - uu * uu ) ), diffuseColor.a );
+			diffuseColor.a = - cameraDot * d * ALPHA_FF * ( 0.25 - uu * uu );
+			material.diffuseColor *= diffuseColor.rgb;
+		}
 #endif // DUST_RING
 #endif // FWD_SCATTER
+	//vec3 totalEmissiveRadiance = emissive;
 
 #ifdef HAS_RINGS
 		// It seems like this should be up with proportionEclipsed(), but if it
@@ -494,26 +495,9 @@ geometry.viewDir = normalize( vViewPosition );
 	vec3 totalDiffuse = reflectedLight.directDiffuse + reflectedLight.indirectDiffuse;
 	vec3 totalSpecular = reflectedLight.directSpecular + reflectedLight.indirectSpecular;
 
-	//#include <transmission_fragment>
-
-	vec3 outgoingLight = totalDiffuse; // + totalSpecular + totalEmissiveRadiance;
-
-	// #ifdef USE_CLEARCOAT
-
-	// 	float dotNVcc = saturate( dot( geometry.clearcoatNormal, geometry.viewDir ) );
-
-	// 	vec3 Fcc = F_Schlick( material.clearcoatF0, material.clearcoatF90, dotNVcc );
-
-	// 	outgoingLight = outgoingLight * ( 1.0 - clearcoat * Fcc ) + clearcoatSpecular * clearcoat;
-
-	// #endif // USE_CLEARCOAT
+	vec3 outgoingLight = totalDiffuse; // + totalEmissiveRadiance;
 
 	#include <output_fragment>
-	//#include <tonemapping_fragment>
-	//#include <encodings_fragment>
-	//#include <fog_fragment>
-	//#include <premultiplied_alpha_fragment>
-	//#include <dithering_fragment>
 
 }
 `;
