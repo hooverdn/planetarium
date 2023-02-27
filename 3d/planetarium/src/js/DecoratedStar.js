@@ -59,7 +59,7 @@ class DecoratedStar extends Star {
 
 			const loader = new TextureLoader();
 
-			loader.load( 'images/stargradient_200_150.png',
+			loader.load( 'images/stargradient_200_180.png',
 						 function ( texture ) {
 
 							 gradientTexture = texture;
@@ -133,7 +133,7 @@ class DecoratedStar extends Star {
 		// Defaults
 		// Factor 10 / 6 is to compensate for the gradientTexture that
 		// dims the outer edge of a star.
-		baseBrightness = baseBrightness || ssettings.get( 'stars', 'starbrightness' ) * 10 / 6;
+		baseBrightness = baseBrightness || ssettings.get( 'stars', 'starbrightness' ) * 5 / 2;
 		// Define what this 1000 is somewhere.
 		baseRadius = baseRadius || 1000 * defaultStarRadius;
 		colorLevel = colorLevel || ssettings.get( 'stars', 'colorlevel' );
