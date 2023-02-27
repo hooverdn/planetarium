@@ -185,7 +185,7 @@ function init2( window ) {
 		stencil: false,
 	} );
 
-	renderer.debug.checkShaderErrors = true; //false;
+	renderer.debug.checkShaderErrors = false;
 	renderer.setClearColor( new Color( 0x000000, 1.0 ), 0 );
 	renderer.setSize( window.innerWidth, window.innerHeight );
 	renderer.outputEncoding = LinearEncoding;

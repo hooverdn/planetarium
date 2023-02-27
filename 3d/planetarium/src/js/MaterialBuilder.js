@@ -363,7 +363,7 @@ void main() {
 			pointLight.position -= 2.0 * c * geometry.normal;
 
 			float scatterCoeff = cosTheta < 0.001
-				? 0.0 : pow( 1.0 - alphaTexelColor.g, 1.0 / ( fwdScatterFF * cosTheta ) );
+				? 0.0 : 1.3 * pow( 1.0 - alphaTexelColor.g, 1.0 / ( fwdScatterFF * cosTheta ) );
 
 			material.diffuseColor *= ( 1.0 - alphaTexelColor.g ) * fwdScatterFF * cosTheta;
 			pointLight.color *= scatterCoeff;
@@ -379,7 +379,6 @@ void main() {
 			//emissive = vec3( 0.0 );
 
 		} else {
-			//c = c / length( diff );
 			float radius = length( geometry.position - ringCenter );
 			float uu =
 				( radius - ringInnerRadius ) / ( ringOuterRadius - ringInnerRadius );
@@ -387,7 +386,18 @@ void main() {
 			//diffuseColor *= vec4( vec3( d * ALPHA_FF * ( 0.25 - uu * uu ) ), diffuseColor.a );
 			diffuseColor.a = - cameraDot * d * ALPHA_FF * ( 0.25 - uu * uu );
 			material.diffuseColor *= diffuseColor.rgb;
+
+			// For "reverse opp surge" seen in some photos.
+			//vec3 incidentDir = - normalize( pointLight.position - geometry.position );
+			//float angle = acos( dot( geometry.viewDir, incidentDir ) );
+			//if ( angle < 0.1 ) {
+			//	float proportion = 1.0 - angle / 0.1;
+			//	float boost = proportion * 5.0;
+			//	pointLight.color *= ( 1.0 + boost );
+			//}
+
 		}
+
 #endif // DUST_RING
 #endif // FWD_SCATTER
 	//vec3 totalEmissiveRadiance = emissive;
