@@ -725,7 +725,7 @@ class DecoratedPlanet {
 
 		}
 
-		builder.setFwdScatter( rings.fwdScatterFF );
+		builder.setFwdScatter( rings.fwdScatterFF, rings.ringLuminosityFF );
 		builder.setDustRing( rings.dusty, rings.alphaFF );
 		let ringMaterial = builder.build();
 		// createRingMaterial(
@@ -1291,7 +1291,8 @@ const textures = {
 				alphaMap: 'images/saturnringpattern.gif',
 				fwdScatterMap: 'images/Backlit_Saturn_Ring_Section2.jpg',
 				fwdScatterPremult: true,
-				fwdScatterFF: 12.5,
+				fwdScatterFF: 25.0,
+				ringLuminosityFF: 2.0,
 				oppositionSurge: { angle: 0.5, amount: 1.5 },
 				shadowingPlanets: [ 'Saturn', 'Pan', 'Pandora', 'Atlas', 'Pan', 'Daphnis' ],
 				innerRadius: 74500,
@@ -1336,10 +1337,9 @@ const textures = {
 			{	// E-ring
 				map: 'images/white.jpg',
 				color: 0xA7BDF5, // 0x333e5a,
-				//color: 0x333e5a,
 				alphaMap: 'images/grey.jpg',
 				shadowingPlanets: [ 'Saturn', ],
-				fwdScatterFF: 5.0,
+				fwdScatterFF: 6.0,
 				oppositionSurge: { angle: 22.5, amount: 2.5 },
 				dusty: true,
 				innerRadius: 180000,
@@ -1363,7 +1363,8 @@ const textures = {
 			fwdScatterAlphaMap: 'images/uranusringtrans1.gif',
 			oppositionSurge: { angle: 0.5, amount: 1.5 },
 			shadowingPlanets: [ 'Uranus', 'Ophelia', 'Cordelia' ],
-			fwdScatterFF: 10.0,
+			fwdScatterFF: 2.1,
+			ringLuminosityFF: 1.6,
 			innerRadius: 26839.6,
 			outerRadius: 51197.2, /* 52245.4, */ // epsilon
 			// ring + avg(?) width//97700 }, // in KM

@@ -71,6 +71,7 @@ uniform float sunRadius;
 	uniform bool ringAlphaPremult;
 	uniform float cosTheta;
 	uniform float fwdScatterFF;
+	uniform float ringLuminosityFF;
 #endif // FWD_SCATTER
 #ifdef HAS_OPP_SURGE
 	uniform float oppSurgeRadians;
@@ -358,8 +359,6 @@ void main() {
 
 		if ( c < 0.0 ) {
 
-			//diff = diff - 2.0 * c * geometry.normal;
-			//pointLight.position = geometry.position - diff;
 			pointLight.position -= 2.0 * c * geometry.normal;
 
 			float scatterCoeff = cosTheta < 0.001
@@ -368,8 +367,11 @@ void main() {
 			material.diffuseColor *= ( 1.0 - alphaTexelColor.g ) * fwdScatterFF * cosTheta;
 			pointLight.color *= scatterCoeff;
 
+		} else {
+
+			pointLight.color *= ringLuminosityFF;
+
 		}
-		pointLight.color *= fwdScatterFF / 8.0;
 
 #ifdef DUST_RING
 		if ( c >= 0.0 || cameraDot >= 0.0 ) {
@@ -388,13 +390,14 @@ void main() {
 			material.diffuseColor *= diffuseColor.rgb;
 
 			// For "reverse opp surge" seen in some photos.
-			//vec3 incidentDir = - normalize( pointLight.position - geometry.position );
-			//float angle = acos( dot( geometry.viewDir, incidentDir ) );
-			//if ( angle < 0.1 ) {
-			//	float proportion = 1.0 - angle / 0.1;
-			//	float boost = proportion * 5.0;
-			//	pointLight.color *= ( 1.0 + boost );
-			//}
+			// So far, doesn't look good.
+			// vec3 incidentDir = normalize( geometry.position - lightPos );
+			// float angle = acos( dot( geometry.viewDir, incidentDir ) );
+			// if ( angle < 0.01 ) {
+			// 	float proportion = 1.0 - angle / 0.01;
+			// 	float boost = proportion * 5.0;
+			// 	diffuseColor.a *= ( 1.0 + boost );
+			// }
 
 		}
 
@@ -603,7 +606,7 @@ class MaterialBuilder {
 
 	}
 
-	setFwdScatter( fwdScatterFF ) {
+	setFwdScatter( fwdScatterFF, ringLuminosityFF ) {
 
 		if ( fwdScatterFF ) {
 
@@ -611,6 +614,8 @@ class MaterialBuilder {
 			this.myUniforms.ringAlphaPremult = { value: false };
 			this.myUniforms.cosTheta = { value: 0 };
 			this.myUniforms.fwdScatterFF = { value: fwdScatterFF };
+			this.myUniforms.ringLuminosityFF =
+				{ value: ringLuminosityFF || fwdScatterFF };
 
 		}
 
