@@ -53,7 +53,7 @@ fs.mkdirs( destDir, function ( err ) {
 			'uranusringtrans1.gif',
 			'uranus-rings-fwd.png', 'grey.jpg', 'white.jpg',
 			'canismajor.png',
-			'dogtooth-55-50.png', 'dogtooth-border-rXXX.png', 'stargradient_200_180.png',
+			'dogtooth-55-50.png', 'dogtooth-border-rXXX.png', 'stargradient_200_150.png',
 		],
 		'3d/planetarium/images/usgs': [
 			'moonmap1.jpg',

@@ -109,14 +109,14 @@ class Bands {
 	_createBands() {
 
 		var bandMaterial = new MeshBasicMaterial( {
-			color: 0x282828,
+			color: 0x080808,
 			transparent: false,
 			side: BackSide,
 		} );
 		// Equator and 0, and 180 degree meridians are special and get
 		// a special color.
 		var specialBandMaterial = new MeshBasicMaterial( {
-			color: 0x666600,
+			color: 0x222200,
 			transparent: false,
 			side: BackSide,
 		} );
@@ -190,7 +190,7 @@ class Bands {
 	_createEcliptic() {
 
 		var eclipticMaterial = new MeshBasicMaterial( {
-			color: 0x900090,
+			color: 0x300030,
 			transparent: false,
 			side: BackSide,
 		} );
