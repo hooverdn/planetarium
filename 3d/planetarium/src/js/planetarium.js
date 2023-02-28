@@ -25,7 +25,7 @@
 import {
 	//AmbientLight,
 	Color,
-	LinearEncoding,
+	sRGBEncoding,
 	Group,
 	PointLight,
 	Raycaster,
@@ -188,13 +188,14 @@ function init2( window ) {
 	renderer.debug.checkShaderErrors = false;
 	renderer.setClearColor( new Color( 0x000000, 1.0 ), 0 );
 	renderer.setSize( window.innerWidth, window.innerHeight );
-	renderer.outputEncoding = LinearEncoding;
+	renderer.outputEncoding = sRGBEncoding;
 	// so title page can render on top of planetarium
 	renderer.autoClear = false;
 	let titlePage = new TitlePage( renderer );
 	//renderer.physicallyCorrectLights = true;
 
-	let renderTarget = new WebGLRenderTarget( 1, 1, { encoding: LinearEncoding } );
+	// Encoding doesn't seem to matter.
+	let renderTarget = new WebGLRenderTarget( 1, 1 ); //, { encoding: sRGBEncoding } );
 
 	//let planetInfoGroup = new Group();
 	//planetInfoGroup.name = 'planetInfoGroup';

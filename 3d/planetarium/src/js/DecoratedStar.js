@@ -86,9 +86,10 @@ class DecoratedStar extends Star {
 
 		let materialSpec = {
 			color: 0xffffff,
-			// In MeshBasicMaterial, alphaMap doesn't work but color is superimposed on map.
-			// for experiments with non-basic materials
+			// In MeshBasicMaterial, alphaMap doesn't work but color
+			// is superimposed on map.
 			map: gradientTexture,
+			// For experiments with non-basic materials:
 			//emissive: color.multiplyScalar(brightness),
 			//emissiveIntensity: 1.0,
 			side: FrontSide,
