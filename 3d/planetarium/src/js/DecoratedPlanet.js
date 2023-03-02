@@ -1312,7 +1312,7 @@ const textures = {
 			},
 			{	// G-ring
 				map: 'images/white.jpg',
-				color: 0xA7B3F5, //0x353952,
+				color: 0x7c84a6, //0x364253, //0xA7B3F5, //0x353952,
 				alphaMap: 'images/grey.jpg',
 				shadowingPlanets: [ 'Saturn', ],
 				fwdScatterFF: 6.0,
@@ -1324,7 +1324,7 @@ const textures = {
 			},
 			{	// Pallene-ring
 				map: 'images/white.jpg',
-				color: 0xA7B3F5, //0x353952,
+				color: 0x51637d, //0x7c84a6, //0x364253, //0xA7B3F5, //0x353952,
 				alphaMap: 'images/grey.jpg',
 				shadowingPlanets: [ 'Saturn', ],
 				fwdScatterFF: 6.0,
@@ -1336,7 +1336,7 @@ const textures = {
 			},
 			{	// E-ring
 				map: 'images/white.jpg',
-				color: 0xA7BDF5, // 0x333e5a,
+				color: 0x559fd2, //0x72d4ff, // 0x396a8c, // 0xA7BDF5, // 0x333e5a,
 				alphaMap: 'images/grey.jpg',
 				shadowingPlanets: [ 'Saturn', ],
 				fwdScatterFF: 8.0,
