@@ -357,7 +357,7 @@ void main() {
 		float d = dot( normalize( geometry.position ), diffDir );
 		float cameraDot = dot( diffDir, normalize( cameraPosition - geometry.position ) );
 
-		if ( c < 0.0 ) {
+		if ( c <= 0.0 ) {
 
 			pointLight.position -= 2.0 * c * geometry.normal;
 
@@ -374,11 +374,10 @@ void main() {
 		}
 
 #ifdef DUST_RING
-		if ( c >= 0.0 || cameraDot >= 0.0 ) {
+		if ( c > 0.0 ) { // || cameraDot <= 0.0 ) {
 
 			material.diffuseColor *= 0.0;
 			diffuseColor *= 0.0;
-			//emissive = vec3( 0.0 );
 
 		} else {
 			float radius = length( geometry.position - ringCenter );
@@ -386,7 +385,7 @@ void main() {
 				( radius - ringInnerRadius ) / ( ringOuterRadius - ringInnerRadius );
 			uu -= 0.5;
 			//diffuseColor *= vec4( vec3( d * ALPHA_FF * ( 0.25 - uu * uu ) ), diffuseColor.a );
-			diffuseColor.a = - cameraDot * d * ALPHA_FF * ( 0.25 - uu * uu );
+			diffuseColor.a = abs( cameraDot ) * d * ALPHA_FF * ( 0.25 - uu * uu );
 			material.diffuseColor *= diffuseColor.rgb;
 
 			// For "reverse opp surge" seen in some photos.
