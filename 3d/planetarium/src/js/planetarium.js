@@ -703,7 +703,7 @@ function init2( window ) {
 
 		if ( chordSets ) {
 
-			planetsNearRay.forEach( planet => planet.audioColor = planet.planet.color );
+			planetsNearRay.forEach( planet => planet.audioColor = planet.color );
 
 			if ( intersections.length > 0 ) {
 

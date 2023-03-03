@@ -123,6 +123,12 @@ class DecoratedPlanet {
 
 	}
 
+	get color() {
+
+		return this.planet.color;
+
+	}
+
 	get isPseudoplanet() {
 
 		return !! this.planet.isPseudoplanet;
@@ -951,7 +957,7 @@ class DecoratedPlanet {
 
 		if ( shinebackPlanet ) {
 
-			builder.setShineback( shinebackPlanet.planet.color, shinebackFF );
+			builder.setShineback( shinebackPlanet.color, shinebackFF );
 
 		}
 
@@ -1262,7 +1268,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Earth' ],
 		shinebackPlanet: 'Earth',
-		shinebackFF: '4000.0',
+		shinebackFF: '6000.0',
 		oppositionSurge: { angle: 5, amount: 0.5 },
 	},
 	'Mars': {
@@ -1386,7 +1392,7 @@ const textures = {
 		model: phobosModel,
 		shadowingPlanets: [ 'Mars' ],
 		shinebackPlanet: 'Mars',
-		shinebackFF: '20000.0',
+		shinebackFF: '40000.0',
 		//albedoAdj: 0.3,
 	},
 	'Deimos': {
@@ -1398,7 +1404,7 @@ const textures = {
 		model: deimosModel,
 		shadowingPlanets: [ 'Mars' ],
 		shinebackPlanet: 'Mars',
-		shinebackFF: '20000.0',
+		shinebackFF: '40000.0',
 		//albedoAdj: 0.3,
 	},
 	'Io': {
@@ -1447,7 +1453,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Jupiter' ],
 		shinebackPlanet: 'Jupiter',
-		shinebackFF: '25.0',
+		shinebackFF: '50.0',
 		//albedoAdj: 0.3,
 	},
 	'Thebe': {
@@ -1458,7 +1464,7 @@ const textures = {
 		rotationOffset: 0,
 		shadowingPlanets: [ 'Jupiter' ],
 		shinebackPlanet: 'Jupiter',
-		shinebackFF: '25.0',
+		shinebackFF: '50.0',
 		//albedoAdj: 0.3,
 	},
 	'Titan': {
@@ -1466,7 +1472,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
-		shinebackFF: '25.0',
+		shinebackFF: '50.0',
 		//albedoAdj: 0.3,
 	},
 	'Rhea': {
@@ -1477,7 +1483,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
-		shinebackFF: '25.0',
+		shinebackFF: '55.0',
 		//albedoAdj: 0.3,
 	},
 	// 'Dione': {
@@ -1485,7 +1491,7 @@ const textures = {
 	// 	rotationDegrees: 0,
 	// 	shadowingPlanets: [ 'Saturn' ],
 	// 	shinebackPlanet: 'Saturn',
-	// 	shinebackFF: '25.0',
+	// 	shinebackFF: '75.0',
 	// 	//albedoAdj: 0.3,
 	// },
 	'Tethys': {
@@ -1494,7 +1500,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
-		shinebackFF: '25.0',
+		shinebackFF: '50.0',
 		//albedoAdj: 0.3,
 	},
 	'Iapetus': {
@@ -1502,7 +1508,7 @@ const textures = {
 		rotationDegrees: 180,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
-		shinebackFF: '25.0',
+		shinebackFF: '55.0',
 		//albedoAdj: 0.3,
 	},
 	'Enceladus': {
@@ -1510,7 +1516,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
-		shinebackFF: '25.0',
+		shinebackFF: '55.0',
 		//albedoAdj: 0.3,
 	},
 	'Mimas': {
@@ -1522,7 +1528,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
-		shinebackFF: '25.0',
+		shinebackFF: '55.0',
 		//albedoAdj: 0.3,
 	},
 	// 'Methone': {
@@ -1530,7 +1536,7 @@ const textures = {
 	// 	rotationDegrees: 0,
 	// 	shadowingPlanets: [ 'Saturn' ],
 	// 	shinebackPlanet: 'Saturn',
-	// 	shinebackFF: '25.0',
+	// 	shinebackFF: '75.0',
 	// 	//albedoAdj: 0.3,
 	// },
 	// 'Anthe': {
@@ -1538,7 +1544,7 @@ const textures = {
 	// 	rotationDegrees: 0,
 	// 	shadowingPlanets: [ 'Saturn' ],
 	// 	shinebackPlanet: 'Saturn',
-	// 	shinebackFF: '25.0',
+	// 	shinebackFF: '75.0',
 	// 	//albedoAdj: 0.3,
 	// },
 	'Pallene': {
@@ -1547,7 +1553,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
-		shinebackFF: '25.0',
+		shinebackFF: '55.0',
 		//albedoAdj: 0.3,
 	},
 	'Atlas': {
@@ -1556,7 +1562,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
-		shinebackFF: '25.0',
+		shinebackFF: '50.0',
 		//albedoAdj: 0.3,
 	},
 	'Daphnis': {
@@ -1565,8 +1571,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
-		shinebackFF: '25.0',
-		//albedoAdj: 0.3,
+		shinebackFF: '50.0',
 	},
 	'Pan': {
 		path: 'images/white.jpg',
@@ -1574,7 +1579,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
-		shinebackFF: '25.0',
+		shinebackFF: '75.0',
 		//albedoAdj: 0.3,
 	},
 	'Prometheus': {
@@ -1585,7 +1590,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
-		shinebackFF: '25.0',
+		shinebackFF: '75.0',
 		//albedoAdj: 0.3,
 	},
 	'Pandora': {
@@ -1596,7 +1601,7 @@ const textures = {
 		rotationDegrees: - 90,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
-		shinebackFF: '25.0',
+		shinebackFF: '65.0',
 		//albedoAdj: 0.3,
 	},
 	'Janus': {
@@ -1607,7 +1612,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
-		shinebackFF: '25.0',
+		shinebackFF: '50.0',
 		//albedoAdj: 0.3,
 	},
 	'Epimetheus': {
@@ -1618,7 +1623,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Saturn' ],
 		shinebackPlanet: 'Saturn',
-		shinebackFF: '25.0',
+		shinebackFF: '55.0',
 		//albedoAdj: 0.3,
 	},
 	'Miranda': {
@@ -1628,7 +1633,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Uranus' ],
 		shinebackPlanet: 'Uranus',
-		shinebackFF: '25.0',
+		shinebackFF: '125.0',
 		albedoAdj: 0.9,
 	},
 	'Ariel': {
@@ -1638,7 +1643,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Uranus' ],
 		shinebackPlanet: 'Uranus',
-		shinebackFF: '25.0',
+		shinebackFF: '150.0',
 		//albedoAdj: 0.3,
 	},
 	'Umbriel': {
@@ -1647,7 +1652,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Uranus' ],
 		shinebackPlanet: 'Uranus',
-		shinebackFF: '25.0',
+		shinebackFF: '100.0',
 		//albedoAdj: 0.3,
 	},
 	'Titania': {
@@ -1656,7 +1661,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Uranus' ],
 		shinebackPlanet: 'Uranus',
-		shinebackFF: '25.0',
+		shinebackFF: '100.0',
 		//albedoAdj: 0.3,
 	},
 	'Oberon': {
@@ -1667,7 +1672,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Uranus' ],
 		shinebackPlanet: 'Uranus',
-		shinebackFF: '25.0',
+		shinebackFF: '150.0',
 		//albedoAdj: 0.3,
 	},
 	'Cordelia': {
@@ -1676,7 +1681,7 @@ const textures = {
 		rotationDegrees: 180,
 		shadowingPlanets: [ 'Uranus' ],
 		shinebackPlanet: 'Uranus',
-		shinebackFF: '25.0',
+		shinebackFF: '150.0',
 		//albedoAdj: 0.3,
 	},
 	'Ophelia': {
@@ -1685,7 +1690,7 @@ const textures = {
 		rotationDegrees: 180,
 		shadowingPlanets: [ 'Uranus' ],
 		shinebackPlanet: 'Uranus',
-		shinebackFF: '25.0',
+		shinebackFF: '100.0',
 		//albedoAdj: 0.3,
 	},
 	'Margaret': {
@@ -1700,7 +1705,7 @@ const textures = {
 		rotationDegrees: 180,
 		shadowingPlanets: [ 'Neptune' ],
 		shinebackPlanet: 'Neptune',
-		shinebackFF: '25.0',
+		shinebackFF: '150.0',
 		//albedoAdj: 0.3,
 	},
 	'Proteus': {
@@ -1710,7 +1715,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Neptune' ],
 		shinebackPlanet: 'Neptune',
-		shinebackFF: '50.0',
+		shinebackFF: '250.0',
 		//albedoAdj: 0.3,
 	},
 	'Larissa': {
@@ -1721,7 +1726,7 @@ const textures = {
 		rotationDegrees: 0,
 		shadowingPlanets: [ 'Neptune' ],
 		shinebackPlanet: 'Neptune',
-		shinebackFF: '50.0',
+		shinebackFF: '250.0',
 		//albedoAdj: 0.3,
 	},
 };
