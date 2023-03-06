@@ -1,0 +1,707 @@
+html {
+	height: 100%;
+	cursor: url(aero_black_arrow_l.cur), auto;
+}
+
+body {
+	height: 100%;
+	cursor: url(aero_black_arrow_l.cur), auto;
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+table {
+	cursor: url(aero_black_arrow_l.cur), auto;
+}
+
+div {
+	cursor: url(aero_black_arrow_l.cur), auto;
+}
+tr {
+	cursor: url(aero_black_arrow_l.cur), auto;
+}
+
+td {
+	cursor: url(aero_black_arrow_l.cur), auto;
+}
+
+.mobile {
+	display: none;
+}
+
+div#container {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    top: 0px;
+    left: 0px;
+    width: auto;//100%; //1500px;
+    height: 100%; //1000px;
+    padding: 10px;
+    border: 1px solid purple;
+}
+
+div.controls {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	//position: absolute;
+	cursor: url(aero_black_arrow_l.cur), grab;
+	font-size: 20px;
+    //z-index: 999;
+    color: lightblue;
+    background-color: hsl(240, 71%, 11%); //#d8d8ff; //lightblue;
+    //border: 1px solid royalblue;
+    padding: 4px;
+	width: 100%;
+	height: 100%;
+	max-height: 100%;
+	overflow: auto;
+	scrollbar-width: none;
+}
+
+div.controls span {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    //padding: 4px 16px;
+    text-decoration: none;
+}
+
+div.controls a {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	color: #99f;
+}
+
+
+input[type=button].ctrlTab {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	display: none;
+	position: absolute;
+	z-index: 999;
+	border: none;
+	left: 0;
+	top: 50%;
+	height: auto;
+	width: auto;
+	padding: 3px;
+	color: hsl(0, 0%, 73%);
+	background-color: hsl(0, 0%, 19%);
+	transform: rotate(90deg);
+	transform-origin: bottom left;
+	font: 20px "Lucida Grande", Helvetica, Arial, sans-serif;
+	cursor: url(aero_black_arrow_l.cur),  default;
+}
+
+div.annotation {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	position: absolute;
+	border: none;
+	left: 0;
+	width: auto;
+	height: auto;
+	bottom: 0;
+	color: hsl(180, 100%, 77%);
+	background-color: transparent;
+	z-index: 990;
+	pointer-events: none;
+	font: 40px "Lucida Grande", Helvetica, Arial, sans-serif;
+	padding-left: 1%;
+	padding-bottom: 1%;
+}
+
+.timetable td {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    //text-align: center;
+}
+
+.rowspaced {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	border-spacing: 0 1ex;
+}
+
+div.controls .heading {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    display: block;
+    color: white;
+    background-color: hsl(240, 78%, 14%);
+}
+
+.control {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    //display: none;
+    //color: blue;
+    background-color: hsl(240, 43%, 1%); //honeydew; //lightgreen;
+    border: 1px solid hsl(240, 78%, 14%);
+    padding: 2px 4px 2px 4px;
+}
+
+.element {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	display: block;
+}
+
+.advanced {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	display: none;
+}
+
+.accordion {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	font-size: 26px;
+	margin-top: 1ex;
+    padding: 4px 4px;
+    display: block;
+    color: hsl(120, 100%, 60%);
+    transition: 0.2s;
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	width: auto;
+}
+
+.accordion td {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	padding-left: 2px;
+}
+
+.accordion .data {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	width: 4.5em;
+	font-size: 20px;
+	color: hsl(120, 56%, 70%);
+	text-align: right;
+}
+
+.kbAccessible .accordion:focus {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    background-color: hsl(240, 100%, 81%);//mediumblue;
+}
+
+.option, .nonoption {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    padding: 4px 16px;
+    color: lightblue;
+    display: block;
+}
+
+.optionnonblock {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    padding: 4px 16px;
+    color: lightblue;
+	display: inline;
+}
+
+input.option, input.nonoption {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+  margin: 0;
+  width: 100%;
+  border: 1px solid hsl(0, 0%, 47%);
+  background-color: hsl(240, 100%, 78%);
+  padding: 0px;
+  font-size: 20px;
+  font-weight: normal;
+  cursor: url(aero_black_arrow_l.cur), pointer;
+}
+
+input[type=button] {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+  -webkit-appearance: none;
+  //margin: 6px;
+  width: auto;
+  border: 1px solid hsl(0, 0%, 27%);
+  color: hsl(60, 100%, 50%);
+  background-color: hsl(240, 45%, 34%);
+  padding: 2px 2px 2px 2px;
+  margin: 2px 2px;
+  font-size: 20px;
+  font-weight: normal;
+  //cursor: pointer;
+  text-align: center;
+  align: center;
+}
+
+input[type=button]:hover {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+  background-color: hsl(240, 100%, 63%);
+}
+input[type=button]:focus {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+  background-color: hsl(240, 100%, 63%);
+}
+input[type=button]:active {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+  background-color: hsl(240, 100%, 67%);
+}
+
+.cpselect {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    margin: 2px 4px 2px auto;
+    border: none;
+    color: hsl(60, 100%, 50%);
+    background-color: hsl(246, 45%, 34%);
+    font-size: 20px;
+    -webkit-border-radius: 5px;
+    -moz-border-radius: 5px;
+    border-radius: 5px;
+}
+
+.moonItem {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    color: hsl(75, 100%, 50%);
+}
+
+.cpselect-square {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    margin: 2px 0 2px 0;
+    border: none;
+    color: hsl(60, 100%, 47%);
+    background-color: hsl(246, 45%, 34%);
+    font-size: 20px;
+}
+
+.kbAccessible select:focus {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    background-color: hsl(240, 100%, 66%);
+}
+
+input[type="number"] {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    -moz-appearance: textfield;
+	font-size: 20px;
+	color: hsl(72, 100%, 47%);
+	background-color: hsl(240, 45%, 34%);
+    text-align: right;
+}
+
+input[type="number"]:hover,
+.kbAccessible input[type="number"]:focus {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    -moz-appearance: number-input;
+}
+
+.centered {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	margin: 1% 5%;
+}
+
+input.d1 {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    width: 1.6em;
+    text-align: center;
+}
+input[type="text"].d2 {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    width: 2.2em;
+    text-align: right;
+}
+input.d3 {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    width: 2.6em;
+    text-align: right;
+}
+input.d4 {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    width: 3.2em;
+    text-align: right;
+}
+input[type="number"].d2 {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    width: 2.2em;
+    text-align: right;
+}
+input[type="number"].d3 {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    width: 2.6em;
+    text-align: right;
+}
+input[type="number"].d4 {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    width: 3.2em;
+    text-align: right;
+}
+input[type="number"].d5 {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    width: 4em;
+    text-align: right;
+	padding-right: 0.25em;
+}
+
+.viewnum  {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    width: 4em;
+	padding-right: 0.25em;
+}
+
+.locationnum  {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    width: 4em;
+	padding-right: 0.25em;
+}
+
+// sliders
+input[type=range] {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    -webkit-appearance: none;
+    width: 100%;
+    margin: 13.8px 0;
+}
+.kbAccessible input[type=range]:focus {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    outline: none;
+    background: hsl(240, 100%, 78%);
+    background-color: hsl(240, 100%, 78%);
+}
+input[type=range]::-webkit-slider-runnable-track {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    width: 100%;
+    height: 8.4px;
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    box-shadow: 1px 1px 1px hsl(0, 0%, 0%), 0px 0px 1px hsl(0, 0%, 5%);
+    background: hsl(240, 100%, 53%);
+    border-radius: 1.3px;
+    border: 0.2px solid hsl(0, 0%, 0%);
+}
+.kbAccessible input[type=range]:focus::-webkit-slider-runnable-track {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    background: hsl(268, 100%, 59%);
+}
+
+input[type=range]::-webkit-slider-thumb {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    box-shadow: 1px 1px 1px hsl(0, 0%, 0%), 0px 0px 1px hsl(0, 0%, 5%);
+    border: 1px solid hsl(0, 0%, 0%);
+    height: 16px;
+    width: 16px;
+    border-radius: 8px;
+    background: hsl(240, 100%, 69%);
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    -webkit-appearance: none;
+    margin-top: -14px;
+}
+//input[type=range]:focus::-webkit-slider-runnable-track {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+//    background: #367ebd;
+//}
+input[type=range]::-moz-range-track {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    width: 100%;
+    height: 4px;
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    box-shadow: 1px 1px 1px hsl(0, 0%, 0%), 0px 0px 1px hsl(0, 0%, 5%);
+    background: hsl(240, 100%, 53%); //darkblue;
+    border-radius: 1.3px;
+    border: 0.2px solid hsl(0, 0%, 0%);
+}
+.kbAccessible input[type=range]:focus::-moz-range-track {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    background-color: rgb(144, 48, 255);
+}
+}input[type=range]::-moz-range-thumb {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    box-shadow: 1px 1px 1px hsl(0, 0%, 0%), 0px 0px 1px hsl(0, 0%, 5%);
+    border: 1px solid hsl(0, 0%, 0%);
+    height: 16px;
+    width: 16px;
+    border-radius: 8px;
+    background: hsl(240, 100%, 69%);
+    cursor: url(aero_black_arrow_l.cur), pointer;
+}
+input[type=range]::-ms-track {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    width: 100%;
+    height: 16px;
+    cursor: url(aero_black_arrow_l.cur), pointer;
+    background: transparent;
+    border-color: transparent;
+    color: transparent;
+}
+input[type=range]::-ms-fill-lower {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    background: hsl(240, 100%, 53%);
+    border: 0.2px solid  hsl(0, 0%, 0%);
+    border-radius: 2.6px;
+    box-shadow: 1px 1px 1px hsl(0, 0%, 0%), 0px 0px 1px  hsl(0, 0%, 0%);
+}
+input[type=range]::-ms-fill-upper {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    background: hsl(240, 100%, 53%);
+    border: 0.2px solid  hsl(0, 0%, 0%);
+    border-radius: 2.6px;
+    box-shadow: 1px 1px 1px hsl(0, 0%, 0%), 0px 0px 1px  hsl(0, 0%, 0%);
+}
+input[type=range]input[type=range]::-ms-fill-lower {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    background: hsl(268, 100%, 59%);
+}
+input[type=range]::-ms-fill-upper {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    background: hsl(268, 100%, 59%);
+}
+::-ms-fill-lower {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    background: hsl(240, 100%, 53%);
+    border: 0.2px solid  hsl(0, 0%, 0%);
+    border-radius: 2.6px;
+    box-shadow: 1px 1px 1px hsl(0, 0%, 0%), 0px 0px 1px  hsl(0, 0%, 0%);
+}
+.kbAccessible input[type=range]:focus::-ms-fill-upper {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    background: hsl(240, 100%, 53%);
+    border: 0.2px solid  hsl(0, 0%, 0%);
+    border-radius: 2.6px;
+    box-shadow: 1px 1px 1px hsl(0, 0%, 0%), 0px 0px 1px  hsl(0, 0%, 0%);
+}
+input[type=range]::-ms-thumb {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    box-shadow: 1px 1px 1px hsl(0, 0%, 0%), 0px 0px 1px  hsl(0, 0%, 0%);
+    border: 1px solid hsl(0, 0%, 0%);
+    height: 16px;
+    width: 16px;
+    border-radius: 8px;
+    background: hsl(240, 100%, 69%);
+    cursor: url(aero_black_arrow_l.cur), pointer;
+}
+.kbAccessible .onscreen_controls input[type=button]:focus {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	color: hsl(0, 0%, 67%);
+	background-color: hsl(240, 100%, 63%);
+}
+
+.onscreen_controls {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	color: hsl(75, 100%, 50%);
+	background-color: transparent;
+	font-size: min( 24px, 3.3vmin );
+    z-index: 500;
+	height: auto;
+	position: absolute;
+	width: auto;
+	//display: none;
+}
+
+.onscreen_controls table {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	border-spacing: 0px;
+}
+
+.onscreen_controls table td {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	padding-top: 0px;
+	padding-bottom: 0px;
+	padding-left: auto;
+	padding-right: auto;
+	text-align: center;
+	color: hsl(200, 43%, 60%);
+}
+
+.onscreen_controls2 {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	color: hsl(0, 0%, 47%);
+	background-color: transparent;
+	font-size: 24px;
+    z-index: 500;
+	position: absolute;
+}
+
+.onscreen_controls input {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	display: block;
+	margin: auto;
+	color: hsl(200, 43%, 47%);
+	background-color: transparent;
+	border: 0px solid hsl(0, 0%, 47%);
+	margin: 0px;
+}
+
+.onscreen_controls input[type=button] {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	font-size: min( 24px, 3.3vmin );
+}
+
+.onscreen_controls input[type=button]:hover {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	background-color: hsl(60, 30%, 25%);
+	color: hsl(200, 43%, 60%);
+}
+
+.onscreen_controls input[type=button]:focus {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	color: hsl(200, 43%, 60%);
+	background-color: hsl(60, 30%, 25%);
+}
+.onscreen_controls input[type=button]:active {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	color: hsl(200, 43%, 70%);
+	background-color: hsl(60, 30%, 40%);
+}
+
+#os-planet {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	width: auto;
+	color: hsl(60, 53%, 59%);
+	text-align: center;
+}
+
+.oscselect {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	display: inline;
+	border: 1px solid hsl(60, 53%, 59%);
+	color: hsl(60, 53%, 59%);
+    background-color: black;
+	margin: 0;
+	width: auto;
+    font-size: 20px;
+    -webkit-border-radius: 0;
+    -moz-border-radius: 0;
+    border-radius: 0;
+	text-align-last: center;
+}
+
+.oscselect .moonItem {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    color: hsl(75, 100%, 50%);
+}
+
+
+#os-planet input[type=button] {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	display: inline;
+	padding: 0;
+	color: hsl(60, 53%, 59%);
+	background-color: transparent;
+	border: 0px solid hsl(60, 53%, 59%);
+	margin: 0px;
+}
+#os-planet input[type=button]:hover {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	background-color: hsl(60, 30%, 25%);
+	color: hsl(60, 53%, 69%);
+}
+
+#os-planet input[type=button]:focus {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	color: hsl(60, 53%, 69%);
+	background-color: hsl(60, 30%, 25%);
+}
+#os-planet input[type=button]:active {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	color: hsl(60, 53%, 69%);
+	background-color: hsl(60, 30%, 40%);
+}
+
+
+#os-floating {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	margin: auto;
+	width: 5em;
+	color: hsl(60, 53%, 59%);
+	background-color: transparent;
+	border: 1px solid hsl(60, 53%, 59%);
+}
+#os-real-time {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	margin: auto;
+	width: 5em;
+	color: hsl(200, 43%, 60%);
+	background-color: transparent;
+	border: 1px solid hsl(200, 43%, 60%);
+}
+
+#os-real-time:focus {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	background-color: hsl(60, 30%, 25%);
+}
+#os-floating:focus {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	background-color: hsl(60, 30%, 25%);
+}
+#os-real-time:hover {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	background-color: hsl(60, 30%, 25%);
+}
+#os-floating:hover {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	background-color: hsl(60, 30%, 25%);
+}
+#os-real-time:active {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	background-color: hsl(60, 30%, 40%);
+}
+#os-floating:active {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	background-color: hsl(60, 30%, 40%);
+}
+
+.top_left {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	left: 0.4ex;
+	top: 0.2ex;
+	padding: .25ex .5em .5ex 0;
+}
+
+.top_right {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	top: 0.6vw;
+	right: 0.4vw;
+	padding: 0 0 .5vh .5vw ;
+}
+
+.bottom_left {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	left: 0.4ex;
+	bottom: 0.2ex;
+	padding: .5ex .5em 0 0;
+}
+
+.bottom_right {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	right: 0.4ex;
+	bottom: 0.2ex;
+	padding: .5ex 0 0 .5em;
+}
+
+.kbAccessible .osselect:focus {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	color: hsl(0, 0%, 67%);
+	background-color: hsl(240, 100%, 63%);
+}
+.osselect:active {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+	color: hsl(0, 0%, 67%);
+	background-color: hsl(0, 23%, 41%);
+}
+
+::-webkit-scrollbar {
+	cursor: url(aero_black_arrow_l.cur), pointer;
+    width: 0px;
+}
+
+.fade {
+	transition:opacity 1s ease-out 2s;
+}
+.fade1 {
+	transition:opacity 0.5s ease 0.5s;
+}
+.quickfade {
+	transition:opacity 0.3s ease 0.3s;
+}
+
+.disable {
+	pointer-events: none;
+}
+
+.touch-circle {
+	position: absolute;
+	z-index: 990;
+	border: 3px solid white;
+	width: auto; //calc(2ex + 3px);
+	height: auto; //calc(2ex + 3px);
+	border-radius: calc(2ex + 3px);
+	-webkit-border-radius: calc(2ex + 3px);
+	background: transparent;
+	display: none;
+}
+
+.touch-circle-inner {
+	position: relative;
+	border: 3px solid black;
+	width: 2ex;
+	height: 2ex;
+	border-radius: 2ex;
+	-webkit-border-radius: 2ex;
+	background: transparent;
+	display: block;
+}
