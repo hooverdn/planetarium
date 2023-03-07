@@ -1392,7 +1392,7 @@ const textures = {
 		model: phobosModel,
 		shadowingPlanets: [ 'Mars' ],
 		shinebackPlanet: 'Mars',
-		shinebackFF: '16000.0',
+		shinebackFF: '50000.0',
 		//albedoAdj: 0.3,
 	},
 	'Deimos': {
@@ -1404,7 +1404,7 @@ const textures = {
 		model: deimosModel,
 		shadowingPlanets: [ 'Mars' ],
 		shinebackPlanet: 'Mars',
-		shinebackFF: '16000.0',
+		shinebackFF: '40000.0',
 		//albedoAdj: 0.3,
 	},
 	'Io': {
