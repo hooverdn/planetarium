@@ -218,8 +218,7 @@ float proportionEclipsed( in vec3 pos, in vec3 sunCenter, in float sunRadius,
 vec3 linePlaneIntersection( in vec3 normal, in vec3 pos, in vec3 lightPos ) {
 
 	vec3 direction = lightPos - pos;
-	//pos = pos - center;
-	//lightPos = lightPos - center;
+
 	if ( dot( lightPos, pos ) <= 0.0 )
 		 return vec3( 0.0 ); // sun on other side of planet
 
@@ -289,8 +288,6 @@ float proportionAboveHorizonAndCom(
 
 
 void main() {
-
-	//#include <clipping_planes_fragment>
 
 	vec4 diffuseColor = vec4( diffuse, opacity );
 	ReflectedLight reflectedLight = ReflectedLight( vec3( 0.0 ), vec3( 0.0 ), vec3( 0.0 ), vec3( 0.0 ) );
@@ -438,10 +435,6 @@ void main() {
 #endif // HAS_OPP_SURGE
 
 		getPointLightInfo( pointLight, geometry, directLight );
-
-		// #if defined( USE_SHADOWMAP ) && ( UNROLLED_LOOP_INDEX < NUM_POINT_LIGHT_SHADOWS )
-		// directLight.color *= all( bvec3( pointLight.shadow, directLight.visible, receiveShadow ) ) ? getPointShadow( pointShadowMap[ i ], pointLight.shadowMapSize, pointLight.shadowBias, pointLight.shadowRadius, vPointShadowCoord[ i ], pointLight.shadowCameraNear, pointLight.shadowCameraFar ) : 1.0;
-		// #endif
 
 		RE_Direct( directLight, geometry, material, reflectedLight );
 #ifdef FWD_SCATTER
