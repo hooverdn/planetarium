@@ -20057,3 +20057,135 @@ When do planet labels flip?
 Feb 4/23
 
 Something is funny about computing how much sun is eclipsed by shadowing planet.
+And maybe an issue about backshine from the dark side of a planet.
+
+
+Feb 10/23
+
+To do:
+
+Plan videos
+- misshapen space rocks
+- moons and rings
+
+Make a model in js of penumbra. (Are the irregularities my fault?)
+
+Update three.js to r149.
+
+Shouldn't we use a canvas sprite instead of TextGeometry? x done
+
+
+Feb 16/23
+
+Is the moon an hour early?
+That was due to moon coming up eclipsed, but we need a wider penumbra.
+
+Eclipse affected (increased) by sunmoon mag - not supposed to?  "Other moons" doesn't affect shadows.
+Outer edge of penumbra seems *brighter* than normal.
+
+We are getting a lot more opp boost than before.
+Not getting much, or maybe any shineback.
+
+
+Feb 21/23
+
+Do we have enough moon shineback on earth.
+Dust ring brightness should depend on angle to sun.
+
+
+Feb 23/23
+
+Issues:
+- Dust rings visible (dark) when sun is behind us.
+- Brightness of dust rings should be brighter with less angle from sun.
+
+
+Feb 25/23
+
+Dust rings
+- Blueness of rings?
+- Visibility dep on angle?
+- "Opp surge" for these rings.
+
+
+Feb 26/23
+
+Separate brightness of front and back.
+Shadows on Saturn not so dark?  They seem pretty realistic.
+
+
+Feb 26/23
+
+Grey lines missing. x fixed - was due to encoding.
+
+
+Feb 28/23
+
+Idea: make dust rings elliptical with actual thickness.
+Problem: we would like rings to be visible with sun shining through
+them.  With sun nearly at equinox, that wouldn't work with reflected
+sun method.
+
+Make dust rings less blue.
+Dust ring shine should work well near spring equinox.
+
+Consider again using emissive light?  That would let us model
+scattering directly.
+Issue: shadows.
+
+Dust clouds visible only from one side, i.e. during only half the
+Saturn year. x fixed
+
+
+Mar 2/23
+
+Daphnis not getting much shineback.
+
+Mar 3/23
+
+Shouldn't shinebackFF for moons of a given planet all be the saem?
+
+CSS for select menus.
+
+
+Mar 4/23
+
+What should go into shinebackFF?
+- brightness of sun and distance from it? is that already there?
+  (don't think so - and wouldn't go into FF, which is constant.)
+  - brightness is already there
+- albedo of planet? or is that already wrapped into its color
+  (or at least should be)
+- distance of planet should be already in size, hence amount of light.
+
+
+"Misshapen" video
+
+Setup:
+No NESW
+No "controls" tab.
+
+Start -> Mars
+
+
+
+-> Phobos
+   Good view of crater.
+   Name the model.
+
+-> Deimos
+   From side
+
+
+Mar 5/23
+
+Something funny happens with negative years on control panel, but not
+osc.
+
+We aren't getting dust rings at all. x (fixed - FF)
+
+
+Mar 8/23
+
+No touch on OSC.  (can't reproduce)
+Margin for OSC buttons to help with touch.
