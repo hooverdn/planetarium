@@ -388,11 +388,13 @@ input[type=range]::-ms-thumb {
 	height: auto;
 	position: absolute;
 	width: auto;
+	margin: 0;
+	padding: .5ex 0 .5ex 0;
 	//display: none;
 }
 
 .onscreen_controls table {
-	border-spacing: 0px;
+	border-spacing: 0.2ex;
 }
 
 .onscreen_controls table td {
@@ -423,6 +425,7 @@ input[type=range]::-ms-thumb {
 
 .onscreen_controls input[type=button] {
 	font-size: min( 24px, 3.3vmin );
+	margin: 0;
 }
 
 .onscreen_controls input[type=button]:hover {
@@ -450,9 +453,9 @@ input[type=range]::-ms-thumb {
 	border: 1px solid hsl(60, 53%, 59%);
 	color: hsl(60, 53%, 59%);
     background-color: black;
-	margin: 0;
+	margin: 5 0 5 0;
 	width: auto;
-    font-size: 20px;
+    font-size: 0.85em;
     -webkit-border-radius: 0;
     -moz-border-radius: 0;
     border-radius: 0;
