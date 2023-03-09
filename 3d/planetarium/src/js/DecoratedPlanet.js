@@ -1372,7 +1372,8 @@ const textures = {
 			fwdScatterFF: 4.0,
 			ringLuminosityFF: 2.0,
 			innerRadius: 26839.6,
-			outerRadius: 51197.2, /* 52245.4, */ // epsilon
+			// Radius adjusted so Cordelia fits in the gap.
+			outerRadius: 51105.2, /* 52245.4, */ // epsilon
 			// ring + avg(?) width//97700 }, // in KM
 		}, ],
 	},
