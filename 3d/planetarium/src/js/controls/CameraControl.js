@@ -368,6 +368,10 @@ let CameraControl = function ( viewer, renderer ) {
 		if ( event.button != MOUSE.LEFT ) return;
 
 		event.preventDefault();
+		if ( Math.abs( event.clientX - startCoords.x ) < 5 &&
+			 Math.abs( event.clientY - startCoords.y ) < 5 )
+			return;
+
 		Annotation.annotate( 'Left mouse drag', 'quickfade' );
 		// So mousemove can turn off info bar in planetarium.js
 		// event.stopPropagation();
@@ -401,6 +405,10 @@ let CameraControl = function ( viewer, renderer ) {
 
 		case 1:
 			event.preventDefault();
+
+			if ( Math.abs( event.touches[ 0 ].clientX - startCoords.x ) < 5 &
+				 Math.abs( event.touches[ 0 ].clientY - startCoords.y ) < 5 )
+				return;
 
 			Annotation.annotate( 'One-finger drag', 'quickfade' );
 
