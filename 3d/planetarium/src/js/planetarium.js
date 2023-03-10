@@ -1250,14 +1250,12 @@ function init2( window ) {
 
 			}, 300 );
 
-			Annotation.annotate( 'Right-click' );
-
 		} else {
 
 			window.clearTimeout( contextEventTimeout );
 			contextEventTimeout = undefined;
 			toggleControlPanel();
-			Annotation.annotate( 'Right-click' );
+			Annotation.annotate( 'Double right-click' );
 
 		}
 
