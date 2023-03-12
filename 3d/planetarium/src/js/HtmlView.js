@@ -815,9 +815,11 @@ class HtmlView {
 		}
 
 	}
+
 	static setValue( section, item, value ) {
 
 		value = value || API.getSetting( section, item );
+
 		let elem = document.getElementById( item );
 		if ( elem ) {
 

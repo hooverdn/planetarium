@@ -448,7 +448,12 @@ Utils.roundToStepAsString = function ( num, step ) {
 	// We assume that the step is of the form 10^{-digits}.
 	let digits = Math.round( Math.log( 1 / step ) / Math.LN10 );
 
-	return num.toFixed( digits );
+	let str = num.toFixed( digits );
+
+	// Get rid of "negative 0".
+	if ( str === '-0.0' ) str = '0.0';
+
+	return str;
 
 };
 
