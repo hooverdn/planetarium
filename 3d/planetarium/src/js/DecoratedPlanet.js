@@ -1281,7 +1281,7 @@ const textures = {
 		path: 'images/jonsson/jupiter_css.jpg',
 		//path: 'images/jupiter_rgb_cyl_www_quarter.jpg',
 		shadowingPlanets: [
-			'Io', 'Ganymede', 'Europa', 'Callisto', 'Amalthea' ],
+			'Io', 'Ganymede', 'Europa', 'Callisto', 'Amalthea', 'Thebe' ],
 		rotationDegrees: 180,
 	},
 	'Saturn': {
@@ -1413,8 +1413,8 @@ const textures = {
 		path: 'images/jonsson/io.jpg',
 		//bump: 'images/jonsson/io_dem_4096x2048.png',
 		//path: 'images/usgs/io_usgs.jpg', // USGS
-		rotationDegrees: 0,
-		rotationOffset: 180,
+		rotationDegrees: 180,
+		rotationOffset: 0,
 		shadowingPlanets: [ 'Jupiter' ],
 		shinebackPlanet: 'Jupiter',
 		shinebackFF: '50.0',
@@ -1424,7 +1424,7 @@ const textures = {
 		//path: 'images/usgs/ganymedecyl2.jpg', // USGS
 		path: 'images/jonsson/ganymede.jpg',
 		rotationDegrees: 0,
-		rotationOffset: 180,
+		rotationOffset: 0, //180,
 		shadowingPlanets: [ 'Jupiter' ],
 		shinebackPlanet: 'Jupiter',
 		shinebackFF: '50.0',
@@ -1432,8 +1432,8 @@ const textures = {
 	'Europa': {
 		//path: 'images/usgs/europacyl2.jpg', // USGS
 		path: 'images/jonsson/europa.jpg',
-		rotationDegrees: 0,
-		rotationOffset: 180,
+		rotationDegrees: 180,
+		rotationOffset: 0,
 		shadowingPlanets: [ 'Jupiter' ],
 		shinebackPlanet: 'Jupiter',
 		shinebackFF: '50.0',
@@ -1442,7 +1442,7 @@ const textures = {
 	'Callisto': {
 		path: 'images/jonsson/callisto.jpg', // USGS
 		rotationDegrees: 135,
-		rotationOffset: 180,
+		rotationOffset: 0, //180,
 		shadowingPlanets: [ 'Jupiter' ],
 		shinebackPlanet: 'Jupiter',
 		shinebackFF: '50.0',
