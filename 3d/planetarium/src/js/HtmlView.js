@@ -1162,7 +1162,7 @@ class HtmlView {
 			document.getElementById( 'os-seconds' ).innerHTML = seconds;
 
 			document.getElementById( 'toggle-clock' ).value =
-				API.isTimeStopped() ? 'Clock Stopped' : 'Clock Runnimg';
+				API.isTimeStopped() ? 'Clock Stopped' : 'Clock Running';
 
 			document.getElementById( 'time-rate' ).value =
 				'' + API.getTimeRate();
