@@ -146,7 +146,13 @@ class HtmlView {
 
 		} );
 
+		API.addSettingsListener(
+			'view', 'baseTimeUpdateInterval', function ( millis ) {
 
+				Thizz.setNumber( 'view', 'baseTimeUpdateInterval', millis );
+
+			}
+		);
 
 		// API.addSettingsListener( 'view', 'equMode', function( equMode ) {
 
@@ -1058,6 +1064,7 @@ class HtmlView {
 		Thizz.setNumber( 'view', 'rt_ascension' );
 		Thizz.setNumber( 'view', 'bearing' );
 		Thizz.setNumberLogarithmic( 'view', 'zoom' );
+		Thizz.setNumber( 'view', 'baseTimeUpdateInterval' );
 		Thizz.setPlanetOptionVisibility();
 		//Thizz.setVisibilityByAltitude( API.getSetting( 'location', 'altitude' ) );
 		Thizz.setNoRoll();

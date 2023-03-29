@@ -421,6 +421,12 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById(
 			'view-decimals', 'change',
 			() => HC.updateValue( 'view', 'view-decimals' ) );
+
+		addListenerById(
+			'baseTimeUpdateInterval-number', input,
+			() => HC.updateNumber(
+				'view', 'baseTimeUpdateInterval', 'number', 'range' ) );
+
 		// addListenerById( 'viewMode', 'click', HC.cycleViewMode );
 		// addListenerById( 'equMode', 'click', HC.toggleEquMode );
 

@@ -495,6 +495,17 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 			</select>
 		  </td>
 		</tr>
+		<tr id="view-refresh-interval" class="advanced"
+			title="Number of milliseconds between refreshes.">
+		  <td colspan="4">
+			Refresh interval (ms)
+		  </td>
+		  <td>
+			<input type="number" class="d5" class="viewnum" id="baseTimeUpdateInterval-number"
+				   min="10" max="10000" step="1"
+				   tabindex="0">
+		  </td>
+		</tr>
 		<tr class="advanced">
 		  <td colspan="4">
 			<input type="button"
@@ -508,9 +519,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  </td>
 		</tr>
 	  </table>
-    </div>
+	</div>
 
-    <div class="accordion"
+	<div class="accordion"
 		 title="Date/time, timezone, rate of passage of time.">
 	  <table>
 		<tr>
@@ -707,11 +718,11 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
             Brightness
           </td>
           <td>
-            <input type="range" id="starbrightness-range" min="1.0" max="200" step=".1"
+            <input type="range" id="starbrightness-range" min="0.0" max="200" step=".1"
                    tabindex="-1">
           </td>
           <td>
-            <input type="number" class="d4" id="starbrightness-number" min="1.0" max="200" step=".1"
+            <input type="number" class="d4" id="starbrightness-number" min="0.0" max="200" step=".1"
                    tabindex="0">
           </td>
         </tr>

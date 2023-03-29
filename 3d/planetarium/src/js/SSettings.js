@@ -527,6 +527,7 @@ var defaultSettings = {
 		zoom: 1,
 		cwq: { x: 0, y: 0, z: 0, w: 1 },
 		pcq: { x: 0, y: 0, z: 0, w: 1 },
+		baseTimeUpdateInterval: 1250,
 	},
 	time: {
 		realtime: true,
@@ -580,7 +581,8 @@ var defaultSettings = {
 };
 
 let ssettingsOptions = {
-	location: [ 'floatModeCt', 'jauntAltFactor' ],
+	location: [ 'floatModeCt', 'jauntAltFactor', ],
+	//view: [ 'baseTimeUpdateInterval', ],
 	information: [ 'labelpalette', 'controlpanel', 'os_controls_on', ],
 	audio: [ 'show_audio' ],
 };

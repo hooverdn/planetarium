@@ -395,6 +395,22 @@ class API {
 
 	}
 
+	static setTimeUpdateInterval( millis ) {
+
+		if ( millis === undefined ) {
+
+			millis = ssettings.get( 'view', 'baseTimeUpdateInterval' );
+
+		} else {
+
+			ssettings.set( 'view', 'baseTimeUpdateInterval', millis );
+
+		}
+
+		time.setUpdateInterval( millis / ssettings.get( 'view', 'zoom' ) );
+
+	}
+
 	static restoreViewDefaults() {
 
 		ssettings.restoreDefaults( 'view', false );
@@ -408,12 +424,14 @@ class API {
 			);
 
 			Bands.bands.setZoom( ssettings.get( 'view', 'zoom' ) );
-			viewer.setZoom( ssettings.get( 'view', 'zoom' ) );
+			let zoom = ssettings.get( 'view', 'zoom' );
+			viewer.setZoom( zoom );
 			// Wait for tracking to turn off in Viewer before setting view elements.
 			//setTimeout( function () {
 
-			let zoom = ssettings.get( 'view', 'zoom' );
-			time.setUpdateInterval( 5000 / zoom );
+			API.setTimeUpdateInterval(
+				ssettings.get( 'view', 'baseTimeUpdateInterval' ) );
+
 			viewer.saveViewElements();
 
 			//}, 250 ); // 100 ms is not enough

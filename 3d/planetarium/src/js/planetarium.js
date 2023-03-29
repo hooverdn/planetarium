@@ -359,7 +359,7 @@ function init2( window ) {
 	window.addEventListener( 'resize', onWindowResize );
 
 	// trigger time updates that will invoke update and render
-	time.setUpdateInterval( 1250 / viewer.getZoom() );
+	API.setTimeUpdateInterval();
 
 	function refreshPlanets( unixtime ) {
 
@@ -422,7 +422,7 @@ function init2( window ) {
 
 		if ( ! document.hidden ) {
 
-			time.setUpdateInterval( 1250 / viewer.getZoom() );
+			API.setTimeUpdateInterval();
 
 		} else if ( document.hidden ) {
 
@@ -1325,6 +1325,7 @@ function init2( window ) {
 				() => ( refresh(), render() ),
 				scene,
 				titlePage,
+				//{ showTitle: true },
 			);
 			break;
 
@@ -1581,10 +1582,15 @@ function init2( window ) {
 
 	ssettings.addListener( 'view', 'zoom', function ( zoom ) {
 
-		time.setUpdateInterval( 1250 / zoom );
+		API.setTimeUpdateInterval();
 		Bands.bands.setZoom( zoom );
 		refreshStars(); // To adjust star min radius.
 		viewer.setZoom( zoom );
+
+	} );
+	ssettings.addListener( 'view', 'baseTimeUpdateInterval', function ( millis ) {
+
+		API.setTimeUpdateInterval( millis );
 
 	} );
 	ssettings.addListener( 'information', 'lines', function ( linesOn ) {
