@@ -20189,3 +20189,126 @@ Mar 8/23
 
 No touch on OSC.  (can't reproduce)
 Margin for OSC buttons to help with touch.
+
+What all can I do with moons:
+- eclipsing
+- backshine, from moon or planet
+- fly-by of parent planet
+- interact with rings
+- shadow or rings or home planet
+- and just look at their features
+- go around in fixed - the former assume floating.
+
+
+Mar 10/23
+
+Stop refresh when clock stopped?
+
+
+Mar 12/23
+
+Eclipse lengths
+
+Phobos 0:22
+Deimos - does not usually eclipse.
+
+Thebe 1:40
+Amalthea 1:32
+
+
+
+Could we make another window for control panel?
+- I.e., essentially undock it.
+
+
+Mar 15/23
+
+Callisto:
+Callisto 185,700 km 1x
+Europa 0.01AU 1.6x
+Io 0.02 AU 1.9x
+Amalthea 0.01AU 16.3x
+Jupiter 0.01AU, 1x
+Thebe 0.01AU, 16.3x
+Io 0.01AU, 1.9x
+Ganymede 0.02AU 1.8x
+Europa 0.02AU, 2.3x
+
+
+Mar 16/23
+
+Tilted moons.
+Io, Europa, Ganymede, Callisto 4-8x
+Amalthia, Thebe about 46x
+Time 3000 x normal.
+
+
+"Meditation - Some Moons of Jupiter"
+
+What should that be like?
+- long, but always something happening - slowly.
+  - dances
+    - floating and fixed
+  - eclipse and emergence
+  - shineback
+  - flyovers
+  - shadows on jupiter
+  - different angles
+
+Have I got longitude backwards?  Long. 0 seems to be away from
+planet. (On Galilean moons only.) x fixed
+
+
+Mar 19/23
+
+Should the eclipses all have the same zoom?
+Should other things have the same zoom, too?
+
+NaN in view when zoom while tracking.
+
+
+Mar 21/23
+
+Thebe 750km.
+
+
+Mar 22/23
+
+Try watching eclipses from where we can see the shadow.
+
+
+Mar 28/23
+
+We could shape (moon) shadows better if we treated the shadowing moon as an
+ellipse with dimensions the polar and shorter equatorial radii, since
+the longer axis would point at the planet we are on, and if the moon
+were very far off the us-sun vector, there wouldn't be a shadow, so
+the long axis also point approximately at the sun.
+
+Issues:
+- orientation of the ellipse.
+  - use foci instead of center?
+- area of overlap.
+
+Overlap
+- act sort of as if it were a rectangle and count proportion
+  overlapping as same as proportion of wide axis inside the sun?
+  - wouldn't that make the shadow rectangular?
+- choose 20 (?) points on the Sun and count how many are inside the ellipse.
+
+
+Mar 31/23
+
+Regarding shadows cast by ellipsoidal moons.
+- I could compute the ellipse casting the shadow once, since the
+  positions in the shadow (umbra/penumbra) are close together.
+  We could
+  - capture what the moon looks like from that direction;
+  - rasterize
+  - pass as a uniform
+  - check how many points on sun are in one of the blocks.
+
+- For non-round moons, the moon probably appears smaller than the Sun.
+  - Not from Uranus or Neptune.
+- Maybe I can compute overlap by using area of the ellipse and
+  displacement, taking account of the shape.
