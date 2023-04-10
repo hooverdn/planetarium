@@ -370,7 +370,6 @@ class Geometry {
 	static overlapCompensatedRadius( r1, r2, dist ) {
 
 		let olap = Geometry.overlap( r1, r2, dist );
-		let newR1 = Math.sqrt( r1 * r1 + olap / Math.PI );
 
 		return Math.sqrt( r1 * r1 + olap / Math.PI );
 
@@ -593,6 +592,23 @@ Geometry.dirAndUpToQuaternion = function () {
 		q.premultiply( qTmp );
 
 		return q;
+
+	};
+
+}();
+
+Geometry.planeIntersectionParameter = function () {
+
+	let direction = new Vector3();
+
+	return function ( normal, c, start, end ) {
+
+		direction.subVectors( end, start );
+		let denom = normal.dot( direction );
+
+		if ( denom === 0.0 ) return 0.0;
+
+		return ( c - normal.dot( start ) ) / denom;
 
 	};
 
@@ -930,5 +946,32 @@ Geometry.distQuadrilaterals = function ( plane, p1, p2, p3, p4, r1, r2, r3, r4 )
 	return Math.sqrt( Geometry.distQuadrilateralsSq( plane, p1, p2, p3, p4, r1, r2, r3, r4 ) );
 
 };
+
+/**
+ *  Find the point of intersection of <code>ray</code> with
+ *  <code>sphere</code> that is nearest the source of the ray,
+ *  if there is one.  If there is not, find the point on the
+ *  ray that is neareast the sphere, if there is one within
+ *  <code>tol</code> of the sphere.
+ *
+ *  In case of success, store the value in <code>intersection.
+ *
+ *  @return the point found on success, or <code>null</code> in case
+ *  of failure..
+ */
+Geometry.intersectionPoint = function ( ray, sphere, tol, intersection ) {
+
+	let intn = ray.intersectSphere( sphere, intersection );
+	if ( intn ) return intn;
+
+	intn = ray.closestPointToPoint( sphere.center, intersection );
+
+	if ( intersection.distanceTo( sphere.center ) < sphere.ratius + tol )
+		return intn;
+
+	return null;
+
+};
+
 
 export default Geometry;

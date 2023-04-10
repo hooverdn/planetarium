@@ -33,8 +33,11 @@ import {
 	MeshBasicMaterial,
 	MeshStandardMaterial,
 	Quaternion,
+	Ray,
+	Raycaster,
 	RingGeometry,
 	//TorusBufferGeometry,
+	Sphere,
 	SphereGeometry,
 	Spherical,
 	TextureLoader,
@@ -872,7 +875,7 @@ class DecoratedPlanet {
 						let shadowingMeshes =
 							shadowNames.map( nm => ( planets[ nm ] || moons[ nm ] ).mesh );
 
-						if ( shadowingMeshes && shadowingMeshes.length > 0 ) {
+						if ( shadowingMeshes.length > 0 ) {
 
 							let shadowingMeshWorldPositions = shadowingMeshes.map(
 								mesh =>
@@ -937,6 +940,15 @@ class DecoratedPlanet {
 
 		}
 
+		let irregularShadowNames = textureData.irregularShadows || [];
+		for ( let idx = 0; idx < irregularShadowNames.length; idx ++ ) {
+
+			irregularShadowNames[ idx ] = irregularShadowNames[ idx ].toLowerCase();
+
+		}
+
+		this.irregularShadowNames = irregularShadowNames;
+
 		let sunMesh = planets.sun.mesh;
 		let shinebackName = textureData.shinebackPlanet || '';
 		let shinebackFF = textureData.shinebackFF || '1.0';
@@ -946,7 +958,7 @@ class DecoratedPlanet {
 
 		let builder = new MaterialBuilder();
 		builder.addMap( map, new Color( textureData.color ) );
-		builder.addShadowPlanets( shadowNames.length );
+		builder.addShadowPlanets( shadowNames.length, irregularShadowNames.length );
 		if ( textureData.oppositionSurge ) {
 
 			let angle = textureData.oppositionSurge.angle * Math.PI / 180;
@@ -1107,7 +1119,7 @@ class DecoratedPlanet {
 
 					}
 
-					if ( shadowingMeshes && shadowingMeshes.length > 0 ) {
+					if ( shadowingMeshes.length > 0 ) {
 
 						let radii = material.uniforms.sPlanetRadii.value;
 						for ( let idx = 0; idx < shadowingMeshes.length; idx ++ ) {
@@ -1131,6 +1143,21 @@ class DecoratedPlanet {
 							}
 
 						}
+
+					}
+
+					if ( irregularShadowNames.length > 0 ) {
+
+						material.uniforms.activeIrregularShadows.value = 0;
+						irregularShadowNames.forEach( name =>
+							self.processIrregularMoon(
+								name, sunWorldPosition,
+								material.uniforms.activeIrregularShadows,
+								material.uniforms.irregularShadows.value[
+									material.uniforms.activeIrregularShadows.value ],
+								camera.matrixWorldInverse
+							)
+						);
 
 					}
 
@@ -1280,8 +1307,8 @@ const textures = {
 	'Jupiter': {
 		path: 'images/jonsson/jupiter_css.jpg',
 		//path: 'images/jupiter_rgb_cyl_www_quarter.jpg',
-		shadowingPlanets: [
-			'Io', 'Ganymede', 'Europa', 'Callisto', 'Amalthea', 'Thebe' ],
+		shadowingPlanets: [ 'Io', 'Ganymede', 'Europa', 'Callisto', ],
+		irregularShadows: [ 'Amalthea', 'Thebe', ],
 		rotationDegrees: 180,
 	},
 	'Saturn': {
@@ -2127,6 +2154,125 @@ DecoratedPlanet.prototype.getRingMeshes = function () {
 		} else {
 
 			return this.ringMeshes.filter( ringMesh => ! ringMesh.dusty );
+
+		}
+
+	};
+
+}();
+
+DecoratedPlanet.prototype.processIrregularMoon = function () {
+
+	let intersection = new Vector3();
+	let localintersection = new Vector3();
+	let testintersection = new Vector3();
+	let ray = new Ray();
+	let testray = new Ray();
+	let raycaster = new Raycaster();
+	let sphere = new Sphere();
+	let testsphere = new Sphere();
+
+	let normal = new Vector3();
+	let step1 = new Vector3();
+	let step2 = new Vector3();
+	let local1 = new Vector3();
+	let local2 = new Vector3();
+	let tmp = new Vector3();
+	let off = new Vector3();
+	let cameraPosition = new Vector3();
+	let sunCameraPosition = new Vector3();
+	//let diff = new Vector3();
+	const gridDim = 12;
+
+	return function ( name, sunWorldPosition, moonCtUniform, moonStruct, invMatrix ) {
+
+		let planet = planets[ name ] || moons[ name ];
+		//let radius = planet.eqRadius1;
+		let mesh = planet.mesh;
+		let worldPosition = mesh.getWorldPosition( new Vector3() );
+
+		ray.origin.copy( sunWorldPosition );
+		ray.direction.subVectors( worldPosition, sunWorldPosition ).normalize();
+
+		this.getWorldPosition( sphere.center );
+		sphere.radius = this.radius;
+		// XXX shouldn't it be sunRadius * distance
+		let tol = 2.0 * planets.sun.radius / worldPosition.distanceTo( sunWorldPosition );
+
+		if ( Geometry.intersectionPoint( ray, sphere, tol, intersection ) ) {
+
+			raycaster.ray.origin.copy( intersection );
+			normal.subVectors( worldPosition, intersection ).normalize();
+			if ( normal.x != 0 )
+				step1.set( normal.y, - normal.x, 0 ).normalize();
+			else
+				step1.set( 0, normal.y, - normal.z ).normalize();
+
+			step2.crossVectors( normal, step1 );
+
+			local1.copy( step1 ).add( intersection );
+			local2.copy( step2 ).add( intersection );
+			planet.updateWorldMatrix( true );
+			planet.worldToLocal( local1 );
+			planet.worldToLocal( local2 );
+
+			planet.worldToLocal( localintersection.copy( intersection ) );
+			local1.sub( localintersection );
+			local2.sub( localintersection );
+
+			let a2 = planet.eqRadius1 * planet.eqRadius1;
+			let b2 = planet.polarRadius * planet.polarRadius;
+			let c = planet.eqRadius2;
+			let c2 = c * c;
+
+			for ( let idx = - gridDim; idx < gridDim + 1; idx ++ ) {
+
+				let str = '';
+				let code = 0;
+				let digit = 1;
+
+				tmp.copy( local1 );
+				tmp.multiplyScalar( idx );
+
+				for ( let jdx = - gridDim - 1; jdx < gridDim + 2; jdx ++ ) {
+
+					off.copy( local2 );
+					off.multiplyScalar( jdx );
+					off.add( tmp );
+
+					if ( off.x * off.x / a2 + off.y * off.y / b2 + off.z * off.z / c2 <
+						 gridDim * gridDim / c2 ) {
+
+						code += digit;
+						str += 'X';
+
+					} else {
+
+						str += '_';
+
+					}
+
+					digit *= 2;
+
+				}
+
+				moonStruct.data[ gridDim + idx ] = code;
+
+			}
+
+			moonStruct.position.copy( worldPosition );
+			moonStruct.step1.copy( step1 );
+			moonStruct.step2.copy( step2 );
+			moonStruct.step1.add( worldPosition );
+			moonStruct.step2.add( worldPosition );
+			moonStruct.position.applyMatrix4( invMatrix );
+			moonStruct.step1.applyMatrix4( invMatrix );
+			moonStruct.step2.applyMatrix4( invMatrix );
+			moonStruct.step1.sub( moonStruct.position );
+			moonStruct.step2.sub( moonStruct.position );
+
+			moonStruct.scale = c;
+			moonCtUniform.value ++;
 
 		}
 

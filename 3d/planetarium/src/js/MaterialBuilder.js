@@ -56,6 +56,19 @@ uniform float sunRadius;
 	uniform vec3 sPlanetCenters[NUM_SHADOW_PLANETS];
 	uniform float sPlanetRadii[NUM_SHADOW_PLANETS];
 #endif // NUM_SHADOW_PLANETS > 0
+
+#if NUM_IRREGULAR_SHADOWS > 0
+	uniform int activeIrregularShadows;
+	struct IrregularShadow {
+		vec3 position;
+		vec3 step1;
+		vec3 step2;
+		float scale;
+		int data[ 2*GRID_DIM + 1 ];
+	};
+	uniform IrregularShadow irregularShadows[NUM_IRREGULAR_SHADOWS];
+#endif // NUM_IRREGULAR_SHADOWS > 0
+
 #ifdef HAS_RINGS
 	uniform vec3 ringNormal;
 	uniform vec3 ringCenter;
@@ -183,7 +196,6 @@ float proportionEclipsed( in vec3 pos, in vec3 sunCenter, in float sunRadius,
 	float sunDist = length( sunCenter );
 	vec3 normal = sunCenter / sunDist;
 
-	#pragma unroll_loop_start
 	for (int idx = 0; idx < NUM_SHADOW_PLANETS; idx++) {
 
 		vec3 planetCenter = planetCenters[idx];
@@ -205,7 +217,54 @@ float proportionEclipsed( in vec3 pos, in vec3 sunCenter, in float sunRadius,
 			uneclipsed *= 1.0 -  overlap( planetRadius, sunRadius, dist );
 		}
 	}
-	#pragma unroll_loop_end
+
+#if NUM_IRREGULAR_SHADOWS > 0
+
+	float eclipsedArea = 0.0;
+	for (int kdx = 0; kdx < activeIrregularShadows; kdx++) {
+
+		IrregularShadow irregularShadow = irregularShadows[kdx];
+
+		vec3 planetCenter = irregularShadow.position;
+
+		planetCenter -= pos;
+
+		float t = planeIntersectionParam( normal, sunDist, vec3( 0.0 ), planetCenter );
+		// unless planet and sun are in the same direction, there can't be any eclipse.
+		if ( t <= 0.0 ) continue;
+
+		planetCenter *= t;
+
+		float scale = irregularShadow.scale * t / float(GRID_DIM);
+		vec3 step1 = irregularShadow.step1 * scale;
+		vec3 step2 = irregularShadow.step2 * scale;
+
+		for ( int idx = - GRID_DIM; idx < GRID_DIM + 1; idx ++ ) {
+
+			int code = irregularShadow.data[GRID_DIM + idx];
+			for ( int jdx = - GRID_DIM; jdx < GRID_DIM + 1; jdx ++ ) {
+
+				if ( ( code % 2 ) == 1 ) {
+
+					vec3 point = planetCenter + float(idx) * step1 + float(jdx) * step2;
+					if (length(point - sunCenter) < sunRadius)
+						eclipsedArea += scale * scale;
+
+					code -= 1;
+
+				}
+
+				code /= 2;
+
+			}
+
+		}
+
+	}
+	//uneclipsed = 0.0;
+	uneclipsed *= 1.0 - ( eclipsedArea / ( PI * sunRadius * sunRadius ) );
+
+#endif // NUM_IRREGULAR_SHADOWS > 0
 
 	return clamp( 1.0 - uneclipsed , 0.0, 1.0 );
 
@@ -331,14 +390,13 @@ void main() {
 	material.diffuseColor = diffuseColor.rgb;
 #endif // FWD_SCATTER
 
-	#pragma unroll_loop_start
 	for ( int i = 0; i < NUM_POINT_LIGHTS; i ++ ) {
 
 		pointLight = pointLights[ i ];
 
 		lightFraction = 1.0;
 
-#if NUM_SHADOW_PLANETS > 0
+#if NUM_SHADOW_PLANETS > 0 || NUM_IRREGULAR_SHADOWS > 0
 		// Must compute light fraction with original pointLight.position.
 		lightFraction *= 1.0 -  proportionEclipsed(geometry.position,
 											pointLight.position, sunRadius,
@@ -441,7 +499,6 @@ void main() {
 		geometry.normal *= - 1.0;
 #endif // FWD_SCATTER
 	}
-	#pragma unroll_loop_end
 
 #ifdef SHINE_BACK
 
@@ -653,15 +710,37 @@ class MaterialBuilder {
 
 	}
 
-	addShadowPlanets( numShadows ) {
+	addShadowPlanets( numShadows, numIrregular ) {
 
+		this.defines.NUM_SHADOW_PLANETS = '' + numShadows;
 		if ( numShadows > 0 ) {
 
-			this.defines.NUM_SHADOW_PLANETS = '' + numShadows;
 			this.myUniforms.sPlanetCenters =
 				{ type: 'v3v', value: vec3Array( numShadows ) };
 			this.myUniforms.sPlanetRadii =
 				{ type: 'fv', value: scalarArray( numShadows ) };
+
+		}
+
+		this.defines.NUM_IRREGULAR_SHADOWS = '' + ( numIrregular || 0 );
+		if ( numIrregular > 0 ) {
+
+			this.defines.GRID_DIM = 12;
+			this.myUniforms.activeIrregularShadows = { value: 0 };
+			this.myUniforms.irregularShadows = { value: [] };
+
+			for ( let idx = 0; idx < numIrregular; idx ++ ) {
+
+				this.myUniforms.irregularShadows.value.push( {
+					position: new Vector3(),
+					step1: new Vector3(),
+					step2: new Vector3(),
+					scale: 1.0,
+					//radius: 0.0,
+					data: new Array( 41 ).map( x => 0 ),
+				} );
+
+			}
 
 		}
 
