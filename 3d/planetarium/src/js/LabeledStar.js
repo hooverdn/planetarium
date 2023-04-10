@@ -170,7 +170,7 @@ class LabeledStar extends DecoratedStar {
 
 		let starCt = 0;
 
-		function init100( start ) {
+		function init500( start ) {
 
 			if ( camera ) {
 
@@ -187,7 +187,7 @@ class LabeledStar extends DecoratedStar {
 			}
 
 			// When generating constellations, we need to init all the stars before returning.
-			let end = initAll ? allStars.length : Math.min( allStars.length, start + 100 );
+			let end = initAll ? allStars.length : Math.min( allStars.length, start + 500 );
 			for ( let idx = start; idx < end; idx ++ ) {
 
 				let starData = allStars[ idx ];
@@ -240,7 +240,7 @@ class LabeledStar extends DecoratedStar {
 
 			if ( end < allStars.length ) {
 
-				setTimeout( () => init100( end ), 100 );
+				setTimeout( () => init500( end ), 100 );
 
 			} else {
 
@@ -255,7 +255,7 @@ class LabeledStar extends DecoratedStar {
 		}
 
 		// Load star gradient map before creating stars.
-		DecoratedStar.loadTexture( () => init100( 0 ) );
+		DecoratedStar.loadTexture( () => init500( 0 ) );
 
 	}
 
