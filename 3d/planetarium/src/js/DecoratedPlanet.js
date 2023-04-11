@@ -48,7 +48,7 @@ import { unit, bvToColor } from './StarBase.js';
 import { ssettings } from './SSettings.js';
 import { time } from './Time.js';
 import Utils from './Utils.js';
-import MaterialBuilder from './MaterialBuilder.js';
+import MaterialBuilder, { gridDim } from './MaterialBuilder.js';
 import Geometry from './Geometry.js';
 import Viewer from './Viewer.js';
 
@@ -2181,8 +2181,6 @@ DecoratedPlanet.prototype.processIrregularMoon = function () {
 	let off = new Vector3();
 	let cameraPosition = new Vector3();
 	let sunCameraPosition = new Vector3();
-	//let diff = new Vector3();
-	const gridDim = 12;
 
 	return function ( name, sunWorldPosition, moonCtUniform, moonStruct, invMatrix ) {
 

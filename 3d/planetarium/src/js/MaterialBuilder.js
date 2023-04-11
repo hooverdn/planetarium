@@ -583,6 +583,8 @@ function scalarArray( len ) {
 
 }
 
+const gridDim = 12;
+
 class MaterialBuilder {
 
 	constructor() {
@@ -725,7 +727,7 @@ class MaterialBuilder {
 		this.defines.NUM_IRREGULAR_SHADOWS = '' + ( numIrregular || 0 );
 		if ( numIrregular > 0 ) {
 
-			this.defines.GRID_DIM = 12;
+			this.defines.GRID_DIM = `${gridDim}`;
 			this.myUniforms.activeIrregularShadows = { value: 0 };
 			this.myUniforms.irregularShadows = { value: [] };
 
@@ -737,7 +739,7 @@ class MaterialBuilder {
 					step2: new Vector3(),
 					scale: 1.0,
 					//radius: 0.0,
-					data: new Array( 41 ).map( x => 0 ),
+					data: new Array( 2 * gridDim + 1 ).map( x => 0 ),
 				} );
 
 			}
@@ -814,3 +816,4 @@ class MaterialBuilder {
 }
 
 export default MaterialBuilder;
+export { gridDim };
