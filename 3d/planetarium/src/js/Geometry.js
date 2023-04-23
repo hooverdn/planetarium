@@ -25,6 +25,9 @@
 import {
 	Line3,
 	Quaternion,
+	Ray,
+	Raycaster,
+	Sphere,
 	Spherical,
 	Vector2,
 	Vector3,
@@ -252,6 +255,25 @@ class Geometry {
 		v1.crossVectors( normal, v2 );
 
 	}
+
+	/**
+	 *  Form an orthonormal system including normal, which must be a unit vector;
+	 */
+	// static simpleOrthonormal( normal, u, v ) {
+
+	// 	if ( normal.x !== 0 || normal.y !== 0 ) {
+
+	// 		u.set( normal.y, - normal.x, 0 ).normalize();
+	// 		v.crossVectors( normal, u ).normalize();
+
+	// 	} else {
+
+	// 		u.set( 1, 0, 0 );
+	// 		v.set( 0, 1, 0 );
+
+	// 	}
+
+	// }
 
 	/**
 	 *  Find the signed angle from u to v, where u and v are vectors in the plane orthogonal to normal.  Negative if (u x v).normal > 0.
@@ -648,6 +670,158 @@ Geometry.proportionShadowed = function () {
 			Geometry.overlap( 1, u / shadowedRadius, dist ) / Math.PI;
 
 		return ( penumbraProportion + umbraProportion ) / 2;
+
+	};
+
+}();
+
+
+
+Geometry.estimateShadowing = function () {
+
+	let normal = new Vector3();
+	let u = new Vector3();
+	let v = new Vector3();
+	let tmp = new Vector3();
+	let direction = new Vector3();
+	let raycaster = new Raycaster();
+	let raycasterTarget = [];
+
+	return function ( point, moon, sunRadius ) {
+
+		normal.copy( point ).normalize();
+		Geometry.getOrthonormal( normal, u, v );
+
+		let count = 0;
+		let sampleSize = 4000;
+
+		for ( let idx = 0; idx < sampleSize; idx ++ ) {
+
+			let r = Math.random();
+			let theta = 2 * Math.PI * Math.random();
+			let rSqrt = Math.sqrt( r );
+
+			let x = sunRadius * rSqrt * Math.cos( theta );
+			let y = sunRadius * rSqrt * Math.sin( theta );
+
+			direction.set( 0, 0, 0 );
+			direction.copy( u ).multiplyScalar( x );
+			direction.add( tmp.copy( v ).multiplyScalar( y ) );
+
+			direction.sub( point );
+			direction.normalize();
+
+			raycaster.set( point, direction );
+
+			raycasterTarget.length = 0;
+			raycaster.intersectObject( moon.mesh, false, raycasterTarget );
+
+			if ( raycasterTarget.length > 0 ) count ++;
+
+		}
+
+		return count / sampleSize;
+
+	};
+
+}();
+
+Geometry.getAngle = function ( planetPos, moonPos, sunPos ) {
+
+
+};
+
+Geometry.dumpShadowingMap = function () {
+
+	const sunPos = new Vector3();
+	const planetPos = new Vector3();
+	const moonPos = new Vector3();
+	const direction = new Vector3();
+	const u = new Vector3();
+	const v = new Vector3();
+	const tmp = new Vector3();
+	const intersectionPoint = new Vector3();
+	const currentPoint = new Vector3();
+	const ray = new Ray();
+	const sphere = new Sphere();
+
+	return function ( planet, moon, sun ) {
+
+		moon.getWorldPosition( moonPos );
+		direction.copy( moonPos );
+		direction.normalize();
+		Geometry.getOrthonormal( direction, u, v );
+		planet.getWorldPosition( planetPos );
+		//sphere.set( planetPos, planet.eqRadius );
+		tmp.subVectors( planetPos, moonPos );
+		let angle = moonPos.angleTo( planetPos );
+		if ( Utils.yaxis.dot( tmp.cross( planetPos ) ) < 0 )
+			angle = - angle;
+
+		console.log( planet.name, moon.name, angle * 180 / Math.PI );
+
+		ray.set( sunPos, direction );
+		sphere.set( planetPos, planet.eqRadius );
+		const tol = 2.0 * sun.radius / planetPos.distanceTo( sunPos );
+		if ( Geometry.intersectionPoint( ray, sphere, tol, intersectionPoint ) ) {
+
+			console.log(
+				'',
+				Geometry.estimateShadowing( intersectionPoint, moon, sun.radius ),
+				','
+			);
+
+			let found = true;
+			let layers = 40;
+			let radiusIncrem = 4 * moon.eqRadius2 / layers;
+			for ( let idx = 1; idx < layers; idx ++ ) {
+
+				if ( ! found ) break;
+				found = false;
+
+				let str = '';
+				const ct = 2 * idx + 1;
+				const angleIncrem = Math.PI / ct;
+				for ( let jdx = 0; jdx < ct; jdx ++ ) {
+
+					currentPoint.copy( intersectionPoint );
+					const currentAngle = ( 2 * jdx + 1 ) * angleIncrem;
+					const x = radiusIncrem * idx * Math.cos( currentAngle );
+					const y = radiusIncrem * idx * Math.sin( currentAngle );
+					currentPoint.set(
+						currentPoint.x + x * u.x + y * v.x,
+						currentPoint.y + x * u.y + y * v.y,
+						currentPoint.z + x * u.z + y * v.z,
+					);
+
+					let shadowed = Geometry.estimateShadowing( currentPoint, moon, sun.radius );
+					str += ' ' + shadowed + ',';
+					if ( shadowed ) found = true;
+
+				}
+
+				console.log( str );
+
+			}
+
+		}
+
+	};
+
+}();
+
+Geometry.getShadowMapPoint = function () {
+
+	const relPos = new Vector3();
+	const spherical = new Spherical();
+
+	return function ( u, v, radiusIncrem, ctr, vtr, mapPt ) {
+
+		relPos.subVectors( vtr, ctr );
+		spherical.setFromCartesianCoords( u.dot( relPos ), 0, v.dot( relPos ) );
+
+		mapPt.layer = spherical.radius / radiusIncrem;
+		mapPt.theta = spherical.theta;
 
 	};
 

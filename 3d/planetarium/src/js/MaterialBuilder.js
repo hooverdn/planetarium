@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright © 2018-2022  Douglas N. Hoover
+ * Copyright © 2018-2023  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -61,10 +61,12 @@ uniform float sunRadius;
 	uniform int activeIrregularShadows;
 	struct IrregularShadow {
 		vec3 position;
-		vec3 step1;
-		vec3 step2;
-		float scale;
-		int data[ 2*GRID_DIM + 1 ];
+		vec3 normal;
+		vec3 u;
+		vec3 v;
+		float radiusIncrem;
+		//int layers;
+		float shadeMap[ 20 * 20 ];
 	};
 	uniform IrregularShadow irregularShadows[NUM_IRREGULAR_SHADOWS];
 #endif // NUM_IRREGULAR_SHADOWS > 0
@@ -149,6 +151,80 @@ varying vec3 vViewPosition;
 #include <logdepthbuf_pars_fragment>
 #include <clipping_planes_pars_fragment>
 
+#if NUM_IRREGULAR_SHADOWS > 0
+
+// With a max arg, could we do a binary search?
+// Would it be ok to make flor a float and return float?
+int ifloor( float x ) {
+	int flor = 0;
+	while ( float( flor ) < x )
+		flor ++;
+
+	if ( float( flor ) > x ) flor --;
+
+	return flor;
+}
+
+float getIndex( int ct, float theta ) {
+
+	float angleIncrem = PI / float( ct );
+	theta -= angleIncrem;
+	if ( theta < 0.0 ) theta += 2.0 * PI;
+
+	return theta / (2.0 * angleIncrem );
+}
+
+float getLerpValue( float theta, float[20 * 20] array, int start, int ct ) {
+
+	float idx = getIndex( ct, theta );
+	int idxFloor = ifloor( idx );
+	int idxCeil = idx == float( idxFloor ) ? idxFloor : idxFloor + 1;
+	if (idxCeil == ct ) idxCeil = 0;
+
+	float t = idx - float( idxFloor );
+
+	return (1.0 - t) * array[start + idxFloor] + t * array[start + idxCeil];
+}
+
+float getShadowValue( const float layer, const float theta, const float[20*20] shade ) {
+
+	const int layerCt = 40; // ??
+	int layer1 = ifloor( layer );
+	int start1 = layer1 * layer1;
+	int ct1 = 2 * layer1 + 1;
+
+	float val1 = getLerpValue( theta, shade, start1, ct1 );
+
+	float t = layer - float(layer1);
+	if (t == 0.0) return val1;
+
+	int layer2 = layer1 + 1;
+	int start2 = layer2 * layer2;
+	int ct2 = 2 * layer2 + 1;
+
+	float val2 = getLerpValue( theta, shade, start2, ct2 );
+
+
+	return (1.0 - t) * val1 + t * val2;
+
+}
+
+float getShadowAtPoint(vec3 ctr, vec3 normal, vec3 u, vec3 v, float radiusIncrem,
+						vec3 pt, float[20*20] shade ) {
+
+	vec3 offset = ctr - pt;
+	offset -= normal * dot( normal, offset );
+	float r = length( offset );
+	float layer = r / radiusIncrem;
+
+	float theta = acos( r / dot( offset, u ) );
+
+	return getShadowValue( layer, theta, shade );
+
+}
+
+#endif // NUM_IRREGULAR_SHADOWS > 0
+
 
 // Return t such that dot( ( 1 - t ) * start + t * end, normal ) = c.
 float planeIntersectionParam( in vec3 normal, in float c, in vec3 start, in vec3 end ) {
@@ -220,49 +296,22 @@ float proportionEclipsed( in vec3 pos, in vec3 sunCenter, in float sunRadius,
 
 #if NUM_IRREGULAR_SHADOWS > 0
 
-	float eclipsedArea = 0.0;
 	for (int kdx = 0; kdx < activeIrregularShadows; kdx++) {
 
 		IrregularShadow irregularShadow = irregularShadows[kdx];
 
-		vec3 planetCenter = irregularShadow.position;
-
-		planetCenter -= pos;
-
-		float t = planeIntersectionParam( normal, sunDist, vec3( 0.0 ), planetCenter );
-		// unless planet and sun are in the same direction, there can't be any eclipse.
-		if ( t <= 0.0 ) continue;
-
-		planetCenter *= t;
-
-		float scale = irregularShadow.scale * t / float(GRID_DIM);
-		vec3 step1 = irregularShadow.step1 * scale;
-		vec3 step2 = irregularShadow.step2 * scale;
-
-		for ( int idx = - GRID_DIM; idx < GRID_DIM + 1; idx ++ ) {
-
-			int code = irregularShadow.data[GRID_DIM + idx];
-			for ( int jdx = - GRID_DIM; jdx < GRID_DIM + 1; jdx ++ ) {
-
-				if ( ( code % 2 ) == 1 ) {
-
-					vec3 point = planetCenter + float(idx) * step1 + float(jdx) * step2;
-					if (length(point - sunCenter) < sunRadius)
-						eclipsedArea += scale * scale;
-
-					code -= 1;
-
-				}
-
-				code /= 2;
-
-			}
-
-		}
-
+		float eclipsed = getShadowAtPoint(
+			irregularShadow.position,
+			irregularShadow.normal,
+			irregularShadow.u,
+			irregularShadow.v,
+			irregularShadow.radiusIncrem,
+			pos,
+			irregularShadow.shadeMap
+		);
+		uneclipsed *= 1.0 - eclipsed;
 	}
 	//uneclipsed = 0.0;
-	uneclipsed *= 1.0 - ( eclipsedArea / ( PI * sunRadius * sunRadius ) );
 
 #endif // NUM_IRREGULAR_SHADOWS > 0
 
@@ -727,7 +776,7 @@ class MaterialBuilder {
 		this.defines.NUM_IRREGULAR_SHADOWS = '' + ( numIrregular || 0 );
 		if ( numIrregular > 0 ) {
 
-			this.defines.GRID_DIM = `${gridDim}`;
+			//this.defines.GRID_DIM = `${gridDim}`;
 			this.myUniforms.activeIrregularShadows = { value: 0 };
 			this.myUniforms.irregularShadows = { value: [] };
 
@@ -735,11 +784,11 @@ class MaterialBuilder {
 
 				this.myUniforms.irregularShadows.value.push( {
 					position: new Vector3(),
-					step1: new Vector3(),
-					step2: new Vector3(),
-					scale: 1.0,
-					//radius: 0.0,
-					data: new Array( 2 * gridDim + 1 ).map( x => 0 ),
+					normal: new Vector3(),
+					u: new Vector3(),
+					v: new Vector3(),
+					radiusIncrem: 0.1,
+					//shadeMap: new Array( 40 * 40 ),
 				} );
 
 			}

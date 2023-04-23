@@ -51,6 +51,7 @@ import Utils from './Utils.js';
 import MaterialBuilder, { gridDim } from './MaterialBuilder.js';
 import Geometry from './Geometry.js';
 import Viewer from './Viewer.js';
+import { getShadowArray } from './MoonShadowMaps.js';
 
 import {
 	phobosModel,
@@ -1158,6 +1159,13 @@ class DecoratedPlanet {
 								camera.matrixWorldInverse
 							)
 						);
+						// if ( irregularShadowNames &&
+						// 	 irregularShadowNames.includes( 'amalthea' ) ) {
+
+						// 	const moon = moons.amalthea;
+						// 	Geometry.dumpShadowingMap( self, moon, planets.sun );
+
+						// }
 
 					}
 
@@ -1307,8 +1315,8 @@ const textures = {
 	'Jupiter': {
 		path: 'images/jonsson/jupiter_css.jpg',
 		//path: 'images/jupiter_rgb_cyl_www_quarter.jpg',
-		shadowingPlanets: [ 'Io', 'Ganymede', 'Europa', 'Callisto', ],
-		irregularShadows: [ 'Amalthea', 'Thebe', ],
+		shadowingPlanets: [ 'Thebe', 'Io', 'Ganymede', 'Europa', 'Callisto', ],
+		irregularShadows: [ 'Amalthea' ],
 		rotationDegrees: 180,
 	},
 	'Saturn': {
@@ -2165,22 +2173,15 @@ DecoratedPlanet.prototype.processIrregularMoon = function () {
 
 	let intersection = new Vector3();
 	let localintersection = new Vector3();
-	let testintersection = new Vector3();
 	let ray = new Ray();
-	let testray = new Ray();
-	let raycaster = new Raycaster();
+	//let raycaster = new Raycaster();
 	let sphere = new Sphere();
-	let testsphere = new Sphere();
 
 	let normal = new Vector3();
-	let step1 = new Vector3();
-	let step2 = new Vector3();
-	let local1 = new Vector3();
-	let local2 = new Vector3();
+	let u = new Vector3();
+	let v = new Vector3();
 	let tmp = new Vector3();
 	let off = new Vector3();
-	let cameraPosition = new Vector3();
-	let sunCameraPosition = new Vector3();
 
 	return function ( name, sunWorldPosition, moonCtUniform, moonStruct, invMatrix ) {
 
@@ -2199,77 +2200,24 @@ DecoratedPlanet.prototype.processIrregularMoon = function () {
 
 		if ( Geometry.intersectionPoint( ray, sphere, tol, intersection ) ) {
 
-			raycaster.ray.origin.copy( intersection );
+			// Find moon-planet-sun angle.
+			const angle = Geometry.getAngle( sphere.center, worldPosition, sunWorldPosition );
+			getShadowArray( name, angle, moonStruct.shadeMap );
+
+			//raycaster.ray.origin.copy( intersection );
 			normal.subVectors( worldPosition, intersection ).normalize();
-			if ( normal.x != 0 )
-				step1.set( normal.y, - normal.x, 0 ).normalize();
-			else
-				step1.set( 0, normal.y, - normal.z ).normalize();
+			Geometry.getOrthonormal( normal, u, v );
 
-			step2.crossVectors( normal, step1 );
+			intersection.applyMatrix4( invMatrix );
+			u.transformDirection( invMatrix );
+			v.transformDirection( invMatrix );
+			moonStruct.position.copy( intersection );
+			moonStruct.u.copy( u );
+			moonStruct.v.copy( v );
 
-			local1.copy( step1 ).add( intersection );
-			local2.copy( step2 ).add( intersection );
-			planet.updateWorldMatrix( true );
-			planet.worldToLocal( local1 );
-			planet.worldToLocal( local2 );
+			moonStruct.radiusIncrem = moons[ name ].eqRadius2 / 10;
+			moonStruct.layers = 40;
 
-			planet.worldToLocal( localintersection.copy( intersection ) );
-			local1.sub( localintersection );
-			local2.sub( localintersection );
-
-			let a2 = planet.eqRadius1 * planet.eqRadius1;
-			let b2 = planet.polarRadius * planet.polarRadius;
-			let c = planet.eqRadius2;
-			let c2 = c * c;
-
-			for ( let idx = - gridDim; idx < gridDim + 1; idx ++ ) {
-
-				let str = '';
-				let code = 0;
-				let digit = 1;
-
-				tmp.copy( local1 );
-				tmp.multiplyScalar( idx );
-
-				for ( let jdx = - gridDim - 1; jdx < gridDim + 2; jdx ++ ) {
-
-					off.copy( local2 );
-					off.multiplyScalar( jdx );
-					off.add( tmp );
-
-					if ( off.x * off.x / a2 + off.y * off.y / b2 + off.z * off.z / c2 <
-						 gridDim * gridDim / c2 ) {
-
-						code += digit;
-						str += 'X';
-
-					} else {
-
-						str += '_';
-
-					}
-
-					digit *= 2;
-
-				}
-
-				moonStruct.data[ gridDim + idx ] = code;
-
-			}
-
-			moonStruct.position.copy( worldPosition );
-			moonStruct.step1.copy( step1 );
-			moonStruct.step2.copy( step2 );
-			moonStruct.step1.add( worldPosition );
-			moonStruct.step2.add( worldPosition );
-			moonStruct.position.applyMatrix4( invMatrix );
-			moonStruct.step1.applyMatrix4( invMatrix );
-			moonStruct.step2.applyMatrix4( invMatrix );
-			moonStruct.step1.sub( moonStruct.position );
-			moonStruct.step2.sub( moonStruct.position );
-
-			moonStruct.scale = c;
 			moonCtUniform.value ++;
 
 		}
