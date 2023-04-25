@@ -51,7 +51,7 @@ import Utils from './Utils.js';
 import MaterialBuilder, { gridDim } from './MaterialBuilder.js';
 import Geometry from './Geometry.js';
 import Viewer from './Viewer.js';
-import { getShadowArray } from './MoonShadowMaps.js';
+import { getShadowImageData } from './MoonShadowMaps.js';
 
 import {
 	phobosModel,
@@ -2182,6 +2182,7 @@ DecoratedPlanet.prototype.processIrregularMoon = function () {
 	let v = new Vector3();
 	let tmp = new Vector3();
 	let off = new Vector3();
+	let imageData = new Array( 40 * 40 );
 
 	return function ( name, sunWorldPosition, moonCtUniform, moonStruct, invMatrix ) {
 
@@ -2200,25 +2201,30 @@ DecoratedPlanet.prototype.processIrregularMoon = function () {
 
 		if ( Geometry.intersectionPoint( ray, sphere, tol, intersection ) ) {
 
-			// Find moon-planet-sun angle.
-			const angle = Geometry.getAngle( sphere.center, worldPosition, sunWorldPosition );
-			getShadowArray( name, angle, moonStruct.shadeMap );
+			// Find moon-sun-planet angle.
+			const angle = Geometry.getAngle( sunWorldPosition, worldPosition, sphere.center );
+			if ( getShadowImageData( name, angle, imageData ) ) {
 
-			//raycaster.ray.origin.copy( intersection );
-			normal.subVectors( worldPosition, intersection ).normalize();
-			Geometry.getOrthonormal( normal, u, v );
+				moonStruct.shadeMap.image.data.set( imageData );
+				moonStruct.shadeMap.needsUpdate = true;
 
-			intersection.applyMatrix4( invMatrix );
-			u.transformDirection( invMatrix );
-			v.transformDirection( invMatrix );
-			moonStruct.position.copy( intersection );
-			moonStruct.u.copy( u );
-			moonStruct.v.copy( v );
+				//raycaster.ray.origin.copy( intersection );
+				normal.subVectors( worldPosition, intersection ).normalize();
+				Geometry.getOrthonormal( normal, u, v );
 
-			moonStruct.radiusIncrem = moons[ name ].eqRadius2 / 10;
-			moonStruct.layers = 40;
+				intersection.applyMatrix4( invMatrix );
+				u.transformDirection( invMatrix );
+				v.transformDirection( invMatrix );
+				moonStruct.position.copy( intersection );
+				moonStruct.u.copy( u );
+				moonStruct.v.copy( v );
 
-			moonCtUniform.value ++;
+				moonStruct.radiusIncrem = moons[ name ].eqRadius2 / 10;
+				moonStruct.layers = 40;
+
+				moonCtUniform.value ++;
+
+			}
 
 		}
 

@@ -726,10 +726,21 @@ Geometry.estimateShadowing = function () {
 
 }();
 
-Geometry.getAngle = function ( planetPos, moonPos, sunPos ) {
+Geometry.getAngle = function () {
 
+	const u = new Vector3();
+	const v = new Vector3();
 
-};
+	return function ( planetPos, moonPos, sunPos ) {
+
+		u.subVectors( moonPos, planetPos );
+		v.subVectors( sunPos, planetPos );
+
+		return Geometry.signedAngle( u, v, Utils.yaxis );
+
+	};
+
+}();
 
 Geometry.dumpShadowingMap = function () {
 
@@ -754,6 +765,7 @@ Geometry.dumpShadowingMap = function () {
 		planet.getWorldPosition( planetPos );
 		//sphere.set( planetPos, planet.eqRadius );
 		tmp.subVectors( planetPos, moonPos );
+		// This angle is moon-Sun-planet if Sun is at origin.
 		let angle = moonPos.angleTo( planetPos );
 		if ( Utils.yaxis.dot( tmp.cross( planetPos ) ) < 0 )
 			angle = - angle;

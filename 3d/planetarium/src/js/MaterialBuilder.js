@@ -24,6 +24,7 @@
 
 import {
 	Color,
+	DataTexture,
 	DoubleSide,
 	FrontSide,
 	Matrix3,
@@ -66,7 +67,7 @@ uniform float sunRadius;
 		vec3 v;
 		float radiusIncrem;
 		//int layers;
-		float shadeMap[ 20 * 20 ];
+		sampler2D shadeMap;
 	};
 	uniform IrregularShadow irregularShadows[NUM_IRREGULAR_SHADOWS];
 #endif // NUM_IRREGULAR_SHADOWS > 0
@@ -174,7 +175,22 @@ float getIndex( int ct, float theta ) {
 	return theta / (2.0 * angleIncrem );
 }
 
-float getLerpValue( float theta, float[20 * 20] array, int start, int ct ) {
+float getSamplerValue( sampler2D sampler, float idx ) {
+
+	float u = floor( idx / 40.0 );
+	float rem = idx - u * 40.0;
+	float v = floor( rem / 4.0 );
+	float i = rem - 4.0 * v;
+
+	vec4 texelColor = texture2D( sampler, vec2( u - 0.5, v - 0.5 ) );
+	if ( i >= 3.0 ) return texelColor.a;
+	else if ( i >= 2.0 ) return texelColor.b;
+	else if ( i >= 1.0 ) return texelColor.g;
+	else return texelColor.r;
+
+}
+
+float getLerpValue( float theta, sampler2D texture, int start, int ct ) {
 
 	float idx = getIndex( ct, theta );
 	int idxFloor = ifloor( idx );
@@ -183,10 +199,11 @@ float getLerpValue( float theta, float[20 * 20] array, int start, int ct ) {
 
 	float t = idx - float( idxFloor );
 
-	return (1.0 - t) * array[start + idxFloor] + t * array[start + idxCeil];
+	return (1.0 - t) * getSamplerValue( texture, float( start + idxFloor ) ) +
+			 t * getSamplerValue( texture, float( start + idxCeil ) );
 }
 
-float getShadowValue( const float layer, const float theta, const float[20*20] shade ) {
+float getShadowValue( const float layer, const float theta, const sampler2D shade ) {
 
 	const int layerCt = 40; // ??
 	int layer1 = ifloor( layer );
@@ -210,7 +227,7 @@ float getShadowValue( const float layer, const float theta, const float[20*20] s
 }
 
 float getShadowAtPoint(vec3 ctr, vec3 normal, vec3 u, vec3 v, float radiusIncrem,
-						vec3 pt, float[20*20] shade ) {
+						vec3 pt, sampler2D shade ) {
 
 	vec3 offset = ctr - pt;
 	offset -= normal * dot( normal, offset );
@@ -298,16 +315,16 @@ float proportionEclipsed( in vec3 pos, in vec3 sunCenter, in float sunRadius,
 
 	for (int kdx = 0; kdx < activeIrregularShadows; kdx++) {
 
-		IrregularShadow irregularShadow = irregularShadows[kdx];
+		//IrregularShadow irregularShadow = irregularShadows[kdx];
 
 		float eclipsed = getShadowAtPoint(
-			irregularShadow.position,
-			irregularShadow.normal,
-			irregularShadow.u,
-			irregularShadow.v,
-			irregularShadow.radiusIncrem,
+			irregularShadows[kdx].position,
+			irregularShadows[kdx].normal,
+			irregularShadows[kdx].u,
+			irregularShadows[kdx].v,
+			irregularShadows[kdx].radiusIncrem,
 			pos,
-			irregularShadow.shadeMap
+			irregularShadows[kdx].shadeMap
 		);
 		uneclipsed *= 1.0 - eclipsed;
 	}
@@ -782,13 +799,14 @@ class MaterialBuilder {
 
 			for ( let idx = 0; idx < numIrregular; idx ++ ) {
 
+				const data = new Uint8ClampedArray( 40 * 40 );
 				this.myUniforms.irregularShadows.value.push( {
 					position: new Vector3(),
 					normal: new Vector3(),
 					u: new Vector3(),
 					v: new Vector3(),
 					radiusIncrem: 0.1,
-					//shadeMap: new Array( 40 * 40 ),
+					shadeMap: new DataTexture( data, 10, 40 ),
 				} );
 
 			}
