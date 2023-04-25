@@ -156,19 +156,19 @@ varying vec3 vViewPosition;
 
 // With a max arg, could we do a binary search?
 // Would it be ok to make flor a float and return float?
-int ifloor( float x ) {
-	int flor = 0;
-	while ( float( flor ) < x )
-		flor ++;
+// int ifloor( float x ) {
+// 	int flor = 0;
+// 	while ( float( flor ) < x )
+// 		flor ++;
 
-	if ( float( flor ) > x ) flor --;
+// 	if ( float( flor ) > x ) flor --;
 
-	return flor;
-}
+// 	return flor;
+// }
 
-float getIndex( int ct, float theta ) {
+float getIndex( float ct, float theta ) {
 
-	float angleIncrem = PI / float( ct );
+	float angleIncrem = PI / ct;
 	theta -= angleIncrem;
 	if ( theta < 0.0 ) theta += 2.0 * PI;
 
@@ -182,7 +182,7 @@ float getSamplerValue( sampler2D sampler, float idx ) {
 	float v = floor( rem / 4.0 );
 	float i = rem - 4.0 * v;
 
-	vec4 texelColor = texture2D( sampler, vec2( u - 0.5, v - 0.5 ) );
+	vec4 texelColor = texture( sampler, vec2( u - 0.5, v - 0.5 ) );
 	if ( i >= 3.0 ) return texelColor.a;
 	else if ( i >= 2.0 ) return texelColor.b;
 	else if ( i >= 1.0 ) return texelColor.g;
@@ -190,34 +190,35 @@ float getSamplerValue( sampler2D sampler, float idx ) {
 
 }
 
-float getLerpValue( float theta, sampler2D texture, int start, int ct ) {
+float getLerpValue( float theta, sampler2D texture, float start, float ct ) {
 
 	float idx = getIndex( ct, theta );
-	int idxFloor = ifloor( idx );
-	int idxCeil = idx == float( idxFloor ) ? idxFloor : idxFloor + 1;
-	if (idxCeil == ct ) idxCeil = 0;
+	float idxFloor = floor( idx );
+	float idxCeil = idx == idxFloor ? idxFloor : idxFloor + 1.0;
+	if (idxCeil == ct ) idxCeil = 0.0;
 
-	float t = idx - float( idxFloor );
+	float t = idx - idxFloor;
 
-	return (1.0 - t) * getSamplerValue( texture, float( start + idxFloor ) ) +
-			 t * getSamplerValue( texture, float( start + idxCeil ) );
+	return 1.0 - (1.0 - t) * getSamplerValue( texture, start + idxFloor ) +
+			 t * getSamplerValue( texture, start + idxCeil );
 }
 
 float getShadowValue( const float layer, const float theta, const sampler2D shade ) {
 
-	const int layerCt = 40; // ??
-	int layer1 = ifloor( layer );
-	int start1 = layer1 * layer1;
-	int ct1 = 2 * layer1 + 1;
+	const float layerCt = 40.0; // ??
+	if (layer >= layerCt) return 0.0;
+	float layer1 = floor( layer );
+	float start1 = layer1 * layer1;
+	float ct1 = 2.0 * layer1 + 1.0;
 
 	float val1 = getLerpValue( theta, shade, start1, ct1 );
 
-	float t = layer - float(layer1);
+	float t = layer - layer1;
 	if (t == 0.0) return val1;
 
-	int layer2 = layer1 + 1;
-	int start2 = layer2 * layer2;
-	int ct2 = 2 * layer2 + 1;
+	float layer2 = layer1 + 1.0;
+	float start2 = layer2 * layer2;
+	float ct2 = 2.0 * layer2 + 1.0;
 
 	float val2 = getLerpValue( theta, shade, start2, ct2 );
 
@@ -370,7 +371,7 @@ float computeLightFraction( in vec3 normal, in vec3 center, in vec3 pos, in vec3
 	if ( radius < ringInner || radius > ringOuter ) return 1.0;
 	float u = ( radius - ringInner ) / ( ringOuter - ringInner );
 
-	vec4 texelColor = texture2D( ringAlphaMap, vec2( 0.5, u ) );
+	vec4 texelColor = texture( ringAlphaMap, vec2( 0.5, u ) );
 
 	float scatterCoeff = cosTheta < 0.001
 		? 0.0 : pow( 1.0 - texelColor.g, 1.0 / ( 2.0 * cosTheta ) );
@@ -449,7 +450,7 @@ void main() {
 	float proportion;
 
 #ifdef FWD_SCATTER
-	vec4 alphaTexelColor = texture2D( alphaMap, vec2( 0.5, vUv ) );
+	vec4 alphaTexelColor = texture( alphaMap, vec2( 0.5, vUv ) );
 	material.diffuseColor = diffuseColor.rgb;
 	if ( ringAlphaPremult ) material.diffuseColor /= alphaTexelColor.g;
 #else
