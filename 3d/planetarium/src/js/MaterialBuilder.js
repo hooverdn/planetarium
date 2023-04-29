@@ -172,26 +172,35 @@ float getIndex( float ct, float theta ) {
 	theta -= angleIncrem;
 	if ( theta < 0.0 ) theta += 2.0 * PI;
 
+if (isnan(theta/(2.0*angleIncrem))) return 0.0;
 	return theta / (2.0 * angleIncrem );
 }
 
-float getSamplerValue( sampler2D sampler, float idx ) {
+float getSamplerValue( sampler2D sampler, float kdx ) {
 
-	float u = floor( idx / 40.0 );
-	float rem = idx - u * 40.0;
-	float v = floor( rem / 4.0 );
-	float i = rem - 4.0 * v;
+	float idx = floor( kdx / 40.0 );
+	float j = kdx - idx * 40.0;
+	float jdx = floor( j / 4.0 );
+	float rem = j - jdx * 4.0;
 
-	vec4 texelColor = texture( sampler, vec2( u - 0.5, v - 0.5 ) );
-	if ( i >= 3.0 ) return texelColor.a;
-	else if ( i >= 2.0 ) return texelColor.b;
-	else if ( i >= 1.0 ) return texelColor.g;
+	float u = idx / 40.0;
+	float v = jdx / 10.0;
+
+	if ( u < 0.0 || u >= 1.0 || v < 0.0 || v  >= 1.0 ) return 0.0;
+	vec4 texelColor = texture( sampler, vec2( v, u ) );
+
+	if ( rem >= 3.0 ) return texelColor.a;
+	else if ( rem >= 2.0 ) return texelColor.b;
+	else if ( rem >= 1.0 ) return texelColor.g;
 	else return texelColor.r;
+
+	return 0.0;
 
 }
 
 float getLerpValue( float theta, sampler2D texture, float start, float ct ) {
 
+if (isnan(theta) ) return 0.5;
 	float idx = getIndex( ct, theta );
 	float idxFloor = floor( idx );
 	float idxCeil = idx == idxFloor ? idxFloor : idxFloor + 1.0;
@@ -199,7 +208,7 @@ float getLerpValue( float theta, sampler2D texture, float start, float ct ) {
 
 	float t = idx - idxFloor;
 
-	return 1.0 - (1.0 - t) * getSamplerValue( texture, start + idxFloor ) +
+	return (1.0 - t) * getSamplerValue( texture, start + idxFloor ) +
 			 t * getSamplerValue( texture, start + idxCeil );
 }
 
@@ -235,7 +244,10 @@ float getShadowAtPoint(vec3 ctr, vec3 normal, vec3 u, vec3 v, float radiusIncrem
 	float r = length( offset );
 	float layer = r / radiusIncrem;
 
-	float theta = acos( r / dot( offset, u ) );
+	float theta = r == 0.0 ? 0.0 : acos( dot( offset, v ) / r );
+
+	vec3 cr = cross( offset, v );
+	if ( dot(cr, normal ) < 0.0 ) theta = 2.0 * PI - theta;
 
 	return getShadowValue( layer, theta, shade );
 

@@ -1139,7 +1139,8 @@ class DecoratedPlanet {
 								ctr.applyMatrix4( camera.matrixWorldInverse );
 
 								let mesh = shadowingMeshes[ idx ];
-								radii[ idx ] = mesh.planet.radius;
+								radii[ idx ] =
+									( mesh.planet.eqRadius2 + mesh.planet.polarRadius ) / 2;
 
 							}
 
@@ -2203,24 +2204,27 @@ DecoratedPlanet.prototype.processIrregularMoon = function () {
 
 			// Find moon-sun-planet angle.
 			const angle = Geometry.getAngle( sunWorldPosition, worldPosition, sphere.center );
-			if ( getShadowImageData( name, angle * 180 / Math.PI, imageData ) ) {
+			//if ( getShadowImageData( name, angle * 180 / Math.PI, imageData ) ) {
+			if ( getShadowImageData( name, 0.0001073991594160462, imageData ) ) {
 
 				moonStruct.shadeMap.image.data.set( imageData );
 				moonStruct.shadeMap.needsUpdate = true;
 
 				//raycaster.ray.origin.copy( intersection );
-				normal.subVectors( worldPosition, intersection ).normalize();
+				normal.subVectors( sunWorldPosition, intersection ).normalize();
 				Geometry.getOrthonormal( normal, u, v );
 
 				intersection.applyMatrix4( invMatrix );
+				normal.transformDirection( invMatrix );
 				u.transformDirection( invMatrix );
 				v.transformDirection( invMatrix );
 				moonStruct.position.copy( intersection );
+				moonStruct.normal.copy( normal );
 				moonStruct.u.copy( u );
 				moonStruct.v.copy( v );
 
-				moonStruct.radiusIncrem = moons[ name ].eqRadius2 / 10;
 				moonStruct.layers = 40;
+				moonStruct.radiusIncrem = 4 * moons[ name ].eqRadius2 / moonStruct.layers;
 
 				moonCtUniform.value ++;
 
