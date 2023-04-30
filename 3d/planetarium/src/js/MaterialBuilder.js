@@ -28,6 +28,7 @@ import {
 	DoubleSide,
 	FrontSide,
 	Matrix3,
+	NearestFilter,
 	ShaderChunk,
 	ShaderMaterial,
 	UniformsLib,
@@ -178,7 +179,7 @@ if (isnan(theta/(2.0*angleIncrem))) return 0.0;
 
 float getSamplerValue( sampler2D sampler, float kdx ) {
 
-	float idx = floor( kdx / 40.0 );
+	float idx = floor( kdx / 10.0 );
 	float j = kdx - idx * 40.0;
 	float jdx = floor( j / 4.0 );
 	float rem = j - jdx * 4.0;
@@ -187,7 +188,7 @@ float getSamplerValue( sampler2D sampler, float kdx ) {
 	float v = jdx / 10.0;
 
 	if ( u < 0.0 || u >= 1.0 || v < 0.0 || v  >= 1.0 ) return 0.0;
-	vec4 texelColor = texture( sampler, vec2( v, u ) );
+	vec4 texelColor = texture( sampler, vec2( u, v ) );
 
 	if ( rem >= 3.0 ) return texelColor.a;
 	else if ( rem >= 2.0 ) return texelColor.b;
@@ -813,14 +814,18 @@ class MaterialBuilder {
 			for ( let idx = 0; idx < numIrregular; idx ++ ) {
 
 				const data = new Uint8ClampedArray( 40 * 40 );
-				this.myUniforms.irregularShadows.value.push( {
+				const irreg = {
 					position: new Vector3(),
 					normal: new Vector3(),
 					u: new Vector3(),
 					v: new Vector3(),
 					radiusIncrem: 0.1,
 					shadeMap: new DataTexture( data, 10, 40 ),
-				} );
+				};
+				irreg.shadeMap.magFilter = NearestFilter;
+				irreg.shadeMap.minFilter = NearestFilter;
+
+				this.myUniforms.irregularShadows.value.push( irreg );
 
 			}
 
