@@ -179,6 +179,9 @@ if (isnan(theta/(2.0*angleIncrem))) return 0.0;
 
 float getSamplerValue( sampler2D sampler, float kdx ) {
 
+	// For debugging/finding a shadow easily
+	//return 1.0;
+
 	float idx = floor( kdx / 10.0 );
 	float j = kdx - idx * 40.0;
 	float jdx = floor( j / 4.0 );
@@ -663,8 +666,6 @@ function scalarArray( len ) {
 
 }
 
-const gridDim = 12;
-
 class MaterialBuilder {
 
 	constructor() {
@@ -807,7 +808,6 @@ class MaterialBuilder {
 		this.defines.NUM_IRREGULAR_SHADOWS = '' + ( numIrregular || 0 );
 		if ( numIrregular > 0 ) {
 
-			//this.defines.GRID_DIM = `${gridDim}`;
 			this.myUniforms.activeIrregularShadows = { value: 0 };
 			this.myUniforms.irregularShadows = { value: [] };
 
@@ -901,4 +901,3 @@ class MaterialBuilder {
 }
 
 export default MaterialBuilder;
-export { gridDim };
