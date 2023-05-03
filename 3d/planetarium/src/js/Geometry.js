@@ -693,7 +693,7 @@ Geometry.estimateShadowing = function () {
 		Geometry.getOrthonormal( normal, u, v );
 
 		let count = 0;
-		let sampleSize = 4000;
+		const sampleSize = 1000;
 
 		for ( let idx = 0; idx < sampleSize; idx ++ ) {
 
@@ -748,9 +748,10 @@ Geometry.dumpShadowingMap = function () {
 	const planetPos = new Vector3();
 	const moonPos = new Vector3();
 	const direction = new Vector3();
+	const sunDirection = new Vector3();
+	const sunMoonDirection = new Vector3();
 	const u = new Vector3();
 	const v = new Vector3();
-	const tmp = new Vector3();
 	const intersectionPoint = new Vector3();
 	const currentPoint = new Vector3();
 	const ray = new Ray();
@@ -758,38 +759,36 @@ Geometry.dumpShadowingMap = function () {
 
 	return function ( planet, moon, sun ) {
 
+		planet.getWorldPosition( planetPos );
 		moon.getWorldPosition( moonPos );
-		direction.copy( moonPos );
+		sun.getWorldPosition( sunPos );
+
+		direction.subVectors( moonPos, planetPos );
 		direction.normalize();
 		Geometry.getOrthonormal( direction, u, v );
-		planet.getWorldPosition( planetPos );
-		//sphere.set( planetPos, planet.eqRadius );
-		tmp.subVectors( planetPos, moonPos );
+
+		sunDirection.subVectors( sunPos, planetPos );
+
 		// This angle is moon-Sun-planet if Sun is at origin.
-		let angle = moonPos.angleTo( planetPos );
-		if ( Utils.yaxis.dot( tmp.cross( planetPos ) ) < 0 )
-			angle = - angle;
+		const angle = Geometry.getAngle( planetPos, moonPos, sunPos );
 
-		console.log( planet.name, moon.name, angle * 180 / Math.PI );
+		console.log( '//', planet.name, moon.name, angle * 180 / Math.PI );
 
-		ray.set( sunPos, direction );
+		sunMoonDirection.subVectors( moonPos, sunPos ).normalize();
+		ray.set( sunPos, sunMoonDirection );
 		sphere.set( planetPos, planet.eqRadius );
 		const tol = 2.0 * sun.radius / planetPos.distanceTo( sunPos );
 		if ( Geometry.intersectionPoint( ray, sphere, tol, intersectionPoint ) ) {
 
 			console.log(
-				'',
+				'[',
 				Geometry.estimateShadowing( intersectionPoint, moon, sun.radius ),
-				','
+				'],'
 			);
 
-			let found = true;
 			let layers = 40;
 			let radiusIncrem = 4 * moon.eqRadius2 / layers;
 			for ( let idx = 1; idx < layers; idx ++ ) {
-
-				if ( ! found ) break;
-				found = false;
 
 				let str = '';
 				const ct = 2 * idx + 1;
@@ -807,12 +806,11 @@ Geometry.dumpShadowingMap = function () {
 					);
 
 					let shadowed = Geometry.estimateShadowing( currentPoint, moon, sun.radius );
-					str += ' ' + shadowed + ',';
-					if ( shadowed ) found = true;
+					str += shadowed + ',';
 
 				}
 
-				console.log( str );
+				console.log( '[', str, '],' );
 
 			}
 
