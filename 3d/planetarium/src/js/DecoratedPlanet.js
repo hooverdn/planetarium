@@ -34,7 +34,6 @@ import {
 	MeshStandardMaterial,
 	Quaternion,
 	Ray,
-	Raycaster,
 	RingGeometry,
 	//TorusBufferGeometry,
 	Sphere,
@@ -48,7 +47,7 @@ import { unit, bvToColor } from './StarBase.js';
 import { ssettings } from './SSettings.js';
 import { time } from './Time.js';
 import Utils from './Utils.js';
-import MaterialBuilder, { gridDim } from './MaterialBuilder.js';
+import MaterialBuilder from './MaterialBuilder.js';
 import Geometry from './Geometry.js';
 import Viewer from './Viewer.js';
 import { getShadowImageData } from './MoonShadowMaps.js';
@@ -1140,7 +1139,8 @@ class DecoratedPlanet {
 
 								let mesh = shadowingMeshes[ idx ];
 								radii[ idx ] =
-									( mesh.planet.eqRadius2 + mesh.planet.polarRadius ) / 2;
+									Math.sqrt( mesh.planet.eqRadius2 *
+											   mesh.planet.polarRadius );
 
 							}
 
@@ -1161,9 +1161,9 @@ class DecoratedPlanet {
 							)
 						);
 						// if ( irregularShadowNames &&
-						// 	 irregularShadowNames.includes( 'amalthea' ) ) {
+						// 	 irregularShadowNames.includes( 'thebe' ) ) {
 
-						// 	const moon = moons.amalthea;
+						// 	const moon = moons.thebe;
 						// 	Geometry.dumpShadowingMap( self, moon, planets.sun );
 
 						// }
@@ -1316,8 +1316,8 @@ const textures = {
 	'Jupiter': {
 		path: 'images/jonsson/jupiter_css.jpg',
 		//path: 'images/jupiter_rgb_cyl_www_quarter.jpg',
-		shadowingPlanets: [ 'Thebe', 'Io', 'Ganymede', 'Europa', 'Callisto', ],
-		irregularShadows: [ 'Amalthea' ],
+		shadowingPlanets: [ 'Io', 'Ganymede', 'Europa', 'Callisto', ],
+		irregularShadows: [ 'Amalthea', 'Thebe' ],
 		rotationDegrees: 180,
 	},
 	'Saturn': {
@@ -1326,7 +1326,7 @@ const textures = {
 		//path: 'images/saturnmap.jpg', rotationDegrees: 180, albedoAdj: 0.37,
 		shadowingPlanets: [
 			'Titan', 'Rhea', 'Iapetus',
-			'Enceladus', /*'Dione',*/ 'Tethys', 'Mimas', 'Prometheus', 'Epimetheus', 'Pan', 'Janus', 'Pandora' ],
+			'Enceladus', /*'Dione',*/ 'Tethys', 'Mimas', 'Prometheus', 'Epimetheus', 'Janus', 'Pandora', ],
 		rings: [
 			{
 				map: 'images/saturnringcolor.jpg',
@@ -1396,7 +1396,7 @@ const textures = {
 		path: 'images/uranusmap.jpg',
 		rotationDegrees: 180,
 		albedoAdj: 0.3,
-		shadowingPlanets: [ 'Ariel', 'Umbriel', 'Titania', 'Oberon', 'Miranda' ],
+		shadowingPlanets: [ 'Ariel', 'Umbriel', 'Titania', 'Oberon', 'Miranda', 'Ophelia', 'Cordelia' ],
 		rings: [ {
 			map: 'images/uranusringcolour.jpg',
 			color: 0xfbfbff,
@@ -1417,7 +1417,7 @@ const textures = {
 		path: 'images/jonsson/neptune.jpg',
 		rotationDegrees: 180,
 		//path: 'images/neptunemap.jpg',
-		shadowingPlanets: [ 'Triton', 'Proteus' ],
+		shadowingPlanets: [ 'Triton', 'Proteus', 'Larissa' ],
 		rotationDegrees: 180,
 	},
 	'Phobos': {
@@ -2173,39 +2173,39 @@ DecoratedPlanet.prototype.getRingMeshes = function () {
 DecoratedPlanet.prototype.processIrregularMoon = function () {
 
 	let intersection = new Vector3();
-	let localintersection = new Vector3();
 	let ray = new Ray();
 	//let raycaster = new Raycaster();
 	let sphere = new Sphere();
+	let moonPos = new Vector3();
 
 	let normal = new Vector3();
 	let u = new Vector3();
 	let v = new Vector3();
-	let tmp = new Vector3();
-	let off = new Vector3();
 	let imageData = new Array( 40 * 40 );
 
 	return function ( name, sunWorldPosition, moonCtUniform, moonStruct, invMatrix ) {
 
-		let planet = planets[ name ] || moons[ name ];
-		//let radius = planet.eqRadius1;
-		let mesh = planet.mesh;
-		let worldPosition = mesh.getWorldPosition( new Vector3() );
+		let moon = moons[ name ];
+		//let radius = moon.eqRadius1;
+		let mesh = moon.mesh;
+		mesh.updateWorldMatrix( true );
+		mesh.getWorldPosition( moonPos );
 
 		ray.origin.copy( sunWorldPosition );
-		ray.direction.subVectors( worldPosition, sunWorldPosition ).normalize();
+		ray.direction.subVectors( moonPos, sunWorldPosition ).normalize();
 
+		this.updateWorldMatrix( true );
 		this.getWorldPosition( sphere.center );
 		sphere.radius = this.radius;
 		// XXX shouldn't it be sunRadius * distance
-		let tol = 2.0 * planets.sun.radius / worldPosition.distanceTo( sunWorldPosition );
+		let tol = 2.0 * planets.sun.radius / moonPos.distanceTo( sunWorldPosition );
 
 		if ( Geometry.intersectionPoint( ray, sphere, tol, intersection ) ) {
 
-			// Find moon-sun-planet angle.
-			const angle = Geometry.getAngle( sunWorldPosition, worldPosition, sphere.center );
-			//if ( getShadowImageData( name, angle * 180 / Math.PI, imageData ) ) {
-			if ( getShadowImageData( name, 0.0001073991594160462, imageData ) ) {
+			// Find moon-planet-sun angle.
+			const angle = Geometry.getAngle( sphere.center, moonPos, sunWorldPosition );
+			//console.log( name, angle * 180 / Math.PI );
+			if ( getShadowImageData( name, angle * 180 / Math.PI, imageData ) ) {
 
 				moonStruct.shadeMap.image.data.set( imageData );
 				moonStruct.shadeMap.needsUpdate = true;
