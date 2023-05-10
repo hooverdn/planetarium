@@ -198,29 +198,8 @@ class Viewer {
 
 	setZoom( zoom ) {
 
-		const tracking = ssettings.get( 'view', 'tracking' );
-		if ( tracking !== '' && tracking !== 'none' && tracking !== 'point' ) {
-
-			// Keep tracked planet at same place relative to center of screen.
-			const fraction = this.camera.zoom / zoom;
-			const q = this.planetCameraQuaternion;
-			this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
-			this.cameraWorldQuaternion.premultiply( q );
-			const angle = 2 * Math.acos( q.w );
-			const axis = new Vector3( q.x, q.y, q.z ).normalize();
-			q.setFromAxisAngle( axis, angle * fraction );
-			this.cameraWorldQuaternion.premultiply( q.conjugate() );
-			q.conjugate();
-			this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
-
-		}
-
-		this.setZoomNoAdjust( zoom );
-
-	}
-
-	setZoomNoAdjust( zoom ) {
-
+		// Don't do tracking adjustments during zoom - its behavior
+		// is unpleasant, unexpected.
 		this.camera.zoom = zoom;
 		this.updateProjectionMatrix();
 		ssettings.set( 'view', 'zoom', zoom );

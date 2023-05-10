@@ -242,9 +242,7 @@ function init2( window ) {
 	// star positions are in Earth equatorial coordinates.
 
 	let zoom = ssettings.get( 'view', 'zoom' );
-	// Don't need to adjust position of a tracked planet since we
-	// aren't *changing* the zoom.
-	viewer.setZoomNoAdjust( zoom );
+	viewer.setZoom( zoom );
 	if ( zoom > 5 && localStorage.getItem( 'masterMode' ) != 'true' ) {
 
 		// Reduce zoom to 5 to avoid overheating.
