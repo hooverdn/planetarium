@@ -668,7 +668,7 @@ function init2( window ) {
 		for ( let idx = 0; idx < intersections.length; idx ++ ) {
 
 			let planet = intersections[ idx ].object.planet;
-			if ( ! planet.isPseudoplanet ) {
+			if ( ! planet.isPseudoplanet && planet !== DecoratedPlanet.homePlanet ) {
 
 				return planet.name.toLowerCase();
 
@@ -685,7 +685,7 @@ function init2( window ) {
 		for ( let idx = 0; idx < planetsNearRay.length; idx ++ ) {
 
 			let planet = planetsNearRay[ idx ];
-			if ( ! planet.isPseudoplanet ) {
+			if ( ! planet.isPseudoplanet && planet !== DecoratedPlanet.homePlanet ) {
 
 				return planet.name.toLowerCase();
 
