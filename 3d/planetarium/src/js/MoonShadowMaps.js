@@ -28,10 +28,12 @@ import {
 
 import { amaltheaShadowMap } from './AmaltheaShadowMap.js';
 import { thebeShadowMap } from './ThebeShadowMap.js';
+import { ioShadowMap } from './IoShadow.js';
 
 const moonShadowMaps = {
 	amalthea: amaltheaShadowMap,
 	thebe: thebeShadowMap,
+	io: ioShadowMap,
 };
 
 function copyMap( shade, target ) {
@@ -284,7 +286,7 @@ function getShadowImageData( name, angle, target ) {
 					let b = angles[ idx ];
 					let a = angles[ idx - 1 ];
 					let t = ( angle - a ) / ( b - a );
-					//console.log( 'angle', angle, a, b, t, ( 1 - t ) * a + t * b );
+					//console.log( name, 'angle', angle, a, b, t, ( 1 - t ) * a + t * b );
 					return lerpMapsToImageData( t, shades[ idx - 1 ], shades[ idx ], target );
 
 				}

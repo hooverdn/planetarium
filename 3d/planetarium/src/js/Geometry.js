@@ -689,6 +689,7 @@ Geometry.estimateShadowing = function () {
 
 	return function ( point, moon, sunRadius ) {
 
+		// We assume Sun is at origin.
 		normal.copy( point ).normalize();
 		Geometry.getOrthonormal( normal, u, v );
 
@@ -806,7 +807,7 @@ Geometry.dumpShadowingMap = function () {
 					);
 
 					let shadowed = Geometry.estimateShadowing( currentPoint, moon, sun.radius );
-					str += shadowed + ',';
+					str += shadowed + ', ';
 
 				}
 

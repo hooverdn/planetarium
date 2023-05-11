@@ -1161,9 +1161,9 @@ class DecoratedPlanet {
 							)
 						);
 						// if ( irregularShadowNames &&
-						// 	 irregularShadowNames.includes( 'thebe' ) ) {
+						// 	 irregularShadowNames.includes( 'io' ) ) {
 
-						// 	const moon = moons.thebe;
+						// 	const moon = moons.io;
 						// 	Geometry.dumpShadowingMap( self, moon, planets.sun );
 
 						// }
@@ -1316,8 +1316,10 @@ const textures = {
 	'Jupiter': {
 		path: 'images/jonsson/jupiter_css.jpg',
 		//path: 'images/jupiter_rgb_cyl_www_quarter.jpg',
-		shadowingPlanets: [ 'Io', 'Ganymede', 'Europa', 'Callisto', ],
-		irregularShadows: [ 'Amalthea', 'Thebe' ],
+		//shadowingPlanets: [ 'Io', 'Ganymede', 'Europa', 'Callisto', ],
+		shadowingPlanets: [ 'Ganymede', 'Europa', 'Callisto', ],
+		//irregularShadows: [ 'Amalthea', 'Thebe' ],
+		irregularShadows: [ 'Io', 'Amalthea', 'Thebe' ],
 		rotationDegrees: 180,
 	},
 	'Saturn': {
@@ -2211,7 +2213,8 @@ DecoratedPlanet.prototype.processIrregularMoon = function () {
 				moonStruct.shadeMap.needsUpdate = true;
 
 				//raycaster.ray.origin.copy( intersection );
-				normal.subVectors( sunWorldPosition, intersection ).normalize();
+				normal.subVectors( sunWorldPosition, intersection );
+				normal.normalize();
 				Geometry.getOrthonormal( normal, u, v );
 
 				intersection.applyMatrix4( invMatrix );
@@ -2224,8 +2227,7 @@ DecoratedPlanet.prototype.processIrregularMoon = function () {
 				moonStruct.v.copy( v );
 
 				moonStruct.layers = 40;
-				moonStruct.radiusIncrem = 4 * moons[ name ].eqRadius2 / moonStruct.layers;
-
+				moonStruct.radiusIncrem = moons[ name ].eqRadius2 / moonStruct.layers;
 				moonCtUniform.value ++;
 
 			}

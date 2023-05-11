@@ -155,25 +155,14 @@ varying vec3 vViewPosition;
 
 #if NUM_IRREGULAR_SHADOWS > 0
 
-// With a max arg, could we do a binary search?
-// Would it be ok to make flor a float and return float?
-// int ifloor( float x ) {
-// 	int flor = 0;
-// 	while ( float( flor ) < x )
-// 		flor ++;
-
-// 	if ( float( flor ) > x ) flor --;
-
-// 	return flor;
-// }
-
 float getIndex( float ct, float theta ) {
 
+	if ( ct <= 1.1 ) return 0.0;
 	float angleIncrem = PI / ct;
 	theta -= angleIncrem;
 	if ( theta < 0.0 ) theta += 2.0 * PI;
 
-if (isnan(theta/(2.0*angleIncrem))) return 0.0;
+	if (isnan(theta/(2.0*angleIncrem))) return 0.0;
 	return theta / (2.0 * angleIncrem );
 }
 
@@ -182,38 +171,41 @@ float getSamplerValue( sampler2D sampler, float kdx ) {
 	// For debugging/finding a shadow easily
 	//return 1.0;
 
-	float idx = floor( kdx / 10.0 );
+	float idx = floor( kdx / 40.0 );
 	float j = kdx - idx * 40.0;
 	float jdx = floor( j / 4.0 );
 	float rem = j - jdx * 4.0;
 
-	float u = idx / 40.0;
-	float v = jdx / 10.0;
+	float u = (idx + 0.1) / 40.0;
+	float v = (jdx + 0.1) / 10.0;
 
 	if ( u < 0.0 || u >= 1.0 || v < 0.0 || v  >= 1.0 ) return 0.0;
-	vec4 texelColor = texture( sampler, vec2( u, v ) );
+	vec4 texelColor = texture( sampler, vec2( v, u ) );
 
-	if ( rem >= 3.0 ) return texelColor.a;
-	else if ( rem >= 2.0 ) return texelColor.b;
-	else if ( rem >= 1.0 ) return texelColor.g;
-	else return texelColor.r;
+	float color = 0.0;
+	if ( rem >= 2.5 ) color = texelColor.a;
+	else if ( rem >= 1.5 ) color = texelColor.b;
+	else if ( rem >= 0.5 ) color = texelColor.g;
+	else color = texelColor.r;
 
-	return 0.0;
+	return color;
 
 }
 
 float getLerpValue( float theta, sampler2D texture, float start, float ct ) {
 
-if (isnan(theta) ) return 0.5;
-	float idx = getIndex( ct, theta );
-	float idxFloor = floor( idx );
-	float idxCeil = idx == idxFloor ? idxFloor : idxFloor + 1.0;
-	if (idxCeil == ct ) idxCeil = 0.0;
+	if (isnan(theta) ) return 0.5;
 
-	float t = idx - idxFloor;
+	float kdx = getIndex( ct, theta );
+	float kdxFloor = floor( kdx );
+	float kdxCeil = kdx == kdxFloor ? kdxFloor : kdxFloor + 1.0;
+	if (kdxCeil == ct ) kdxCeil = 0.0;
 
-	return (1.0 - t) * getSamplerValue( texture, start + idxFloor ) +
-			 t * getSamplerValue( texture, start + idxCeil );
+	float t = kdx - kdxFloor;
+
+	return (1.0 - t) * getSamplerValue( texture, start + kdxFloor ) +
+			 t * getSamplerValue( texture, start + kdxCeil );
+
 }
 
 float getShadowValue( const float layer, const float theta, const sampler2D shade ) {
@@ -234,7 +226,6 @@ float getShadowValue( const float layer, const float theta, const sampler2D shad
 	float ct2 = 2.0 * layer2 + 1.0;
 
 	float val2 = getLerpValue( theta, shade, start2, ct2 );
-
 
 	return (1.0 - t) * val1 + t * val2;
 
