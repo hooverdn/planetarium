@@ -2227,7 +2227,7 @@ DecoratedPlanet.prototype.processIrregularMoon = function () {
 				moonStruct.v.copy( v );
 
 				moonStruct.layers = 40;
-				moonStruct.radiusIncrem = moons[ name ].eqRadius2 / moonStruct.layers;
+				moonStruct.radiusIncrem = 4 * moons[ name ].eqRadius2 / moonStruct.layers;
 				moonCtUniform.value ++;
 
 			}
