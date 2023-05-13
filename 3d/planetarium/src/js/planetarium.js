@@ -510,6 +510,8 @@ function init2( window ) {
 
 	let downX = - 1000;
 	let downY = - 1000;
+	let jauntTimeout = undefined;
+	let lastClickTime = 0;
 	function onDocumentMouseDown( event ) {
 
 		if ( event.button !== 0 ) return;
@@ -517,50 +519,62 @@ function init2( window ) {
 		downX = event.clientX;
 		downY = event.clientY;
 
+		let now = Date.now();
+		if ( now - lastClickTime > 500 ) {
+
+			let planetName = getPlanetAtPointer( event.clientX, event.clientY );
+
+			if ( planetName ) {
+
+				let fromName = DecoratedPlanet.homePlanet.name;
+				let toName = ( planets[ planetName ] || moons[ planetName ] ).name;
+
+				if ( fromName === toName ) {
+
+					Annotation.error(
+						'Left-click &ndash; cannot jaunt to current home planet.'
+					);
+
+				} else {
+
+					jauntTimeout =	window.setTimeout( function () {
+
+						if ( jauntTimeout !== undefined ) {
+
+							jauntTimeout = undefined;
+							API.setHomePlanet( planetName, true );
+
+						}
+
+
+					}, 400 );
+
+				}
+
+			}
+
+			lastClickTime = now;
+
+		}
+
 	}
 
-	let jauntTimeout = undefined;
 	function onDocumentMouseUp( event ) {
 
 		if ( event.button !== 0 ) return;
+
+		if ( jauntTimeout ) {
+
+			window.clearTimeout( jauntTimeout );
+			jauntTimeout = undefined;
+
+		}
 
 		let dist =
 			( downX - event.clientX ) * ( downX - event.clientX ) +
 			( downY - event.clientY ) * ( downY - event.clientY );
 
 		if ( dist > 4 ) return;
-
-		let planetName = getPlanetAtPointer( event.clientX, event.clientY );
-
-		if ( planetName ) {
-
-			let fromName = DecoratedPlanet.homePlanet.name;
-			let toName = ( planets[ planetName ] || moons[ planetName ] ).name;
-
-			if ( fromName === toName ) {
-
-				Annotation.error(
-					'Left-click &ndash; cannot jaunt to current home planet.'
-				);
-
-			} else {
-
-				jauntTimeout =	window.setTimeout( function () {
-
-					if ( jauntTimeout !== undefined ) {
-
-						jauntTimeout = undefined;
-						API.setHomePlanet( planetName, true );
-						showInfo( event.clientX, event.clientY );
-
-					}
-
-
-				}, 200 );
-
-			}
-
-		}
 
 	}
 
