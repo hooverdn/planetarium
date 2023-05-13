@@ -547,7 +547,7 @@ function init2( window ) {
 						}
 
 
-					}, 400 );
+					}, 500 );
 
 				}
 
@@ -1395,7 +1395,7 @@ function init2( window ) {
 
 					}
 
-				}, 400 );
+				}, 500 );
 
 			} else {
 

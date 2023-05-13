@@ -28,12 +28,12 @@ import {
 
 import { amaltheaShadowMap } from './AmaltheaShadowMap.js';
 import { thebeShadowMap } from './ThebeShadowMap.js';
-import { ioShadowMap } from './IoShadow.js';
+//import { ioShadowMap } from './IoShadow.js';
 
 const moonShadowMaps = {
 	amalthea: amaltheaShadowMap,
 	thebe: thebeShadowMap,
-	io: ioShadowMap,
+	//io: ioShadowMap,
 };
 
 function copyMap( shade, target ) {
