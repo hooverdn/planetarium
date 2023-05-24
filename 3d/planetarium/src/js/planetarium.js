@@ -354,6 +354,12 @@ function init2( window ) {
 
 	} );
 
+	window.addEventListener( 'onbeforeunload', function () {
+
+		ssettings.save();
+
+	} );
+
 	window.addEventListener( 'resize', onWindowResize );
 
 	// trigger time updates that will invoke update and render
@@ -630,6 +636,18 @@ function init2( window ) {
 
 			}
 
+			if ( Math.abs( downX - event.clientX ) > 5 ||
+				 Math.abs( downY - event.clientY ) > 5 ) {
+
+				if ( jauntTimeout != undefined ) {
+
+					window.clearTimeout( jauntTimeout );
+					jauntTimeout = undefined;
+
+				}
+
+			}
+
 		} else {
 
 			clearShowInfoTimeout();
@@ -682,7 +700,7 @@ function init2( window ) {
 		for ( let idx = 0; idx < intersections.length; idx ++ ) {
 
 			let planet = intersections[ idx ].object.planet;
-			if ( ! planet.isPseudoplanet && planet !== DecoratedPlanet.homePlanet ) {
+			if ( ! planet.isPseudoplanet ) {
 
 				return planet.name.toLowerCase();
 
