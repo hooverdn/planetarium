@@ -1316,10 +1316,8 @@ const textures = {
 	'Jupiter': {
 		path: 'images/jonsson/jupiter_css.jpg',
 		//path: 'images/jupiter_rgb_cyl_www_quarter.jpg',
-		//shadowingPlanets: [ 'Io', 'Ganymede', 'Europa', 'Callisto', ],
-		shadowingPlanets: [ 'Ganymede', 'Europa', 'Callisto', ],
-		//irregularShadows: [ 'Amalthea', 'Thebe' ],
-		irregularShadows: [ 'Io', 'Amalthea', 'Thebe' ],
+		shadowingPlanets: [ 'Io', 'Ganymede', 'Europa', 'Callisto', ],
+		irregularShadows: [ 'Amalthea', 'Thebe' ],
 		rotationDegrees: 180,
 	},
 	'Saturn': {
