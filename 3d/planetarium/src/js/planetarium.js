@@ -354,12 +354,6 @@ function init2( window ) {
 
 	} );
 
-	window.addEventListener( 'onbeforeunload', function () {
-
-		ssettings.save();
-
-	} );
-
 	window.addEventListener( 'resize', onWindowResize );
 
 	// trigger time updates that will invoke update and render
@@ -535,27 +529,27 @@ function init2( window ) {
 				let fromName = DecoratedPlanet.homePlanet.name;
 				let toName = ( planets[ planetName ] || moons[ planetName ] ).name;
 
-				if ( fromName === toName ) {
+				jauntTimeout =	window.setTimeout( function () {
 
-					Annotation.error(
-						'Left-click &ndash; cannot jaunt to current home planet.'
-					);
+					if ( jauntTimeout !== undefined ) {
 
-				} else {
+						jauntTimeout = undefined;
 
-					jauntTimeout =	window.setTimeout( function () {
+						if ( fromName === toName ) {
 
-						if ( jauntTimeout !== undefined ) {
+							Annotation.error(
+								'Left-click &ndash; cannot jaunt to current home planet.'
+							);
 
-							jauntTimeout = undefined;
+						} else {
+
 							API.setHomePlanet( planetName, true );
 
 						}
 
+					}
 
-					}, 500 );
-
-				}
+				}, 500 );
 
 			}
 
