@@ -91,6 +91,13 @@ class DecoratedPlanet {
 		this.planet = planet;
 		this.name = this.planet.getName();
 
+		// _xxx is saved initial value.  Replace others by accessor?
+		this.radius = this._radius = this.planet.radius * unit;
+		this.eqRadius = this._eqRadius = this.planet.eqRadius * unit;
+		this.eqRadius1 = this._eqRadius1 = this.planet.eqRadius1 * unit;
+		this.eqRadius2 = this._eqRadius2 = this.planet.eqRadius2 * unit;
+		this.polarRadius = this._polarRadius = this.planet.polarRadius * unit;
+
 		this.group = new Group(); //    rotation group
 		this.group.name = this.name + '_rotation_group';
 		this.posGroup = new Group(); // position and obliquity group
@@ -283,15 +290,7 @@ class DecoratedPlanet {
 
 		const isMoon = !! this.parentPlanet;
 
-		// We reset these here so multiplication by factors below
-		// does not become cumulative.
-		this.radius = this.planet.radius * unit;
-		this.eqRadius = this.planet.eqRadius * unit;
-		this.eqRadius1 = this.planet.eqRadius1 * unit;
-		this.eqRadius2 = this.planet.eqRadius2 * unit;
-		this.polarRadius = this.planet.polarRadius * unit;
-
-		let startRadius = this.eqRadius;
+		let startRadius = this._eqRadius;
 
 		// We need mag to be 1.0 when Phobos or Deimos is home planet
 		// so they don't intersect or come too close to Mars.
@@ -386,14 +385,15 @@ class DecoratedPlanet {
 			let sqrtZoom = Math.pow( ssettings.get( 'view', 'zoom' ), 3 / 4 );
 			this.mag = Math.max( 1, this.mag / sqrtZoom );
 
-			// We currently need plain radius for label size in ShadowPlanet.
+			// We currently need plain radius for label size in ShadowStar.
 			// For now, use eqRadius for label offset in StarLabel.
 			// Maybe make a baseRadius variable?
 			//this.radius *= this.mag;
-			this.eqRadius *= this.mag;
-			this.eqRadius1 *= this.mag;
-			this.eqRadius2 *= this.mag;
-			this.polarRadius *= this.mag;
+			this.radius = this._radius;
+			this.eqRadius = this._eqRadius * this.mag;
+			this.eqRadius1 = this._eqRadius1 * this.mag;
+			this.eqRadius2 = this._eqRadius2 * this.mag;
+			this.polarRadius = this._polarRadius * this.mag;
 
 			if ( this.moons ) {
 
@@ -898,7 +898,10 @@ class DecoratedPlanet {
 									ctr.applyMatrix4( camera.matrixWorldInverse );
 
 									let mesh = shadowingMeshes[ idx ];
-									radii[ idx ] = mesh.planet.radius;
+									// Use Base radius for shadows in shader.
+									radii[ idx ] =
+										Math.sqrt( mesh.planet._eqRadius2 *
+												   mesh.planet._polarRadius );
 
 								}
 
@@ -1138,9 +1141,10 @@ class DecoratedPlanet {
 								ctr.applyMatrix4( camera.matrixWorldInverse );
 
 								let mesh = shadowingMeshes[ idx ];
+								// Use Base radius for shadows in shader.
 								radii[ idx ] =
-									Math.sqrt( mesh.planet.eqRadius2 *
-											   mesh.planet.polarRadius );
+									Math.sqrt( mesh.planet._eqRadius2 *
+											   mesh.planet._polarRadius );
 
 							}
 

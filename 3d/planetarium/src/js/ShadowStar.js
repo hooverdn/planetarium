@@ -568,8 +568,8 @@ ShadowStar.prototype.updatePositionEtc = function () {
 
 		if ( this.isMoon ) {
 
-			// This.planet.radius is unmagnified radius.
-			let c = 1.5 * 40 * this.planet.radius / ( parent.radius * Math.pow( 100 * this.planet.radius, 0.75 ) );
+			// This.planet._radius is unmagnified radius.
+			let c = 1.5 * 40 * this.planet._radius / ( parent._radius * Math.pow( 100 * this.planet._radius, 0.75 ) );
 			let f2 = 7 * c * parent.radius * Math.pow( diffLen0, 0.75 );
 			this.label.setZoom( zoom, Math.min( 1.4 * diffLen0, f2 ), true );
 
@@ -581,7 +581,7 @@ ShadowStar.prototype.updatePositionEtc = function () {
 
 			// The first term is suppose to limit label size close up.
 			// The second slows label shrinkage over distance.
-			let c1 = 3 * 101 * this.planet.radius / Math.pow( 101 * this.planet.radius, 0.82 );
+			let c1 = 3 * 101 * this.planet._radius / Math.pow( 101 * this.planet._radius, 0.82 );
 			let f1 = c1 * Math.pow( diffLen0, 0.8 );
 
 			fSun *= 2;
