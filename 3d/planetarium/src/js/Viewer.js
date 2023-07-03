@@ -604,6 +604,7 @@ class Viewer {
 		}
 
 		this.camera.updateWorldMatrix( true );
+		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
 
 		const tracking = ssettings.get( 'view', 'tracking' );
 
