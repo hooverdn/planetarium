@@ -605,6 +605,7 @@ class Viewer {
 
 		this.camera.updateWorldMatrix( true );
 		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
+		this.camera.getWorldPosition( this.cameraWorldPosition );
 
 		const tracking = ssettings.get( 'view', 'tracking' );
 
@@ -757,6 +758,8 @@ class Viewer {
 			this.setLatLongAltFromWorldPosition( curCameraWPos );
 			this.setCameraPosition();
 			this.camera.updateWorldMatrix( true );
+			this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
+			this.camera.getWorldPosition( this.cameraWorldPosition );
 
 			// Recompute newCameraWPos because home planet will
 			// have moved during jaunt.
@@ -789,7 +792,7 @@ class Viewer {
 		if ( DecoratedPlanet.homePlanet.name.toLowerCase() === planetName ) {
 
 			if ( jaunt )
-				Annotation.error( 'Cannot jaunt to current Home Planet' );
+				Annotation.annotate( 'Cannot jaunt to current Home Planet' );
 
 			return false;
 
