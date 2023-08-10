@@ -20312,3 +20312,459 @@ Regarding shadows cast by ellipsoidal moons.
   - Not from Uranus or Neptune.
 - Maybe I can compute overlap by using area of the ellipse and
   displacement, taking account of the shape.
+
+
+April 2/23
+
+Shaped shadows:
+
+For non-round shadowing planets.
+(Maybe separate lists of round and non-round shadowers.)
+
+1. Line through center (position) of moon tocenter of sun.
+
+2. Point where line comes through planet or nearest to it.
+
+3. If point is farther from planet than apparent radius of moon plus
+   apparent radius of sun, drop this moon.
+
+4. Raster of points on moon intersected lines through that point to
+   circle max apparent radius of moon.  How compute? raycaster?
+
+5. Compute these in before rendering pass and pass in some uniforms.
+
+6. In fragment shader, do the following.
+   a. Project sun onto plane through center of moon, normal to the
+      line.
+   b. Find proportion of raster points that lie in the projection of
+      the sun.  That gives the area eclipsed, from which get the
+      proportion eclipsed.
+   
+
+Apr 4/23
+
+To make ellipsoid raster:
+
+Line to center.
+Form ON basis of orthog plane.
+Put basis into frame of ref of the moon.
+Form grid using local basis.  Could, perhaps, be rather fine.
+Mark nodes on the grid that are inside the ellipsoid.  Can be done
+just with basic equation.
+- This is section rather than projection.
+- But it *would* get us started.
+
+Pass to shader.
+In shader, see how many lines through nodes hit the Sun.  That times
+dist between nodes is amount of sun eclipsed.
+
+
+Apr 10/23
+
+As grid goes up shadow gets bigger and darker, then splits.
+Because of limited number of digits.
+
+Can I approx % shadowed from various positons and linearly
+interpolate?
+Doing it with actual shape, not approx ellipse?
+
+Can we precompute shadow.  Then we could do it using raycasting on
+actual moon.
+
+For each:
+- latitude of sun
+- longitude of moon wrt center of planet (assume "close enough" to equator)
+- for a sample of these, make a "chart" giving % shadow for sample of
+  points in disk around intersection point (point where line through
+  ctr of sun and moon meets surface of planet), disk big enough to
+  contain penumbra.
+
+Doing this for each 5 degrees longitude and sun latitude should be
+enough.
+
+For each render interpolate the two charts for nearest 4 points and
+pass as uniform.
+For a given point, if outside disk, no shadow.  Otherwise interpolate
+from 4 nearest points.
+
+
+Apr 11/23
+
+What do we need to do that?
+Two balls, sun and jupiter that don't need to do anything.
+Moon(s), with model(s), that we can place.
+
+Is eccentricity an issue?  Prob not with amalthea.  Possibly with
+thebe.  If we want to be really realistic.
+
+To start, we would just put sun on equator.
+
+How can we make an Amaltheia that doesn't do anything but point at
+Jupiter when we set its position??
+
+Time seems to change on reload in spite of clock stopped?
+
+Changes in shadow depending on distance from surface along line of
+sun.
+
+
+April 14/23
+
+How will we use our map?
+
+Regard map as function of moon-sun angle, measured from center of jupiter..
+
+1. Compute angle moon-sun angle.  Find adjacent angles in map and
+   interpolate to get map to use.
+
+2. Compute intersection point and orthonormal.
+
+3. Pass map and camera versions intersection point and orthonormal in uniforms.
+
+4. In shader, if projection of point on plane orthog to line
+   sun-intersection point is within map distance of intersection
+   point, resolve projection on orthonormal and find polar coords wrt
+   orthonormal.
+   Fine nearest rings by radius and nearest points on rings.  Interpolate
+   on rings and then between rings.
+
+
+Apr15/23
+
+- Just use line from sun to center of planet as normal?  That way we
+  orthog plane is always the same and we need only one basis for it,
+  no issue about averaging.
+
+This line changes with time anyway, so I don't think there is any
+advantage.  Just use "canonical" (u projection of y-axis) for first
+member of basis for plane orthog to line intersection point to sun..
+
+
+Apr 17/23
+
+Is there a way to elide the ending 0's.
+Give an index+length for the different pieces?  A relatively
+complicated thing.
+
+
+Apr 19/23
+
+Moons
+
+Store map in one array with an index.
+Get a value out with i and j
+
+Find value for a point near 0 in the array, given radius step.
+
+Do we need an index if total up to index i is (i + 1)^2 ?
+
+
+Apr 23/23
+
+Can I make number blurring do what would happen for onchange?
+
+
+Apr 25/23
+
+Irregular moons:
+- Can I get rid of the ints and my floor fcn and make things more
+  efficient?
+- Can I use a sampler3D with linear interpolation, using the third dim
+  to represent the angle? (probably)
+
+
+Apr 27/23
+
+For "average axes" method, shouldn't that depend on the angle of the
+Sun?
+
+
+Apr 30/23
+
+- Probably shouldn't be "average axes" - should choose r a
+  pi r^2 = pi a b.  r = sqrt(ab).
+
+- The axes a and b should depend on angle to Sun.
+
+
+May 3/23
+
+Are irreg shadows too small?
+Are they wrongly oriented?
+
+Finding Amalthea shadow.
+
+Jaunt warning
+
+
+May 4/23
+
+Our shadows have a ring.
+Is that because "on the edge" is counting twice as much as it should?
+If so, why is this ring round?  What is the radius?
+- About 0.0055 degrees of latitude.
+  - on rim, Amalthea is not quite (?) half off the Sun. (When I look
+    exactly in the opposite reaction, from nominal altitude 0.)
+  - At faintest edge, Amalthea is just barely off the Sun, so
+    something wrong.
+
+
+May 5/23
+Going by Io, irregular moon shadows need to be about 4 times as big.
+There is also a bias toward smearing on NE-SW axis.
+
+Can I project image of moon on sun onto 2d canvas and then look at
+colors (white and non-white) of random points?
+
+This will need to be a special program that sets the camera to each
+point around the intersect point, renders, and then estimates shadow.
+
+
+May 8/23
+
+Shadow issues:
+
+- Why does increm need to be increased 20x (?) in shader?
+
+Render method:
+- Each node in the local grid needs a projection with the camera at
+  that point, or at the point on the planet surface that corresponds
+  to it.
+
+- How much do we need to zoom?
+- How big does the canvas need to be?
+
+
+May 9/23
+
+I don't think our method of interpolation over time makes sense.  For
+Amalthea, if much shadow now, then in 10 seconds there will be none.
+- No, we do the angle average first, then the offsets.  That should be ok.
+
+
+Shadow is disappearing before we get to the edge.  (Io - can fix.)
+Far out Io haze seems to be an artifact.  How caused?
+
+
+Io eclipse details
+penumbra 37 sec
+umbra 173 sec
+total 247 sec
+Penumbra about 1/3.
+
+Onscreen
+Whole disk diam 12 cm, radius 6 cm
+Pienumbra 2 cm
+Additional haze outside "whole" 3 cm.  Where from?
+
+
+May 12/23
+
+To do now:
+
+- something to avoid accidental jaunts
+  - wait and say "about to jaunt" <<== this one
+  - setting to enable/disable jaunting.
+
+- Can we make jaunting take us to or at least toward the point on the
+  planet that we touch?  To that lat/long, if not on the surface?
+  At least for close-in.
+
+- Four-view eclipse of four big moons?
+- Or eclipse + shadow in each case?
+- For Thebe and Amalthea, I think we want a split eclipse + shadow for each.
+- Can we mark the place from which we are observing the eclipse?
+  Or could I just put it/keep it in the middle.
+
+Want to skip "About to jaunt" on second click of a double-click. x
+- skipping that altogether for now, same as touch.
+
+
+May 19/23
+
+Would like to move along straight line (e.g. to or from Sun).
+
+Longitudes can be oversized.
+
+
+May 22/23
+
+Something wrong with altitude.
+- Changing from 0 to 0.01 and back results in net change (while tracking)
+
+It might be useful to track without preserving orientation.
+
+Would be nice to jaunt to a particular point on a planet or to track a particular point.
+
+
+May 24/23
+
+Note that holding Sun fixed. x
+
+
+May 30/23
+
+Time 1x
+amalthea-eclipsing-2023-05-16_11.26.50.mkv
+Alt 0
+Mag 101
+amalthea-eclipsing-down-2023-05-18_12.05.08.mkv
+Alt 0.01
+Mag 1
+
+Time 1x
+thebe-eclipsing-2023-05-16_11.41.58.mkv
+Alt 0
+Mag 101
+thebe-eclipsing-down-2023-05-16_20.05.42.mkv
+Alt 0.01
+Mag 1
+
+Time 240x
+io-eclipsing-fixed-2023-05-29_20.59.12.mkv
+Alt 0
+Mag 66x
+io-eclipsing-fixed-down-2023-05-29_20.14.07.mkv
+Alt 0.4
+Mag 1x
+
+Time 240x
+europa-eclipsing-fixed-2023-05-29_16.21.31.mkv
+Alt 0
+Mag 80x
+europa-eclipsing-fixed-down-2023-05-29_15.22.31.mkv
+Alt 0.4
+Mag 1x
+
+Time 240x
+ganymede-eclipsing-fixed-2023-05-29_13.42.17.mkv
+Alt 0
+Mag 101x
+ganymede-eclipsing-fixed-down-2023-05-29_12.30.07.mkv
+Alt 0.25
+Mag 1
+
+Time 240x
+callisto-eclipsing-fixed-2023-05-28_20.51.17.mkv
+Alt 0
+Mag 101x
+
+callisto-eclipsing-fixed-down-2023-05-28_17.55.03.mkv
+Alt 0.25
+Mag 1x
+
+
+June 4/23
+
+This video, like others in the Moons of Jupiter series, were made using:
+
+1. The Dogulean planetarium (www.dogulean.com), a web page that is an interactive
+   solar system simulation.
+
+2. A free screen video recording program.
+
+3. A free video editing program.
+
+What this means is that, if you feel so moved, you can make comparable videos
+about other things in the solar system.  Perhaps featuring things that you
+didn't know could happen.
+
+
+June 19/23
+
+
+Amalthea
+Altitude 1250 x 87 = 108,750 KM
+Above Jupiter's surface = 181400 - 108,750 - 71492 = 1,158
+
+Thebe 2860 x 50 = 145,000
+Above = 221900 - 145000 - 71492
+      = 5,400
+
+
+June 25/23
+
+Issues:
+"Can't jaunt to home planet" on short left click. x
+Onvisibility change work when genuinely unloading page x yes?
+
+Setting for alt-az vs equatorial?
+
+Is shadow size always independent of magnification?
+- No, definitely increases with magnification. x fixed
+
+
+June 27/23
+
+Jaunting doesn't adjust to time rate?
+Should we set time rate to 1 during jaunt?
+
+
+June 28/23
+
+Should we jaunt to(ward) the point that we click on the planet's surface?
+How close should we go?
+
+
+July 1/23
+
+Can I smooth out the start of jaunt, which, I think, jerks around because
+of coord change.
+
+
+July 3/23
+
+Jaunting that changes only planet and not abs position.
+
+
+July 30/23
+
+ffmpeg -i 1.mp4 -i 2.mp4 -filter_complex "[1]split[m][a]; [a]geq='if(gt(lum(X,Y),16),255,0)',hue=s=0[al]; [m][al]alphamerge[ovr]; [0][ovr]overlay" output.mp4
+
+
+Aug 1/23
+
+Problems with auto-adjust of planet magnification.
+- mag is not full at planetary distance
+- zoom should not reduce planet mag?
+- option to turn off auto-adj?
+
+
+Aug 2/23
+
+  Running scriptlet: kernel-modules-core-6.4.6-200.fc38.x86_64                               324/324 
+  Running scriptlet: kernel-core-6.4.6-200.fc38.x86_64                                       324/324 
+dkms: running auto installation service for kernel 6.4.6-200.fc38.x86_64Sign command: /lib/modules/6.4.6-200.fc38.x86_64/build/scripts/sign-file
+Signing key: /var/lib/dkms/mok.key
+Public certificate (MOK): /var/lib/dkms/mok.pub
+
+Building module:
+Cleaning build area...
+make -j4 KERNELRELEASE=6.4.6-200.fc38.x86_64 KVERSION=6.4.6-200.fc38.x86_64...(bad exit status: 2)
+Error! Bad return status for module build on kernel: 6.4.6-200.fc38.x86_64 (x86_64)
+Consult /var/lib/dkms/digimend/10/build/make.log for more information.
+dkms autoinstall on 6.4.6-200.fc38.x86_64/x86_64 failed for digimend(10)
+Error! One or more modules failed to install during autoinstall.
+Refer to previous errors for more information.
+ Failed. 
+grep: warning: stray \ before /
+grep: warning: stray \ before /
+grep: warning: stray \ before /
+grep: warning: stray \ before /
+dracut-install: Failed to find module 'hid-polostar'
+dracut: FAILED:  /usr/lib/dracut/dracut-install -D /var/tmp/dracut.7Mu2oZ/initramfs --kerneldir /lib/modules/6.4.6-200.fc38.x86_64/ -m hid_kye hid-polostar hid-uclogic hid-viewsonic
+dkms: running auto installation service for kernel 6.4.6-200.fc38.x86_64Sign command: /lib/modules/6.4.6-200.fc38.x86_64/build/scripts/sign-file
+Signing key: /var/lib/dkms/mok.key
+Public certificate (MOK): /var/lib/dkms/mok.pub
+
+Building module:
+Cleaning build area...
+make -j4 KERNELRELEASE=6.4.6-200.fc38.x86_64 KVERSION=6.4.6-200.fc38.x86_64....(bad exit status: 2)
+Error! Bad return status for module build on kernel: 6.4.6-200.fc38.x86_64 (x86_64)
+Consult /var/lib/dkms/digimend/10/build/make.log for more information.
+dkms autoinstall on 6.4.6-200.fc38.x86_64/x86_64 failed for digimend(10)
+Error! One or more modules failed to install during autoinstall.
+Refer to previous errors for more information.
+ Failed. 
+
+
