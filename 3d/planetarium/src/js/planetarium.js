@@ -186,7 +186,7 @@ function init2( window ) {
 	} );
 
 	renderer.debug.checkShaderErrors = false;
-	renderer.setClearColor( new Color( 0x000000, 1.0 ), 0 );
+	renderer.setClearColor( new Color( 0x000000 ), 0 );
 	renderer.setSize( window.innerWidth, window.innerHeight );
 	renderer.outputEncoding = sRGBEncoding;
 	// so title page can render on top of planetarium
