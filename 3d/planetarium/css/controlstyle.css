@@ -278,7 +278,6 @@ input[type=range] {
 .kbAccessible input[type=range]:focus {
     outline: none;
     background: hsl(240, 100%, 78%);
-    background-color: hsl(240, 100%, 78%);
 }
 input[type=range]::-webkit-slider-runnable-track {
     width: 100%;
@@ -319,11 +318,11 @@ input[type=range]::-moz-range-track {
 .kbAccessible input[type=range]:focus::-moz-range-track {
     background-color: rgb(144, 48, 255);
 }
-}input[type=range]::-moz-range-thumb {
+input[type=range]::-moz-range-thumb {
     box-shadow: 1px 1px 1px hsl(0, 0%, 0%), 0px 0px 1px hsl(0, 0%, 5%);
     border: 1px solid hsl(0, 0%, 0%);
-    height: 16px;
-    width: 16px;
+    height: 1em;
+    width: 1em;
     border-radius: 8px;
     background: hsl(240, 100%, 85%);
     cursor: pointer;
