@@ -467,6 +467,10 @@ class HtmlView {
 			( sb ) => Thizz.setNumber( 'planets', 'sunbrightness', sb )
 		);
 		API.addSettingsListener(
+			'planets', 'magstyle',
+			( sb ) => Thizz.setValue( 'planets', 'magstyle', sb )
+		);
+		API.addSettingsListener(
 			'time', 'rate',
 			Thizz.setTimeRate
 		);
@@ -1008,6 +1012,7 @@ class HtmlView {
 		Thizz.setNumber( 'planets', 'localsystemmag' );
 		Thizz.setNumber( 'planets', 'sunmoonmag' );
 		Thizz.setNumber( 'planets', 'sunbrightness' );
+		Thizz.setValue( 'planets', 'magstyle' );
 
 	}
 

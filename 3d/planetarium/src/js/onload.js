@@ -697,6 +697,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'sunbrightness-number', 'mouseup',
 			preventMouseWheelDefault
 		);
+		addListenerById( 'magstyle', 'click', HC.updateMagStyle );
 
 		addListenerById(
 			'restorePlanetDefaults', 'click',

@@ -253,20 +253,33 @@ class DecoratedPlanet {
 
 	adjustMag( dist, minMag, maxMag, start, stop ) {
 
-		start = start === undefined ? 3 : start;
-		stop = stop === undefined ? 26 : stop;
-		if ( dist <= start ) {
+		if ( ssettings.get( 'planets', 'magstyle' ) === 'Gradual' ) {
+
+			start = start === undefined ? 3 : start;
+			stop = stop === undefined ? 26 : stop;
+
+			if ( dist <= start ) {
+
+				return minMag;
+
+			} else if ( dist <= stop ) {
+
+				let t = ( dist - start ) / ( stop - start );
+
+				// This simple interpolation seems best.
+				let mag = ( 1 - t ) * minMag + t * maxMag;
+
+				return mag;
+
+			} else {
+
+				return maxMag;
+
+			}
+
+		} else if ( this === DecoratedPlanet.homePlanet ) {
 
 			return minMag;
-
-		} else if ( dist <= stop ) {
-
-			let t = ( dist - start ) / ( stop - start );
-
-			// This simple interpolation seems best.
-			let mag = ( 1 - t ) * minMag + t * maxMag;
-
-			return mag;
 
 		} else {
 
@@ -358,6 +371,10 @@ class DecoratedPlanet {
 				// 		10 * planets.earth.radius, 0.10
 				// 	);
 
+				// 	break;
+
+				// case 'Venus':
+				// 	this.mag = 400;
 				// 	break;
 
 			default:

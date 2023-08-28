@@ -543,6 +543,7 @@ var defaultSettings = {
 		localsystemmag: 5,
 		sunmoonmag: 5,
 		sunbrightness: 2,
+		magstyle: 'Gradual',
 	},
 	stars: {
 		starbrightness: 60,

@@ -434,6 +434,27 @@ class HtmlController {
 
 	}
 
+	static updateMagStyle() {
+
+		let magStyle = undefined;
+
+		switch ( document.getElementById( 'magstyle' ).value ) {
+
+		case 'Gradual':
+			magStyle = 'Exact';
+			break;
+
+		default: // 'Exact'
+			magStyle = 'Gradual';
+			break;
+
+		}
+
+		if ( magStyle )
+			API.setSetting( 'planets', 'magstyle', magStyle );
+
+	}
+
 	static updateOsControls() {
 
 		let osControlsState;
