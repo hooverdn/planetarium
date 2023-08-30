@@ -503,9 +503,12 @@ left corner of the planetarium window.
 		out the constellations.
 	</ul>
 
-<p>The magnification settings apply when a planet or moon is far away
+<p>By default, the magnification settings apply when a planet or moon is far away
   and there is no zoom.  As we approach an object or zoom increases, its
-  magnification is reduced until it reaches 1.0.
+  magnification is reduced until it reaches 1.0.  That reduces the difference in
+  size between nearby and distant objects.  If you don't
+  want that, there is a setting under Options that sets magnification to be exactly
+  the value shown.
 <p>If you put the mouse on a planet or moon, the last item in the info
   bar, such as "(4.3x)", shows how much it is being
   magnified <i>now</i>, not counting zoom.
@@ -779,6 +782,16 @@ How to get information about what you are seeing.
 		  difference in size between your moon or planet of origin and
 		  your destination, so this number should be
 		  fairly large.
+		</td>
+	  </tr>
+	  <tr>
+		<th>Mag Style</th>
+		<td>
+		  If the style is <i>Gradual</i>, planet magnification will be as described
+		  above under <b>Planet Max Magnification</b>, increasing to
+		  the designated value with distance from the relevant planet.
+		  <p>If the style is <i>Exact</i>, each planet will always be magnified by the
+		  full Planet Max Magnification value that applies to it.
 		</td>
 	  </tr>
 	  <!--
