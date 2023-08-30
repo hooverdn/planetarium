@@ -45,7 +45,7 @@ import Viewer from './Viewer.js';
 import Utils from './Utils.js';
 import DirectionText from './DirectionText.js';
 import TouchCircles from './TouchCircles.js';
-import Script from './Script.js';
+//import Script from './TimedScript.js';
 //import Script from './ScriptGeneric.js';
 //import Script from './ScriptSaturnEquinoxPromises.js';
 //import Script from './ScriptMercuryPerihelion.js';
@@ -379,7 +379,7 @@ function init2( window ) {
 		updateSunColor();
 		if ( labelManager ) labelManager.updateDisplay( true, true );
 
-		if ( viewer ) render();
+		if ( viewer && ! ssettings.scriptRunning ) render();
 
 	}
 
@@ -1342,16 +1342,16 @@ function init2( window ) {
 			labelManager.nextDisplayMode();
 			break;
 
-		case 's':
-		case 'S':
-			Script.run(
-				renderer.domElement,
-				() => ( refresh(), render() ),
-				scene,
-				titlePage,
-				//{ showTitle: true },
-			);
-			break;
+		// case 's':
+		// case 'S':
+		// 	Script.run(
+		// 		renderer.domElement,
+		// 		() => ( refresh(), render() ),
+		// 		scene,
+		// 		new Date( 2084, 10, 23 ),
+		// 		30
+		// 	);
+		// 	break;
 
 		}
 
