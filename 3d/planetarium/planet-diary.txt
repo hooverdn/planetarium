@@ -20730,41 +20730,29 @@ Problems with auto-adjust of planet magnification.
 - option to turn off auto-adj?
 
 
-Aug 2/23
+Aug 14/23
 
-  Running scriptlet: kernel-modules-core-6.4.6-200.fc38.x86_64                               324/324 
-  Running scriptlet: kernel-core-6.4.6-200.fc38.x86_64                                       324/324 
-dkms: running auto installation service for kernel 6.4.6-200.fc38.x86_64Sign command: /lib/modules/6.4.6-200.fc38.x86_64/build/scripts/sign-file
-Signing key: /var/lib/dkms/mok.key
-Public certificate (MOK): /var/lib/dkms/mok.pub
+Videos - things to turn off to make smoother videos.
 
-Building module:
-Cleaning build area...
-make -j4 KERNELRELEASE=6.4.6-200.fc38.x86_64 KVERSION=6.4.6-200.fc38.x86_64...(bad exit status: 2)
-Error! Bad return status for module build on kernel: 6.4.6-200.fc38.x86_64 (x86_64)
-Consult /var/lib/dkms/digimend/10/build/make.log for more information.
-dkms autoinstall on 6.4.6-200.fc38.x86_64/x86_64 failed for digimend(10)
-Error! One or more modules failed to install during autoinstall.
-Refer to previous errors for more information.
- Failed. 
-grep: warning: stray \ before /
-grep: warning: stray \ before /
-grep: warning: stray \ before /
-grep: warning: stray \ before /
-dracut-install: Failed to find module 'hid-polostar'
-dracut: FAILED:  /usr/lib/dracut/dracut-install -D /var/tmp/dracut.7Mu2oZ/initramfs --kerneldir /lib/modules/6.4.6-200.fc38.x86_64/ -m hid_kye hid-polostar hid-uclogic hid-viewsonic
-dkms: running auto installation service for kernel 6.4.6-200.fc38.x86_64Sign command: /lib/modules/6.4.6-200.fc38.x86_64/build/scripts/sign-file
-Signing key: /var/lib/dkms/mok.key
-Public certificate (MOK): /var/lib/dkms/mok.pub
+Things that need to look at the file system.
 
-Building module:
-Cleaning build area...
-make -j4 KERNELRELEASE=6.4.6-200.fc38.x86_64 KVERSION=6.4.6-200.fc38.x86_64....(bad exit status: 2)
-Error! Bad return status for module build on kernel: 6.4.6-200.fc38.x86_64 (x86_64)
-Consult /var/lib/dkms/digimend/10/build/make.log for more information.
-dkms autoinstall on 6.4.6-200.fc38.x86_64/x86_64 failed for digimend(10)
-Error! One or more modules failed to install during autoinstall.
-Refer to previous errors for more information.
- Failed. 
+- npm run watch
+- Files (nautilus)
+- Emacs
+- Dropbox
 
 
+
+Aug 20/23
+
+Barbie review (amusing)
+https://www.youtube.com/watch?v=3WIa4aIVSNs
+
+
+Aug 28/23
+
+To do:
+- finish, deploy, test current planetarium
+- brighter thumbnail for Mars
+- Parent and child on instagram with several exposures
+- Margaret
