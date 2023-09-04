@@ -92,7 +92,7 @@ Script.run = async function ( canvas, render, scene, simMillis, fps ) {
 
 	}
 
-	let frames = simMillis * fps / 1000;
+	let frames = simMillis * fps / ( timeRate * 1000 );
 	let frameCt = 0;
 
 	let afterRender = scene.onAfterRender;

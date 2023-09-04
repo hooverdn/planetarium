@@ -32,6 +32,8 @@ const day = 24 * hour;
 const year = 365.2425 * day;
 
 const makeRecording = false;
+const fps = makeRecording ? 30 : 10;
+
 let canvas;
 let render = undefined;
 let scene = undefined;
@@ -280,8 +282,6 @@ class Chain {
 	}
 
 }
-
-const fps = makeRecording ? 30 : 10;
 
 function realTime() {
 
