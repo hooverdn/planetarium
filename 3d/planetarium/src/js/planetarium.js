@@ -957,15 +957,15 @@ function init2( window ) {
 
 				for ( let idx = 0; idx < planetsNearRay.length; idx ++ ) {
 
-					if ( msgHTML != '' ) {
-
-						msgHTML += '<br>';
-
-					}
-
 					let planet = planetsNearRay[ idx ];
 					if ( planet !== firstBodyThisTime &&
 						 ! planet.isPseudoplanet ) {
+
+						if ( msgHTML != '' ) {
+
+							msgHTML += '<br>';
+
+						}
 
 						msgHTML += planet.getDataString( unixtime, pos );
 						firstBodyThisTime = firstBodyThisTime || planet;
