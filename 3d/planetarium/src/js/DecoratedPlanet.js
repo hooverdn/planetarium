@@ -290,11 +290,14 @@ class DecoratedPlanet {
 	}
 
 
-	adjustMagRate( dist, minMag, mag, start, rate ) {
+	adjustMagRate( dist, minMag, maxMag, start, rate ) {
 
-		let stop = ( mag - minMag ) * start / rate;
+		if ( dist <= start ) return minMag;
 
-		return this.adjustMag( dist, minMag, mag, start, stop );
+		// XXX: consider overflow?
+		let adjustedMag = minMag * Math.pow( dist / start, rate );
+
+		return Math.min( adjustedMag, maxMag );
 
 	}
 
@@ -315,83 +318,57 @@ class DecoratedPlanet {
 			// Adjust by zoom from camera.
 			//let sqrtZoom = Math.pow( ssettings.get( 'view', 'zoom' ), 3 / 4 );
 			let dist = Viewer.createViewer().distanceToCamera( this ); //sqrtZoom;
-			dist = dist / this.radius - 1;
+			dist = dist / this.radius; // - 1;
+			//dist *= 2000;
+
+			const sunMoonMag = ssettings.get( 'planets', 'sunmoonmag' );
+			const planetMag = ssettings.get( 'planets', 'planetmag' );
+			const otherMoonsMag = ssettings.get( 'planets', 'localsystemmag' );
 
 			switch ( this.name ) {
 
 			case 'Sun':
-				this.mag = this.adjustMagRate( dist, 1.0, ssettings.get( 'planets', 'sunmoonmag' ),
-											   2, 0.10 );// 100 * this.radius );
+				this.mag = this.adjustMagRate( dist, 1.0, sunMoonMag,
+											   2, /* 0.45 */ 0.8 );// 100 * this.radius );
 				break;
 
 			case 'Moon':
-				//this.mag =
-				//	this.adjustMagRate( dist, 1.0, ssettings.get( 'planets', 'sunmoonmag' ),
-				//				   10, 0.25 );
-				this.mag =
-					dist < 210 ?
-						this.adjustMag(
-							dist, 1.0, ssettings.get( 'planets', 'sunmoonmag' ),
-							50 / ssettings.get( 'planets', 'sunmoonmag' ),
-							210 ) :
-						this.adjustMagRate(
-							dist, ssettings.get( 'planets', 'sunmoonmag' ),
-							ssettings.get( 'planets', 'planetmag' ),
-							210, 0.23 );
+				this.mag = //dist < 210 ?
+					this.adjustMagRate(
+						dist, 1.0, sunMoonMag,
+						50 / sunMoonMag,
+						0.55 );
 				break;
 
 			case 'Earth':
 				// The 200 is to get Earth to be only mag 5 (at default) from L2.
 				this.mag =
 					dist < 200 ?
-						this.adjustMag(
-							dist, 1.0, ssettings.get( 'planets', 'sunmoonmag' ),
-							70 / ( 2 * ssettings.get( 'planets', 'sunmoonmag' ) ), 70 ) :
-						this.adjustMagRate( dist,
-									   ssettings.get( 'planets', 'sunmoonmag' ),
-									   ssettings.get( 'planets', 'planetmag' ),
-									   200, 0.23 );
-				// console.log( dist < 45 * planets.earth.radius,
-				// 	//dist, 45 * planets.earth.radius,
-				// 	//this.adjustMag( dist, 1.0, ssettings.get( 'planets', 'sunmoonmag' ),
-				// 	//			10 * this.radius, 45 * planets.earth.radius ),
-				// 	//this.adjustMagRate( dist,
-				// 	//				ssettings.get( 'planets', 'sunmoonmag' ),
-				// 	//				ssettings.get( 'planets', 'planetmag' ),
-				// 	//				45 * planets.earth.radius, 0.23 ),
-				// 			 dist - this.radius, this.mag, this.mag / ( dist - this.radius ) );
+						this.adjustMagRate(
+							dist, 1.0, sunMoonMag,
+							70 / ( 2 * sunMoonMag ), 0.8 ) :
+						this.adjustMagRate(
+							dist,
+							sunMoonMag,
+							Math.max( sunMoonMag, planetMag ),
+							200, 0.8 );
 				break;
-
-				// case 'Mercury':
-				// case 'Venus':
-				// 	this.mag = this.adjustMagRate(
-				// 		dist,
-				// 		1.0,
-				// 		ssettings.get( 'planets', 'planetmag' ),
-				// 		10 * planets.earth.radius, 0.10
-				// 	);
-
-				// 	break;
-
-				// case 'Venus':
-				// 	this.mag = 400;
-				// 	break;
 
 			default:
 				if ( isMoon ) {
 
 					this.mag = this.adjustMagRate(
 						dist,
-						1.0, ssettings.get( 'planets', 'localsystemmag' ),
-						45, 0.23
+						1.0, otherMoonsMag,
+						5, 0.8
 					);
 
 				} else {
 
 					this.mag = this.adjustMagRate(
 						dist,
-						1.0, ssettings.get( 'planets', 'planetmag' ),
-						45, 0.23
+						1.0, planetMag,
+						45, 0.8
 					);
 
 				}
