@@ -329,7 +329,7 @@ class DecoratedPlanet {
 
 			case 'Sun':
 				this.mag = this.adjustMagRate( dist, 1.0, sunMoonMag,
-											   2, /* 0.45 */ 0.8 );// 100 * this.radius );
+											   2, Math.min( 0.99, 1.0 - 1.5 / sunMoonMag ) );
 				break;
 
 			case 'Moon':
@@ -337,21 +337,31 @@ class DecoratedPlanet {
 					this.adjustMagRate(
 						dist, 1.0, sunMoonMag,
 						50 / sunMoonMag,
-						0.55 );
+						Math.min( 0.99, 1.0 - 8 / sunMoonMag ) );
 				break;
 
 			case 'Earth':
 				// The 200 is to get Earth to be only mag 5 (at default) from L2.
-				this.mag =
-					dist < 200 ?
+				if ( dist < 200 ) {
+
+					this.mag =
 						this.adjustMagRate(
 							dist, 1.0, sunMoonMag,
-							70 / ( 2 * sunMoonMag ), 0.8 ) :
+							70 / ( 2 * sunMoonMag ), Math.min( 0.99, 1.0 - 8 / sunMoonMag ) );
+
+				} else {
+
+					let earthMag = Math.max( sunMoonMag, planetMag );
+					this.mag =
 						this.adjustMagRate(
 							dist,
 							sunMoonMag,
-							Math.max( sunMoonMag, planetMag ),
-							200, 0.8 );
+							earthMag,
+							200, Math.min( 0.99, 1.0 - 8.0 / earthMag )
+						);
+
+				}
+
 				break;
 
 			default:
@@ -360,15 +370,16 @@ class DecoratedPlanet {
 					this.mag = this.adjustMagRate(
 						dist,
 						1.0, otherMoonsMag,
-						5, 0.8
+						5, Math.min( 0.95, 1.0 - 8 / otherMoonsMag )
 					);
 
 				} else {
 
+					let magCoeff = this.magCoeff === undefined ? 8 : this.magCoeff;
 					this.mag = this.adjustMagRate(
 						dist,
 						1.0, planetMag,
-						45, 0.8
+						45, Math.min( 0.99, 1.0 - magCoeff / planetMag )
 					);
 
 				}
@@ -1317,10 +1328,12 @@ const textures = {
 		shadowingPlanets: [ 'Io', 'Ganymede', 'Europa', 'Callisto', ],
 		irregularShadows: [ 'Amalthea', 'Thebe' ],
 		rotationDegrees: 180,
+		magCoeff: 8,
 	},
 	'Saturn': {
 		path: 'images/jonsson/saturn.jpg',
 		rotationDegrees: 180,
+		magCoeff: 12,
 		//path: 'images/saturnmap.jpg', rotationDegrees: 180, albedoAdj: 0.37,
 		shadowingPlanets: [
 			'Titan', 'Rhea', 'Iapetus',
