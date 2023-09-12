@@ -543,7 +543,21 @@ function init2( window ) {
 
 						} else {
 
-							API.setHomePlanet( planetName, true );
+							Annotation.error(
+								'About to jaunt from ' + fromName + ' to ' + toName + '.'
+							);
+
+							jauntTimeout = window.setTimeout( function () {
+
+								if ( jauntTimeout !== undefined ) {
+
+									jauntTimeout = undefined;
+
+									API.setHomePlanet( planetName, true, true );
+
+								}
+
+							}, 1000 );
 
 						}
 
@@ -630,8 +644,8 @@ function init2( window ) {
 
 			}
 
-			if ( Math.abs( downX - event.clientX ) > 5 ||
-				 Math.abs( downY - event.clientY ) > 5 ) {
+			if ( Math.abs( downX - event.clientX ) > 2 ||
+				 Math.abs( downY - event.clientY ) > 2 ) {
 
 				if ( jauntTimeout != undefined ) {
 
@@ -1402,8 +1416,22 @@ function init2( window ) {
 
 					} else {
 
-						API.setHomePlanet( planetName, true, true );
-						showInfo( pageX, pageY );
+						Annotation.error(
+							'About to jaunt from ' + fromName + ' to ' + toName + '.'
+						);
+
+						jauntTimeout = window.setTimeout( function () {
+
+							if ( jauntTimeout !== undefined ) {
+
+								jauntTimeout = undefined;
+
+								API.setHomePlanet( planetName, true, true );
+								showInfo( pageX, pageY );
+
+							}
+
+						}, 1000 );
 
 					}
 
