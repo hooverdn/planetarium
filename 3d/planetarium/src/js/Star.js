@@ -338,6 +338,9 @@ Star.prototype.starNames = {
 		'beta^1': 'Albireo',
 		gamma: 'Sadr',
 	},
+	Dra: {
+		gamma: 'Eltanin',
+	},
 	Eri: {
 		alpha: 'Achernar',
 	},
