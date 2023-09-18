@@ -327,6 +327,7 @@ let ZoomControl = function ( viewer, domElement ) {
 
 	function onKey( keyEvent ) {
 
+		let newAlt;
 		switch ( keyEvent.key ) {
 
 		case '-':
@@ -340,11 +341,15 @@ let ZoomControl = function ( viewer, domElement ) {
 			break;
 
 		case 'PageDown':
-			viewer.setAltitude( viewer.altitude * 0.9 );
+			newAlt = viewer.altitude * 0.9;
+			if ( newAlt >= 1.0 )
+				viewer.setAltitude( newAlt );
 			break;
 
 		case 'PageUp':
-			viewer.setAltitude( viewer.altitude * 1.1 );
+			newAlt = viewer.altitude * 1.1;
+			if ( newAlt < 100000.0 )
+				viewer.setAltitude( newAlt );
 			break;
 
 		default:
