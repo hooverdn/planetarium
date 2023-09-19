@@ -85,7 +85,9 @@ control panel..
 		  <p>Press <i>Esc</i> key.</td>
 	  </tr>
 	  <tr>
-		<th>Hide</th><td>"Hide" button <b>or</b><p>Double right mouse click <b>or</b>
+		<th>Hide</th><td>"Hide" button on Control Panel <b>or</b>
+		  <p>Double right mouse click <b>or</b>
+		  <p>Long touch (1 sec.), not touching any planet or moon <b>or</b>
 		  <p>Press <i>Esc</i> key.</td>
 	  </tr>
 	  <tr>
@@ -104,13 +106,12 @@ control panel..
 
 <h3>Location</h3>
 
-Location consists of:
+Your Location consists of:
 <ul>
   <li>A Home Planet.
-  <li>Altitude (distance from Home Planet's surface), as a number of
-	radii of the planet.  (We count the surface as one radius from the
-	center of the planet.  If the planet is not perfectly round, this
-	won't be the actual surface.)
+  <li>Your Altitude (distance from Home Planet's surface), as a number
+	of radii of the planet.  Planets are not perfectly round, so this
+	is an average radius.
   <li>The point on the planet below you, given by its longitude and latitude.
 </ul>
 	<table class="summary">
@@ -118,7 +119,6 @@ Location consists of:
 		<th class="heading">Location</th>
 		<th>Control Panel</th>
 		<th>Mouse or Touch</th>
-		<th>Keyboard</th>
 		<th>Comments</th>
 	  </tr>
 	  <tr>
@@ -126,29 +126,30 @@ Location consists of:
 		<td>"Home" drop menu on control panel.
 		  <p>Will contain all planets plus moons of current planet.</td>
 		<td></td>
-		<td></td>
 		<td>Sun will stay in the same
 		  position (on or off screen) and new Home Planet will be in
 		  same position (on or off screen) as the old Home Planet was.</td>
 	  </tr>
 	  <tr>
 		<td></td>
-		<td>Click or touch for 0.5 sec. on another planet or moon ("jaunting").</td>
-		<td></td>
-		<td>Jaunting will take you along the line to the planet/moon you click on,
+		<td>Click or touch for 1.5 sec. on another planet or moon ("jaunting").</td>
+		<td>Jaunting will take you along the line to the planet our moon that you click on,
 		  usually to a point the same distance above the surface of new planet
 		  as you now are above this surface of the old one.
 		  <p>You will jaunt to the first planet or moon listed in the
 			info bar, unless it is your home planet.
 		  <p>By default, you will jaunting at a speed that depends on
 			your planets or moons of origin and destination &ndash; so
-			you can enjoy the trip without it taking too long.  Under
-			Options there is a setting that lets you control how fast
-			you travel.
-		  <p>A jaunt will be canceled if you change planets on the
+			you can enjoy the trip without it taking too long.
+			There is an advanced setting that gives you some control of your
+			travel speed.
+		  <p>To help you avoid jaunting inadvertently, a warning will appear 1 second
+			before the jaunt starts.  If you don't actually want to jaunt, lift your finger,
+			release the mouse button, or move the mouse.
+		  <p>A jaunt in progress will be canceled if you change planets on the
 		  control panel, start a new jaunt by clicking on another
 		  destination planet, or if you reload the planetarium web
-		  page.
+		  page.  This will leave you where you were when you canceled the jaunt.
 		</td>
 	  </tr>
 	  <!--
@@ -164,10 +165,9 @@ Location consists of:
 	  -->
 	  <tr>
 		<th>Longitude and latitude</th>
-		<td>Sliders and number boxes.</td>
-		<td>Left mouse or one-finger drag on planet.  Set altitude &geq; 1.1 first,
-		  or not much will happen.</td>
 		<td></td>
+		<td>Left mouse or one-finger drag on home planet.
+		  Set altitude &geq; 1.1 first, or not much will happen.</td>
 		<td>Longitude and latitude are those of point below you on
 		  your home planet.  They are shown (Long. and Lat.)  beside
 		  the Location heading.</td>
@@ -176,13 +176,11 @@ Location consists of:
 		<th>Altitude</th>
 		<td>Slider or number box.  The number box has up and down arrows when selected.</td>
 		<td>Turn mouse wheel when info bar listing home planet appears.</td>
-		<td><i>PageUp</i> and <i>PageDown</i> keys.</td>
 		<td>Distance from Home Planet's center.  Unit is Home Planet's radius.</td>
 	  </tr>
 	  <tr>
 		<th>Floating or fixed position</th>
 		<td>"Floating"/"Fixed" toggle button.</td>
-		<td></td>
 		<td></td>
 		<td>"Fixed" means you stay over the same point on the planet.
 		  <p>"Floating" means that you don't go around with the planet as
@@ -209,7 +207,7 @@ Location consists of:
 	  -->
 	  <tr class="advanced">
 		<th>
-		  Long., Lat.
+		  Longitude and Latitude
 		</th>
 		<td>Sliders and number boxes</td><td></td>
 		<td>
@@ -234,19 +232,29 @@ Location consists of:
 		  when there may be more to see.
 		  <p>"Normal" means:
 			<ul>
-			  <li>Jaunt speed is usually 0.1&nbsp;<i>c</i> among moons of one
-				mother planet (<i>c</i> = speed of light).  We use a higher
-				speed (up to 1.0&nbsp;<i>c</i>) for moons that are distant
-				from their mother planet.
-			  <li>100&nbsp;<i>c</i> between inner planets.
-			  <li>1000&nbsp;<i>c</i> going to or from Uranus or Neptune.
-			  <li>Otherwise, 500&nbsp;<i>c</i> going to or from Jupiter or Saturn.
+			  <li>Jaunt speed is usually 0.1<i>c</i> among moons of
+				one mother planet (<i>c</i> = speed of light).  We use
+				a higher speed (up to 1.0<i>c</i>) for moons that are
+				distant from their mother planet.
+			  <li>100<i>c</i> between inner planets.
+			  <li>1000<i>c</i> going to or from Uranus or Neptune.
+			  <li>Otherwise, 500<i>c</i> going to or from Jupiter or Saturn.
 			</ul>
 			<p>"Half", "Double", and "Triple" mean that multiple of normal speed.
 			<p>"Instant" means that jaunting is completed immediately,
 			like ordinary planet change.
 		</td>
 	  </tr>
+	  </tr>
+	  <tr class="advanced">
+		<th>
+		  Restore View Defaults
+		</th>
+		<td>Button</td>
+		<td></td>
+		<td>
+		  Sets: Home = Earth, Position Mode = Fixed, Altitude = 3.0, Long. = 0.0, Lat. = 0.0,
+		  Location&nbsp;Decimals = 1, Jaunt Speed = Normal.
 	  </tr>
 	  <tr class="advanced">
 		<th>
@@ -271,7 +279,7 @@ The View consists of:
 	D.) &ndash; sky versions of longitude and latitude.  (The RA and D of a
 	point are relative to your Home Planet.  See
 	the <a href="#information">Information</a> section.)
-  <li>Orientation (roll or bearing), an angle defining what direction is
+  <li>Orientation (roll), an angle defining what direction is
 	"up" on the Planetarium screen.
   <li>Zoom, the amount everything in the planetarium window is magnified.
 	(The power of the telescope you are looking through.)
@@ -308,7 +316,6 @@ left corner of the planetarium window.
 		<th class="heading">View</th>
 		<th>Change on Control Panel</th>
 		<th>Change with Mouse or Touch</th>
-		<th>Change with Keyboard</th>
 		<th>Comments</th>
 	  </tr>
 	  <tr>
@@ -321,35 +328,30 @@ left corner of the planetarium window.
 			appear in the middle of it, in case you want to
 			put something there.
 		</td>
-		<td>
-		  Arrow keys
-		</td>
 		<td>Equatorial coordinates of view point are shown on "View" line.<br>
 		  RA = "Right Ascension" = sky version of longitude<br>
 		  D = Dec = Declination = sky version of latitude </td>
 	  </tr>
 	  <tr>
-		<th>Orientation<br>
-		  (Which way is up)</th>
-		<td></td>
-		<td>Left-drag the mouse along the very bottom of the Planetarium window.</td>
-		<td><i>R</i> and <i>T</i> keys.</td>
-		<td></td>
-	  </tr>
-	  <tr>
 		<th>Zoom<br>
 		  (Screen Magnification)</th>
-		<td>Zoom slider and number box</td>
+		<td>Slider and number box</td>
 		<td>Turn mouse wheel with mouse anywhere off of home planet</td>
-		<td><i>Plus</i> and <i>minus</i> keys.
-		<td>Increasing zoom increases screen refresh rate up to a max of 10 per second.<br>
+		<td>Increasing zoom increases screen refresh rate.<br>
 		  That causes the Planetarium to use more computational power.
+		</td>
+	  </tr>
+	  <tr>
+		<th>Roll</th>
+		<td>Slider and number box</td>
+		<td>Left-drag the mouse along the very bottom of the Planetarium window.</td>
+		<td>
+		  Roll is an angle defining the direction of "up".
 		</td>
 	  </tr>
 	  <tr>
 		<th>Look At<br>(a planet)</th>
 		<td>"Look At" drop menu.</td>
-		<td></td>
 		<td></td>
 		<td>Bring selected planet to center of Planetarium window,
 		  with its north pole pointing up. <p><b>The planet you are looking at
@@ -358,7 +360,6 @@ left corner of the planetarium window.
 	  <tr>
 		<th>Track<br>(the stars or a planet)</th>
 		<td>"Track" drop menu.</td>
-		<td></td>
 		<td></td>
 		<td>Tracking Stars keeps the same view point at the center
 		  of the screen as time passes.
@@ -370,15 +371,8 @@ left corner of the planetarium window.
 		</td>
 	  </tr>
 	  <tr class="advanced">
-		<th>Track</th>
-		<td></td>
-		<td></td>
-		<td></td>
-	  </tr>
-	  <tr class="advanced">
 		<th>
-		  RA, Dec<br>
-		  Roll
+		  RA, Dec
 		</th>
 		<td>Sliders and number boxes</td>
 		<td></td>
@@ -388,11 +382,6 @@ left corner of the planetarium window.
 		  the equatorial coordinates of the point in the sky you are
 		  looking at.  They are planet specific &ndash; the same point
 		  will have different coordinates on different planets.
-		  <p><b>Bearing</b> is the angle between "up" on the screen
-		  and north on your planet.  It is a third way to control orientation.
-		  <p>If you want to observe a particular star, say, a close
-		  double, and zoom way in on it, either track Stars or
-		  stop the clock, then set the equatorial coordinates you want.
 		</td>
 	  </tr>
 	  <tr class="advanced">
@@ -407,7 +396,7 @@ left corner of the planetarium window.
 		<td></td>
 		<td>
 		  Interval between screen refreshed, in milliseconds.  This is a base value.
-		  Actual value is this value / (zoom * time rate).
+		  Actual time rate is this value / (zoom * time rate).
 		</td>
 	  </tr>
 	  <tr class="advanced">
@@ -507,8 +496,8 @@ left corner of the planetarium window.
   and there is no zoom.  As we approach an object or zoom increases, its
   magnification is reduced until it reaches 1.0.  That reduces the difference in
   size between nearby and distant objects.  If you don't
-  want that, there is a setting under Options that sets magnification to be exactly
-  the value shown.
+  want that, there is a setting under Options that sets magnification to be
+  the value shown. adjusted only for zoom.
 <p>If you put the mouse on a planet or moon, the last item in the info
   bar, such as "(4.3x)", shows how much it is being
   magnified <i>now</i>, not counting zoom.
@@ -520,17 +509,7 @@ left corner of the planetarium window.
 	  </tr>
 	  <tr>
 		<th>Planets</th>
-		<td>All planets but the Sun, Home Planet, and Home Planet's moons.
-		  Home Planet always looks as big as it should.</td>
-	  </tr>
-	  <tr>
-		<th>Local Moons</th>
-		<td>If Home Planet is a planet, "Local Moons" means its moons.
-		  <p>If Home Planet is a moon, local moons are the other moons of
-			its parent planet.
-		  <p>Does not include Earth's moon.
-		  <p>This control appears only when there are moons to which
-			it applies.
+		<td>All proper planets.  Not the Sun or any moons.
 		</td>
 	  </tr>
 	  <tr>
@@ -538,10 +517,15 @@ left corner of the planetarium window.
 		  Sun/Moon (and sometimes Earth)
 		</th>
 		<td>
-		  This is the maximum magnification for Sun and Moon.  Earth
+		  This is the maximum magnification for Sun.  Earth (Moon)
 		  should be magnified this much when it is viewed from the
-		  Moon without any Zoom.  From farther away, Earth
+		  Moon (Earth) without any Zoom.  From farther away, Earth
 		  magnification will increase to that for planets, if that is bigger.
+		</td>
+	  </tr>
+	  <tr>
+		<th>Other Moons</th>
+		<td>All moons except Earth's moon.
 		</td>
 	  </tr>
 	  <tr class="advanced">
@@ -553,8 +537,8 @@ left corner of the planetarium window.
 		  Restore Planet Defaults
 		</th>
 		<td>
-		  Set Planet Magnification to 40, Local Moons to 1, Sun/Moon
-		  (and Earth) magnification to 5, Sun Brightness to 3.
+		  Set Planet Magnification to 40, Local Moons to 1, Sun/Moon/Earth
+		  magnification to 5, Sun Brightness to 3.
 		</td>
 	  </tr>
 	</table>
@@ -642,7 +626,6 @@ left corner of the planetarium window.
 		  Expressed as a fraction of
 		the radius of the planet.</td>
 	  </tr>
-	  -->
 	  <tr class="advanced">
 		<th>Star halo</th>
 		<td>Determines how far from the edge of a star the sound of
@@ -672,13 +655,11 @@ How to get information about what you are seeing.
 		<th class="heading">Information</th>
 		<th>Control Panel</th>
 		<th>Mouse or Touch</th>
-		<th>Keyboard</th>
 		<th>Comments</th>
 	  </tr>
 	  <tr>
 		<th>Lines</th>
 		<td>Lines button</td>
-		<td></td>
 		<td></td>
 		<td>Planet's ecliptic (plane of its orbit around the Sun) is
 		  <b style="color:#600060;">purple</b>.<p>  Equator and lines
@@ -696,9 +677,8 @@ How to get information about what you are seeing.
 		<th>Star, Planet, and Constellation Labels</th>
 		<td>No Labels/All Labels/Planet Labels button.</td>
 		<td>Double-click cycles through label states.</td>
-		<td>Pressing <i>L</i> key cycles through label states.</td>
 		<td>Star labels are color-coded by constellation.
-		  More labels will appear with zoom.
+		  More labels will appear with increasing zoom.
 		  <p>Planet labels are <b style="color: green; font-size: 1.1em;">green</b>.
 			Moon labels are smaller and <b style="color: hsl(120,40%,32%);">greenish</b>.
 		  <p>Planet and moon labels decrease in size with distance and
@@ -706,34 +686,73 @@ How to get information about what you are seeing.
 		  <p>Planet and moon labels are meant to appear when they are
 		  needed.  Planet labels should appear when you are too far
 		  away to recognize the planet.  Moon labels should
-		  disappear when the moon can no longer see the moon as separate from
+		  disappear when the moon can no longer be seen as separate from
 		  its planet.
 		</td>
 	  </tr>
-	  <tr>
-		<th>Info Bar</th>
+	  <tr class="advanced">
+		<th>Annotations</th>
+		<td>Button</td>
 		<td></td>
-		<td>Mouseover star, planet, or moon</td>
+		<td>
+		  Annotations are messages that appear at lower left.  There are three levels.
+		  <ul class="condensed_list">
+			<li>
+			  NONE &ndash; no annotations.
+			</li>
+			<li>
+			  WARN &ndash; only annotations needed for the user to
+			  understand what is happening.  For example, there are
+			  annotations to tell you that a jaunt has really started
+			  and when it ends.
+			</li>
+			<li>
+			  ALL &dash; also annotations that tell about mouse events
+			  and touches.  These useful let let some one watching a
+			  video understand what is happening in the planetarium.
+			</li>
+		</td>
+	  </tr>
+	  <tr class="advanced">
+		<th>Trackball On/Off</th>
+		<td>Button</td>
+		<td></td>
+		<td>Toggles the Trackball at upper left of the planetarium window.</td>
+	  </tr>
+	  <tr class="advanced">
+		<th>NESW On/Off</th>
+		<td>Button</td>
+		<td></td>
+		<td>When you are on or near the surface of a planet,
+		  there can be markers for the 8 directions N, NE, E, SE, S, SW, W, NW.<p>
+		  This button turns them on or off.</td>
+	  </tr>
+	  <tr class="advanced">
+		<th>Info Bars</th>
+		<td>Button</td>
 		<td></td>
 		<td>Stars: name or number, constellation, brightness
 		  as magnitude &ndash;  smaller is brighter; negative is possible.
 		  <p>Planets: name, distance from viewer to planet's surface,
-		  in AU (Astronomical Units) or km, how much the planet is
-		  magnified (how much larger it appears than it should).
-		  <p>1 AU = average distance of Earth from Sun, about 150 million km or 93 million miles.
+			in AU (Astronomical Units) or km, how much the planet is
+			magnified compared to distances between planets and moons.
+		  <p>1 AU = average distance of Earth from Sun, about 150
+			million km or 93 million miles.
 		</td>
 	  </tr>
 	  <tr class="advanced">
-		<th>Annotations On/Off</th>
+		<th>Crosshairs</th>
 		<td>Button</td>
 		<td></td>
-		<td>
-		  If annotations are ON, a message will appear at lower left
-		  whenever you do something with a mouse button or with
-		  touch.<p>  If you are making a video with the planetarium,
-		  that saves you from having to tell viewers about what you
-		  are doing that they can't see.
-		</td>
+		<td>Whether the crosshairs appear in the center of the screen when we drag on it.</td>
+	  </tr>
+	  <tr class="advanced">
+		<th>Controls Tab</th>
+		<td>Button</td>
+		<td></td>
+		<td>Whether the "Controls" tab is visible in the middle of the left side of the screen.
+		  Even if the Controls tab is not visible, it is still there and we can click on it.</td>
+	  </tr>
 	</table>
 
 	<h3>Options</h3>
@@ -745,16 +764,6 @@ How to get information about what you are seeing.
 	  <tr>
 		<th class="heading">Options</th>
 		<th>Comment</th>
-	  </tr>
-	  <tr>
-		<th>Trackball On/Off</th>
-		<td>Toggles the Trackball at upper left of the planetarium window.</td>
-	  </tr>
-	  <tr>
-		<th>NESW On/Off</th>
-		<td>When you are on or near the surface of a planet,
-		  there can be markers for the 8 directions N, NE, E, SE, S, SW, W, NW.<p>
-		  This button turns them on or off.</td>
 	  </tr>
 	  <tr>
 		<th>Onscreen Controls (Yes/No/Maybe)</th>
@@ -778,10 +787,8 @@ How to get information about what you are seeing.
 		  jaunt.  That is so your new planet will not be
 		  inconveniently small, nor will you be so low that you have
 		  to back off a lot to get a good look at it.
-		  <p>Jaunting is supposed to give a strong impression of the
-		  difference in size between your moon or planet of origin and
-		  your destination, so this number should be
-		  fairly large.
+		  <p>If this factor is 0, you will stay in the same place when
+		  you jaunt &ndash; you will just change your home planet.
 		</td>
 	  </tr>
 	  <tr>
@@ -790,8 +797,36 @@ How to get information about what you are seeing.
 		  If the style is <i>Gradual</i>, planet magnification will be as described
 		  above under <b>Planet Max Magnification</b>, increasing to
 		  the designated value with distance from the relevant planet.
-		  <p>If the style is <i>Exact</i>, each planet will always be magnified by the
-		  full Planet Max Magnification value that applies to it.
+		  <p>
+			If the style is <i>Exact</i>, each planet will be
+			magnified as follows when zoom is 1.
+			<ol>
+			  <li>
+				The Home Planet will never be magnified (magnification 1).  Otherwise:
+			  </li>
+			  <li>
+				The Sun will be magnified by the amount on
+				the <it>Sun</it> or <it>Sun/Moon</it> or
+				<it>Sun/Earth</it>.
+			  </li>
+			  <li>
+				If the Home Planet is Earth (Moon), then the Moon (Earth) will be
+				magnified by the amount on that row.  (That means that, from Earth,
+				the Moon looks to be the same size as the Sun.)
+			  </li>
+			  <li>
+				All other planets, including Earth if neither it nor
+				the Moon is Home Planet, will be magnified by the
+				amount on the Planets line.
+			  </li>
+			  <li>
+				All moons, except Earth's Moon
+				will be magnified by the amount on the Other Moons line.
+			  </li>
+			</ol>
+			The amount by which any of these objects is magnified will
+			be decreased as zoom increases, until the magnification is
+			reduced to 1.
 		</td>
 	  </tr>
 	  <!--
@@ -826,11 +861,12 @@ How to get information about what you are seeing.
 	When the control panel is closed, onscreen controls may appear at
 	the upper right of the planetarium screen (depending on the
 	Options setting for this).  The onscreen controls show the current
-	home planet, buttons for (Use) Real Time and for Fixed or Floating
-	position mode, and date-time components with arrows to adjust
-	those components.  These controls work about the same as the
-	equivalent ones on the Control Panel, except that home planet is
-	not a drop menu, it is just the name of the current home planet.
+	home planet, buttons for <i>Real Time</i> (same as <i>Use Real
+	Time</i>) and for <i>Fixed</i> or <i>Floating</i> position mode,
+	and date-time components with arrows to adjust those components.
+	These controls work about the same as the equivalent ones on the
+	Control Panel, except that home planet is not a drop menu, it is
+	just the name of the current home planet.
 
 	<p>The idea of the Offscreen Controls is that they should be just
 	enough to support a beatific meditative state when you close the
@@ -866,7 +902,7 @@ How to get information about what you are seeing.
 	  </tr>
 	  <tr>
 		<th>Press right button</th>
-		<td>Long touch (1 sec.) not on a planet or moon</td>
+		<td>Long touch (1 sec.) <br >not on a planet or moon</td>
 		<td>Touch right side of mouse</td>
 		<td>Press down with two fingers</td>
 		<td>Open or close Control Panel</td>
@@ -886,20 +922,57 @@ How to get information about what you are seeing.
 		<td>Cycle star and planet labels</td>
 	  </tr>
 	  <tr>
-		<th>Mouseover a star or planet</th>
+		<th>Mouseover<br> star or planet</th>
 		<td>(Brief!) One-finger touch</td>
 		<td>Mouseover</td>
 		<td>Mouseover</td>
 		<td>Display info bar</td>
 	  </tr>
 	  <tr>
-		<th>Click on planet</th>
-		<td>One-finger touch</td>
-		<td>Click</td>
-		<td>Click</td>
+		<th>Long click on planet<br> (1.5 sec.)</th>
+		<td>Long one-finger touch (1.5 sec.)</td>
+		<td>Long click</td>
+		<td>Long click</td>
 		<td>Jaunt</td>
 	  </tr>
 	</table>
+
+	<h3><a name="keyboard">Using the Keyboard</a></h3>
+
+	Most things can be controlled using the keyboard, as follows.
+
+	<table class="summary">
+	  <tr>
+		<th>Buttons<br> Number Boxes<br> Select Menus</th>
+		<td>
+		  Press <i>Tab</i> until button is highlighted, then
+		  press <i>Enter</i> (buttons) or Up and Down Arrows (number
+		  boxes and select menus).
+		</td>
+	  </tr>
+	  <tr>
+		<th>
+		  Altitude
+		</th>
+		<td>
+		  Press <i>Tab</i> until main Planetarium window is focused, then press
+		  <i>Page Up</i> or <i>Page Down</i>.
+		</td>
+	  </tr>
+		<th>
+		  View Direction
+		</th>
+		<td>
+		  Press <i>Tab</i> until main Planetarium window is focused, then press
+		  <i>Up Arrow</i> or <i>Down Arrow</i>.
+		</td>
+	  </tr>
+	  <tr>
+		<th>Star, Planet, and Constellation Labels</th>
+		<td>Focus main window, as above, then press <i>L</i>.</td>
+	  </tr>
+	</table>
+
 
 	<h3><a name="greek_alphabet">The Greek Alphabet</a></h3>
 

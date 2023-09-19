@@ -200,6 +200,15 @@ input[button].playbutton {
 	list-style-type: lower-roman;
 }
 
+.condensed_list {
+	margin-top: 0ex;
+	margin-bottom: 0.5ex;
+}
+.condensed_list li {
+	margin-top: 0.5ex;
+	margin-bottom: 0;
+}
+
 .summary {
 	margin-top: 2ex;
 	margin-bottom: 4ex;
