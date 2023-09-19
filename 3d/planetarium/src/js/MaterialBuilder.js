@@ -79,6 +79,7 @@ uniform float sunRadius;
 	uniform float ringInnerRadius;
 	uniform float ringOuterRadius;
 	uniform sampler2D ringAlphaMap;
+	uniform float ringAlphaFF;
 	uniform float cosTheta;
 #endif // HAS_RINGS
 #ifdef FWD_SCATTER
@@ -378,10 +379,10 @@ float computeLightFraction( in vec3 normal, in vec3 center, in vec3 pos, in vec3
 	if ( radius < ringInner || radius > ringOuter ) return 1.0;
 	float u = ( radius - ringInner ) / ( ringOuter - ringInner );
 
-	vec4 texelColor = texture( ringAlphaMap, vec2( 0.5, u ) );
+	float texelColorG = texture( ringAlphaMap, vec2( 0.5, u ) ).g / ringAlphaFF;
 
 	float scatterCoeff = cosTheta < 0.001
-		? 0.0 : pow( 1.0 - texelColor.g, 1.0 / ( 2.0 * cosTheta ) );
+		? 0.0 : pow( 1.0 - texelColorG, 1.0 / ( 2.0 * cosTheta ) );
 	return scatterCoeff;
 
 }
@@ -824,11 +825,12 @@ class MaterialBuilder {
 
 	}
 
-	addRing( ringAlphaMap ) {
+	addRing( ringAlphaMap, ringAlphaFF ) {
 
 		this.myUniforms.ringCenter = { value: new Vector3() };
 		this.myUniforms.ringNormal = { value: new Vector3() };
 		this.myUniforms.ringAlphaMap = { value: ringAlphaMap };
+		this.myUniforms.ringAlphaFF = { value: ringAlphaFF };
 		this.myUniforms.ringInnerRadius = { value: 1.0 };
 		this.myUniforms.ringOuterRadius = { value: 1.0 };
 		this.myUniforms.cosTheta = { value: 0 };

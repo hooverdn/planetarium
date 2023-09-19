@@ -997,7 +997,8 @@ class DecoratedPlanet {
 			}
 
 			// for now, just let first ring shadow the planet.
-			builder.addRing( loadedTextures[ textureData.rings[ 0 ].alphaMap ] );
+			builder.addRing( loadedTextures[ textureData.rings[ 0 ].alphaMap ],
+							 textureData.rings[ 0 ].alphaFF );
 
 		}
 
@@ -1342,9 +1343,10 @@ const textures = {
 			{
 				map: 'images/saturnringcolor.jpg',
 				alphaMap: 'images/saturnringpattern.gif',
+				alphaFF: 2.5,
 				fwdScatterMap: 'images/Backlit_Saturn_Ring_Section2.jpg',
 				fwdScatterPremult: true,
-				fwdScatterFF: 64.0,
+				fwdScatterFF: 16.0,
 				ringLuminosityFF: 2.0,
 				oppositionSurge: { angle: 0.5, amount: 1.5 },
 				shadowingPlanets: [ 'Saturn', 'Pan', 'Pandora', 'Atlas', 'Pan', 'Daphnis' ],
@@ -1360,7 +1362,7 @@ const textures = {
 				dusty: true,
 				innerRadius: 149000,
 				outerRadius: 154000, // Janus-Epimetheus
-				alphaFF: '4.5',
+				alphaFF: '0.5',
 				shadowingPlanets: [ 'Saturn', ],
 			},
 			{	// G-ring
@@ -1373,7 +1375,7 @@ const textures = {
 				innerRadius: 166000,
 				outerRadius: 175000, // G-ring
 				shadowingPlanets: [ 'Saturn', ],
-				alphaFF: '3.0',
+				alphaFF: '0.5',
 			},
 			{	// Pallene-ring
 				map: 'images/white.jpg',
@@ -1385,7 +1387,7 @@ const textures = {
 				innerRadius: 211000,
 				outerRadius: 213000, // Pallene ring
 				shadowingPlanets: [ 'Saturn', ],
-				alphaFF: '4.0',
+				alphaFF: '0.5',
 			},
 			{	// E-ring
 				map: 'images/white.jpg',
@@ -1399,7 +1401,7 @@ const textures = {
 				outerRadius: 480000, // E-ring
 				//thickness: 2000,
 				shadowingPlanets: [ 'Saturn', ],
-				alphaFF: '2.5',
+				alphaFF: '0.5',
 			},
 		],
 	},
@@ -1413,11 +1415,12 @@ const textures = {
 			color: 0xfbfbff,
 			fwdScatterMap: 'images/uranusringcolour1.jpg',
 			alphaMap: 'images/uranus-rings-fwd.png',
+			alphaFF: 1.1,
 			fwdScatterAlphaMap: 'images/uranusringtrans1.gif',
 			oppositionSurge: { angle: 0.5, amount: 1.5 },
 			shadowingPlanets: [ 'Uranus', 'Ophelia', 'Cordelia' ],
-			fwdScatterFF: 4.0,
-			ringLuminosityFF: 2.0,
+			fwdScatterFF: 1.0,
+			ringLuminosityFF: 0.7,
 			innerRadius: 26839.6,
 			// Radius adjusted so Cordelia fits in the gap.
 			outerRadius: 51105.2, /* 52245.4, */ // epsilon
