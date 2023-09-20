@@ -348,6 +348,7 @@ const planetInfo = {
 		celestialPole: { ra: 286.13, decl: 63.87 },
 		rotationRate: 360 / ( 25.05 * 24 ),
 		rotationAtEpoch: 0,
+		radiiToNearest: 66.2,  // to compute magnfication
 
 	},
 	mercury: {
@@ -368,6 +369,7 @@ const planetInfo = {
 		celestialPole: { ra: 281.01, decl: 61.41 },
 		rotationRate: 360 / 1407.6,
 		rotationAtEpoch: 0,
+		radiiToNearest: 18498,
 	},
 	venus: {
 		name: 'Venus',
@@ -387,6 +389,7 @@ const planetInfo = {
 		rotationRate: - 360 / 5832.5,
 		weatherRotationRate: - ( 355 / 6051.0 ) * 180 / Math.PI,
 		rotationAtEpoch: 0,
+		radiiToNearest: 6295.6
 	},
 	earth: {
 		name: 'Earth',
@@ -401,6 +404,8 @@ const planetInfo = {
 		rotationRate: 15, //                       degrees per earth hour
 		// initial rotation at epoch
 		rotationAtEpoch: 18.697374558 * 15 - 0.2682,
+		radiiToNearest: 5973.5,
+		radiiToMoon: 56.44,
 	},
 	mars: {
 		name: 'Mars',
@@ -419,6 +424,7 @@ const planetInfo = {
 		celestialPole: { ra: 317.68, decl: 52.89 },
 		rotationRate: 360 / 24.6,
 		rotationAtEpoch: 0,
+		radiiToNearest: 165,
 	},
 
 	// Don't need extra fields for now, since
@@ -444,6 +450,7 @@ const planetInfo = {
 		celestialPole: { ra: 268.06, decl: 64.50 },
 		rotationRate: 360 / 9.9,
 		rotationAtEpoch: 0,
+		radiiToNearest: 10356,
 	},
 	saturn: {
 		name: 'Saturn',
@@ -462,6 +469,7 @@ const planetInfo = {
 		celestialPole: { ra: 40.60, decl: 83.54 },
 		rotationRate: 360 / 10.7,
 		rotationAtEpoch: 0,
+		radiiToNearest: 9684,
 	},
 	uranus: {
 		name: 'Uranus',
@@ -480,6 +488,7 @@ const planetInfo = {
 		celestialPole: { ra: 257.31, decl: - 15.18 },
 		rotationRate: - 360 / 17.2,
 		rotationAtEpoch: 0,
+		radiiToNearest: 39125,
 	},
 	neptune: {
 		name: 'Neptune',
@@ -498,6 +507,7 @@ const planetInfo = {
 		celestialPole: { ra: 299.36, decl: 43.46 },
 		rotationRate: 360 / 16.1,
 		rotationAtEpoch: 0,
+		radiiToNearest: 59403,
 	},
 	barycenter: { // of solar system
 		isPseudoplanet: true,
@@ -535,6 +545,7 @@ const planetInfo = {
 		rotationRate: 'synchronous',
 		rotationAtEpoch: 0,
 		M_dot: 477198.86753,
+		radiiToEarth: 209,
 	},
 	'earth-moon': { // barycenter
 		isPseudoplanet: true,

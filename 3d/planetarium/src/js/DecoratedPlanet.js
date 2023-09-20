@@ -258,24 +258,13 @@ class DecoratedPlanet {
 			start = start === undefined ? 3 : start;
 			stop = stop === undefined ? 26 : stop;
 
-			if ( dist <= start ) {
+			// Find rate such that
+			// maxMag === minMag * Math.pow( stop / start, rate );
 
-				return minMag;
+			let rate = Math.log( maxMag / minMag ) / Math.log( stop / start );
+			rate = Math.min( 0.99, rate );
 
-			} else if ( dist <= stop ) {
-
-				let t = ( dist - start ) / ( stop - start );
-
-				// This simple interpolation seems best.
-				let mag = ( 1 - t ) * minMag + t * maxMag;
-
-				return mag;
-
-			} else {
-
-				return maxMag;
-
-			}
+			return this.adjustMagRate( dist, minMag, maxMag, start, rate );
 
 		} else if ( this === DecoratedPlanet.homePlanet ) {
 
@@ -328,36 +317,41 @@ class DecoratedPlanet {
 			switch ( this.name ) {
 
 			case 'Sun':
-				this.mag = this.adjustMagRate( dist, 1.0, sunMoonMag,
-											   2, Math.min( 0.99, 1.0 - 1.5 / sunMoonMag ) );
+				this.mag = this.adjustMag(
+					dist, 1.0, sunMoonMag,
+					2, this.planet.radiiToNearest
+				);
 				break;
 
 			case 'Moon':
 				this.mag = //dist < 210 ?
-					this.adjustMagRate(
+					this.adjustMag(
 						dist, 1.0, sunMoonMag,
-						50 / sunMoonMag,
-						Math.min( 0.99, 1.0 - 8 / sunMoonMag ) );
+						50 / sunMoonMag, this.planet.radiiToEarth
+					);
 				break;
 
 			case 'Earth':
 				// The 200 is to get Earth to be only mag 5 (at default) from L2.
-				if ( dist < 200 ) {
-
-					this.mag =
-						this.adjustMagRate(
-							dist, 1.0, sunMoonMag,
-							70 / ( 2 * sunMoonMag ), Math.min( 0.99, 1.0 - 8 / sunMoonMag ) );
-
-				} else {
+				if ( dist > this.planet.radiiToMoon + 20 ) {
 
 					let earthMag = Math.max( sunMoonMag, planetMag );
 					this.mag =
-						this.adjustMagRate(
+						this.adjustMag(
 							dist,
 							sunMoonMag,
 							earthMag,
-							200, Math.min( 0.99, 1.0 - 8.0 / earthMag )
+							this.planet.radiiToMoon + 20,
+							this.planet.radiiToNearest
+						);
+
+				} else if ( dist > 70 / ( 2.0 + sunMoonMag ) ) {
+
+					this.mag =
+						this.adjustMag(
+							dist, 1.0, sunMoonMag,
+							70 / ( 2 * sunMoonMag ),
+							this.planet.radiiToMoon
 						);
 
 				}
@@ -367,19 +361,18 @@ class DecoratedPlanet {
 			default:
 				if ( isMoon ) {
 
-					this.mag = this.adjustMagRate(
+					this.mag = this.adjustMag(
 						dist,
 						1.0, otherMoonsMag,
-						5, Math.min( 0.95, 1.0 - 8 / otherMoonsMag )
+						5, 200
 					);
 
 				} else {
 
-					let magCoeff = this.magCoeff === undefined ? 8 : this.magCoeff;
-					this.mag = this.adjustMagRate(
+					this.mag = this.adjustMag(
 						dist,
 						1.0, planetMag,
-						45, Math.min( 0.99, 1.0 - magCoeff / planetMag )
+						45, this.planet.radiiToNearest
 					);
 
 				}
