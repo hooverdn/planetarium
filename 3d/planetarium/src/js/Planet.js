@@ -348,7 +348,7 @@ const planetInfo = {
 		celestialPole: { ra: 286.13, decl: 63.87 },
 		rotationRate: 360 / ( 25.05 * 24 ),
 		rotationAtEpoch: 0,
-		radiiToNearest: 66.2,  // to compute magnfication
+		radiiToNearest: 66.2, // to comute magnfication
 
 	},
 	mercury: {
@@ -450,7 +450,7 @@ const planetInfo = {
 		celestialPole: { ra: 268.06, decl: 64.50 },
 		rotationRate: 360 / 9.9,
 		rotationAtEpoch: 0,
-		radiiToNearest: 10356,
+		radiiToNearest: 7500,
 	},
 	saturn: {
 		name: 'Saturn',

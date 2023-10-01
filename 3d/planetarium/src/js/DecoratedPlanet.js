@@ -1322,12 +1322,10 @@ const textures = {
 		shadowingPlanets: [ 'Io', 'Ganymede', 'Europa', 'Callisto', ],
 		irregularShadows: [ 'Amalthea', 'Thebe' ],
 		rotationDegrees: 180,
-		magCoeff: 8,
 	},
 	'Saturn': {
 		path: 'images/jonsson/saturn.jpg',
 		rotationDegrees: 180,
-		magCoeff: 12,
 		//path: 'images/saturnmap.jpg', rotationDegrees: 180, albedoAdj: 0.37,
 		shadowingPlanets: [
 			'Titan', 'Rhea', 'Iapetus',
