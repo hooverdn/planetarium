@@ -72,6 +72,23 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 	}
 
+	// Enable a button to act on click and touchstart
+	function enableButton( id, handler ) {
+
+		addListenerById(
+			id, 'touchstart',
+			ev => {
+
+				ev.preventDefault();
+				handler();
+
+			}
+		);
+
+		addListenerById( id, 'click', handler );
+
+	}
+
 	function preventMouseWheelDefault( ev ) {
 
 		if ( ev.button === 1 ) ev.preventDefault();
@@ -185,7 +202,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 	window.onload = function () {
 
 		let sorry = document.getElementById( 'sorry' );
-		addListenerById( 'back', 'click', function () {
+		enableButton( 'back', function () {
 
 			history.back();
 
@@ -233,7 +250,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		warning.style.display = 'block';
 
 		let warningAccepted = localStorage.getItem( 'warningAccepted' ) === 'true';
-		addListenerById( 'continue', 'click', function () {
+		enableButton( 'continue', function () {
 
 			warning.style.display = 'none';
 			document.body.style.overflow = 'hidden';
@@ -249,12 +266,12 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		resetDefaultsBtn.style.opacity = warningAccepted ? 1 : 0.4;
 		continueBtn.style.opacity = warningAccepted ? 1 : 0.4;
 
-		addListenerById( 'back2', 'click', function () {
+		enableButton( 'back2', function () {
 
 			history.back();
 
 		} );
-		addListenerById( 'resetDefaults', 'click', HC.restoreAllDefaults );
+		enableButton( 'resetDefaults', HC.restoreAllDefaults );
 
 		let warningChecked = document.getElementById( 'warningAccepted' );
 		warningChecked.value = warningAccepted ? '\u2713' : '\u25A0';
@@ -293,6 +310,25 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 	}
 
+	function enableExpandButton( buttonId, rootId ) {
+
+		addListenerById( buttonId, 'click', function () {
+
+			let button = document.getElementById( buttonId );
+			button.value = button.value === '+' ? '-' : '+';
+			let root = document.getElementById( rootId );
+			let advanced = root.getElementsByClassName( 'advanced' );
+			let display = button.value === '+' ? 'none' : 'table-row';
+			for ( let idx = 0; idx < advanced.length; idx ++ ) {
+
+				advanced[ idx ].style.display = display;
+
+			}
+
+		}, false );
+
+	}
+
 	function doOnload() {
 
 		let idx = location.href.indexOf( '?' );
@@ -308,7 +344,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		if ( localStorage.getItem( 'masterMode' ) === 'true' ) {
 
 			document.getElementById( 'reload' ).style.display = '';
-			addListenerById( 'reload', 'click', function () {
+			enableButton( 'reload', function () {
 
 				location.reload();
 
@@ -317,25 +353,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		}
 
 		HtmlView.init();
-
-		function enableExpandButton( buttonId, rootId ) {
-
-			addListenerById( buttonId, 'click', function () {
-
-				let button = document.getElementById( buttonId );
-				button.value = button.value === '+' ? '-' : '+';
-				let root = document.getElementById( rootId );
-				let advanced = root.getElementsByClassName( 'advanced' );
-				let display = button.value === '+' ? 'none' : 'table-row';
-				for ( let idx = 0; idx < advanced.length; idx ++ ) {
-
-					advanced[ idx ].style.display = display;
-
-				}
-
-			}, false );
-
-		}
 
 		enableExpandButton( 'location-button', 'location' );
 		enableExpandButton( 'view-button', 'view' );
@@ -411,10 +428,10 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById(
 			'jauntAltFactor-number', 'mouseup', preventMouseWheelDefault );
 
-		addListenerById( 'geolocate', 'click', HC.geolocate );
+		enableButton( 'geolocate', HC.geolocate );
 
-		addListenerById(
-			'restoreLocationDefaults', 'click',
+		enableButton(
+			'restoreLocationDefaults',
 			HC.restoreLocationDefaults
 		);
 
@@ -461,6 +478,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		// addListenerById( 'roll-number', 'mouseup', preventMouseWheelDefault );
 		// addListenerById( 'roll-number', 'blur', HtmlView.blurNumber );
 
+		//enableButton( 'rollable', HC.toggleRoll );
 		addListenerById( 'rollable', 'click', HC.toggleRoll );
 
 		addListenerById(
@@ -534,8 +552,8 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		addListenerById( 'tracking', 'change',
 						 () => HC.updateValue( 'view', 'tracking' ) );
-		addListenerById(
-			'restoreViewDefaults', 'click',
+		enableButton(
+			'restoreViewDefaults',
 			HC.restoreViewDefaults
 		);
 		// addListenerById(
@@ -578,8 +596,9 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		// addListenerById( 'datetime-minutes', 'change', HC.changeTimeNumber );
 		// addListenerById( 'datetime-seconds', 'change', HC.changeTimeNumber );
 
+		//addListenerById( 'real-time', 'click', HC.realTime );
 		addListenerById( 'real-time', 'click', HC.realTime );
-		addListenerById( 'localtime', 'click', HC.toggleUTC );
+		enableButton( 'localtime', HC.toggleUTC );
 
 		addListenerById( 'time-rate', input,
 						 () => HC.updateTimeRate( 'time', 'time-rate' ) );
@@ -587,9 +606,8 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'time-rate', 'mouseup', preventMouseWheelDefault );
 		//addListenerById( 'time-rate', 'wheel', HC.scrollTimeRate );
 
-		addListenerById( 'time-rate-one', 'click',
-						 () => HC.updateTimeRate( 'time', 1 ) );
-		addListenerById( 'toggle-clock', 'click', HC.toggleTimeStopped );
+		enableButton( 'time-rate-one', () => HC.updateTimeRate( 'time', 1 ) );
+		enableButton( 'toggle-clock', HC.toggleTimeStopped );
 
 		addListenerById(
 			'starbrightness-range', input,
@@ -620,8 +638,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById(
 			'colorlevel-number', 'mouseup', preventMouseWheelDefault );
 
-		addListenerById(
-			'restoreStarDefaults', 'click', HC.restoreStarDefaults );
+		enableButton( 'restoreStarDefaults', HC.restoreStarDefaults );
 
 		addListenerById(
 			'planetmag-range', input,
@@ -829,12 +846,11 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'restoreInformationDefaults', 'click',
 						 HC.restoreInformationDefaults );
 
-		addListenerById( 'restoreOptionDefaults', 'click',
-						 HC.restoreOptionDefaults );
+		enableButton( 'restoreOptionDefaults', HC.restoreOptionDefaults );
 
-		addListenerById( 'dismiss', 'click',
-						 HC.dismissContextMenu );
-		addListenerById( 'restoreDefaults', 'click', HC.restoreAllDefaults );
+		enableButton( 'dismiss', HC.dismissContextMenu );
+
+		enableButton( 'restoreDefaults', HC.restoreAllDefaults );
 
 		addListenerById( 'os-alt-down', 'mousedown', HC.startDecrementAltitude );
 		addListenerById( 'os-alt-down', 'touchstart', HC.startDecrementAltitude );
