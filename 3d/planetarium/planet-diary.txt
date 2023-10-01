@@ -20753,6 +20753,190 @@ Aug 28/23
 
 To do:
 - finish, deploy, test current planetarium
-- brighter thumbnail for Mars
+- brighter thumbnail for Mars  ??
 - Parent and child on instagram with several exposures
 - Margaret
+
+
+Aug 31/23
+How to describe home planet size?
+"Exact" mag still goes down with zoom.
+
+
+Sept 2/23
+
+Mag issues
+
+Want moons not to be excessively magnified compared to planet.
+Or is that really not an issue?
+
+
+Sept 4/23
+
+1693856745964 1725519600000 1 31662854.036
+1693856765964 1725519600000 31662834036 1 31662834.036
+1693856791964 1693897200000 40408036 1 40408.036
+
+
+Sept 5/23
+
+Turn of tracking when changing altitude?
+When changing position at all?
+
+When transitioning from local to interplanetary distances, should
+moons and parent planet get same magnification?  Or just leave moon
+mag where it was?
+
+For multiple moons of a planet, how should mag go?  Uniform for all or
+not?
+
+Is there an empty slot for Moon when we are not putting it in the info
+bar?
+
+Should there be a multistep adjustMag that does first mag, then a
+pause, then 
+
+
+Sept 8/23
+
+Change of magnification
+
+d (mag / dist) / d dist =
+ ( d mag / d dist ) / dist - mag / dist ^ 2
+
+This must always to be < 0.
+
+Do ( d mag / d dist )  < mag / dist
+
+Say
+d mag / d dist = c mag / dist, c < 1
+log mag = c log dist + d
+
+mag = exp ( c log dist + d )
+    = dist ^ c * D,  D = exp( d );
+
+
+Sept 9/23
+
+Does mag depend on size of moon or planet?  Yes - dist is in altitude.
+
+
+Sept 12/23
+
+What do I need to look at?
+- tweaks to "0.99" - max mag rate.
+
+"Rate coeff" - could depend on planet, but also where we are viewing
+from, e.g. inner of outer planet.  Though the criterion shouldn't be
+planet, but our location.
+
+E-ring is opaque.  Or is it?
+
+
+Sept 14/23
+
+Organize "Accessing Control Panel" table?
+
+
+Sept 18/23
+
+What is relation between fwdScatterFF and alphaFF?
+
+
+Sept19/23
+
+Moon too small viewed from Earth.
+
+Fix Elements.
+
+
+Sept 22/23
+
+To do on elements-touch
+- just note what is different for mouse?
+
+- standard beginning
+- explain index page - and quick ref?
+- make text fade
+- explain mag as rel to scale rather than to "true size".
+- explain "ordinary" planet change from OSC.
+
+Should I try a complete redo?
+
+
+Sept 25/23
+
+Basics
+
+1. How to open/close control panel.
+   - Double right click.  (Touchpad double touch twice.)
+   - Long touch, not on a planet.
+   - Tab, hide controls.
+
+   Open again.
+
+   Restor all defaults.
+
+
+2. Adv settings
+
+   Info:
+   Lines, labels
+   
+   - Annotations
+     - Warn, All, None
+	   - we set all.
+
+   Options
+   - label colors
+     Now turn off Star labels
+
+   - OSC
+     - Maybe
+	 - Yes - useful for touch
+	 - No
+	 - Finally set yes
+
+   Close options and scroll to top.
+
+Location
+   - Home drop menu
+     - Jupiter
+	 - Fixed/Floating
+	 - Altitude slider 1/5 of length is x10
+	   - little buttons with mouse
+	   - typing in box
+	     - soft kb with touch.
+
+View
+   Look at, track - ganymede
+   - also off center and offscreen
+   - turn off tracking
+
+    - Zoom slider - 1/4 length = mult by 10
+	- Roll
+
+Date-Time
+     - Show toggle UTC
+
+Planet max mag.
+   - Demonstrate changes in values.
+   - Distance, zoom
+
+Put OSC option back.
+
+
+Sept 27/23
+
+"Clich" events not working properly for buttons with touch - if you
+hold too long, they don't work.  Handle it with touchstart and end.
+
+Comment out linear star brightness number. - No, keep
+
+
+Can we make info bars for dim stars appear less often?
+
+
+Sept 28/23
+
+Should I drop the visit to Mars and just go to Amalthea via menu?
