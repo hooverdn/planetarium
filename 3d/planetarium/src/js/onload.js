@@ -72,20 +72,102 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 	}
 
-	// Enable a button to act on click and touchstart
+	// Enable a button to act on click and touchstart.
+	//
+	// We don't use click events because if one touches a button too
+	// long, a contextmenu event is generated and there is no click
+	// event.
 	function enableButton( id, handler ) {
 
-		addListenerById(
-			id, 'touchstart',
-			ev => {
+		let element = document.getElementById( id );
+		if ( element !== null ) {
+
+			function touchstartListener( ev ) {
 
 				ev.preventDefault();
-				handler();
+				element.addEventListener(
+					'touchend',
+					touchendListener,
+					false );
+				element.addEventListener(
+					'touchmove',
+					touchmoveListener, false );
 
 			}
-		);
 
-		addListenerById( id, 'click', handler );
+			function touchendListener( ev ) {
+
+				ev.preventDefault();
+				element.removeEventListener( 'touchend', touchendListener, false );
+				element.removeEventListener( 'touchmove', touchmoveListener, false );
+				handler( ev );
+
+			}
+
+			// Essentially a touchout listener, except that there is
+			// no touchout event.
+			function touchmoveListener( ev ) {
+
+				ev.preventDefault();
+				let touch = ev.touches[ 0 ];
+				if ( element !== document.elementFromPoint( touch.pageX, touch.pageY ) ) {
+
+					element.removeEventListener( 'touchend', touchendListener, false );
+					element.removeEventListener( 'touchmove', touchmoveListener, false );
+
+				}
+
+			}
+
+			function touchcancelListener( ev ) {
+
+				ev.preventDefault();
+				element.removeEventListener( 'touchend', touchendListener, false );
+				element.removeEventListener( 'touchmove', touchmoveListener, false );
+
+			}
+
+			element.addEventListener(
+				'touchstart',
+				touchstartListener, false );
+			element.addEventListener(
+				'touchcancel',
+				touchcancelListener, false );
+
+
+			function mousedownListener( ev ) {
+
+				ev.preventDefault();
+				element.addEventListener(
+					'mouseup',
+					mouseupListener,
+					false );
+
+			}
+
+			function mouseupListener( ev ) {
+
+				ev.preventDefault();
+				element.removeEventListener( 'mouseup', mouseupListener, false );
+				handler( ev );
+
+			}
+
+			function mouseoutListener( ev ) {
+
+				ev.preventDefault();
+				element.removeEventListener( 'mouseup', mouseupListener, false );
+
+			}
+
+			element.addEventListener(
+				'mousedown',
+				mousedownListener, false );
+			element.addEventListener(
+				'mouseout',
+				mouseoutListener, false );
+
+		}
 
 	}
 
@@ -312,7 +394,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 	function enableExpandButton( buttonId, rootId ) {
 
-		addListenerById( buttonId, 'click', function () {
+		enableButton( buttonId, function () {
 
 			let button = document.getElementById( buttonId );
 			button.value = button.value === '+' ? '-' : '+';
@@ -325,7 +407,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 			}
 
-		}, false );
+		} );
 
 	}
 
@@ -478,8 +560,8 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		// addListenerById( 'roll-number', 'mouseup', preventMouseWheelDefault );
 		// addListenerById( 'roll-number', 'blur', HtmlView.blurNumber );
 
-		//enableButton( 'rollable', HC.toggleRoll );
-		addListenerById( 'rollable', 'click', HC.toggleRoll );
+		enableButton( 'rollable', HC.toggleRoll );
+		//addListenerById( 'rollable', 'click', HC.toggleRoll );
 
 		addListenerById(
 			'declination-range', input,

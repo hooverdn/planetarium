@@ -597,7 +597,11 @@ class HtmlController {
 
 	static toggleTimeStopped() {
 
-		return API.toggleTimeStopped();
+		const val = API.toggleTimeStopped();
+		document.getElementById( 'toggle-clock' ).value =
+			val ? 'Clock Stopped' : 'Clock Running';
+
+		return val;
 
 	}
 
