@@ -484,6 +484,11 @@ class HtmlView {
 		);
 
 		API.addSettingsListener(
+			'time', 'stopped',
+			Thizz.setTimeValues
+		);
+
+		API.addSettingsListener(
 			'audio', 'show_audio',
 			Thizz.showAudio
 		);
