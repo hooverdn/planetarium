@@ -345,12 +345,12 @@ class DecoratedPlanet {
 							this.planet.radiiToNearest
 						);
 
-				} else if ( dist > 30 / ( 2.0 + sunMoonMag ) ) {
+				} else if ( dist > 40 / ( 2.0 + sunMoonMag ) ) {
 
 					this.mag =
 						this.adjustMag(
 							dist, 1.0, sunMoonMag,
-							30 / ( 2 + sunMoonMag ),
+							40 / ( 2 + sunMoonMag ),
 							this.planet.radiiToMoon
 						);
 
