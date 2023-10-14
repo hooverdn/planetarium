@@ -42,6 +42,7 @@ let moon;
 // Everything here should be in "mathematical" coordinates - x = to right,
 // y = horizontally away, z = up.
 
+const julianCenturiesPerHalfHour = 1 / ( 48 * 36525 );
 const secsPerDay = 24 * 60 * 60;
 const millisPerDay = secsPerDay * 1000;
 const j2000 = new Date( '2000-01-01T11:58:55.816Z' ); // = 12:00:00.000 TDT
@@ -1258,7 +1259,10 @@ for ( let key in moonInfo ) {
 function moon_keplerEclipticCoords( unixtime, T ) {
 
 	// use default epoch = J2000
-	T = T || julianCenturiesSinceEpoch( unixtime );
+	// Subtracting a half hour makes
+	// solar eclipses much more precise; I don't know why.
+	T = T ? T : julianCenturiesSinceEpoch( unixtime );
+	T -= julianCenturiesPerHalfHour;
 
 	const elements = moonElements( T );
 
@@ -1304,6 +1308,7 @@ function moon_getPosition( unixtime, pos ) {
 	// also computes our keplerEclipticCoords
 	earth.keplerEclipticCoords( unixtime );
 
+	// According to book moon.ecl is position relative to center of Earth.
 	pos.addVectors( this.ecl, earth.ecl );
 
 	return pos;
