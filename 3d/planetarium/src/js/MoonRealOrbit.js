@@ -22,7 +22,7 @@ var moonElements = function ( t ) {
 
 	var t2 = t * t;
 	var t3 = t * t2;
-	var t4 = t * t3;
+	var t4 = t2 * t2;
 	//var t5 = t * t4;
 
 	var t2e4 = t2 * 1e-4;
