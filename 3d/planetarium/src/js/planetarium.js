@@ -658,6 +658,8 @@ function init2( window ) {
 
 		} else {
 
+			// Wait 0.25 sec. to avoid random info
+			// bars while moving mouse.
 			clearShowInfoTimeout();
 			showInfoTimeout = setTimeout(
 				() => {
@@ -666,7 +668,7 @@ function init2( window ) {
 					showInfo( event.clientX, event.clientY );
 
 				},
-				1
+				250
 			);
 
 		}
