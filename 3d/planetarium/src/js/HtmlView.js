@@ -429,17 +429,6 @@ class HtmlView {
 		);
 
 		API.addSettingsListener(
-			'audio', 'restore',
-			() => {
-
-				API.disableAudio();
-				Thizz.setValue( 'audio', 'audio_enabled', 'Disabled' );
-				Thizz.setAudioValues();
-
-			}
-		);
-
-		API.addSettingsListener(
 			'planets', 'restore',
 			Thizz.setPlanetValues
 		);
@@ -1029,25 +1018,6 @@ class HtmlView {
 
 	}
 
-	static setAudioValues() {
-
-		Thizz.setValue( 'audio', 'show_audio' );
-		//Thizz.setNumber( 'audio', 'noiseHz' );
-		//Thizz.setNumber( 'audio', 'planetHalo' );
-		Thizz.setNumber( 'audio', 'starVolume' );
-		Thizz.setNumber( 'audio', 'starHalo' );
-		Thizz.setValue( 'audio', 'starWaveType' );
-		Thizz.setValue( 'audio', 'starOscCt' );
-		Thizz.setValue( 'audio', 'starCents' );
-		Thizz.setValue( 'audio', 'starTones' );
-		Thizz.setNumber( 'audio', 'planetVolume' );
-		Thizz.setValue( 'audio', 'planetWaveType' );
-		Thizz.setValue( 'audio', 'planetOscCt' );
-		Thizz.setValue( 'audio', 'planetCents' );
-		Thizz.setValue( 'audio', 'planetTones' );
-
-	}
-
 	static setInformationValues() {
 
 		//Thizz.setOsControls();
@@ -1229,7 +1199,6 @@ class HtmlView {
 		Thizz.setTimeValues();
 		Thizz.setStarValues();
 		Thizz.setPlanetValues();
-		Thizz.setAudioValues();
 
 		// if ( document.getElementById( 'os-time' )
 		// 	 && API.getSetting( 'information', 'os-controls-on' ) ) {

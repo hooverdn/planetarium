@@ -562,23 +562,6 @@ var defaultSettings = {
 		crosshairs: true,
 		controlstab: true,
 	},
-	audio: {
-		show_audio: false,
-		//noiseHz: 100,
-		//planetHalo: 0,
-		planetVolume: 0.5,
-		planetWaveType: 'sine',
-		planetOscCt: '2',
-		planetCents: '1',
-		planetTones: '12', // '0', '12', '7', '5', '6'
-		starVolume: 0.5,
-		starHalo: 10,
-		starWaveType: 'triangle',
-		starOscCt: '2',
-		starCents: '1',
-		starTones: '7', // '0', '12', '7', '5', '6'
-	},
-
 };
 
 let ssettingsOptions = {

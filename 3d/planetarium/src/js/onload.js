@@ -442,7 +442,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		enableExpandButton( 'planets-button', 'planets' );
 		enableExpandButton( 'stars-button', 'stars' );
 		enableExpandButton( 'information-button', 'information' );
-		enableExpandButton( 'audio-button', 'audio' );
 		enableExpandButton( 'options-button', 'options' );
 
 		addListenerById(
@@ -824,15 +823,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			() => HC.updateFreeModeEnabled()
 		);
 
-		addListenerById(
-			'show_audio', 'click',
-			() => HC.updateShowAudio()
-		);
-		addListenerById(
-			'audio_enabled', 'click',
-			() => HC.updateAudioEnabled()
-		);
-
 		// addListenerById(
 		// 	'noiseHz-range', input,
 		// 	() => HC.updateNumber( 'audio', 'noiseHz', 'range', 'number' ) );
@@ -859,50 +849,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		// addListenerById(
 		// 	'planetHalo-number', 'mouseup', preventMouseWheelDefault );
 
-		addListenerById(
-			'planetVolume-range', input,
-			() => HC.updateNumber( 'audio', 'planetVolume', 'range', 'number' ) );
-		addListenerById(
-			'planetVolume-number', input,
-			() => HC.updateNumber( 'audio', 'planetVolume', 'number', 'range' ) );
-		addListenerById( 'planetVolume-number', 'blur', HtmlView.blurNumber );
-		addListenerById(
-			'planetVolume-number', 'mouseup', preventMouseWheelDefault );
-
-		addListenerById(
-			'starVolume-range', input,
-			() => HC.updateNumber( 'audio', 'starVolume', 'range', 'number' ) );
-		addListenerById(
-			'starVolume-number', input,
-			() => HC.updateNumber( 'audio', 'starVolume', 'number', 'range' ) );
-		addListenerById( 'starVolume-number', 'blur', HtmlView.blurNumber );
-		addListenerById(
-			'starVolume-number', 'mouseup', preventMouseWheelDefault );
-
-
-		addListenerById(
-			'starHalo-range', input,
-			() => HC.updateNumber( 'audio', 'starHalo', 'range', 'number' ) );
-		addListenerById(
-			'starHalo-number', input,
-			() => HC.updateNumber( 'audio', 'starHalo', 'number', 'range' ) );
-		// addListenerById(
-		// 	'starHalo-number', 'change',
-		// 	() => HC.updateNumber( 'audio', 'starHalo', 'number', 'range' ) );
-
-		addListenerById( 'starHalo-number', 'blur', HtmlView.blurNumber );
-		addListenerById(
-			'starHalo-number', 'mouseup', preventMouseWheelDefault );
-
-		addListenerById( 'starWaveType', 'input',
-						 () => HC.updateValue( 'audio', 'starWaveType' ) );
-		// addListenerById( 'starOscCt', 'input',
-		// 				 () => HC.updateValue( 'audio', 'starOscCt' ) );
-		// addListenerById( 'starCents', 'input',
-		// 				 () => HC.updateValue( 'audio', 'starCents' ) );
-		addListenerById( 'starTones', 'input',
-						 () => HC.updateValue( 'audio', 'starTones' ) );
-
 		// addListenerById( 'planetWaveType', 'input',
 		// 				 () => HC.updateValue( 'audio', 'planetWaveType' ) );
 		// addListenerById( 'planetOscCt', 'input',
@@ -920,10 +866,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'infobars', 'click', HC.cycleInfoBars );
 		addListenerById( 'crosshairs-button', 'click', HC.toggleCrosshairs );
 		addListenerById( 'controlstab', 'click', HC.toggleControlsTab );
-
-
-		addListenerById(
-			'restoreAudioDefaults', 'click', HC.restoreAudioDefaults );
 
 		addListenerById( 'restoreInformationDefaults', 'click',
 						 HC.restoreInformationDefaults );
