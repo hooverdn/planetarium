@@ -568,7 +568,6 @@ let ssettingsOptions = {
 	location: [ 'floatModeCt', 'jauntAltFactor', ],
 	//view: [ 'baseTimeUpdateInterval', ],
 	information: [ 'labelpalette', 'controlpanel', 'os_controls_on', ],
-	audio: [ 'show_audio' ],
 };
 
 const ssettings = new SSettings( defaultSettings, 'settings' );

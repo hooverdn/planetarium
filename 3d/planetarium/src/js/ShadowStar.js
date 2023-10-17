@@ -413,8 +413,6 @@ ShadowStar.isPlanetNearRay = function () {
 // Tol relative (an angle) and using real planet.
 ShadowStar.getPlanetsNearRay = function () {
 
-	const tmp = new Vector3();
-
 	return function ( ray, tol, planetsNearRay ) {
 
 		planetsNearRay = planetsNearRay || [];
@@ -476,68 +474,6 @@ ShadowStar.getPlanetsNearRay = function () {
 	};
 
 }();
-
-// "Near ray" relative to magnified radius, suitable for choosing planets
-// whose "background" audio we should play.
-ShadowStar.getPlanetsNearRayRel = function () {
-
-	const wPos = new Vector3();
-	const nearestRayPoint = new Vector3();
-
-	return function ( ray, tol, planetsNearRay ) {
-
-		planetsNearRay = planetsNearRay || [];
-
-		for ( let idx = 0; idx < planetPriority.length; idx ++ ) {
-
-			let planetName = planetPriority[ idx ];
-			let planet = planets[ planetName ];
-
-			planet.getWorldPosition( wPos );
-			ray.closestPointToPoint( wPos, nearestRayPoint );
-
-			if ( nearestRayPoint.distanceToSquared( ray.origin ) > 1e-12 ) {
-
-				let distToRay = nearestRayPoint.distanceTo( wPos );
-				if ( distToRay < ( 1 + tol ) * planet.magnifiedRadius ) {
-
-					planet.distToRay = distToRay;
-					planetsNearRay.push( planet );
-
-				}
-
-			}
-
-			let moonNames = moonPriority[ planet.getName() ] || [];
-			for ( let idx = 0; idx < moonNames.length; idx ++ ) {
-
-				let moonName = moonNames[ idx ];
-				let moon = moons[ moonName ] || planets[ moonName ]; // for Moon
-				moon.getWorldPosition( wPos );
-				ray.closestPointToPoint( wPos, nearestRayPoint );
-
-				if ( nearestRayPoint.distanceToSquared( ray.origin ) > 1e-12 ) {
-
-					let distToRay = nearestRayPoint.distanceTo( wPos );
-					if ( distToRay < ( 1 + tol ) * moon.magnifiedRadius ) {
-
-						moon.distToRay = distToRay;
-						planetsNearRay.push( moon );
-
-					}
-
-				}
-
-			}
-
-		}
-
-		return planetsNearRay;
-
-	};
-
-}();
-
 
 ShadowStar.prototype.updatePositionEtc = function () {
 

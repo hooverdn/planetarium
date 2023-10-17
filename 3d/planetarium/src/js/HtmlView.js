@@ -377,62 +377,10 @@ class HtmlView {
 			'stars', 'restore',
 			Thizz.setStarValues
 		);
-
-		// API.addSettingsListener(
-		// 	'audio', 'noiseHz',
-		// 	function ( cl ) {
-
-		// 		Thizz.setNumber( 'audio', 'noiseHz', cl );
-
-		// 	}
-
-		// );
-
-		// API.addSettingsListener(
-		// 	'audio', 'planetHalo',
-		// 	function ( cl ) {
-
-		// 		Thizz.setNumber( 'audio', 'planetHalo', cl );
-
-		// 	}
-
-		// );
-
-		API.addSettingsListener(
-			'audio', 'planetVolume',
-			function ( cl ) {
-
-				Thizz.setNumber( 'audio', 'planetVolume', cl );
-
-			}
-
-		);
-
-		API.addSettingsListener(
-			'audio', 'starVolume',
-			function ( cl ) {
-
-				Thizz.setNumber( 'audio', 'starVolume', cl );
-
-			}
-
-		);
-
-		API.addSettingsListener(
-			'audio', 'starHalo',
-			function ( cl ) {
-
-				Thizz.setNumber( 'audio', 'starHalo', cl );
-
-			}
-
-		);
-
 		API.addSettingsListener(
 			'planets', 'restore',
 			Thizz.setPlanetValues
 		);
-
 		API.addSettingsListener(
 			'planets', 'planetmag',
 			( mag ) => {
@@ -475,11 +423,6 @@ class HtmlView {
 		API.addSettingsListener(
 			'time', 'stopped',
 			Thizz.setTimeValues
-		);
-
-		API.addSettingsListener(
-			'audio', 'show_audio',
-			Thizz.showAudio
 		);
 
 	}
@@ -936,18 +879,6 @@ class HtmlView {
 
 		}
 
-		if ( section === 'audio' && item === 'show_audio' ) {
-
-			document.getElementById( 'show_audio' ).value =
-				value ? 'Enabled' : 'Disabled';
-
-			document.getElementById( 'audio' ).style.display =
-				value ? 'block' : 'none';
-			document.getElementById( 'audio_heading' ).style.display =
-				value ? 'block' : 'none';
-
-		}
-
 		if ( section === 'information' && item === 'annotate' ) {
 
 			let valStr;
@@ -1305,25 +1236,6 @@ class HtmlView {
 		// document.getElementById( 'roll-number' ).disabled = API.getNoRoll();
 		document.getElementById( 'bearing-range' ).disabled = API.getNoRoll();
 		document.getElementById( 'bearing-number' ).disabled = API.getNoRoll();
-
-	}
-
-	static showAudio( show ) {
-
-		let elem = document.getElementById( 'show_audio' );
-		if ( show ) {
-
-			elem.value = 'Enabled';
-			document.getElementById( 'audio' ).style.display = 'block';
-			document.getElementById( 'audio_heading' ).style.display = 'block';
-
-		} else {
-
-			document.getElementById( 'audio' ).style.display = 'none';
-			document.getElementById( 'audio_heading' ).style.display = 'none';
-			elem.value = 'Disabled';
-
-		}
 
 	}
 

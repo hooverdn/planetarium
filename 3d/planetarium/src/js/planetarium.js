@@ -112,7 +112,6 @@ let tolerance;
 const starsNearRay = [];
 const starsNearRayRel = [];
 const planetsNearRay = [];
-const planetsNearRayRel = [];
 
 // function isInElem( elem, pageX, pageY ) {
 
@@ -320,7 +319,6 @@ function init2( window ) {
 		webglDiv.addEventListener( 'mousedown', onDocumentMouseDown, options1 );
 		webglDiv.addEventListener( 'mouseup', onDocumentMouseUp, options1 );
 		webglDiv.addEventListener( 'mousemove', onDocumentMouseMove, options1 );
-		webglDiv.addEventListener( 'mouseenter', onDocumentMouseOver, options1 );
 		webglDiv.addEventListener( 'mouseleave', onDocumentMouseOut, options1 );
 		webglDiv.addEventListener( 'dblclick', onDocumentDblClick, options1 );
 
@@ -400,7 +398,6 @@ function init2( window ) {
 
 		renderer.clearDepth();
 		titlePage.render();
-		playCenterSounds();
 
 	}
 
@@ -618,12 +615,7 @@ function init2( window ) {
 
 			downX = - 1000;
 			downY = - 1000;
-			API.setAudioActive( false );
 			return;
-
-		} else {
-
-			API.setAudioActive( true );
 
 		}
 
@@ -739,140 +731,6 @@ function init2( window ) {
 
 	}
 
-	function playPlanetSounds( chordSets, intersections, isRing, planetsNearRay, clientX, clientY ) {
-
-		if ( chordSets ) {
-
-			planetsNearRay.forEach( planet => planet.audioColor = planet.color );
-
-			if ( intersections.length > 0 ) {
-
-				// Turn lines and labels off while we get the pixel at ( clientX, clientY ).
-				let visible = bands.visible;
-				if ( visible ) bands.setVisible( ! visible );
-				let labelState = ssettings.get( 'information', 'labels' );
-				labelManager.setLabels( 'none' );
-
-				viewer.camera.camera.setViewOffset(
-					canvas.width, canvas.height,
-					( clientX - window.innerWidth + canvas.width ) || 0,
-					clientY || 0,
-					1, 1 );
-
-				renderer.setRenderTarget( renderTarget );
-				renderer.render( scene, viewer.camera.camera );
-				viewer.camera.camera.clearViewOffset();
-				renderer.readRenderTargetPixels( renderTarget, 0, 0, 1, 1, pixels );
-				renderer.setRenderTarget( null );
-
-				if ( visible ) bands.setVisible( visible );
-				labelManager.setLabels( labelState );
-
-				if ( isRing ) {
-
-					chordSets.ringChord.setFromRGB(
-						pixels[ 0 ] / 255, pixels[ 1 ] / 255, pixels[ 2 ] / 255,
-						0.1, 1 );
-					pos.copy( intersections[ 0 ].point );
-					chordSets.ringChord.setPan( pos.project( viewer.camera.camera ).x );
-
-				} else {
-
-					intersections[ 0 ].object.planet.audioColor =
-						( pixels[ 0 ] << 16 ) + ( pixels[ 1 ] << 8 ) + pixels[ 2 ];
-
-				}
-
-			}
-
-			if ( ! isRing ) chordSets.ringChord.setInactive( 0.075 );
-			chordSets.planets.setActive( isRing ? [] : planetsNearRay, 0.075 );
-
-		}
-
-	}
-
-	function playStarSounds( chordSets, starsNearRay ) {
-
-		if ( chordSets ) {
-
-			chordSets.stars.setActive( starsNearRay, 0.1 );
-
-		}
-
-	}
-
-
-	function playCenterSounds() {
-
-		let chordSets = API.getCenterChordSets();
-		if ( ! chordSets ) return;
-
-		mouse.x = 0;
-		mouse.y = 0;
-
-		raycaster.setFromCamera( mouse, viewer.camera.camera );
-
-		let ringMeshes = DecoratedPlanet.getAllRingMeshes();
-		let intersections = raycaster.intersectObjects( planetMeshes.concat( ringMeshes ) );
-
-		let firstPlanetIntersection =
-			intersections.find( intn => {
-
-				return intn.object.planet &&
-					! intn.object.planet.isPseudoplanet;
-
-			} );
-
-		let firstPlanetIntersected =
-			firstPlanetIntersection ? firstPlanetIntersection.object.planet : null;
-
-		let planetSound = intersections.length > 0;
-
-		// Sorry, hacky - mesh is not a planet mesh.
-		const isRing = planetSound && ! intersections[ 0 ].object.planet;
-		const isSun = planetSound && intersections[ 0 ].object.planet === planets.sun;
-
-		let canvas = renderer.domElement;
-		let rect = canvas.getBoundingClientRect();
-		let clientX = 0.5 * rect.width + rect.left;
-		let clientY = 0.5 * rect.height + rect.top;
-
-		let planetHalo = ssettings.get( 'audio', 'planetHalo' );
-		planetsNearRayRel.length = 0;
-
-		if ( planetHalo > 0 ) {
-
-			ShadowStar.getPlanetsNearRayRel( raycaster.ray, planetHalo, planetsNearRayRel );
-
-		} else if ( firstPlanetIntersected ) {
-
-			firstPlanetIntersected.distToRay = 0;
-			planetsNearRayRel.push( firstPlanetIntersected );
-
-		}
-
-		if ( ! isSun ) {
-
-			playPlanetSounds( chordSets, intersections, isRing, planetsNearRayRel,
-							  clientX, clientY );
-
-		}
-
-		// 5 degree tolerance for stars.
-		let starHalo = ssettings.get( 'audio', 'starHalo' );
-		starsNearRayRel.length = 0;
-		if ( ! planetSound )
-			LabeledStar.getStarsNearRayRel( raycaster.ray, starHalo, starsNearRayRel );
-
-		if ( isSun )
-			starsNearRayRel.push( planets.sun );
-
-		playStarSounds( chordSets, starsNearRayRel );
-
-	}
-
-
 	let lastFirstPlanet = null;
 
 	function showInfo( clientX, clientY, touch ) {
@@ -899,7 +757,6 @@ function init2( window ) {
 		let isRing = intersections.length > 0 && ! intersections[ 0 ].object.planet;
 		let isSun = intersections.length > 0 && intersections[ 0 ].object.planet === planets.sun;
 
-		let noStarSounds = intersections.length > 0 && ! isSun;
 		let firstPlanetIntersection =
 			intersections.find( intn => {
 
@@ -910,32 +767,6 @@ function init2( window ) {
 
 		let firstPlanetIntersected =
 			firstPlanetIntersection ? firstPlanetIntersection.object.planet : null;
-
-		let chordSets = API.getPointerChordSets();
-		if ( ! touch && chordSets ) {
-
-			let planetHalo = ssettings.get( 'audio', 'planetHalo' );
-			planetsNearRayRel.length = 0;
-
-			if ( planetHalo > 0 ) {
-
-				ShadowStar.getPlanetsNearRayRel( raycaster.ray, planetHalo, planetsNearRayRel );
-
-			} else if ( firstPlanetIntersected ) {
-
-				firstPlanetIntersected.distToRay = 0;
-				planetsNearRayRel.push( firstPlanetIntersected );
-
-			}
-
-			if ( ! isSun )
-				playPlanetSounds( chordSets, intersections, isRing, planetsNearRayRel, clientX, clientY );
-
-		} else {
-
-			planetsNearRayRel.length = 1;
-
-		}
 
 		if ( ssettings.get( 'information', 'infobars' ) !== 'none' ) {
 
@@ -1153,32 +984,6 @@ function init2( window ) {
 
 		}
 
-		if ( noStarSounds || touch ) {
-
-			playStarSounds( chordSets, [] );
-
-		} else {
-
-			let starHalo = ssettings.get( 'audio', 'starHalo' );
-			starsNearRayRel.length = 0;
-
-			if ( ! isSun ) {
-
-				LabeledStar.getStarsNearRayRel(
-					raycaster.ray,
-					starHalo,
-					starsNearRayRel
-				);
-
-			}
-
-			if ( isSun )
-				starsNearRayRel.push( planets.sun );
-
-			playStarSounds( chordSets, starsNearRayRel );
-
-		}
-
 	}
 
 	function onDocumentMouseOut() {
@@ -1187,14 +992,6 @@ function init2( window ) {
 		if ( msg === null ) return;
 		msg.style.opacity = 0.0;
 		msg.style.display = 'none';
-
-		API.setAudioActive( false );
-
-	}
-
-	function onDocumentMouseOver() {
-
-		API.setAudioActive( true );
 
 	}
 

@@ -37,41 +37,12 @@ import StarLabel from './StarLabel.js';
 import { planets, moons } from './DecoratedPlanet.js';
 import { initialized, toggleControlPanel } from './planetarium.js';
 
-import Tone, {
-	Ab,
-	Bfb,
-	Bb,
-	C,
-	Df,
-	D,
-	Ef,
-	E,
-	F,
-	Gf,
-	G,
-	Af,
-	A,
-	Bf,
-	B,
-	Ca,
-} from './Tone.js';
-import { audioCtx } from './Tone.js';
-import StarChordSet from './StarChordSet.js';
-import PlanetChordSet from './PlanetChordSet.js';
-import Chord from './Chord.js';
-
-let chordSets = null;
 let devicePosition = undefined;
 let tmp = new Vector3();
 
 const DISABLED = 0;
 const POINTER = 1;
 const CENTER = 2;
-let audioState = DISABLED;
-// Start active for touch-only as there is no enter/leave.
-let audioActive = true;
-let audioForward = new Vector3();
-let audioUpward = new Vector3();
 
 class API {
 
@@ -741,123 +712,6 @@ class API {
 		toggleControlPanel();
 
 	}
-
-	static getPointerChordSets() {
-
-		return audioActive && audioState === POINTER ? chordSets : undefined;
-
-	}
-
-	static getCenterChordSets() {
-
-		return audioActive && audioState === CENTER ? chordSets : undefined;
-
-	}
-
-	static setAudioActive( active ) {
-
-		audioActive = active;
-		if ( ! active ) {
-
-			if ( chordSets ) {
-
-				chordSets.stars.setActive( [], 0.05 );
-				chordSets.planets.setActive( [], 0.05 );
-				chordSets.ringChord.setInactive( 0.05 );
-
-			}
-
-		}
-
-	}
-
-	static getChordSets( force ) {
-
-		return ( audioState !== DISABLED ) || force ? chordSets : undefined;
-
-	}
-
-	static createChordSets( starChordCt, planetChordCt ) {
-
-		// Should we signal an error if existing chordSets has wrong
-		// chordCts?
-
-		if ( ! audioCtx ) {
-
-			Tone.createAudioContext();
-			audioState = DISABLED;
-			audioCtx.suspend();
-
-		}
-
-		if ( chordSets === null ) {
-
-			chordSets = {
-				stars: new StarChordSet( starChordCt ),
-				planets: new PlanetChordSet( planetChordCt ),
-				ringChord: new Chord( Bb, 0 ),
-			};
-
-			// let noiseHz = ssettings.get( 'audio', 'noiseHz' );
-			// chordSets.stars.setNoiseHz( noiseHz );
-			// chordSets.planets.setNoiseHz( noiseHz );
-			// chordSets.ringChord.setNoiseHz( noiseHz );
-
-		}
-
-		return chordSets;
-
-	}
-
-	static disableAudio() {
-
-		if ( audioState !== DISABLED ) {
-
-			audioState = DISABLED;
-
-			chordSets.stars.setActive( [], 0.05 );
-			chordSets.planets.setActive( [], 0.05 );
-
-			audioCtx.suspend();
-
-		}
-
-	}
-
-	static setAudioState( audioState ) {
-
-		if ( audioState === DISABLED ) {
-
-			audioCtx.suspend();
-
-		} else if ( audioState === POINTER ) {
-
-			audioCtx.resume();
-
-		}
-
-	}
-
-	static cycleAudio() {
-
-		audioState = ( audioState + 1 ) % 3;
-		chordSets.stars.setActive( [], 0.05 );
-		chordSets.planets.setActive( [], 0.05 );
-
-		API.setAudioState( audioState );
-
-		return audioState;
-
-	}
-
-	// static setNoiseHz( hz ) {
-
-	// 	chordSets.stars.setNoiseHz( hz );
-	// 	chordSets.planets.setNoiseHz( hz );
-
-	// 	API.setSetting( 'audio', 'noiseHz', hz );
-
-	// }
 
 }
 

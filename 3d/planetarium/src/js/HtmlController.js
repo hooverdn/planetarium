@@ -105,10 +105,6 @@ class HtmlController {
 				API.rotate( undefined, undefined, value );
 				break;
 
-			case 'audio-noiseHz':
-				//API.setNoiseHz( value );
-				break;
-
 			default:
 				API.setSetting( section, item, value );
 
@@ -495,57 +491,6 @@ class HtmlController {
 			API.setSetting( 'location', 'floatModeCt', 3 );
 
 		}
-
-	}
-
-	static updateShowAudio() {
-
-		let elem = document.getElementById( 'show_audio' );
-		if ( elem.value === 'Disabled' ) {
-
-			API.setSetting( 'audio', 'show_audio', true );
-
-		} else {
-
-			API.setSetting( 'audio', 'show_audio', false );
-			API.setAudioState( DISABLED );
-
-			let elem2 = document.getElementById( 'audio_enabled' );
-			elem2.value = 'Disabled';
-
-		}
-
-	}
-
-	static updateAudioEnabled() {
-
-		let elem = document.getElementById( 'audio_enabled' );
-		let chordSets = API.getChordSets( true );
-
-		if ( elem.value === 'Disabled' ) {
-
-			// Resume ChordSet.
-			if ( ! chordSets ) {
-
-				chordSets = API.createChordSets( 40, 20 );
-				//chordSets = API.createChordSets( 100, 20 );
-
-			}
-
-			elem.value = 'Mouse Only';
-
-		} else if ( elem.value === 'Mouse Only' ) {
-
-			elem.value = 'Center';
-
-		} else {
-
-			// Suspend ChordSet if it exists.
-			elem.value = 'Disabled';
-
-		}
-
-		API.cycleAudio();
 
 	}
 
@@ -950,12 +895,6 @@ class HtmlController {
 
 	}
 
-	static restoreAudioDefaults() {
-
-		API.restoreDefaults( 'audio' );
-
-	}
-
 	static restoreAllDefaults() {
 
 		Thizz.restoreTimeDefaults();
@@ -965,7 +904,6 @@ class HtmlController {
 		Thizz.restoreStarDefaults();
 		Thizz.restorePlanetDefaults();
 		Thizz.restoreInformationDefaults();
-		Thizz.restoreAudioDefaults();
 
 	}
 

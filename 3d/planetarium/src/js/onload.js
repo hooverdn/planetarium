@@ -822,42 +822,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'free_mode_enabled', 'click',
 			() => HC.updateFreeModeEnabled()
 		);
-
-		// addListenerById(
-		// 	'noiseHz-range', input,
-		// 	() => HC.updateNumber( 'audio', 'noiseHz', 'range', 'number' ) );
-		// addListenerById(
-		// 	'noiseHz-number', input,
-		// 	() => HC.updateNumber( 'audio', 'noiseHz', 'number', 'range' ) );
-		// // addListenerById(
-		// // 	'noiseHz-number', 'change',
-		// // 	() => HC.updateNumber( 'audio', 'noiseHz', 'number', 'range' ) );
-		// addListenerById( 'noiseHz-number', 'blur', HtmlView.blurNumber );
-		// addListenerById(
-		// 	'noiseHz-number', 'mouseup', preventMouseWheelDefault );
-
-		// addListenerById(
-		// 	'planetHalo-range', input,
-		// 	() => HC.updateNumber( 'audio', 'planetHalo', 'range', 'number' ) );
-		// addListenerById(
-		// 	'planetHalo-number', input,
-		// 	() => HC.updateNumber( 'audio', 'planetHalo', 'number', 'range' ) );
-		// // addListenerById(
-		// // 	'planetHalo-number', 'change',
-		// // 	() => HC.updateNumber( 'audio', 'planetHalo', 'number', 'range' ) );
-		// addListenerById( 'planetHalo-number', 'blur', HtmlView.blurNumber );
-		// addListenerById(
-		// 	'planetHalo-number', 'mouseup', preventMouseWheelDefault );
-
-		// addListenerById( 'planetWaveType', 'input',
-		// 				 () => HC.updateValue( 'audio', 'planetWaveType' ) );
-		// addListenerById( 'planetOscCt', 'input',
-		// 				 () => HC.updateValue( 'audio', 'planetOscCt' ) );
-		// addListenerById( 'planetCents', 'input',
-		// 				 () => HC.updateValue( 'audio', 'planetCents' ) );
-		// addListenerById( 'planetTones', 'input',
-		// 				 () => HC.updateValue( 'audio', 'planetTones' ) );
-
 		addListenerById( 'trackball', 'click', HC.toggleTrackball );
 		addListenerById(
 			'directions', 'click',
