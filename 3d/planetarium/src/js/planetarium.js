@@ -1343,14 +1343,6 @@ function init2( window ) {
 
 		ev.preventDefault();
 
-		let chordSets = API.getPointerChordSets();
-		if ( chordSets ) {
-
-			chordSets.stars.setActive( [], 0.1 );
-			chordSets.planets.setActive( [], 0.1, true );
-
-		}
-
 		switch ( touches.length ) {
 
 		case 1:
@@ -1487,20 +1479,6 @@ function init2( window ) {
 			pointLight.intensity = brt * sunBaseBrightness;
 
 		} );
-
-	// ssettings.addListener( 'audio', 'noiseHz',
-	// 	function ( noiseHz ) {
-
-	// 		let chordSets = API.getPointerChordSets();
-	// 		if ( chordSets ) {
-
-	// 			chordSets.stars.setNoiseHz( noiseHz );
-	// 			chordSets.planets.setNoiseHz( noiseHz );
-	// 			chordSets.ringChord.setNoiseHz( noiseHz );
-
-	// 		}
-
-	// 	} );
 
 	function timeUpdate() {
 
