@@ -40,7 +40,6 @@ class TouchCircles {
 
 		const updateTouches = ( ev ) => {
 
-			const rect = parent.getBoundingClientRect();
 			const touches = ev.touches;
 			for ( let idx = 0; idx < circleCt; idx ++ ) {
 
@@ -55,8 +54,8 @@ class TouchCircles {
 
 					const rect2 = circle.getBoundingClientRect();
 
-					circle.style.left = ( touch.pageX - rect.left - rect2.width / 2 ) + 'px';
-					circle.style.top = ( touch.pageY - rect.top - rect2.height / 2 ) + 'px';
+					circle.style.left = ( touch.pageX - rect2.width / 2 ) + 'px';
+					circle.style.top = ( touch.pageY - rect2.height / 2 ) + 'px';
 
 				} else {
 
