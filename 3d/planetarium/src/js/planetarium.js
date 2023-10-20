@@ -43,7 +43,6 @@ import API, { time } from './API.js';
 import Bands from './Bands.js';
 import Viewer from './Viewer.js';
 import Utils from './Utils.js';
-import DirectionText from './DirectionText.js';
 //import Script from './TimedScript.js';
 //import Script from './ScriptGeneric.js';
 //import Script from './ScriptSaturnEquinoxPromises.js';
@@ -270,7 +269,6 @@ function init2( window ) {
 
 	// start with short name labels on mobile
 	// this has to be done *after* render.domElement has been added to the page
-	viewer.setDirectionTextVisible();
 	bands.setVisible( ssettings.get( 'information', 'lines' ) );
 	//labelManager.updateDisplay( true, true );
 	ShadowStar.updateShadowPositions( zoom );
@@ -423,8 +421,6 @@ function init2( window ) {
 		}
 
 	}, false );
-
-	DirectionText.create( viewer.cameraInnerGroup );
 
 	// sprites on background don't appear
 	// if we load the milky way texture as it stands
@@ -1444,11 +1440,6 @@ function init2( window ) {
 	ssettings.addListener( 'information', 'lines', function ( linesOn ) {
 
 		Bands.bands.setVisible( linesOn );
-
-	} );
-	ssettings.addListener( 'information', 'directions', function ( markersOn ) {
-
-		viewer.setDirectionTextVisible( markersOn );
 
 	} );
 

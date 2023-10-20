@@ -308,11 +308,6 @@ class HtmlView {
 			Thizz.setValue( 'information', 'labelpalette', val );
 
 		} );
-		API.addSettingsListener( 'information', 'directions', function ( val ) {
-
-			Thizz.setBoolean( 'information', 'directions', val );
-
-		} );
 		API.addSettingsListener( 'information', 'trackball', function ( val ) {
 
 			Thizz.setBoolean( 'information', 'trackball', val );
@@ -568,7 +563,6 @@ class HtmlView {
 				value ? 'Lines' : 'No Lines';
 			break;
 
-		case 'directions':
 		case 'trackball':
 		case 'controlstab':
 			document.getElementById( item ).value = value ? 'ON' : 'OFF';
@@ -955,7 +949,6 @@ class HtmlView {
 		Thizz.setBoolean( 'information', 'lines' );
 		Thizz.setValue( 'information', 'labels' );
 		Thizz.setValue( 'information', 'labelpalette' );
-		Thizz.setBoolean( 'information', 'directions' );
 		Thizz.setBoolean( 'information', 'trackball' );
 		Thizz.setValue( 'information', 'infobars' );
 		Thizz.setBoolean( 'information', 'crosshairs' );

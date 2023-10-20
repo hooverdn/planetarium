@@ -288,12 +288,6 @@ class API {
 
 	}
 
-	static setDirectionTextVisible( markersOn ) {
-
-		viewer.setDirectionTextVisible( markersOn );
-
-	}
-
 	static restoreInformationDefaults() {
 
 		ssettings.restoreDefaults( 'information' );
@@ -303,7 +297,6 @@ class API {
 			LabelManager.getLabelManager()
 				.setLabels( ssettings.get( 'information', 'labels' ) );
 			StarLabel.setColorScheme( ssettings.get( 'information', 'labelpalette' ) );
-			viewer.setDirectionTextVisible();
 
 		}
 

@@ -110,8 +110,6 @@ class Viewer {
 		this.cameraInnerGroup.add( this.camera );
 		this.cameraInnerGroup.add( this.camera.helper );
 
-		this.setDirectionTextVisible();
-
 		this.isMobile = isMobile;
 
 		let qObj = ssettings.get( 'view', 'cwq' );
@@ -1172,8 +1170,6 @@ class Viewer {
 
 		}
 
-		this.setDirectionTextVisible();
-
 	}
 
 	setLatLongAltFromWorldPosition( wPos, homePlanet ) {
@@ -1223,16 +1219,6 @@ class Viewer {
 	updateProjectionMatrix() {
 
 		this.camera.updateProjectionMatrix();
-
-	}
-
-
-	setDirectionTextVisible( visible ) {
-
-		visible =
-			visible === undefined ? ssettings.get( 'information', 'directions' ) : visible;
-		this.cameraInnerGroup.visible = visible && this.altitude <= 1.01;
-		ssettings.set( 'information', 'directions', visible );
 
 	}
 

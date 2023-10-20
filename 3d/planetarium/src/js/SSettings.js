@@ -555,7 +555,6 @@ var defaultSettings = {
 		infobars: 'all',
 		labelpalette: 'equispaced',
 		os_controls_on: 'maybe',
-		directions: true,
 		annotate: 0,
 		trackball: true,
 		controlpanel: false,

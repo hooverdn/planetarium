@@ -153,7 +153,6 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 		0, () => {
 
 			API.setSetting( 'planets', 'sunmoonmag', 1 );
-			API.setDirectionTextVisible( false );
 			API.setHomePlanet( planetName );
 			API.getLatLongFromWorldZenith( node, latLong );
 			API.rotate( 0, 90, 0 );

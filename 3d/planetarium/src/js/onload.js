@@ -853,10 +853,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			() => HC.updateFreeModeEnabled()
 		);
 		enableButton( 'trackball', HC.toggleTrackball );
-		enableButton(
-			'directions',
-			() => HC.updateDirectionMarkers( 'information', 'directions' )
-		);
 		enableButton( 'infobars', HC.cycleInfoBars );
 		enableButton( 'crosshairs-button', HC.toggleCrosshairs );
 		enableButton( 'controlstab', HC.toggleControlsTab );

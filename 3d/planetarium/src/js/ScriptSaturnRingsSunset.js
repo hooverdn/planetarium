@@ -199,7 +199,6 @@ Script.run = function () {
 			{ timeout: 2000, fn: () => {
 
 				API.setSetting( 'planets', 'sunmoonmag', 1 );
-				API.setDirectionTextVisible( false );
 				API.setHomePlanet( planetName );
 				API.getLatLongFromWorldZenith( node, latLong );
 				API.rotate( 0, 90, 0 );

@@ -619,13 +619,6 @@ class SettingsXfer {
 
 				}
 
-				if ( information.directions !== undefined &&
-					 typeof information.directions !== 'boolean' ) {
-
-					errorStr += '\tinformation.directions must be a boolean value.\n';
-
-				}
-
 			}
 
 		}

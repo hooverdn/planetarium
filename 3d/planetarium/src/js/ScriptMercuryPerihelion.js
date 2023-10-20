@@ -139,7 +139,6 @@ Script.run = function ( canvasIn, renderIn, sceneIn, titlePage ) {
 	API.setSetting( 'planets', 'sunbrightness', 5 );
 	API.setSetting( 'stars', 'starbrightness', 20 );
 	API.setSetting( 'information', 'lines', false );
-	API.setSetting( 'information', 'directions', false );
 
 	const chain = new Chain( [] );
 	chain.addStep( 0, noop );
