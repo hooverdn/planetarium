@@ -28,7 +28,7 @@ import Annotation from './Annotation.js';
 
 class TouchCircles {
 
-	constructor( parent, circleId, circleCt ) {
+	constructor( targets, circleId, circleCt ) {
 
 		const circles = [];
 
@@ -59,7 +59,7 @@ class TouchCircles {
 
 				} else {
 
-					setTimeout( () => circle.style.display = 'none', 10 );
+					setTimeout( () => circle.style.display = 'none', 50 );
 
 				}
 
@@ -80,10 +80,14 @@ class TouchCircles {
 
 				if ( ! listening ) {
 
-					parent.addEventListener( 'touchstart', updateTouches, true );
-					parent.addEventListener( 'touchmove', updateTouches, true );
-					parent.addEventListener( 'touchend', updateTouches, true );
-					parent.addEventListener( 'touchcancel', updateTouches, true );
+					targets.forEach( target => {
+
+						target.addEventListener( 'touchstart', updateTouches, true );
+						target.addEventListener( 'touchmove', updateTouches, true );
+						target.addEventListener( 'touchend', updateTouches, true );
+						target.addEventListener( 'touchcancel', updateTouches, true );
+
+					} );
 
 					listening = true;
 
@@ -91,10 +95,14 @@ class TouchCircles {
 
 			} else if ( listening ) {
 
-				parent.removeEventListener( 'touchstart', updateTouches, true );
-				parent.removeEventListener( 'touchmove', updateTouches, true );
-				parent.removeEventListener( 'touchend', updateTouches, true );
-				parent.removeEventListener( 'touchcancel', updateTouches, true );
+				targets.forEach( target => {
+
+					target.removeEventListener( 'touchstart', updateTouches, true );
+					target.removeEventListener( 'touchmove', updateTouches, true );
+					target.removeEventListener( 'touchend', updateTouches, true );
+					target.removeEventListener( 'touchcancel', updateTouches, true );
+
+				} );
 
 				cancelTouches();
 
@@ -107,7 +115,6 @@ class TouchCircles {
 		ssettings.addListener( 'information', 'annotate', updateCircleListeners );
 		// restore listener should never have any effect because 'annotate' is an option.
 		ssettings.addListener( 'information', 'restore', updateCircleListeners );
-
 
 		updateCircleListeners();
 

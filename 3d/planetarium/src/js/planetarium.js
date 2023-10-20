@@ -44,7 +44,6 @@ import Bands from './Bands.js';
 import Viewer from './Viewer.js';
 import Utils from './Utils.js';
 import DirectionText from './DirectionText.js';
-import TouchCircles from './TouchCircles.js';
 //import Script from './TimedScript.js';
 //import Script from './ScriptGeneric.js';
 //import Script from './ScriptSaturnEquinoxPromises.js';
@@ -129,8 +128,6 @@ const planetsNearRay = [];
 let controls = null;
 let toggleControlPanel = undefined;
 let initialized = false;
-
-if ( document ) new TouchCircles( webglDiv, 'circle', 4 );
 
 // once everything is loaded, we run our Three.js stuff.
 function init( window, isMobileIn, isAndroidIn, isAppleIn ) {
@@ -732,9 +729,11 @@ function init2( window ) {
 	}
 
 	let lastFirstPlanet = null;
+	let infoByTouch = false;
 
 	function showInfo( clientX, clientY, touch ) {
 
+		infoByTouch = touch;
 		let msg = document.getElementById( 'msg' );
 		if ( msg === null ) return; // nothing to do
 
@@ -961,11 +960,11 @@ function init2( window ) {
 
 						}
 
-						msg.style.opacity = 0.8;
-						msg.style[ 'font-size' ] = '22px';
-						setMsgTimeout( msg, touch );
-
 					}
+
+					msg.style.opacity = 0.8;
+					msg.style[ 'font-size' ] = '22px';
+					setMsgTimeout( msg, touch );
 
 				}
 
@@ -988,10 +987,16 @@ function init2( window ) {
 
 	function onDocumentMouseOut() {
 
-		let msg = document.getElementById( 'msg' );
-		if ( msg === null ) return;
-		msg.style.opacity = 0.0;
-		msg.style.display = 'none';
+		// When touch circles are on with laptop, we get a mouseout
+		// event when touch ends.
+		if ( ! infoByTouch ) {
+
+			let msg = document.getElementById( 'msg' );
+			if ( msg === null ) return;
+			msg.style.opacity = 0.0;
+			msg.style.display = 'none';
+
+		}
 
 	}
 
@@ -1226,7 +1231,7 @@ function init2( window ) {
 								jauntTimeout = undefined;
 
 								API.setHomePlanet( planetName, true, true );
-								showInfo( pageX, pageY );
+								showInfo( pageX, pageY, true );
 
 							}
 
@@ -1349,7 +1354,7 @@ function init2( window ) {
 			if ( singleTouch ) {
 
 				let elapsed = Date.now() - lastTouch;
-				// Without lower bound we get spurious double touches after a pinch.
+				// Without upper bound we get spurious double touches after a pinch.
 				// With this value we don't get spurious double touches on rapidly repeated drags.
 				if ( elapsed < 250 ) {
 

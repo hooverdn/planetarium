@@ -26,7 +26,9 @@ import API from './API.js';
 import HtmlController from './HtmlController.js';
 import HtmlView from './HtmlView.js';
 import { init } from './planetarium.js';
+import TouchCircles from './TouchCircles.js';
 import { WEBGL } from './WebGL';
+
 if ( ! WEBGL.isWebGLAvailable() ) {
 
 	let warning = WEBGL.getWebGLErrorMessage();
@@ -34,13 +36,29 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 } else {
 
-	let HC = HtmlController;
+	const touchCircleTargets = document ? [ document.getElementById( 'WebGL-output' ) ] : [];
+	const HC = HtmlController;
 
-	let isMobile = !! navigator.userAgent && navigator.userAgent.indexOf( 'Mobile' ) >= 0;
-	let isAndroid = !! navigator.userAgent && navigator.userAgent.indexOf( 'Android' ) >= 0;
-	let isApple = !! navigator.userAgent && navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
+	const isMobile = !! navigator.userAgent && navigator.userAgent.indexOf( 'Mobile' ) >= 0;
+	const isAndroid = !! navigator.userAgent && navigator.userAgent.indexOf( 'Android' ) >= 0;
+	const isApple = !! navigator.userAgent && navigator.userAgent.indexOf( 'Mac OS X' ) >= 0;
 
-	let input = isAndroid || isMobile ? 'change' : 'input';
+	function iOS() {
+
+		return [
+			'iPad Simulator',
+			'iPhone Simulator',
+			'iPod Simulator',
+			'iPad',
+			'iPhone',
+			'iPod'
+		].includes( navigator.platform )
+		// iPad on iOS 13 detection
+			|| ( navigator.userAgent.includes( 'Mac' ) && 'ontouchend' in document );
+
+	}
+
+	const input = 'input'; // isAndroid || isMobile || iOS() ? 'change' : 'input';
 	// Disable mouse events because touch events generate them,
 	// and we don't want duplicates.  This is a very rough test.
 	//disableMouseEvents = isMobile || isAndroid;
@@ -72,7 +90,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 	}
 
-	// Enable a button to act on click and touchstart.
+	// Enable a button to act on mouseup and touchend.
 	//
 	// We don't use click events because if one touches a button too
 	// long, a contextmenu event is generated and there is no click
@@ -108,7 +126,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			// no touchout event.
 			function touchmoveListener( ev ) {
 
-				ev.preventDefault();
 				let touch = ev.touches[ 0 ];
 				if ( element !== document.elementFromPoint( touch.pageX, touch.pageY ) ) {
 
@@ -137,7 +154,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 			function mousedownListener( ev ) {
 
-				ev.preventDefault();
 				element.addEventListener(
 					'mouseup',
 					mouseupListener,
@@ -168,6 +184,8 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 				mouseoutListener, false );
 
 		}
+
+		touchCircleTargets.push( element );
 
 	}
 
@@ -266,7 +284,8 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 			const dy = ev.touches[ 0 ].clientY - y;
 			controls.scrollTop = top - dy;
-			API.annotate( 'Touch-drag', 'quickfade' );
+			if ( dy > 10 )
+				API.annotate( 'Touch-drag', 'quickfade' );
 
 		}
 
@@ -394,7 +413,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 	function enableExpandButton( buttonId, rootId ) {
 
-		enableButton( buttonId, function () {
+		enableButton( buttonId, function ( ev ) {
 
 			let button = document.getElementById( buttonId );
 			button.value = button.value === '+' ? '-' : '+';
@@ -445,9 +464,9 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		enableExpandButton( 'options-button', 'options' );
 
 		addListenerById(
-			'planet', 'change', () => HC.updateValue( 'location', 'planet' ) );
+			'planet', input, () => HC.updateValue( 'location', 'planet' ) );
 		addListenerById(
-			'oscplanet', 'change', ( ev ) => HC.updateValue( 'location', 'planet', ev ) );
+			'oscplanet', input, ( ev ) => HC.updateValue( 'location', 'planet', ev ) );
 
 		//addListenerById(
 		//	'floating', 'change', () => HC.updateValue( 'location', 'floating' ) );
@@ -485,6 +504,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'altitude-range', input,
 			() => HC.updateNumberExponential(
 				'location', 'altitude', 'range', 'number' ) );
+
 		addListenerById(
 			'altitude-number', input,
 			() => HC.updateNumberLogarithmic(
@@ -560,7 +580,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		// addListenerById( 'roll-number', 'blur', HtmlView.blurNumber );
 
 		enableButton( 'rollable', HC.toggleRoll );
-		//addListenerById( 'rollable', 'click', HC.toggleRoll );
 
 		addListenerById(
 			'declination-range', input,
@@ -666,6 +685,21 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'datetime-month-up',
 						 'mouseout',
 						 HC.stopIncrementDateTime );
+		addListenerById( 'datetime-month-down',
+						 'touchstart',
+						 HC.startDecrementDateTime );
+		addListenerById( 'datetime-month-down',
+						 'touchend',
+						 HC.stopDecrementDateTime );
+		addListenerById( 'datetime-month-up',
+						 'touchstart',
+						 HC.startIncrementDateTime );
+		addListenerById( 'datetime-month-up',
+						 'touchend',
+						 HC.stopIncrementDateTime );
+		touchCircleTargets.push( document.getElementById( 'datetime-month-down' ) );
+		touchCircleTargets.push( document.getElementById( 'datetime-month-up' ) );
+
 		addListenerById( 'datetime-date', input, HC.changeTimeNumber );
 		addListenerById( 'datetime-hours', input, HC.changeTimeNumber );
 		addListenerById( 'datetime-minutes', input, HC.changeTimeNumber );
@@ -678,7 +712,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		// addListenerById( 'datetime-seconds', 'change', HC.changeTimeNumber );
 
 		//addListenerById( 'real-time', 'click', HC.realTime );
-		addListenerById( 'real-time', 'click', HC.realTime );
+		enableButton( 'real-time', HC.realTime );
 		enableButton( 'localtime', HC.toggleUTC );
 
 		addListenerById( 'time-rate', input,
@@ -795,43 +829,39 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'sunbrightness-number', 'mouseup',
 			preventMouseWheelDefault
 		);
-		addListenerById( 'magstyle', 'click', HC.updateMagStyle );
+		enableButton( 'magstyle', HC.updateMagStyle );
 
-		addListenerById(
-			'restorePlanetDefaults', 'click',
+		enableButton(
+			'restorePlanetDefaults',
 			HC.restorePlanetDefaults
 		);
 
-		//addListenerById( 'lines', 'change',
-		//				 () => HC.updateLines( 'information', 'lines' ) );
-		//document.getElementById( 'os-lines' )
-		//	.addEventListener( 'click', HC.toggleLines, { passive: false } );
-		addListenerById( 'os-lines', 'click', HC.toggleLines );
-		addListenerById( 'annotate', 'click', HC.cycleAnnotate );
+		enableButton( 'os-lines', HC.toggleLines );
+		enableButton( 'annotate', HC.cycleAnnotate );
 
-		addListenerById( 'labels', 'click', HC.nextLabelState );
-		addListenerById(
-			'labelpalette', 'click',
+		enableButton( 'labels', HC.nextLabelState );
+		enableButton(
+			'labelpalette',
 			() => HC.updateLabelpalette( 'information', 'labelpalette' )
 		);
-		addListenerById(
-			'os_controls_on', 'click',
+		enableButton(
+			'os_controls_on',
 			() => HC.updateOsControls()
 		);
-		addListenerById(
-			'free_mode_enabled', 'click',
+		enableButton(
+			'free_mode_enabled',
 			() => HC.updateFreeModeEnabled()
 		);
-		addListenerById( 'trackball', 'click', HC.toggleTrackball );
-		addListenerById(
-			'directions', 'click',
+		enableButton( 'trackball', HC.toggleTrackball );
+		enableButton(
+			'directions',
 			() => HC.updateDirectionMarkers( 'information', 'directions' )
 		);
-		addListenerById( 'infobars', 'click', HC.cycleInfoBars );
-		addListenerById( 'crosshairs-button', 'click', HC.toggleCrosshairs );
-		addListenerById( 'controlstab', 'click', HC.toggleControlsTab );
+		enableButton( 'infobars', HC.cycleInfoBars );
+		enableButton( 'crosshairs-button', HC.toggleCrosshairs );
+		enableButton( 'controlstab', HC.toggleControlsTab );
 
-		addListenerById( 'restoreInformationDefaults', 'click',
+		enableButton( 'restoreInformationDefaults',
 						 HC.restoreInformationDefaults );
 
 		enableButton( 'restoreOptionDefaults', HC.restoreOptionDefaults );
@@ -929,18 +959,13 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 								 HC.stopIncrementAltitude( ev );
 
 						 } );
+		touchCircleTargets.push( document.getElementById( 'os-alt-up' ) );
+		touchCircleTargets.push( document.getElementById( 'os-alt-down' ) );
 
-		addListenerById( 'floating', 'click', HC.cycleFloat );
-		addListenerById( 'os-floating', 'click', HC.cycleFloat );
-		addListenerById( 'os-floating', 'mouseout', blurTarget );
+		enableButton( 'floating', HC.cycleFloat );
+		enableButton( 'os-floating', HC.cycleFloat );
 
-		// document.getElementById( 'os-lines' )
-		// 	.addEventListener( 'click', HC.toggleLines, { passive: false } );
-
-		document.getElementById( 'os-real-time' )
-			.addEventListener( 'click', HC.realTime, { passive: false } );
-		// document.getElementById( 'os-look-down' )
-		// 	.addEventListener( 'click', HC.lookDown, { passive: false } );
+		enableButton( 'os-real-time', HC.realTime );
 
 		function addTimeTouchListener( unit ) {
 
@@ -1039,6 +1064,9 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 							 } );
 
+			touchCircleTargets.push( document.getElementById( 'os-' + unit + '-up' ) );
+			touchCircleTargets.push( document.getElementById( 'os-' + unit + '-down' ) );
+
 		}
 
 		addTimeTouchListener( 'year' );
@@ -1125,6 +1153,8 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			HtmlView.initValuesCallback = undefined;
 
 		};
+
+		if ( document ) new TouchCircles( touchCircleTargets, 'circle', 4 );
 
 	}
 
