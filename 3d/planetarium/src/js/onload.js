@@ -28,7 +28,6 @@ import HtmlView from './HtmlView.js';
 import { init } from './planetarium.js';
 import TouchCircles from './TouchCircles.js';
 import { WEBGL } from './WebGL';
-
 if ( ! WEBGL.isWebGLAvailable() ) {
 
 	let warning = WEBGL.getWebGLErrorMessage();
@@ -36,7 +35,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 } else {
 
-	const touchCircleTargets = document ? [ document.getElementById( 'WebGL-output' ) ] : [];
 	const HC = HtmlController;
 
 	const isMobile = !! navigator.userAgent && navigator.userAgent.indexOf( 'Mobile' ) >= 0;
@@ -103,6 +101,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			function touchstartListener( ev ) {
 
 				ev.preventDefault();
+				//ev.stopPropagation();
 				element.addEventListener(
 					'touchend',
 					touchendListener,
@@ -116,6 +115,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			function touchendListener( ev ) {
 
 				ev.preventDefault();
+				//ev.stopPropagation();
 				element.removeEventListener( 'touchend', touchendListener, false );
 				element.removeEventListener( 'touchmove', touchmoveListener, false );
 				handler( ev );
@@ -184,8 +184,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 				mouseoutListener, false );
 
 		}
-
-		touchCircleTargets.push( element );
 
 	}
 
@@ -465,11 +463,10 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		addListenerById(
 			'planet', input, () => HC.updateValue( 'location', 'planet' ) );
+
 		addListenerById(
 			'oscplanet', input, ( ev ) => HC.updateValue( 'location', 'planet', ev ) );
 
-		//addListenerById(
-		//	'floating', 'change', () => HC.updateValue( 'location', 'floating' ) );
 		addListenerById(
 			'location-decimals', 'change',
 			() => HC.updateValue( 'location', 'location-decimals' ) );
@@ -483,7 +480,9 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'latitude-number', input,
 			() => HC.updateNumber(
 				'location', 'latitude', 'number', 'range' ) );
+
 		addListenerById( 'latitude-number', 'blur', HtmlView.blurNumber );
+
 		addListenerById(
 			'latitude-number', 'mouseup', preventMouseWheelDefault );
 
@@ -496,7 +495,9 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'longitude-number', input,
 			() => HC.updateNumber(
 				'location', 'longitude', 'number', 'range', - 180, 180 ) );
+
 		addListenerById( 'longitude-number', 'blur', HtmlView.blurNumber );
+
 		addListenerById(
 			'longitude-number', 'mouseup', preventMouseWheelDefault );
 
@@ -509,11 +510,9 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'altitude-number', input,
 			() => HC.updateNumberLogarithmic(
 				'location', 'altitude', 'number', 'range' ) );
+
 		addListenerById( 'altitude-number', 'blur', HtmlView.blurNumber );
-		// addListenerById(
-		// 	'altitude-number', 'change',
-		// 	() => HC.updateNumberLogarithmic(
-		// 		'location', 'altitude', 'number', 'range' ) );
+
 		addListenerById(
 			'altitude-number', 'mouseup', preventMouseWheelDefault );
 
@@ -697,8 +696,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'datetime-month-up',
 						 'touchend',
 						 HC.stopIncrementDateTime );
-		touchCircleTargets.push( document.getElementById( 'datetime-month-down' ) );
-		touchCircleTargets.push( document.getElementById( 'datetime-month-up' ) );
 
 		addListenerById( 'datetime-date', input, HC.changeTimeNumber );
 		addListenerById( 'datetime-hours', input, HC.changeTimeNumber );
@@ -886,7 +883,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 						 } );
 		addListenerById( 'os-alt-down', 'mouseout',
-						 						 ev => {
+						 ev => {
 
 							 HC.stopDecrementAltitude( ev ); blurTarget( ev );
 
@@ -955,8 +952,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 								 HC.stopIncrementAltitude( ev );
 
 						 } );
-		touchCircleTargets.push( document.getElementById( 'os-alt-up' ) );
-		touchCircleTargets.push( document.getElementById( 'os-alt-down' ) );
 
 		enableButton( 'floating', HC.cycleFloat );
 		enableButton( 'os-floating', HC.cycleFloat );
@@ -1060,9 +1055,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 							 } );
 
-			touchCircleTargets.push( document.getElementById( 'os-' + unit + '-up' ) );
-			touchCircleTargets.push( document.getElementById( 'os-' + unit + '-down' ) );
-
 		}
 
 		addTimeTouchListener( 'year' );
@@ -1150,7 +1142,11 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		};
 
-		if ( document ) new TouchCircles( touchCircleTargets, 'circle', 4 );
+		if ( document )
+			new TouchCircles(
+				[ document.getElementById( 'controls' ) ], // fast-disappear target
+				[ document.getElementById( 'WebGL-output' ) ], // slow-disappear target
+				'circle', 4 );
 
 	}
 

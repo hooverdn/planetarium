@@ -28,7 +28,11 @@ import Annotation from './Annotation.js';
 
 class TouchCircles {
 
-	constructor( targets, circleId, circleCt ) {
+	/**
+	 *  For fast targets, rings disappear as soon as finger is lifted.
+	 *  For slow targets, there is a timeout.
+	 */
+	constructor( fastTargets, slowTargets, circleId, circleCt ) {
 
 		const circles = [];
 
@@ -38,34 +42,57 @@ class TouchCircles {
 
 		}
 
-		const updateTouches = ( ev ) => {
+		function updateTouches( fast ) {
 
-			const touches = ev.touches;
-			for ( let idx = 0; idx < circleCt; idx ++ ) {
+			return ( ev ) => {
 
-				const circle = circles[ idx ];
+				const touches = ev.touches;
+				for ( let idx = 0; idx < circleCt; idx ++ ) {
 
-				if ( idx < touches.length ) {
+					const circle = circles[ idx ];
 
-					const touch = touches[ idx ];
+					if ( idx < touches.length ) {
 
-					// We don't seem to get real dimensions until circle is visible
-					circle.style.display = 'block';
+						const touch = touches[ idx ];
 
-					const rect2 = circle.getBoundingClientRect();
+						// We don't seem to get real dimensions until circle is visible
+						circle.style.display = 'block';
 
-					circle.style.left = ( touch.pageX - rect2.width / 2 ) + 'px';
-					circle.style.top = ( touch.pageY - rect2.height / 2 ) + 'px';
+						const rect2 = circle.getBoundingClientRect();
 
-				} else {
+						circle.style.left = ( touch.pageX - rect2.width / 2 ) + 'px';
+						circle.style.top = ( touch.pageY - rect2.height / 2 ) + 'px';
 
-					setTimeout( () => circle.style.display = 'none', 50 );
+					} else {
+
+						if ( fast ) {
+
+							circle.style.display = 'none';
+							circle.style.top = '100%';
+							circle.style.left = '100%';
+
+						} else {
+
+							setTimeout( () => {
+
+								circle.style.display = 'none';
+								circle.style.top = '100%';
+								circle.style.left = '100%';
+
+							}, 100 );
+
+						}
+
+					}
 
 				}
 
-			}
+			};
 
-		};
+		}
+
+		const updateTouchesFast = updateTouches( true );
+		const updateTouchesSlow = updateTouches( false );
 
 		function cancelTouches() {
 
@@ -80,12 +107,21 @@ class TouchCircles {
 
 				if ( ! listening ) {
 
-					targets.forEach( target => {
+					fastTargets.forEach( target => {
 
-						target.addEventListener( 'touchstart', updateTouches, true );
-						target.addEventListener( 'touchmove', updateTouches, true );
-						target.addEventListener( 'touchend', updateTouches, true );
-						target.addEventListener( 'touchcancel', updateTouches, true );
+						target.addEventListener( 'touchstart', updateTouchesFast, true );
+						target.addEventListener( 'touchmove', updateTouchesFast, true );
+						target.addEventListener( 'touchend', updateTouchesFast, true );
+						target.addEventListener( 'touchcancel', updateTouchesFast, true );
+
+					} );
+
+					slowTargets.forEach( target => {
+
+						target.addEventListener( 'touchstart', updateTouchesSlow, true );
+						target.addEventListener( 'touchmove', updateTouchesSlow, true );
+						target.addEventListener( 'touchend', updateTouchesSlow, true );
+						target.addEventListener( 'touchcancel', updateTouchesSlow, true );
 
 					} );
 
@@ -95,12 +131,21 @@ class TouchCircles {
 
 			} else if ( listening ) {
 
-				targets.forEach( target => {
+				fastTargets.forEach( target => {
 
-					target.removeEventListener( 'touchstart', updateTouches, true );
-					target.removeEventListener( 'touchmove', updateTouches, true );
-					target.removeEventListener( 'touchend', updateTouches, true );
-					target.removeEventListener( 'touchcancel', updateTouches, true );
+					target.removeEventListener( 'touchstart', updateTouchesFast, true );
+					target.removeEventListener( 'touchmove', updateTouchesFast, true );
+					target.removeEventListener( 'touchend', updateTouchesFast, true );
+					target.removeEventListener( 'touchcancel', updateTouchesFast, true );
+
+				} );
+
+				slowTargets.forEach( target => {
+
+					target.removeEventListener( 'touchstart', updateTouchesSlow, true );
+					target.removeEventListener( 'touchmove', updateTouchesSlow, true );
+					target.removeEventListener( 'touchend', updateTouchesSlow, true );
+					target.removeEventListener( 'touchcancel', updateTouchesSlow, true );
 
 				} );
 
