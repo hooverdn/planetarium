@@ -451,7 +451,7 @@ const planetInfo = {
 		celestialPole: { ra: 268.06, decl: 64.50 },
 		rotationRate: 360 / 9.9,
 		rotationAtEpoch: 0,
-		radiiToNearest: 7500,
+		radiiToNearest: 5000,
 	},
 	saturn: {
 		name: 'Saturn',
