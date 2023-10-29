@@ -582,18 +582,6 @@ function init2( window ) {
 
 	}
 
-	let showInfoTimeout = undefined;
-	function clearShowInfoTimeout() {
-
-		if ( showInfoTimeout !== undefined ) {
-
-			window.clearTimeout( showInfoTimeout );
-			showInfoTimeout = undefined;
-
-		}
-
-	}
-
 	function onDocumentMouseMove( event ) {
 
 		/*
@@ -653,7 +641,7 @@ function init2( window ) {
 					showInfo( event.clientX, event.clientY );
 
 				},
-				250
+				50
 			);
 
 		}
@@ -1498,6 +1486,29 @@ function init2( window ) {
 
 }
 
+function clearInfoBar() {
+
+	let msg = document.getElementById( 'msg' );
+	if ( msg === null ) return; // nothing to do
+
+	msg.style.opacity = 0.0;
+
+}
+
+let showInfoTimeout = undefined;
+function clearShowInfoTimeout() {
+
+	clearInfoBar();
+	if ( showInfoTimeout !== undefined ) {
+
+		window.clearTimeout( showInfoTimeout );
+		showInfoTimeout = undefined;
+
+	}
+
+}
+
+
 export {
 	init,
 	ssettings,
@@ -1506,6 +1517,7 @@ export {
 	getPositionInSolarSystem,
 	initialized,
 	toggleControlPanel,
+	clearShowInfoTimeout,
 };
 export {
 	setTrueNorth,

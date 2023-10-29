@@ -28,6 +28,7 @@ import HtmlView from './HtmlView.js';
 import { init } from './planetarium.js';
 import TouchCircles from './TouchCircles.js';
 import { WEBGL } from './WebGL';
+import { clearShowInfoTimeout } from './planetarium';
 if ( ! WEBGL.isWebGLAvailable() ) {
 
 	let warning = WEBGL.getWebGLErrorMessage();
@@ -863,6 +864,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		enableButton( 'restoreDefaults', HC.restoreAllDefaults );
 
+		addListenerById( 'os-time', 'mouseenter', clearShowInfoTimeout );
 		addListenerById( 'os-alt-down', 'mousedown', HC.startDecrementAltitude );
 		addListenerById( 'os-alt-down', 'touchstart', HC.startDecrementAltitude );
 		addListenerById( 'os-alt-down',

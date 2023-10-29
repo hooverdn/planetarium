@@ -40,6 +40,7 @@ import { viewer } from './Viewer.js';
 import { ssettings } from './SSettings.js';
 import Annotation from './Annotation.js';
 import Utils from './Utils.js';
+import { clearShowInfoTimeout } from './planetarium.js';
 const wPos = new Vector3();
 const cameraDir = new Vector3();
 
@@ -419,6 +420,7 @@ class Trackball {
 		const mouseq = new Quaternion();
 
 		domElement.addEventListener( 'mousedown', mousedown, { passive: false } );
+		domElement.addEventListener( 'mousemove', mousemove, { passive: false } );
 		domElement.addEventListener( 'touchstart', touchstart, { passive: false } );
 		//domElement.addEventListener( 'click', dropEvent, { passive: false } );
 
@@ -448,7 +450,6 @@ class Trackball {
 			event.stopPropagation();
 			self.controls.disable();
 
-			domElement.addEventListener( 'mousemove', mousemove, { passive: false } );
 			domElement.addEventListener( 'mouseup', mouseup, { passive: false } );
 			domElement.addEventListener( 'mouseout', mouseup, { passive: false } );
 
@@ -471,7 +472,6 @@ class Trackball {
 			self.positionPointers();
 
 			// IE needs the parameter for remove to work.
-			domElement.removeEventListener( 'mousemove', mousemove, { passive: false } );
 			domElement.removeEventListener( 'mouseup', mouseup, { passive: false } );
 			domElement.removeEventListener( 'mouseout', mouseup, { passive: false } );
 
@@ -484,19 +484,25 @@ class Trackball {
 
 		function mousemove( event ) {
 
-			if ( event.button != MOUSE.LEFT ) return;
+			if ( ! ssettings.get( 'information', 'trackball' ) ) return;
 
-			event.preventDefault();
-			event.stopPropagation();
-
-			Annotation.annotate( 'Left mouse drag', 'quickfade' );
 			const point = getIntersectionPoint( event.clientX, event.clientY, end );
+
 			if ( point === undefined ) {
 
 				mouseup( event );
 				return;
 
 			}
+
+			event.preventDefault();
+			event.stopPropagation();
+			clearShowInfoTimeout();
+
+			// 1 == primary button
+			if ( event.buttons !== 1 ) return;
+
+			Annotation.annotate( 'Trackball left mouse drag', 'quickfade' );
 
 			mouseq.setFromUnitVectors( start, end );
 			viewer.cameraWorldQuaternion.multiply( mouseq.conjugate() );
