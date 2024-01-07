@@ -542,7 +542,7 @@ var defaultSettings = {
 		planetmag: 40,
 		localsystemmag: 5,
 		sunmoonmag: 5,
-		sunbrightness: 2,
+		sunbrightness: 1.3,
 		magstyle: 'Gradual',
 	},
 	stars: {
