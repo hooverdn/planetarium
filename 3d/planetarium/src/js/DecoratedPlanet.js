@@ -1116,8 +1116,9 @@ class DecoratedPlanet {
 						material.uniforms.shinebackRadius.value =
 							shinebackPlanet.radius;
 
+						// Make sunIntensity dimmer for aesthetic reasons.
 						material.uniforms.sunIntensity.value
-							= ssettings.get( 'planets', 'sunbrightness' );
+							= ssettings.get( 'planets', 'sunbrightness' ) * 1.18 / 2;
 
 					}
 
