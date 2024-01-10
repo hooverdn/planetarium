@@ -1144,6 +1144,14 @@ function init2( window ) {
 			labelManager.nextDisplayMode();
 			break;
 
+		// case 't':
+		// case 'T':
+		// 	const stopped = API.toggleTimeStopped();
+		// 	Annotation.annotate(
+		// 		'Key T - Clock ' +
+		// 			( stopped ? 'Stopped' : 'Started' ) );
+		// 	break;
+
 		// case 's':
 		// case 'S':
 		// 	Script.run(
