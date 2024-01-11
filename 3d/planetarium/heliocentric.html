@@ -32,46 +32,42 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
   <link rel="stylesheet" href="css/controlstyle.css">
 
+  <!--
+	  Thumb styling won't work on webkit unless all webkit slider
+	  styling is done here!!
+	  Ant this comment can't be inside!!!
+	-->
   <style>
-    body {
-      /* set margin to 0 and overflow to hidden, to go fullscreen */
-      margin: 0px;
-      overflow: auto;
-      font: 24px "Lucida Grande", Helvetica, Arial, sans-serif;
-	  background-color: black;
-    }
-    div#msg {
-      position: absolute;
-      z-index: 995;
-      opacity: 0;
-      transition:opacity 0.5s ease-out;
-      color: silver;
-      background: midnightblue;
-      border: 1px solid purple;
-      padding: 2px 4px 2px 4px;
-      pointer-events:none;
-    }
-    div#exIm {
-      position: absolute;
-      z-index: 997;
-      opacity: 0;
-      transition:opacity 0.5s ease-out;
-      color: silver;
-      background: midnightblue;
-      border: 1px solid purple;
-      padding: 2px 4px 2px 4px;
-      pointer-events:none;
-	  top: 5%;
-	  left: 5%;
-    }
-    span.explan {
-      font: 18px "Lucida Grande", Helvetica, Arial, sans-serif;
-      padding: 0px 0px 0px 0px;
-    }
-	textArea#settingsText {
-		width: 30em;
-		height: 80ex;
-		font: 24px "Lucida Grande", Helvetica, Arial, sans-serif;
+	input[type=range] {
+		-webkit-appearance: none;
+		-moz-appearance: none;
+	}
+	input[type=range]::-webkit-slider-runnable-track {
+		-webkit-appearance: none;
+		width: 100%;
+		height: 12px;
+		cursor: pointer;
+		box-shadow: 1px 1px 1px hsl(0, 0%, 0%), 0px 0px 1px hsl(0, 0%, 5%);
+		background: hsl(240, 100%, 53%);
+		border-radius: 1.3px;
+		border: 0.2px solid hsl(0, 0%, 0%);
+	}
+	input[type=range]:hover::-webkit-slider-runnable-track {
+		background: hsl(240, 100%, 65%);
+	}
+	input[type=range]::-webkit-slider-thumb {
+		-webkit-appearance: none;
+		box-shadow: 1px 1px 1px hsl(0, 0%, 0%), 0px 0px 1px hsl(0, 0%, 5%);
+		border: 0.2px solid hsl(0, 0%, 0%);
+		height: 16px;
+		width: 16px;
+		border-radius: 50%;
+		background: hsl(240, 100%, 65%);
+		cursor: pointer;
+		margin-top: -3px;
+	}
+	input[type=range]:hover::-webkit-slider-thumb {
+		background: hsl(240, 100%, 85%);
 	}
   </style>
 </head>
@@ -629,9 +625,9 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 	  </div>
     </div>
 
-    <div class="accordion" 
+    <div class="accordion"
 		 title="Size of planets, brightness of Sun.">
-	  	  <table>
+		  <table>
 		<tr>
 		  <td><input type="button" style="width: 1em;" id="planets-button" value="&plus;" tabindex="0"></td>
 		  <td>Planet Max Magnification</td>
@@ -702,7 +698,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
       </table>
     </div>
 
-    <div class="accordion" 
+    <div class="accordion"
 		 title="Size, brightness, and color intensity of stars.">
 	  <table>
 		<tr>
