@@ -20875,7 +20875,7 @@ Basics
 
    Open again.
 
-   Restor all defaults.
+   Restore all defaults.
 
 
 2. Adv settings
@@ -20940,3 +20940,436 @@ Can we make info bars for dim stars appear less often?
 Sept 28/23
 
 Should I drop the visit to Mars and just go to Amalthea via menu?
+
+
+Oct 3/23
+
+What to do on Basics?
+- Try again mainly with touch, since that works well now?
+- Redo first part so there isn't a big Callisto.
+- Mention KB in lead-in?
+
+
+Oct 6/23
+
+Elements
+
+Home planet
+
+Dragging on home planet
+- and off
+- and roll
+Pinch/mouse wheel
+- on and off home planet
+
+Crosshairs and zoom
+
+Info bars
+- touch-remove, mouseover
+- Antares - components
+  - Designator
+  - Constellation
+  - Name
+  - Magnitude
+  - Brightness
+
+- Disappears, re-touch or mouseover to get it back.
+
+- Moon
+  - Name
+  - Distance in KM or AU.
+  - Magnification
+
+- Sun - to show AU.
+
+Labels
+- double touch for stars, planets, and moons.
+- again for planets and moons only
+- again for none.
+
+- and back to all
+- color scheme
+
+Trackball
+- turning it
+
+Dots
+- dark bluc and dim blue
+- small blue
+- big white and dim white
+- little white
+- black and dim black
+
+Changing plenets
+- To Jupiter and back by OSC
+  - similar view, same distance in planet radii.
+
+- To Jupiter by Jaunt.
+- same abs distance, point on line to center of planet
+200
+- OSC
+  - Date/Time
+   - hold to repeat
+  - Fixed, Float
+
+Jaunt to a moon (Amalthea)
+- Time float and fixed.
+
+
+==============================
+
+To do:
+Start earth mag a bit farther out? x done
+
+Make touching trigger info bar, even if mouse is already there.
+ - no problem there?
+ 
+Wait 0.5 sec for infobar on mouseover?
+
+
+Oct 11/23
+
+Why is path of moon off for 2024/4/8 eclipse?
+Is moon orbit right?
+
+Have I got the business of lunar orbit and barycenter wrong?
+
+
+Oct 12/23
+
+Moon rotates at constant rate, but angular velocity varies due to
+slight eccentricity.
+
+We are way south and about an hour early.
+Is moon position given in Paris time?
+No, that would require adding an hour.
+But subtracting half an hour seems spot on for 2024.
+
+For 1919, position is right, but it seems much too late.
+Spot on for Apr 2023 near Australia.
+For Oct 2023 annular, seems a bit too far east.
+Aug 21, 2017 total seems accurate.
+
+Edge of shadow is too definite.
+
+Is Earth rotation off?
+On equinox at 0,0
+   sunrise: 5:40
+   sunset: 18:01
+
+Here on equinox
+   sunrise: 6:44
+   sunset: 19:13
+Close to symmetrical, since we won't quite be on surface.
+
+Today:
+   sunrise 7:00
+   sunset 18:45
+
+Official:
+   rise 7:15
+   set 18:35
+
+
+
+Oct 17/23
+
+Circles based on whole screen instead of just gl output.
+Try change events again as well or instead of inputs,
+maybe depending on platform or user agent.
+
+Initial buttons on phone.
+
+Need to make '+' buttons larger for touch.
+Do we need NESW any more now that we have trackball?
+
+
+Oct 18/23
+
+Problem pressing "card" on index.html.
+
+
+Oct 19/23
+
+Issues about listening for rings on individual buttons.
+- Need to listen for touch out or cancel (?) to get ring to disappear.
+- Do we want it to reappear when we go over another?  Maybe this is
+  ok.
+
+
+Oct 20/23
+
+Should we edit the whole date-time at once and stop the clock until
+done?
+What we have seems ok.
+
+
+Oct 27/23
+
+Don't want info bars showing through OSC, trackball.
+
+
+Oct 28/23
+
+For OSC, what we need is to turn off IB when we go over the OSC.
+The issue seems to be that we arent getting the "moved off" event to
+turn off the IB.
+
+We need to clear infobar (unless content stays the same?)
+(Currently just clearing it when mouse moves.
+
+
+Oct 29/23
+
+Magnification
+200
+
+Nov 9/23
+
+Do drop menus sometimes open blank because they don't get filled in
+until opened?
+
+
+Nov 10/23
+
+Max mag: 10:34:10.
+basics3-2023-10-30_15.12.48.mkv
+
+
+Nov 12/23
+
+Basics plan
+- quick ref on the way in.
+- hide the setup and show later
+
+
+Nov 22/23
+
+maxmag2.mlt
+Browser zoom reduces after planetzoom.png.
+Need to re-do?
+
+Redo:
+- datetime
+- info-options
+- maxmag?
+
+
+Nov 24/23
+
+Can we just copy and replace local storage file to save/share settings.
+
+
+==========================
+
+Max mag script
+
+Planet Max Mag
+
+The Planetarium magnifies planets,
+moons and the SUn to make them
+more visible or just look better.
+
+Let's look at Jupiter's moon Callisto.
+
+Callisto is a moon, but not Earth's moon -
+an "Other Moon".
+
+Callisto's info bar says that it is
+magnified 5x, the amount it says
+on the "Other Moons" line.
+
+If we turn the "Other Moons"
+magnification down to 1, we see
+why we need 5x...
+
+...because we can hardly see
+Callisto without it.
+
+We can turn magnification up higher
+than 5x, but it starts to look gooney.
+
+Magnification is applied "as needed".
+As zoom increases, magnification is
+needed less, so it decreases.
+
+If there is enough zoom, there
+will be no magnification.
+
+Likewise, if we are close to a
+moon or planet, we will need
+less magnification to see it,
+so the Planetarium will use less.
+
+We are close to Callisto now, so it isn't magnified at all.
+
+As we move away from it, it will
+be magnified more...
+
+...until it gets to the full
+magnification in the
+"Other Moons" line.
+
+===================================
+
+Actions
+
+Intro
+
+-81.7, 15.3
+Jupiter floating
+Alt 4
+
+Looking at Jupiter
+
+2023 Oct 22 18:33:10
+
+Planet labels, all annot.
+
+OSC yes.
+
+
+Look at Callisto
+Explain "Other Moon"
+Info bar
+Set other moon mag to 1
+Info bar again
+Turn it up high
+
+Mag decreases with zoom.
+
+Zoom down, go to Callisto
+Mag increases with dist, to limit.
+- distance of parent planet.
+Set alt to 4
+
+Go to Jupiter, same.
+- close, 500, 5000
+Set alt to 4
+
+Look at Sun.
+Down to 1, up to 40(?)
+Back to 5, in to Mercury.
+
+To Earth
+Sun 5x
+Look at moon 5x
+Go to moon, earth from moon
+Earth, near moon dist, far.
+
+Ok, that's all.
+
+=============================
+
+Info-Options
+
+-51.6  2.8
+Earth
+
+2023/Oct/22 18:39:10
+
+
+=====================
+
+Eclipse -52.2, 2.8
+2023/Oct/22 18:41:30
+
+
+Start time: 2024/Apr/08 16:00
+
+
+Dec 1/23
+
+To do:
+Section turning on all annot and yes osc.
+
+Adjust location captions.
+View
+Date time.
+Look at planet max mag again.
+
+"Real" beginning showing
+
+Date-time needs fixing, maybe a redo with tracking turned off at end of View.
+
+
+Dec 5/23
+
+Check sizes of bold headings.
+
+
+Dec 8/23
+
+Am I making good use of my time?
+
+
+Dec 12/23
+
+Spaces around --
+Bold section names?
+Earth and moon info bars flashing by too fast on maxmag.
+Can I greatly simplify maxmag?
+- start with distance principle, zoom overrides.
+  repeat less?
+
+Intro is a bit limp.
+
+
+Dec 15/23
+
+Can one highlight the cursor when a mouse button is pushed?
+
+
+Dec 18/23
+
+Location
+- something in the middle is too fast. X
+
+
+Dec 19/23
+
+What do we want to express in max mag video?
+
+1. The categories.
+2. These are max values.  Actual value depends on how much it is needed.
+   - More distance, more mag, up to limit.
+   - More zoom, less mag, down to 1x.
+3. Example: Jupiter, a planet.
+4. "Other moons" - a moon of Jupiter.
+3. Sun, Moon, Earth
+4. Zoom.
+
+
+Dec 20/23
+
+Jupiter near to far
+- 5000 for 40x
+Back to near
+
+Callisto from Jupiter
+- Adjust down up and back to 5.
+
+Sun
+- down and back
+  - 5 good from earth.
+
+Mercury
+Earth
+- nearer
+- look at moon 5x
+- Look at Earth
+  - alt 55 is 5x
+  - 6000 is 40x
+
+Zoom
+- Increasing zoom lowers mag until it goes to 1x.
+
+
+Dec 31/23
+
+
+"And more"
+
+
+Jan 5/24
+
