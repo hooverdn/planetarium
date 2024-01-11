@@ -328,15 +328,15 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		}
 
-		if ( navigator.userAgent.indexOf( 'OPR' ) >= 0 ) {
+		// if ( navigator.userAgent.indexOf( 'OPR' ) >= 0 ) {
 
-			let sorrySpan = document.getElementById( 'sorry-span' );
-			sorrySpan.innerHTML = 'Sorry, the Planetarium does ' +
-				'not support the Opera web browser.';
-			sorry.style.display = 'block';
-			return;
+		// 	let sorrySpan = document.getElementById( 'sorry-span' );
+		// 	sorrySpan.innerHTML = 'Sorry, the Planetarium does ' +
+		// 		'not support the Opera web browser.';
+		// 	sorry.style.display = 'block';
+		// 	return;
 
-		}
+		// }
 
 		if ( localStorage.getItem( 'masterMode' ) === 'true' ) {
 
