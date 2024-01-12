@@ -132,9 +132,7 @@ div.controls .heading {
 }
 
 .control {
-    //display: none;
-    //color: blue;
-    background-color: hsl(240, 43%, r1%); //honeydew; //lightgreen;
+    background-color: hsl(240, 43%, 1%);
     border: 1px solid hsl(240, 78%, 14%);
     padding: 2px 4px 2px 4px;
 }
@@ -162,8 +160,8 @@ div.controls .heading {
 	padding-left: 2px;
 }
 
-.accordion:focus {
-    background-color: hsl(240, 100%, 81%);//mediumblue;
+.accordion:hover {
+    background-color: hsl(240, 71%, 31%); //#d8d8ff; //lightblue;
 }
 
 .option, .nonoption {
@@ -208,9 +206,6 @@ input[type=button] {
 input[type=button]:hover {
   background-color: hsl(240, 100%, 63%);
 }
-input[type=button]:focus {
-  background-color: hsl(240, 100%, 63%);
-}
 input[type=button]:active {
   background-color: hsl(240, 100%, 67%);
 }
@@ -238,8 +233,8 @@ input[type=button]:active {
     font-size: 20px;
 }
 
-select:focus {
-    background-color: hsl(240, 100%, 66%);
+select:hover {
+    background-color: hsl(240, 100%, 56%);
 }
 
 input[type="number"] {
@@ -250,9 +245,10 @@ input[type="number"] {
     text-align: right;
 }
 
-input[type="number"]:hover,
-    -moz-appearance: number-input;
-}
+//input[type="number"]:hover,
+//    -moz-appearance: number-input;
+//	background-color: hsl(240, 45%, 75%);
+//}
 
 .centered {
 	margin: 1% 5%;
@@ -302,7 +298,7 @@ input[type="number"].d5 {
 	padding-right: 0.25em;
 }
 
-.onscreen_controls input[type=button]:focus {
+.onscreen_controls input[type=button]:hover {
 	color: hsl(0, 0%, 67%);
 	background-color: hsl(240, 100%, 63%);
 }
@@ -360,10 +356,6 @@ input[type="number"].d5 {
 	color: hsl(200, 43%, 60%);
 }
 
-.onscreen_controls input[type=button]:focus {
-	color: hsl(200, 43%, 60%);
-	background-color: hsl(60, 30%, 25%);
-}
 .onscreen_controls input[type=button]:active {
 	color: hsl(200, 43%, 70%);
 	background-color: hsl(60, 30%, 40%);
@@ -406,11 +398,6 @@ input[type="number"].d5 {
 	background-color: hsl(60, 30%, 25%);
 	color: hsl(60, 53%, 69%);
 }
-
-#os-planet input[type=button]:focus {
-	color: hsl(60, 53%, 69%);
-	background-color: hsl(60, 30%, 25%);
-}
 #os-planet input[type=button]:active {
 	color: hsl(60, 53%, 69%);
 	background-color: hsl(60, 30%, 40%);
@@ -432,12 +419,6 @@ input[type="number"].d5 {
 	border: 1px solid hsl(200, 43%, 60%);
 }
 
-#os-real-time:focus {
-	background-color: hsl(60, 30%, 25%);
-}
-#os-floating:focus {
-	background-color: hsl(60, 30%, 25%);
-}
 #os-real-time:hover {
 	background-color: hsl(60, 30%, 25%);
 }
@@ -475,7 +456,7 @@ input[type="number"].d5 {
 	padding: .5ex 0 0 .5em;
 }
 
-.osselect:focus {
+.osselect:hover {
 	color: hsl(0, 0%, 67%);
 	background-color: hsl(240, 100%, 63%);
 }
