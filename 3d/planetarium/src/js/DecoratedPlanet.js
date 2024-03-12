@@ -1743,7 +1743,7 @@ const textures = {
 		//albedoAdj: 0.3,
 	},
 	'Triton': {
-		path: 'images/usgs/tritoncyl1b.jpg', // NASA/USGS
+		path: 'images/usgs/238_PIA18668-2-Triton-grey.webp', // NASA 'tritoncyl1b.jpg', // NASA/USGS
 		//color: 0x76685f,
 		rotationDegrees: 180,
 		shadowingPlanets: [ 'Neptune' ],
