@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright © 2017-2023  Douglas N. Hoover
+ * Copyright © 2017-2024  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -51,6 +51,7 @@ import Utils from './Utils.js';
 //import Script from './ScriptTrHead.js';
 //import Script from './ScriptTrCards.js';
 //import Script from './ScriptTrEndCredits.js';
+//import LScript from './LScriptTrTriton.js';
 //import Script from './ScriptTrMerc.js';
 //import Script from './ScriptTrVen.js';
 //import Script from './ScriptTrLunar.js';
@@ -382,6 +383,7 @@ function init2( window ) {
 	function render() {
 
 		renderer.clear();
+		// LScript.writeTitle( renderer );
 		renderer.render( scene, viewer.camera.camera );
 		// Scenes rendered later will be in front.
 		if ( ssettings.get( 'information', 'trackball' ) ) {
@@ -1144,6 +1146,14 @@ function init2( window ) {
 			labelManager.nextDisplayMode();
 			break;
 
+
+		//  case 's':
+		// case 'S':
+		// 	LScript.init( titlePage );
+		// 	break;
+
+		}
+
 		// case 't':
 		// case 'T':
 		// 	const stopped = API.toggleTimeStopped();
@@ -1162,8 +1172,6 @@ function init2( window ) {
 		// 		30
 		// 	);
 		// 	break;
-
-		}
 
 	}
 
