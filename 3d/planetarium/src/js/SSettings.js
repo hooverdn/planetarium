@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright © 2017-2021  Douglas N. Hoover
+ * Copyright © 2017-2024  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -21,33 +21,6 @@
  * OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
-
-import {
-	doh,
-	re,
-	mi,
-	fa,
-	sol,
-	la,
-	ti,
-	Ab,
-	Bfb,
-	Bb,
-	C,
-	Df,
-	D,
-	Ef,
-	E,
-	F,
-	Gf,
-	G,
-	Af,
-	A,
-	Bf,
-	B,
-	Ca,
-	notes,
-} from './Music.js';
 
 function deepCopy( obj ) {
 
