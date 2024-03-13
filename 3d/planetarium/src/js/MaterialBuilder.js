@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright © 2018-2023  Douglas N. Hoover
+ * Copyright © 2018-2024  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -270,15 +270,32 @@ float sigmoid( float x ) {
 	return ( 1.0 / ( 1.0 + exp( - x ) ) - smin ) / (smax - smin);
 }
 
-// Approximate the proportion of overlap of two circles of
-// radii r1 and r2, r1 <= r2, with centers distance dist apart.
-// Algorithm is a simple hack.  Actually computing the area gave bad results.
+// Find the area of overlap of two circles of radii r1 and r2 with centers
+// distance dist apart.
+// Wolfram algorithm.
 float overlap( in float r1, in float r2, in float dist ) {
 
 	if ( r1 + r2 <= dist ) return 0.0;
-	if (r1 >= r2 + dist ) return 1.0;
-	if ( r1 - dist <= r2 && r1 <= r2 + dist )
-		 return sigmoid( (r1 - dist) / r2 );
+
+	// The margin is to remove a glittering edge-of-night that we get otherwise.
+	float margin = 0.999;
+	if ( r1 / ( r2 + dist ) >= margin ) {
+
+		return PI * r2 * r2  * min( 1.0, r1 / ( r2 + dist ) ); ;;
+
+	} else if ( r2 / ( r1 + dist ) >= margin ) {
+
+		return PI * r1 * r1 * min( 1.0, r2 / ( r1 + dist ) ); ;
+
+	}
+
+	float d1 = ( dist * dist + r1 * r1 - r2 * r2 ) / ( 2.0 * dist );
+	float A1 = r1 * r1 * acos( clamp( d1 / r1, -1.0, 1.0 ) ) - d1 * sqrt( max( 0.0, r1 * r1 - d1 * d1 ) );
+
+	float d2 = ( dist * dist + r2 * r2 - r1 * r1 ) / ( 2.0 * dist );
+	float A2 = r2 * r2 * acos( clamp( d2 / r2, -1.0, 1.0 ) ) - d2 * sqrt( max( 0.0, r2 * r2 - d2 * d2 ) );
+
+	return A1 + A2;
 
 }
 
@@ -291,10 +308,10 @@ float proportionEclipsed( in vec3 pos, in vec3 sunCenter, in float sunRadius,
 						  in vec3[NUM_SHADOW_PLANETS] planetCenters,
 						  in float[NUM_SHADOW_PLANETS] planetRadii ) {
 
-	float uneclipsed = 1.0;
+	float eclipsed = 0.0;
 
 	// First reduce to a plane orthogonal to the line from pos to sunCenter, with const 1.
-	sunCenter = sunCenter - pos;
+	sunCenter -= pos;
 	float sunDist = length( sunCenter );
 	vec3 normal = sunCenter / sunDist;
 
@@ -311,12 +328,15 @@ float proportionEclipsed( in vec3 pos, in vec3 sunCenter, in float sunRadius,
 			// unless planet and sun are in the same direction, there can't be any eclipse.
 			if ( t <= 0.0 ) continue;
 
-			planetCenter *= t;
-			planetRadius *= t;
+			// Bringing sun to planet, instead of the other way around,
+			// seems to reduce artifacts.
+			float sunRadius2 = sunRadius / t;
+			vec3 sunCenter2 = sunCenter / t;
+			float sunArea = PI * sunRadius2 * sunRadius2;
 
-			float dist = length( sunCenter - planetCenter );
+			float dist = length( sunCenter2 - planetCenter );
 
-			uneclipsed *= 1.0 -  overlap( planetRadius, sunRadius, dist );
+			eclipsed += overlap( sunRadius2, planetRadius, dist ) / sunArea;
 		}
 	}
 
@@ -326,7 +346,7 @@ float proportionEclipsed( in vec3 pos, in vec3 sunCenter, in float sunRadius,
 
 		//IrregularShadow irregularShadow = irregularShadows[kdx];
 
-		float eclipsed = getShadowAtPoint(
+		eclipsed += getShadowAtPoint(
 			irregularShadows[kdx].position,
 			irregularShadows[kdx].normal,
 			irregularShadows[kdx].u,
@@ -335,13 +355,11 @@ float proportionEclipsed( in vec3 pos, in vec3 sunCenter, in float sunRadius,
 			pos,
 			irregularShadows[kdx].shadeMap
 		);
-		uneclipsed *= 1.0 - eclipsed;
 	}
-	//uneclipsed = 0.0;
 
 #endif // NUM_IRREGULAR_SHADOWS > 0
 
-	return clamp( 1.0 - uneclipsed , 0.0, 1.0 );
+	return clamp( eclipsed , 0.0, 1.0 );
 
 }
 #endif	// NUM_SHADOW_PLANETS > 0
