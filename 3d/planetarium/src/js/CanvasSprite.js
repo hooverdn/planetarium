@@ -31,7 +31,6 @@ class CanvasSprite {
 				alphaMap: this.texture,
 				transparent: true,
 				opacity: 1.0,
-				useScreenCoordinates: false,
 				color: color,
 			}
 		);
