@@ -139,7 +139,7 @@ class Time {
 
 					self.timeoutId = setTimeout(
 						updateFn,
-						Math.max( 40, millis / self.getRate() )
+						Math.max( 1000 / ssettings.get( 'time', 'maxFps' ), millis / self.getRate() )
 					);
 
 				}

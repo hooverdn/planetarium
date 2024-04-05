@@ -510,6 +510,7 @@ var defaultSettings = {
 		gmt_offset: '' +
 			( - Math.round( new Date().getTimezoneOffset() / 30 ) / 2 ),
 		local_time: true,
+		maxFps: 25,
 	},
 	planets: {
 		planetmag: 40,
