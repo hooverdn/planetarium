@@ -466,46 +466,34 @@ class DecoratedPlanet {
 
 	}
 
-	updatePositionAndRotation( unixtime, distance ) {
+	updatePositionAndRotation( unixtime ) {
 
 		unixtime = unixtime || time.getTime();
 
-		if ( distance === undefined ) {
-
-			distance = Viewer.createViewer().distanceToCamera( this );
-
-			// 	if ( this === DecoratedPlanet.homePlanet )
-			// 		console.log( this.name, 'distance computed', distance.toFixed( 1 ) );
-
-			// } else if ( this === DecoratedPlanet.homePlanet ) {
-
-			// 	console.log( this.name, 'distance given', distance.toFixed( 1 ),
-			// 				 Viewer.createViewer().distanceToCamera( this ).toFixed( 1 ) );
-
-		}
-
+		const distance = Viewer.createViewer().distanceToCamera( this );
 		const lightOffset = this.computeLightAndRotationOffsets( distance );
-		unixtime -= lightOffset;
+
+		let offsetUnixtime = unixtime - lightOffset;
 
 		// rotation
 		let rotation =
-			Utils.radians( this.getRotationDegrees( unixtime ) );
+			Utils.radians( this.getRotationDegrees( offsetUnixtime ) );
 		this.group.setRotationFromAxisAngle( Utils.yaxis, rotation );
 
 		let rotationDegrees =
 			this.textureData ? this.textureData.rotationDegrees : 0;
 		let weatherRotation =
-			Utils.radians( this.planet.getWeatherRotationDegrees( unixtime ) + rotationDegrees );
+			Utils.radians( this.planet.getWeatherRotationDegrees( offsetUnixtime ) + rotationDegrees );
 		this.mesh.setRotationFromAxisAngle( Utils.yaxis, weatherRotation );
 
-		this.updatePosition( unixtime );
+		this.updatePosition( offsetUnixtime );
 
 		if ( this.moons ) {
 
 			let moons = this.moons;
 			for ( let moonName in moons ) {
 
-				moons[ moonName ].updatePositionAndRotation( unixtime, distance );
+				moons[ moonName ].updatePositionAndRotation( unixtime );
 
 			}
 

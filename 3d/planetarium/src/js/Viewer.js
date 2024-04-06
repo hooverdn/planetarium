@@ -522,7 +522,7 @@ class Viewer {
 		const distanceToNewPlanet = oldCameraWPos.distanceTo( wPosNew ) - newRadius;
 		newAltitude = Math.min( newAltitude, 0.95 * distanceToNewPlanet / newRadius + 1.0 );
 
-		newHomePlanet.updatePositionAndRotation( undefined, newRadius * newAltitude );
+		newHomePlanet.updatePositionAndRotation();
 		newHomePlanet.getWorldPosition( wPosNew );
 
 		newCameraWPos.subVectors( oldCameraWPos, wPosNew ).normalize()
@@ -631,9 +631,16 @@ class Viewer {
 		const distanceToNewPlanet = oldCameraWPos.distanceTo( wPosNew ) - newRadius;
 		newAltitude = Math.min( newAltitude, 0.95 * distanceToNewPlanet / newRadius + 1.0 );
 
-		if ( newHomePlanet.parentPlanet )
-			newHomePlanet.parentPlanet.updatePositionAndRotation( undefined, newRadius * newAltitude );
-		newHomePlanet.updatePositionAndRotation( undefined, newRadius * newAltitude );
+		if ( newHomePlanet.parentPlanet ) {
+
+			newHomePlanet.parentPlanet.updatePositionAndRotation();
+
+		} else {
+
+			newHomePlanet.updatePositionAndRotation();
+
+		}
+
 		newHomePlanet.getWorldPosition( wPosNew );
 
 		newCameraWPos.subVectors( oldCameraWPos, wPosNew ).normalize()
@@ -646,7 +653,7 @@ class Viewer {
 		LabelManager.getLabelManager().updateDisplay( false, true );
 		Bands.bands.setPlanet( newHomePlanet );
 
-		newHomePlanet.updatePositionAndRotation( undefined, newRadius * newAltitude );
+		newHomePlanet.updatePositionAndRotation();
 
 		const standardMillis = 500000 * newCameraWPos.distanceTo( oldCameraWPos ) / unit;
 		let elapsed = 0;
