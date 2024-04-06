@@ -21367,9 +21367,117 @@ Zoom
 
 Dec 31/23
 
-
 "And more"
 
 
-Jan 5/24
+Jan 22/2024
 
+Can I elucidate triple eclipse by keeping camera on a line from sun to jupiter?
+
+Fix shakes in phobos and deimos.  Any others?
+
+
+Jan 26/24
+
+Simpler script that just does setup and adds an extra call to refresh to print sprite.
+
+
+Jan 26/24
+
+Noroll and tracked object off-center, then it sinks.
+Old noroll transits were, indeed centered.
+
+
+Feb 2/24
+
+Triton/Neptune
+Min dist 19.5 at 1936 Dec 25 16:12:00
+Max alt 142.3 at 1936 Dec 28 01:15:00
+
+
+Feb 11/24
+
+Things to try for smoother videos
+
+- Turn off auto-rate increase with zoom.
+- Allow time rate < 1
+- Find optimum base rate.
+
+Also:
+- Turn up sun for Phobos, Deimos, Callisto eclipse.
+- Move Callisto eclipse viewpoint to the east a bit.
+- Try Triton at 3 distances instead of continuous change.
+
+
+Feb 17/24
+
+To do:
+Remove informational messages from clips add add in editing.
+Maybe in-between explanation.
+Shadows?
+
+ommit 503f3e4998daf2d1a8fdd19d63abd4fbff28b75b
+Author: D. N. Hoover <hooverdn@gmail.com>
+Date:   Mon Feb 20 11:15:14 2023 -0800
+
+    Smoother eclipse transition, using sigmoid to smooth.
+    Shader working without lights_fragment_begin.
+    Other adjustments.
+    Dust rings not working - haven't been since version update.
+
+commit eadac2470d83a4b24328a741ec06b0cef7902465
+Author: D. N. Hoover <hooverdn@gmail.com>
+Date:   Wed Feb 15 22:12:28 2023 -0800
+
+    Hack for light factor as a moon is being eclipsed.
+
+
+Feb 19/24
+
+commit 27cdc03cb3fab46c99faef13c44c2291d0ab5b6e
+Author: D. N. Hoover <hooverdn@gmail.com>
+Date:   Tue Feb 7 17:18:34 2023 -0800
+
+    Fix issue where moon on dark side of a planet still got some shineback.
+    Make our Material metal instead of rough, because that seems to make planets look more three-dimensional
+.
+    Use Wolfram formula for disk overlap.
+    Other non-significant changes to shader.
+
+commit 47b071842442418696dbd943069e5151c7497413
+Author: D. N. Hoover <hooverdn@gmail.com>
+Date:   Tue Aug 9 15:15:51 2022 -0700
+
+    Make shadows and shineback depend only on actual size of objects, not magnified.
+
+
+Feb 21/24
+
+To imitate our font in shotcut:
+
+- 65px => 24pt
+- Alpha 220
+- Sans regular - not quite right, but...
+
+
+Feb 23/24
+
+Header for each planet, explaining moons?
+Rolling Sun very bad.
+Earth and moon and phobos shaky.
+Deimos a bit shaky, but less so.
+
+Would it be better to record at desired  final speed?
+Didn't work very well before.
+
+
+Mar 13/24
+
+To do:
+Fix fix position/view setting so it works properly.
+Make frame-by-frame recording scripts more seamless.
+
+
+Apr 5/24
+
+Should make planet/moon labels fade instead of just disapearing.
