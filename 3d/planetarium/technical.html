@@ -143,10 +143,25 @@
     <p>
       For proper planets (not the Sun, which is at the origin, or
       moons of various planets), positions are computed from their
-      Keplerian elements as given
-      in <a href="https://ssd.jpl.nasa.gov/txt/aprx_pos_planets.pdf"
-      target="_blank">Keplerian Elements for Approximate Positions of
-      the Major Planets</a> by E. M. Standish.  Thanks to the miracle
+      Keplerian elements as given in
+	  <a href="https://ssd.jpl.nasa.gov/txt/aprx_pos_planets.pdf"
+		 target="_blank">Keplerian Elements for Approximate Positions of
+		the Major Planets</a>
+	  by E. M. Standish.
+	</p>
+	<p>
+	  (I have changed the value of "<i>L-dot</i>" for Earth to be
+	  <i>360/365.2425 * 36525</i>, the number of degrees that the
+	  Earth revolves in a Julian century.  The number given by
+	  Standish is less than 36000, when it should be bigger &ndash; a
+	  Julian century is longer than a "true" century.  The change
+	  makes equinoxes in the Planetarium occur at the times indicated
+	  by tables online.  It also makes the Planetarium's times for
+	  solar eclipses more accurate.  Alas that there should be
+	  problems with the orbital elements, even though they be small.)
+	</p>
+	<p>
+	  Thanks to the miracle
       of the WebGL graphics engine, we only need to compute the
       heliocentric positions of the planets.  The WebGL engine does
       the work of converting those to positions in the sky relative to

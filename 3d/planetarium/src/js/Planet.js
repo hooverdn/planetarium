@@ -557,7 +557,10 @@ const planetInfo = {
 		a_0: 1.00000261, a_dot: 0.00000562, // a
 		e_0: 0.01671123, e_dot: - 0.00004392, // e
 		i_0: - 0.00001531, i_dot: - 0.01294668, // I
-		l_0: 100.46457166, l_dot: 35999.37244981, // L
+		// l_dot has to be bigger than 36000, because a
+		// Julian century is longer tha n a century.
+		// Hence the correction.
+		l_0: 100.46457166, l_dot: 360 / 365.2425 * 36525, //35999.37244981, // L
 		obar_0: 102.93768193, obar_dot: 0.32327364, // omega_bar
 		oMega_0: 0.0, oMega_dot: 0.0, // Omega
 		rotationRate: 'synchronous',
