@@ -39,10 +39,9 @@ let moon;
 // Determine offsets of sky given latitude, longitude date-time.
 // We should be adjusting the north pole for precession.
 
-// Everything here should be in "mathematical" coordinates - x = to right,
+// Everything here should be in "mathematical" coordinates -- x = to right,
 // y = horizontally away, z = up.
 
-const julianCenturiesPerHalfHour = 1 / ( 48 * 36525 );
 const secsPerDay = 24 * 60 * 60;
 const millisPerDay = secsPerDay * 1000;
 const j2000 = new Date( '2000-01-01T11:58:55.816Z' ); // = 12:00:00.000 TDT
@@ -173,9 +172,9 @@ class Planet {
 		for ( let idx = 0; idx < 100; idx ++ ) {
 
 			const dM = M - ( E - e_deg * sind( E ) );
-			// paper has just e in the next, but that must be wrong
 			const dE = dM / ( 1 - e * cosd( E ) );
 			E += dE;
+
 			if ( Math.abs( dE ) < Planet.kepler_eq_tol ) {
 
 				break;
@@ -189,6 +188,7 @@ class Planet {
 	}
 
 
+	// Following https://ssd.jpl.nasa.gov/planets/approx_pos.html
 	keplerEclipticCoords( unixtime, T ) {
 
 		if ( T === undefined ) {
@@ -1265,7 +1265,6 @@ function moon_keplerEclipticCoords( unixtime, T ) {
 	// Subtracting a half hour makes
 	// solar eclipses much more precise; I don't know why.
 	T = T ? T : julianCenturiesSinceEpoch( unixtime );
-	T -= julianCenturiesPerHalfHour;
 
 	const elements = moonElements( T );
 
