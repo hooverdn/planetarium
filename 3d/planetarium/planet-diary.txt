@@ -21481,3 +21481,12 @@ Make frame-by-frame recording scripts more seamless.
 Apr 5/24
 
 Should make planet/moon labels fade instead of just disapearing.
+
+
+April 10/24
+
+Verify whether 30 min moon offset is actually correct.  (Eclipse).
+
+Many short videos?
+
+Would turning a planet work better if we always treated it as straight across the middle.

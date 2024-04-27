@@ -2,7 +2,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
-<html>
+<html lang='en'>
   <head>
     <title>Planetarium Quick Reference</title>
 
@@ -167,7 +167,7 @@ Your Location consists of:
 		<th>Longitude and latitude</th>
 		<td></td>
 		<td>Left mouse or one-finger drag on home planet.
-		  Set altitude &geq; 1.1 first, or not much will happen.</td>
+		  Set altitude &geq; 0.1 first, or not much will happen.</td>
 		<td>Longitude and latitude are those of point below you on
 		  your home planet.  They are shown (Long. and Lat.)  beside
 		  the Location heading.</td>
@@ -419,9 +419,11 @@ left corner of the planetarium window.
 		<td>
 		  Appears only when you are on or near the
 		  surface of a planet.
-		  <p>If you set No Roll, any movement will
-		  set Roll to 0, so that up onscreen will be up, the direction
-		  away from the center of your Home Planet.
+		  <p>If you set No Roll, up onscreen from the screen bottom
+		  will always point toward the zenith, the point directly
+		  overhead.  The zenith can go no lower than the center of the
+		  screen.  If you want to see the part of the sky that is
+		  beyond it, drag horizontally.
 		  <p>Useful for <a href="./stargazing.html"> stargazing</a>.
 		</td>
 	  </tr>
@@ -464,15 +466,15 @@ left corner of the planetarium window.
 		  (UTC &plus;)
 		</th>
 		<td>In case you weant a timezone other than UTC or Local.
-		  <p>"Use Current Time" does not change this.
+		  <p>"Use Real Time" does not change this.
 		  <p>If this value is non-zero, "Toggle UTC" will set UTC time.
 		</td>
 	  </tr>
 	  <tr class="advanced">
 		<th>Clock Running/Stopped</th>
-		<td>Stopping the clock is useful if you have some
-		  setup that needs at or near a particular time.
-		  <p>"Use Current Time" will restart the clock.
+		<td>Stopping the clock is useful if you have some setup that
+		  must be done at or near a particular time.
+		  <p>"Use Real Time" will restart the clock.
 		</td>
 	  </tr>
 	</table>
@@ -537,8 +539,8 @@ left corner of the planetarium window.
 		  Restore Planet Defaults
 		</th>
 		<td>
-		  Set Planet Magnification to 40, Local Moons to 1, Sun/Moon/Earth
-		  magnification to 5, Sun Brightness to 3.
+		  Set Planet Magnification to 40, Other Moons to 5, Sun/Moon/Earth
+		  magnification to 5, Sun Brightness to 2.
 		</td>
 	  </tr>
 	</table>
@@ -567,7 +569,8 @@ left corner of the planetarium window.
 		<th>Color Level</th>
 		<td>
 		  Intensity of star colors.
-		  <p>Try turning it up to 10 to see.  At Color Level 1, stars are all white.
+		  <p>Try turning it up to 10 to see the most garish colors.
+			At Color Level 1, stars are all white.
 		</td>
 	  </tr>
 	  <tr>
@@ -703,7 +706,7 @@ How to get information about what you are seeing.
 			<li>
 			  WARN &ndash; only annotations needed for the user to
 			  understand what is happening.  For example, there are
-			  annotations to tell you that a jaunt has really started
+			  annotations to tell you when a jaunt has really started
 			  and when it ends.
 			</li>
 			<li>
@@ -724,8 +727,10 @@ How to get information about what you are seeing.
 		<th>Info Bars</th>
 		<td>Button</td>
 		<td></td>
-		<td>Stars: name or number, constellation, brightness
-		  as magnitude &ndash;  smaller is brighter; negative is possible.
+		<td>Stars: name or number, constellation, brightness:<br>
+		  a) as magnitude &ndash; smaller is brighter; negative is possible;
+		  <br>b) as intensity &ndash; bigger is brighter, adding
+		  intensities of several stars<br> &nbsp;&nbsp; gives their total brightness.
 		  <p>Planets: name, distance from viewer to planet's surface,
 			in AU (Astronomical Units) or km, how much the planet is
 			magnified compared to distances between planets and moons.
@@ -744,14 +749,15 @@ How to get information about what you are seeing.
 		<td>Button</td>
 		<td></td>
 		<td>Whether the "Controls" tab is visible in the middle of the left side of the screen.
-		  Even if the Controls tab is not visible, it is still there and we can click on it.</td>
+		  Even if the Controls tab is not visible, it is still there and you can click on it.</td>
 	  </tr>
 	</table>
 
 	<h3>Options</h3>
 
 	Options are permanent configuration settings that are not reset by
-	pressing the "All Defaults" button.
+	pressing the "All Defaults" button.  They are all "advanced" since
+	I think you will not want to change them often.
 
 	<table class="summary advanced">
 	  <tr>
@@ -800,12 +806,13 @@ How to get information about what you are seeing.
 			  <li>
 				The Sun will be magnified by the amount on
 				the <it>Sun</it> or <it>Sun/Moon</it> or
-				<it>Sun/Earth</it>.
+				<it>Sun/Earth</it> line.
 			  </li>
 			  <li>
-				If the Home Planet is Earth (Moon), then the Moon (Earth) will be
-				magnified by the amount on that row.  (That means that, from Earth,
-				the Moon looks to be the same size as the Sun.)
+				If the Home Planet is Earth (Moon), then the Moon
+				(Earth) will be magnified by the amount on that row.
+				(That means that, from the Earth's surface, the Moon
+				looks to be the same size as the Sun.)
 			  </li>
 			  <li>
 				All other planets, including Earth if neither it nor
@@ -960,8 +967,8 @@ How to get information about what you are seeing.
 		  View Direction
 		</th>
 		<td>
-		  Press <i>Tab</i> until main Planetarium window is focused, then press
-		  <i>Up Arrow</i> or <i>Down Arrow</i>.
+		  Press <i>Tab</i> until main Planetarium window is focused, then use
+		  arrow keys.
 		</td>
 	  </tr>
 	  <tr>
@@ -985,10 +992,14 @@ How to get information about what you are seeing.
 
 	Learn!  Astound your friends!
 
-	<p>The brighter stars in a constellation have usually been given Greek
-	  letters.<br>
-	  The order of the letters will be roughly the order of their brightness.
-	<table class="summary">
+	<p>The brighter stars in a constellation have usually been given
+	  Greek letters.  (These were mostly assigned by Johann Bayer in 1603 and by
+	  later astronomers for southern constellations.  Not by the
+	  ancient Greeks!)
+
+	<p>Stars in a given constellation will have letters roughly in order of their brightness.
+
+	<table class="summary2">
 	  <tr>
 		<th>&Alpha; &alpha;</th>
 		<th>&Beta; &beta;</th>
@@ -1016,7 +1027,7 @@ How to get information about what you are seeing.
 		<td>lambda</td>
 	  </tr>
 	</table>
-	<table class="summary">
+	<table class="summary2">
 	  <tr>
 		<th>&Mu; &mu;</th>
 		<th>&Nu; &nu;</th>
@@ -1032,7 +1043,7 @@ How to get information about what you are seeing.
 		<th>&Psi; &psi;</th>
 		<th>&Omega; &omega;</th>
 	  </tr>
-	  <tr>
+	  <tr style="text-align: center">
 		<td>mu</td>
 		<td>nu</td>
 		<td>xi</td>

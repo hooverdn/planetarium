@@ -31,7 +31,7 @@ fs.mkdirs( destDir, function ( err ) {
 							'index.html',
 							'favicon.ico',
 							'intro-3.0.html',
-							'stargazing-3.0.html',
+							'stargazing.html',
 							'jaunt-3.0.html',
 							'eclipse-earth.html', 'eclipse-moon.html',
 							'mercury-perihelion-sunset.html',

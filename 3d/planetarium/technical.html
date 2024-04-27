@@ -2,7 +2,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
-<html>
+<html lang='en'>
   <head>
     <title>Planetarium Technical Background</title>
 
@@ -63,7 +63,7 @@
       </ul>
       This model will be much the same as Kepler's model of the solar
       system, and the method of computing the positions of the planets
-      is just a modernization of his in which the parameters change with
+      is just a modernization of his in which the orbital elements change with
       time.
     </p>
     <p>
@@ -79,7 +79,7 @@
       the <a href="http://tdc-www.harvard.edu/catalogs/bsc5.html"
       target="_blank">Yale Bright Star Catalog</a>.  (Since the
       identifiers in the catalog are called Harvard Revised Numvers,
-      it seems as though the one university must have won the catalog
+      it seems as though one university must have won the catalog
       from the other, presumably in a bet on the Big Game.)  The
       Planetarium includes all 9096 normal stars in the catalog (not
       novas, not galaxies, not globular clusters).
@@ -109,7 +109,7 @@
 	  value, about half of the Sun's blue light is scattered by Earth's
 	  atmosphere (making the sky blue).  Therefore, when the viewer is off
 	  the Earth's surface, I have doubled the blue component of a star's
-	  RGB color to approximate what its color would be from space.  So
+	  RGB color to approximate what its color would be from space.  Hence,
 	  when you are in space the Planetarium makes stars look bluer than
 	  the <i>B &ndash; V</i> value in the catalog indicates.  All this is
 	  rather rough, but compare how the Big Dipper looks from space in the
@@ -150,22 +150,16 @@
 	  by E. M. Standish.
 	</p>
 	<p>
-	  (I have changed the value of "<i>L-dot</i>" for Earth to be
-	  <i>360/365.2425 * 36525</i>, the number of degrees that the
-	  Earth revolves in a Julian century.  The number given by
-	  Standish is less than 36000, when it should be bigger &ndash; a
-	  Julian century is longer than a "true" century.  The change
-	  makes equinoxes in the Planetarium occur at the times indicated
-	  by tables online.  It also makes the Planetarium's times for
-	  solar eclipses more accurate.  Alas that there should be
-	  problems with the orbital elements, even though they be small.)
+	  The only exception is the Earth-Moon Barycenter.  We make it
+	  revolve around the Sun at 360&deg; per Gregorian year of
+	  365.2425 days.  Standish has it revolving more slowly, which
+	  gives inaccurate times and locations for Solar eclipses.
 	</p>
 	<p>
-	  Thanks to the miracle
-      of the WebGL graphics engine, we only need to compute the
-      heliocentric positions of the planets.  The WebGL engine does
-      the work of converting those to positions in the sky relative to
-      the observer.
+	  Thanks to the miracle of the WebGL graphics engine, we only need
+      to compute the heliocentric positions of the planets.  The WebGL
+      engine does the work of converting those to positions in the sky
+      relative to the observer, wherever that observer may be.
     </p>
     <p>
       The orbit of the Moon around the Earth is much more difficult to
@@ -209,15 +203,9 @@
   you have a powerful enough telescope to see that.
 </p>
 <p>
-  Synchronously rotating moons do not have this problem.  The line
-  of longitude zero always points toward the parent planet (at least
-  in the Planetarium).  I have aligned the images of the moons so that
-  their line of longitude zero goes through the point nearest the
-  parent planet.  When a moon is not an oblate spheroid (all the
-  smaller moons), I have also oriented its shape so the longitude 0
-  end is closest to the parent planet.<br>
-  I have probably got this wrong in a few cases.  Send any corrections
-  to doguleez@gmail.com.
+  For synchronously rotating moons, the Planetarium always makes the
+  line of longitude zero point toward the moon's parent planet.  (I
+  understand this is not quite right and will adjust it, eventually.)
 </p>
 <p>
   Each planet has its own ecliptic (purple line), indicating the plane
@@ -238,9 +226,9 @@
 <p>
   Almost all the moons represented rotate synchronously, once for each
   orbit around its planet.  The Planetarium represents a few moons for
-  which I don't have rotation information (such as Uranus's moons Ophelia, Cordelia,
-  and Margaret).  The Planetarium treats their rotation as
-  synchronous, too.
+  which I don't have rotation information (such as Uranus's moons
+  Ophelia, Cordelia, and Margaret).  For want of anything better, the
+  Planetarium treats their rotation as synchronous, too.
 </p>
 <p>
   Many of the moons represented in the Planetarium are not very round.
@@ -253,7 +241,8 @@
   more detailed ones because they are simple, small, and
   computationally cheap.  When there is a good image of a moon to go
   with the model (Phobos!), they seem pretty adequate.  Even when
-  there is no image, they seem more realistic that prolate ellipsoids.
+  there is no image, they are definitely more realistic than prolate
+  ellipsoids.
 </p>
 
 <p>
@@ -280,8 +269,8 @@
 	<li>
 	  Venus, Jupiter (Cassini image), Saturn, Neptune, Io, Europa, Ganymede, Callisto, from
 	  <a href="https://bjj.mmedia.is" target="_blank">Björn
-	  Jónsson's</a> Planetary Maps.  I found this site's discussions
-	  about how images are put together very helpful.  In particular,
+	  Jónsson's</a> Planetary Maps.  I found this site's discussions,
+	  about how images are put together, very helpful.  In particular,
 	  why different images of the same planet can look quite
 	  different.
 	</li>
@@ -383,8 +372,7 @@
 	  <li>
 		Chaotic behavior of orbits of moons &ndash; mutual
 		perturbation of nearby moons, swapping of orbits by Janus and
-		Epimetheus &ndash; are not modeled by the Planetarium.  Alas
-		for the imperfections of the sublunary world!
+		Epimetheus &ndash; are not modeled by the Planetarium.
 	  </li>
     </ul>
 

@@ -1,7 +1,7 @@
 
 body {
     margin: 2% 4%;
-    font: 18px "Lucida Grande", Helvetica, Arial, sans-serif;
+    font: 24px "Lucida Grande", Helvetica, Arial, sans-serif;
 }
 
 .header {
@@ -146,10 +146,13 @@ button.enterbutton2 {
 	box-shadow: 0 0.3ex 0px hsl(98, 17%, 44.5), 0px 3px 15px rgba(0,0,0,0.4); //rgb(0, 51, 102);
 	//-webkit-transition-duration: 0.4s; /* Safari */
 	//transition-duration: 0.4s;
+	background-color: #efefef; //rgb( 106, 99, 91 );//rgb(20, 20, 90);
+	border-color: grey;
+	border-width: 2px;
 }
 
 button.enterbutton2:hover {
-	background-color: #efefef; //rgb( 106, 99, 91 );//rgb(20, 20, 90);
+	background-color: #e7e7e7; //rgb( 106, 99, 91 );//rgb(20, 20, 90);
 	border-color: black;
 	border-width: 2px;
 }
@@ -200,18 +203,33 @@ input[button].playbutton {
 	list-style-type: lower-roman;
 }
 
-.summary {
+.condensed_list {
+	margin-top: 0ex;
+	margin-bottom: 0.5ex;
+}
+.condensed_list li {
+	margin-top: 0.5ex;
+	margin-bottom: 0;
+}
+
+.summary, .summary2 {
 	margin-top: 2ex;
 	margin-bottom: 4ex;
 	border-collapse: collapse;
 	//border: 2px solid black;
 }
 
-.summary th {
+.summary th, .summary2 th {
 	font-size: 1.15em;
 	background-color: hsl( 98, 17.2%, 70% );
-	text-align: center;
+	//text-align: center;
 	border: 2px solid black;
+	padding: 5px 10px;
+}
+
+.summary2 td {
+	text-align: center;
+	border: 1px solid black;
 	padding: 5px 10px;
 }
 
@@ -222,7 +240,7 @@ input[button].playbutton {
 
 .summary td {
 	text-align: left;
-	border: 2px solid black;
+	border: 1px solid black;
 	padding: 5px 10px;
 }
 

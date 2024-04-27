@@ -2,7 +2,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
-<html>
+<html lang='en'>
   <head>
     <title>Requirements</title>
 
@@ -50,91 +50,145 @@
     <ul>
 	  <li>
         You will need a browser that supports HTML5 and WebGL.  That
-        means your system needs to support OpenGL.  A reasonably
-        recent middle-of-the-line graphics processor should be good enough.
+        means that your underlying system must support OpenGL.  A
+        reasonably recent middle-of-the-line graphics processor should
+        be good enough.  (I use a vintage 2014 Dell laptop no problems.)
 	  </li>
 	  <li>
-		<b>On Linux</b> use the Wayland compositor protocol
-		(XWayland), not X.org (xOrg).  If your system supports
-		Wayland, it is probably the default and you don't need to
-		worry about this unless you have had to changed to xOrg for
-		the benefit of some application that does not support Wayland
-		(as I have &ndash; otherwise I would not know about this).
-		X.org seems to use lot more graphics memory and you may end up
-		needing to reboot, or at least log out and back in.  On
-		Fedora, which I run, there is a little settings icon when you
-		log in.  Selecting Gnome or Gnome Classic gives you Wayland.
+		<b>On Linux</b> the Wayland compositor protocol (XWayland)
+		works better than X.org (xOrg), though X.org works well
+		enough.  If your system supports Wayland, it is probably the
+		default, anyway.
 	  </li>
 	  <li>
-        <b>On Windows or Linux</b>, the browsers Chrome, Firefox, and MS
+        <b>On Windows or Linux</b>, the browsers Chrome, Firefox, MS
         Edge are all ok.  The Planetarium <i>does not</i> support
-        Internet Explorer.
+        Internet Explorer or Opera.  
 	  </li>
 	  <li>
         <b>On Mac OS X</b> or <b>iOS</b>, versions 12.5.2 or later of
-		Safari perform well.  Some earlier versions 10.x.x and 11.x.x do not work.
-		Chrome and Firefox should be ok if your devices performs adequately.
+		Safari perform well.  Some earlier versions (10.x.x and
+		11.x.x) do not work.  Chrome and Firefox should be ok if your
+		device performs adequately.  The last time I checked, all
+		browsers on iOS were really Safari under different skins.
 	  </li>
 	  <li>
         A reasonably high-definition monitor should suffice &ndash;
         higher definition is better.
 	  </li>
 	  <li>
-		A reasonable amount of memory.  Allow at least 1GB for the Planetarium to use.
+		You need a reasonable amount of memory.  Allow at least 1GB
+		for the Planetarium to use.
 	  </li>
 	</ul>
 
-	<h3>If the Planetarium Seems to be Eating Up Too Many of Your Machine's Cycles</h3>
-
-	Depending on the zoom and time rate you have set, the Planetarium
-	may update the screen as often as 25 times per second.  If that
-	doesn't leave your machine enough cycles to do other things, then
-	maybe you shouldn't run the Planetarium on that machine.
-
-<p>
-  <b>If you still want to run the Planetarium on that machine</b>, try
-  reloading the page.  That will reduce zoom to at most 5 and
-  the time rate to 1, so that the refresh rate will be at most
-  once per second.  After that, if your machine is still too
-  slow, don't use it to run the Planetarium.
-</p>
-
-    <p>If your machine's performance is ok after reloading, then, in
-	  future, don't zoom in so much or set the clock rate so high.
-	  Your device is probably marginal for using the Planetarium.
-	</p>
-
-	<h3>A Note on Privacy</h3>
-	The Planetarium is a static web page
-	running a large Javascript application.  It does not communicate
-	with the web server using cookies.  It uses the browser's
-	persistent storage to save your control settings between sessions.
-
-	<h3>Tablets, etc.</h3>
-
-	The discussion of touchscreens, above, applies.
+	<h3>Touchscreens, Tablets, and Smartphones</h3>
 
 	<ul>
-	  <li>iOS is not supported at present.
-	  <li>
-		I have had reasonably good results with recent Android
-		tablets.  The main problem is that the browsers do not support
-		number input elements with the little "up" and "down" buttons,
-		so you have to type in the numbers.
 
 	  <li>
-		I can actually use the Planetarium on my Android smartphone
-		(Galaxy S8 with 2GB of memory), but it is not designed for
-		such a small formats.  If you <i>only</i> want an app on your
-		smartphone to help identify the stars and planets you see in
-		the night sky, there are <i>many</i> apps that you can use for
-		that.
+		The Planetarium gestures, sliders, and buttons to adjust
+		numerical settings.  Those will be more convenient than number
+		inputs unless you really nead precise values.
+	  </li>
+	  <li>
+		I have had good results with reasonably recent tablets.
+	  </li>
+	  <li>
+		The planetarium will actually work on the recent smartphones I
+		have tried, but it is not designed for such a small format.
+		If you just want an app on your smartphone to help identify
+		the stars and planets that you see in the night sky, there
+		are <i>many</i> apps that you can use for that.
 	  </li>
     </ul>
 
-	<p style="margin: 4ex 0em;">
+
+	<a name="troubleshooting"><h2>Troubleshooting</h2></a>
+
+	<h3>If the Planetarium Runs Slowly</h3>
+
+		The Planetarium does a lot of heavy lifting in terms of 3-D
+	graphics &ndash; around 9,000 stars, 9 planets (counting the Sun),
+	30 moons, 6 sets of rings.  If you are using a high zoom or an
+	increased time rate, that will increase the load, because the
+	Planetarium has to redraw the screen more often to keep the motion of
+	stars and planets looking smooth.
+
+<p>Therefore, if the Planetarium seems to be running slowly, try the
+  following.
+
+  <ol>
+
+	<li>
+	  If you have changed the zoom or the time rate, set them back to
+	  1.  You can do that by reloading the Planetarium page and
+	  clicking the &ldquo;Reset to Default Settings&rdquo; button on
+	  the dialog that appears.
+	</li>
+
+	<li>
+	  If your browser has open web pages that consume a lot of
+	  cycles.  Pages with ads that keep changing, especially video ads,
+	  are a likely culprit &mdash; close them.
+	</li>
+
+	<li>
+	  If what you have done so far doesn't halp, close other apps that
+	  may use a lot of cycles and restart your browser
+	</li>
+
+	<li>
+	  As a last resort, restart your computer and try loading only the
+	  Planetarium in one browser or another.
+	</li>
+
+  </ol>
+
+<p>
+  If any of that works, play cautiously with zoom, time rate and other
+  web pages and apps until you get a feel for what your computer can
+  do.  And whether it is a good idea to run the Planetarium on that
+  machine.
+
+  <h3>If the Planetarium Goes Blank</h3>
+
+  <ol>
+
+	<li>
+	  The simplest possibility is that you are looking at the dark
+	  side of a planet or moon.  Try increasing altitude, by
+	  using the Control Panel or by pressing the &ldquo;up&rdquo;
+	  button by the home planet name on the onscreen controls.
+	</li>
+
+	<li>
+	  If that doesn't work, probably the Planetarium has been pushed
+	  too far and has suffered a numerical overflow.  (Some numbers on
+	  the Control Panel may read &ldquo;NaN&rdquo; &ndash; for
+	  &ldquo;Not a Number&rdquo;.)  Usually, reloading the
+	  Planetarium will fix this.
+	</li>
+
+	<li>
+	  If reloading does not fix it, reload again and press
+	  &ldquo;Reset to Default Settings&rdquo;.
+	</li>
+
+	<li>
+	  If <i>that</i> doesn't fix things, you can either clear the
+	  browser data or, if you are that kind of person, open the
+	  DevTools on the Planetarium page and clear the local
+	  storage. Then reload.<br>
+	  In either case, do send me an email saying what you did just
+	  before the problem occurred.
+	</li>
+
+  </ol>
+
+<p style="margin: 4ex 0em;">
     &Delta;&Omicron;&Gamma;&Omicron;&Upsilon;&Lambda;&Eta;&Sigma;
-    
+
     <footer class="footer">
       <div style="margin: 2em">
 		<img src="images/canismajor.png">

@@ -2,7 +2,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
-<html>
+<html lang='en'>
   <head>
     <title>About The Planetarium</title>
 
@@ -24,6 +24,10 @@
   <body>
 
     <div class="header">
+
+	  <div class="topleft">
+        <img src="images/dogtooth-55-50.png">
+      </div>
 
       <div class="topcenter">
 		<script>
@@ -52,13 +56,14 @@
 				onclick="document.location.href=resolveRelativeURL('heliocentric.html');">
 		  <table style="border-spacing: 0.5em;">
 			<tr>
-			  <td><img src="images/dogtooth-border-rXXX.png" ></td>
+			  <!--<td><img src="images/dogtooth-border-rXXX.png" ></td>-->
+			  <td><img src="images/UranusAlphaBeta.png" ></td>
 			  <td>
 				&nbsp;<span style="font-size: 1.5em; margin-top: 1.5ex;">
 				  <b>Press Here To</b></span><br><br>
-				&nbsp;&nbsp;<span style="font-size: 2.8em; margin-top: 1ex; margin-bottom: 0; text-align: center;"><b>Explore!</b></span><br><br>
-				&nbsp;<span style="font-size: 1.4em; margin-top: 1.5ex;">
-				  <b>the Solar System</b></span>
+				&nbsp;&nbsp;<span style="font-size: 2.8em; margin-top: 1ex; margin-bottom: 0; text-align: center;"><b>Explore the</b></span><br><br>
+				&nbsp;<span style="font-size: 2.8em; margin-top: 1.5ex;">
+				  <b>Solar System</b></span>
 	  		  </td>
 			</tr>
 		  </table>
@@ -70,17 +75,24 @@
 
 	<h2>What Does the Planetarium Do?</h2>
 
-	It lets you travel around the Solar System in space and time and see what happens there and then.  For example:
+	The Planetarium is an interactive Solar System simulation.
+
+	<p>With it
+	you can travel through space and time to see events
+	that your are not likely to see any other way.
+
+	<p>To see what it can do: 
 	<div style="margin: 2ex 2em;">
-	  A Jaunt Around the Solar System (<a href="https://youtu.be/RRqGcS38v-4" target="_blank"><b>Mouse</b></a>,
-	  <a href="https://youtu.be/y0UZNjevHAo" target="_blank"><b>Touch</b></a>)
-	  &nbsp;&nbsp;&nbsp;&nbsp;
-	  <a href="https://youtu.be/c9U6c-c9O_c" target="_blank"><b>Transits</b></a>
-	  &nbsp;&nbsp;&nbsp;&nbsp;
+	  A Jaunt Around the Solar System (<a href="https://youtu.be/fJ-_hFSlriY" target="_blank"><b>Mouse</b></a>,
+	  <a href="https://youtu.be/c4c_NW5Fbwc" target="_blank"><b>Touch</b></a>)
+
+	  <p>
 	  <a href="https://youtu.be/UW_yRaOvqBg" target="_blank"><b>Double Sunset on Mercury</b></a>
+	  &nbsp;&nbsp;&nbsp;&nbsp;
+	  <a href="https://youtu.be/slavA9NUNg0" target="_blank"><b>Transits 2024</b></a>
 	</div>
 		
-	Find more on the <a href="https://youtube.com/@doguleanplanetarium" target=_blank"><b>Dogulean Planetarium YouTube Playlist</b></a>.
+	Find more on the <a href="https://youtube.com/@doguleanplanetarium" target=_blank"><b>Dogulean Planetarium YouTube Channel</b></a>.
 	
 	<h2>Learn to Use the Planetarium</h2>
 
@@ -99,68 +111,37 @@
 		graphics.  Do this the first few times you use the
 		Planetarium, until you feel confident that your system doesn't
 		have a problem running the Planetarium.
-	  <li><b>Open</b> <a href="quickref.html" target="_blank">Quick Reference</a> in a
-		new browser window or tab.</li>
+
+
+
+
+	  <li><b>Open</b> <a href="quickref.html" target="_blank">Quick
+		Reference</a> in another browser window or tab.</li>
 	  <li><a href="heliocentric.html"><b>Enter</b></a> the Planetarium.</li>
 	  <li><b>Read</b> the disclaimer.  </li>
 	  <li><b>Check</b> the "I have read and understood&hellip;" box.</li>
 	  <li><b>Press</b> the "Continue to the Planetarium" button.</li>
-	  <li><b>Have</b> at it.</li>
 	  <li><b>Refer</b> to the Quick Reference to
 		  find how to <b>do what you want to do</b>.</li>
 	</ol>
 
-	<a name="problems"><h3>If Your System Has Problems</h3></a>
+	<h3>If Your System Has Problems</h3>
 
-	If the Planetarium just doesn't work, see
-	the <a href="requirements.html">Requirements</a> page to find out if
-	your system is supported.
+	If the Planetarium doesn't work on your device, see
+	the <a href="requirements.html">Requirements</a> page to find out
+	if your system is supported.  If it should be supported but still
+	has problems, look at
+	<a href="requirements.html#troubleshooting">Troubleshooting</a>,
+	further down on that page.
 
-	The Planetarium does a lot of heavy lifting in terms of 3-D
-	graphics &ndash; over 5,000 stars, 9 planets (counting the Sun),
-	30 moons, 6 sets of rings.
+<h2>A Note on Privacy</h2>
 
-	<p>I haven't had problems for quite a while (browsers cleaned up
-	  their OpenGL implementations?) but the Planetarium could,
-	  conceivably, overtax the graphics power and possibly the
-	  computing power of your machine.  This is more likely to happen
-	  if you set the Planetarium's zoom or time rate settings high or
-	  if you run another application at the same time that heavily
-	  uses 3-D graphics.
+The Planetarium is a static web page,
+	running a large Javascript application.  It does not communicate
+	with the web server using cookies.  It uses the browser's
+	persistent storage to save your control settings between sessions.
 
-	<p>You should also be wary of web pages in other tabs that have a
-	  lot of advertisement activity.  I find those can slow down my
-	  machine a lot, far more than the Planetarium can.
-
-	<p>A problem does occur, here are some things you can do.
 	
-	<ol>
-	  <li>Reload the Planetarium page.  Click the "Reset to Default
-		Settings" at the bottom of the disclaimer dialog.  If the Zoom
-		or Time Rate was the problem, that should fix it.
-
-	  <li>If reloading doesn't help, close the Planetarium tab.
-
-	  <li>If that doesn't help (because your browser or the underlying
-		graphics system doesn't release graphics resources properly?),
-		restart your browser.  If the Planetarium window comes up,
-		just click either "Back" in the browser or on the Warning dialog.
-
-	  <li>If even that doesn't work, probably because the browser does
-		not respond to an attempt to exit it, you have two choices:
-		Either go for a coffee and see if the situation resolves
-		itself (because it was caused by thrashing &mdash; your system
-		does not have enough memory for everything you were trying to
-		do, so contents of memory were frequently being written to
-		disk and later read back in).  Or you can restart your
-		computer.
-
-	  <li>If you restart your browser and the Planetarium doesn't
-		perform well, even with the Default Settings, don't use it any
-		more.
-
-	</ol>
-
     <footer class="footer">
       <div style="margin: 2em">
 		<img src="images/canismajor.png">
@@ -189,7 +170,7 @@
           document.write('twitter: ' + _ + a + b1 + bb + c + d + e + f + g + h + '<br/>');
 
         </script>
-		<p>The pages on this site includes material copyright &copy; Douglas N, Hoover 2017-2022, licensed under the <a href="./LICENSE" target="_blank">MIT License</a>.
+		<p>The pages on this site include material copyright &copy; Douglas N, Hoover 2017-2024, licensed under the <a href="./LICENSE" target="_blank">MIT License</a>.
       </div>
     </footer>
     <script type="text/javascript">
