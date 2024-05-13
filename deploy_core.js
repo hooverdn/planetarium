@@ -48,6 +48,7 @@ fs.mkdirs( destDir, function ( err ) {
 			'mars_1k_color.jpg', 'mars_1k_normal.jpg',
 			'saturnringcolor.jpg', 'saturnringpattern.gif',
 			'Backlit_Saturn_Ring_Section2.jpg',
+			'UranusAlphaBeta.png',
 			'uranusmap.jpg',
 			'uranusringcolour.jpg', 'uranusringcolour1.jpg',
 			'uranusringtrans1.gif',
@@ -65,7 +66,7 @@ fs.mkdirs( destDir, function ( err ) {
 			'16126_PIA18439-nasa-tethys.jpg', '16123_PIA18436-nasa-iapetus.jpg',
 			'mirandacyl1a.jpg', 'arielcyl1a.jpg', 'umbrielcyl1a.jpg',
 			'titaniacyl1a.jpg', 'oberoncyl1a.jpg',
-			'tritoncyl1b.jpg', 'proteuscyl1a.jpg',
+			'238_PIA18668-2-Triton-grey.webp', 'proteuscyl1a.jpg',
 			'Pandora-PIA07632-color.jpg', 'mimascyl1.jpg',
 		],
 		'3d/planetarium/images/jonsson': [
