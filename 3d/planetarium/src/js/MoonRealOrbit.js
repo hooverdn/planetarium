@@ -312,7 +312,7 @@ var moonElements = function ( t ) {
 		a: sma * 1000,
 		e: ecc,
 		i: 2.0 * asind( gamma ),
-		w: ( ( lp - raan ) ) % 360,
+		w: ( lp - raan ) % 360,
 		o: ( raan ) % 360,
 		M: ( ( lambda - lp ) ) % 360
 	};

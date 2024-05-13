@@ -234,9 +234,6 @@ function init2( window ) {
 	//const ambientLight = new AmbientLight( 0x404040 );
 	//scene.add( ambientLight );
 
-	// The solarSystem is in Earth's ecliptic plane because
-	// star positions are in Earth equatorial coordinates.
-
 	let zoom = ssettings.get( 'view', 'zoom' );
 	viewer.setZoom( zoom );
 	if ( zoom > 5 && localStorage.getItem( 'masterMode' ) != 'true' ) {
