@@ -71,7 +71,7 @@ import {
 	AU,
 	planetObjects,
 	moonObjects,
-	j2000obliquity,
+	j2000obliquityRadians,
 	julianCenturiesSinceEpoch,
 } from './Planet.js';
 
@@ -125,7 +125,7 @@ class DecoratedPlanet {
 
 		} else {
 
-			this.orbitQPole.setFromAxisAngle( Utils.xaxis, Utils.radians( j2000obliquity ) );
+			this.orbitQPole.setFromAxisAngle( Utils.xaxis, j2000obliquityRadians );
 
 		}
 
@@ -1856,7 +1856,7 @@ DecoratedPlanet.prototype.setParent = function () {
 
 		} else {
 
-			this.orbitQ.setFromAxisAngle( Utils.xaxis, Utils.radians( j2000obliquity ) );
+			this.orbitQ.setFromAxisAngle( Utils.xaxis, j2000obliquityRadians );
 
 		}
 
@@ -2444,7 +2444,7 @@ function updateSunColor() {
 export default DecoratedPlanet;
 export {
 	getPositionInSolarSystem,
-	j2000obliquity,
+	j2000obliquityRadians,
 	planets,
 	moons,
 	planetMeshes,

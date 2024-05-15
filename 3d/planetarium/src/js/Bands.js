@@ -164,7 +164,7 @@ class Bands {
 		// } );
 		// this._earthEcliptic =
 		//     this._createBand( Bands.radius, 0, 0, earthEclipticMaterial );
-		// this._earthEcliptic.rotation.x = Utils.radians( j2000obliquity );
+		// this._earthEcliptic.rotation.x = j2000obliquityRadians;
 
 	}
 

@@ -28,6 +28,7 @@ import {
 } from '../../js/three.js/three.module.js';
 import Utils from './Utils.js';
 import { moonElements } from './MoonRealOrbit.js';
+import { moonCoordinates } from './ElpMeeus.js';
 
 const sind = Utils.sind;
 const cosd = Utils.cosd;
@@ -59,9 +60,18 @@ const e1950_01_01_00TT =
 	  new Date( '1957-01-01T00:00:00.000Z' ).getTime() - 64184;
 // Astronomical Unit in KM.
 const AU = 149597870.700;
+const invAU = 1 / AU;
 
 // degrees
 const j2000obliquity = 23.43928;
+const j2000obliquityRadians = Utils.radians( j2000obliquity );
+const cosObl = Math.cos( j2000obliquityRadians );
+const sinObl = Math.sin( j2000obliquityRadians );
+
+// From Lang, Astrophysical Data: Planets and Stars.
+const earthMass = 5974200; // × 10^21 g
+const moonMass = 73483; // x ×1021 g
+const earthMoonOffset = moonMass / ( earthMass + moonMass );
 
 function julianDaysSinceEpoch( unixtime, epoch ) {
 
@@ -93,7 +103,7 @@ const earth_keplerEclipticCoords = function () {
 
 		this.ecl.copy( planetObjects[ 'earth-moon' ].ecl );
 		tmp.copy( moon.ecl );
-		this.ecl.sub( tmp.multiplyScalar( 0.0123 ) );
+		this.ecl.sub( tmp.multiplyScalar( earthMoonOffset ) );
 
 	};
 
@@ -1259,47 +1269,52 @@ for ( let key in moonInfo ) {
 
 }
 
+
+// let vtr = new Vector3();
+// let sphericalCoords = new Spherical();
+// let astro = {};
+
+// function printSpherical( x, y, z ) {
+
+// 	let ySave = y;
+// 	y = cosObl * y + sinObl * z;
+// 	z = sinObl * ySave + cosObl * z;
+// 	vtr.set( x, z, y );
+// 	//vtr.applyAxisAngle( Utils.xaxis, j2000obliquityRadians );
+// 	console.log( vtr.x, - vtr.z, vtr.y );
+// 	sphericalCoords.setFromVector3( vtr ); //CartesianCoords( vtr.x, - vtr.z, vtr.y );
+// 	Utils.sphericalToAstro( sphericalCoords, 0, astro );
+// 	console.log( astro.ra, astro.decl, astro.distance );
+// 	let hours = astro.ra / 15;
+// 	let hoursFloor = Math.floor( hours );
+// 	let minutes = ( hours - hoursFloor ) * 60;
+// 	let minutesFloor = Math.floor( minutes );
+// 	let seconds = ( minutes - minutesFloor ) * 60;
+
+// 	let absDecl = Math.abs( astro.decl );
+
+// 	let decMinutes = ( absDecl - Math.floor( absDecl ) ) * 60;
+// 	let decSeconds = ( decMinutes - Math.floor( decMinutes ) ) * 60;
+// 	absDecl = Math.floor( absDecl );
+// 	if ( astro.decl < 0 ) absDecl *= - 1;
+// 	console.log( hoursFloor, minutesFloor, seconds, ' ',
+// 				 absDecl, Math.floor( decMinutes ), decSeconds );
+
+// }
+
+const coords = {};
 function moon_keplerEclipticCoords( unixtime, T ) {
 
 	// use default epoch = J2000
-	// Subtracting a half hour makes
-	// solar eclipses much more precise; I don't know why.
 	T = T ? T : julianCenturiesSinceEpoch( unixtime );
 
-	const elements = moonElements( T );
+	moonCoordinates( T, coords );
 
-	const a = elements.a;
-	const e = elements.e;
-	const oMega = elements.o;
-	const omega = elements.w;
-	const i = elements.i;
-	let M = elements.M;
-	M = M <= - 180 ? M + 360 : M;
-	M = M > 180 ? M - 360 : M;
+	moon.ecl.x = coords.dist * sind( 90 - coords.lat ) * cosd( coords.longt );
+	moon.ecl.y = coords.dist * sind( 90 - coords.lat ) * sind( coords.longt );
+	moon.ecl.z = coords.dist * cosd( 90 - coords.lat );
 
-	const E = this.solveKeplerEquation( M, e );
-
-	// coords in own ecliptic plane
-	const xpr = a * ( cosd( E ) - e );
-	const ypr = a * Math.sqrt( 1 - e * e ) * sind( E );
-
-	// coords in J2000 earth ecliptic plane, x-axis pointing to spring equinox
-	const xecl =
-        ( cosd( omega ) * cosd( oMega ) -
-		  sind( omega ) * sind( oMega ) * cosd( i ) ) * xpr +
-        ( - sind( omega ) * cosd( oMega ) -
-		  cosd( omega ) * sind( oMega ) * cosd( i ) ) * ypr;
-
-	const yecl =
-        ( cosd( omega ) * sind( oMega ) +
-		  sind( omega ) * cosd( oMega ) * cosd( i ) ) * xpr +
-        ( - sind( omega ) * sind( oMega ) +
-		  cosd( omega ) * cosd( oMega ) * cosd( i ) ) * ypr;
-
-	const zecl = sind( omega ) * sind( i ) * xpr +
-		cosd( omega ) * sind( i ) * ypr;
-	this.ecl.set(
-		xecl / ( AU * 1000 ), yecl / ( AU * 1000 ), zecl / ( AU * 1000 ) );
+	moon.ecl.multiplyScalar( invAU );
 
 }
 
@@ -1330,6 +1345,6 @@ export {
 	moonObjects,
 	moonInfo,
 	isPlanetOrMoonName,
-	j2000obliquity,
+	j2000obliquityRadians,
 	julianCenturiesSinceEpoch,
 };
