@@ -332,7 +332,7 @@ class DecoratedPlanet {
 				break;
 
 			case 'Earth':
-				// The 200 is to get Earth to be only mag 5 (at default) from L2.
+				// The radiiToMoon + 2 is to get Earth to be only mag 5 (at default) from L2.
 				if ( dist > this.planet.radiiToMoon + 2 ) {
 
 					let earthMag = Math.max( sunMoonMag, planetMag );
@@ -355,7 +355,6 @@ class DecoratedPlanet {
 						);
 
 				}
-
 				break;
 
 			default:
