@@ -512,22 +512,31 @@ class Viewer {
 
 		const altFactor = ssettings.get( 'location', 'jauntAltFactor' );
 
-		let newAltitude = distanceFromPlanet / newRadius;
-		newAltitude = Utils.clamp(
-			newAltitude,
-			( this.altitude - 1 ) / altFactor,
-			( this.altitude - 1 ) * altFactor ) + 1;
-		newHomePlanet.getWorldPosition( wPosNew );
-
-		const distanceToNewPlanet = oldCameraWPos.distanceTo( wPosNew ) - newRadius;
-		newAltitude = Math.min( newAltitude, 0.95 * distanceToNewPlanet / newRadius + 1.0 );
-
 		newHomePlanet.updatePositionAndRotation();
 		newHomePlanet.getWorldPosition( wPosNew );
+		const distanceToNewPlanet = oldCameraWPos.distanceTo( wPosNew );
 
-		newCameraWPos.subVectors( oldCameraWPos, wPosNew ).normalize()
-			.multiplyScalar( newAltitude * newRadius )
-			.add( wPosNew );
+		let newAltitude;
+
+		if ( altFactor > 0.0 ) {
+
+			newAltitude = Utils.clamp(
+				distanceFromPlanet / newRadius,
+				( this.altitude - 1 ) / altFactor,
+				( this.altitude - 1 ) * altFactor ) + 1;
+
+			newAltitude = Math.min( newAltitude, 0.95 * distanceToNewPlanet / newRadius + 1 );
+
+			newCameraWPos.subVectors( oldCameraWPos, wPosNew ).normalize()
+				.multiplyScalar( newAltitude * newRadius )
+				.add( wPosNew );
+
+		} else {
+
+			newCameraWPos.copy( oldCameraWPos );
+			newAltitude = distanceToNewPlanet / newRadius;
+
+		}
 
 		DecoratedPlanet.homePlanet = newHomePlanet;
 		newHomePlanet.group.add( this.cameraGroup );
@@ -571,6 +580,10 @@ class Viewer {
 		}
 
 		this.homePlanetRotation = DecoratedPlanet.homePlanet.getRotationDegrees();
+
+		Annotation.error(
+			`Jaunt from ${fromName} to ${toName} completed.`
+		);
 
 		return true;
 
@@ -817,7 +830,8 @@ class Viewer {
 
 		let jauntSpeed = ssettings.get( 'location', 'jauntSpeed' );
 
-		if ( jauntSpeed == 0 )
+		if ( jauntSpeed == 0 ||
+			 ssettings.get( 'location', 'jauntAltFactor' ) == 0 )
 			return this.setHomePlanetFastJaunt( oldHomePlanet, newHomePlanet );
 		else
 			return this.setHomePlanetSlowJaunt( oldHomePlanet, newHomePlanet, touch );
