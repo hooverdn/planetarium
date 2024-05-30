@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright © 2017-2021  Douglas N. Hoover
+ * Copyright © 2017-2024  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -98,6 +98,9 @@ const earth_keplerEclipticCoords = function () {
 	const tmp = new Vector3();
 	return function ( unixtime, T ) {
 
+		if ( unixtime === this.lastPositionTime ) return;
+		this.lastPositionTime = unixtime;
+
 		planetObjects[ 'earth-moon' ].keplerEclipticCoords( unixtime, T );
 		moon.keplerEclipticCoords( unixtime, T );
 
@@ -124,6 +127,8 @@ class Planet {
 		this.polarRadius =
 			this.polarRadius ? this.polarRadius / AU : this.radius;
 		this.ecl = new Vector3();
+
+		this.lastPositionTime = 0;
 
 		// Special cases - moon orbit is relative to earth and earth is
 		// computed from moon and earth-moon barycenter.
@@ -200,6 +205,9 @@ class Planet {
 
 	// Following https://ssd.jpl.nasa.gov/planets/approx_pos.html
 	keplerEclipticCoords( unixtime, T ) {
+
+		if ( unixtime === this.lastPositionTime ) return;
+		this.lastPositionTime = unixtime;
 
 		if ( T === undefined ) {
 
@@ -552,7 +560,7 @@ const planetInfo = {
 		color: 0x7e7f7a, //251e25,
 		bondAlbedo: 0.11,
 		// rotation
-		celestialPole: { ra: 270, decl: 66 + 33 / 60 + 33.55 / 3600 },
+		celestialPole: { ra: 266.86, decl: 65.64 },
 		rotationRate: 'synchronous',
 		rotationAtEpoch: 0,
 		M_dot: 477198.86753,
@@ -575,6 +583,7 @@ const planetInfo = {
 		oMega_0: 0.0, oMega_dot: 0.0, // Omega
 		rotationRate: 'synchronous',
 		rotationAtEpoch: 0,
+		celestialPole: { ra: 0, decl: 90 },
 		M_dot: 477198.86753, // same as moon
 	},
 	'earth_l2': { // Earth-Moon Lagrange point 2
@@ -585,7 +594,7 @@ const planetInfo = {
 		color: 0,
 		rotationRate: 'synchronous',
 		rotationAtEpoch: 0,
-		celestialPole: { ra: 270, decl: 66 + 33 / 60 + 33.55 / 3600 },
+		celestialPole: { ra: 0, decl: 90 },
 		M_dot: 0,
 	},
 
@@ -1302,21 +1311,66 @@ for ( let key in moonInfo ) {
 
 // }
 
-const coords = {};
 function moon_keplerEclipticCoords( unixtime, T ) {
+
+	if ( unixtime === this.lastPositionTime ) return;
+	this.lastPositionTime = unixtime;
 
 	// use default epoch = J2000
 	T = T ? T : julianCenturiesSinceEpoch( unixtime );
 
-	moonCoordinates( T, coords );
+	const elements = moonElements( T );
 
-	moon.ecl.x = coords.dist * sind( 90 - coords.lat ) * cosd( coords.longt );
-	moon.ecl.y = coords.dist * sind( 90 - coords.lat ) * sind( coords.longt );
-	moon.ecl.z = coords.dist * cosd( 90 - coords.lat );
+	const a = elements.a;
+	const e = elements.e;
+	const oMega = elements.o;
+	const omega = elements.w;
+	const i = elements.i;
+	let M = elements.M;
+	M = M <= - 180 ? M + 360 : M;
+	M = M > 180 ? M - 360 : M;
 
-	moon.ecl.multiplyScalar( invAU );
+	const E = this.solveKeplerEquation( M, e );
+
+	// coords in own ecliptic plane
+	const xpr = a * ( cosd( E ) - e );
+	const ypr = a * Math.sqrt( 1 - e * e ) * sind( E );
+
+	// coords in J2000 earth ecliptic plane, x-axis pointing to spring equinox
+	const xecl =
+        ( cosd( omega ) * cosd( oMega ) -
+		  sind( omega ) * sind( oMega ) * cosd( i ) ) * xpr +
+        ( - sind( omega ) * cosd( oMega ) -
+		  cosd( omega ) * sind( oMega ) * cosd( i ) ) * ypr;
+
+	const yecl =
+        ( cosd( omega ) * sind( oMega ) +
+		  sind( omega ) * cosd( oMega ) * cosd( i ) ) * xpr +
+        ( - sind( omega ) * sind( oMega ) +
+		  cosd( omega ) * cosd( oMega ) * cosd( i ) ) * ypr;
+
+	const zecl = sind( omega ) * sind( i ) * xpr +
+		cosd( omega ) * sind( i ) * ypr;
+	this.ecl.set(
+		xecl / ( AU * 1000 ), yecl / ( AU * 1000 ), zecl / ( AU * 1000 ) );
 
 }
+
+// const coords = {};
+// function moon_keplerEclipticCoords( unixtime, T ) {
+
+// 	// use default epoch = J2000
+// 	T = T ? T : julianCenturiesSinceEpoch( unixtime );
+
+// 	moonCoordinates( T, coords );
+
+// 	moon.ecl.x = coords.dist * sind( 90 - coords.lat ) * cosd( coords.longt );
+// 	moon.ecl.y = coords.dist * sind( 90 - coords.lat ) * sind( coords.longt );
+// 	moon.ecl.z = coords.dist * cosd( 90 - coords.lat );
+
+// 	moon.ecl.multiplyScalar( invAU );
+
+// }
 
 // moon.ecl is relative to earth, but getPosition returns ecl relative
 // to Sun.
