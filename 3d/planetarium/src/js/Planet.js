@@ -1,6 +1,6 @@
 /*
  * (MIT License)
- * Copyright © 2017-2021  Douglas N. Hoover
+ * Copyright © 2017-2024  Douglas N. Hoover
  *
  * Permission is hereby granted, free of charge, to any person obtaining
  * a copy of this software and associated documentation files (the
@@ -28,6 +28,7 @@ import {
 } from '../../js/three.js/three.module.js';
 import Utils from './Utils.js';
 import { moonElements } from './MoonRealOrbit.js';
+//import { moonCoordinates } from './ElpMeeus.js';
 
 const sind = Utils.sind;
 const cosd = Utils.cosd;
@@ -59,9 +60,18 @@ const e1950_01_01_00TT =
 	  new Date( '1957-01-01T00:00:00.000Z' ).getTime() - 64184;
 // Astronomical Unit in KM.
 const AU = 149597870.700;
+const invAU = 1 / AU;
 
 // degrees
 const j2000obliquity = 23.43928;
+const j2000obliquityRadians = Utils.radians( j2000obliquity );
+const cosObl = Math.cos( j2000obliquityRadians );
+const sinObl = Math.sin( j2000obliquityRadians );
+
+// From Lang, Astrophysical Data: Planets and Stars.
+const earthMass = 5974200; // × 10^21 g
+const moonMass = 73483; // x ×1021 g
+const earthMoonOffset = moonMass / ( earthMass + moonMass );
 
 function julianDaysSinceEpoch( unixtime, epoch ) {
 
@@ -88,12 +98,15 @@ const earth_keplerEclipticCoords = function () {
 	const tmp = new Vector3();
 	return function ( unixtime, T ) {
 
+		if ( unixtime === this.lastPositionTime ) return;
+		this.lastPositionTime = unixtime;
+
 		planetObjects[ 'earth-moon' ].keplerEclipticCoords( unixtime, T );
 		moon.keplerEclipticCoords( unixtime, T );
 
 		this.ecl.copy( planetObjects[ 'earth-moon' ].ecl );
 		tmp.copy( moon.ecl );
-		this.ecl.sub( tmp.multiplyScalar( 0.0123 ) );
+		this.ecl.sub( tmp.multiplyScalar( earthMoonOffset ) );
 
 	};
 
@@ -114,6 +127,8 @@ class Planet {
 		this.polarRadius =
 			this.polarRadius ? this.polarRadius / AU : this.radius;
 		this.ecl = new Vector3();
+
+		this.lastPositionTime = 0;
 
 		// Special cases - moon orbit is relative to earth and earth is
 		// computed from moon and earth-moon barycenter.
@@ -190,6 +205,9 @@ class Planet {
 
 	// Following https://ssd.jpl.nasa.gov/planets/approx_pos.html
 	keplerEclipticCoords( unixtime, T ) {
+
+		if ( unixtime === this.lastPositionTime ) return;
+		this.lastPositionTime = unixtime;
 
 		if ( T === undefined ) {
 
@@ -542,7 +560,7 @@ const planetInfo = {
 		color: 0x7e7f7a, //251e25,
 		bondAlbedo: 0.11,
 		// rotation
-		celestialPole: { ra: 270, decl: 66 + 33 / 60 + 33.55 / 3600 },
+		celestialPole: { ra: 266.86, decl: 65.64 },
 		rotationRate: 'synchronous',
 		rotationAtEpoch: 0,
 		M_dot: 477198.86753,
@@ -565,6 +583,7 @@ const planetInfo = {
 		oMega_0: 0.0, oMega_dot: 0.0, // Omega
 		rotationRate: 'synchronous',
 		rotationAtEpoch: 0,
+		celestialPole: { ra: 0, decl: 90 },
 		M_dot: 477198.86753, // same as moon
 	},
 	'earth_l2': { // Earth-Moon Lagrange point 2
@@ -575,7 +594,7 @@ const planetInfo = {
 		color: 0,
 		rotationRate: 'synchronous',
 		rotationAtEpoch: 0,
-		celestialPole: { ra: 270, decl: 66 + 33 / 60 + 33.55 / 3600 },
+		celestialPole: { ra: 0, decl: 90 },
 		M_dot: 0,
 	},
 
@@ -1259,11 +1278,45 @@ for ( let key in moonInfo ) {
 
 }
 
+
+// let vtr = new Vector3();
+// let sphericalCoords = new Spherical();
+// let astro = {};
+
+// function printSpherical( x, y, z ) {
+
+// 	let ySave = y;
+// 	y = cosObl * y + sinObl * z;
+// 	z = sinObl * ySave + cosObl * z;
+// 	vtr.set( x, z, y );
+// 	//vtr.applyAxisAngle( Utils.xaxis, j2000obliquityRadians );
+// 	console.log( vtr.x, - vtr.z, vtr.y );
+// 	sphericalCoords.setFromVector3( vtr ); //CartesianCoords( vtr.x, - vtr.z, vtr.y );
+// 	Utils.sphericalToAstro( sphericalCoords, 0, astro );
+// 	console.log( astro.ra, astro.decl, astro.distance );
+// 	let hours = astro.ra / 15;
+// 	let hoursFloor = Math.floor( hours );
+// 	let minutes = ( hours - hoursFloor ) * 60;
+// 	let minutesFloor = Math.floor( minutes );
+// 	let seconds = ( minutes - minutesFloor ) * 60;
+
+// 	let absDecl = Math.abs( astro.decl );
+
+// 	let decMinutes = ( absDecl - Math.floor( absDecl ) ) * 60;
+// 	let decSeconds = ( decMinutes - Math.floor( decMinutes ) ) * 60;
+// 	absDecl = Math.floor( absDecl );
+// 	if ( astro.decl < 0 ) absDecl *= - 1;
+// 	console.log( hoursFloor, minutesFloor, seconds, ' ',
+// 				 absDecl, Math.floor( decMinutes ), decSeconds );
+
+// }
+
 function moon_keplerEclipticCoords( unixtime, T ) {
 
+	if ( unixtime === this.lastPositionTime ) return;
+	this.lastPositionTime = unixtime;
+
 	// use default epoch = J2000
-	// Subtracting a half hour makes
-	// solar eclipses much more precise; I don't know why.
 	T = T ? T : julianCenturiesSinceEpoch( unixtime );
 
 	const elements = moonElements( T );
@@ -1303,6 +1356,22 @@ function moon_keplerEclipticCoords( unixtime, T ) {
 
 }
 
+// const coords = {};
+// function moon_keplerEclipticCoords( unixtime, T ) {
+
+// 	// use default epoch = J2000
+// 	T = T ? T : julianCenturiesSinceEpoch( unixtime );
+
+// 	moonCoordinates( T, coords );
+
+// 	moon.ecl.x = coords.dist * sind( 90 - coords.lat ) * cosd( coords.longt );
+// 	moon.ecl.y = coords.dist * sind( 90 - coords.lat ) * sind( coords.longt );
+// 	moon.ecl.z = coords.dist * cosd( 90 - coords.lat );
+
+// 	moon.ecl.multiplyScalar( invAU );
+
+// }
+
 // moon.ecl is relative to earth, but getPosition returns ecl relative
 // to Sun.
 function moon_getPosition( unixtime, pos ) {
@@ -1330,6 +1399,6 @@ export {
 	moonObjects,
 	moonInfo,
 	isPlanetOrMoonName,
-	j2000obliquity,
+	j2000obliquityRadians,
 	julianCenturiesSinceEpoch,
 };

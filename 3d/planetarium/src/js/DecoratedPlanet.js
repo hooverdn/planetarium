@@ -71,7 +71,7 @@ import {
 	AU,
 	planetObjects,
 	moonObjects,
-	j2000obliquity,
+	j2000obliquityRadians,
 	julianCenturiesSinceEpoch,
 } from './Planet.js';
 
@@ -125,7 +125,7 @@ class DecoratedPlanet {
 
 		} else {
 
-			this.orbitQPole.setFromAxisAngle( Utils.xaxis, Utils.radians( j2000obliquity ) );
+			this.orbitQPole.setFromAxisAngle( Utils.xaxis, j2000obliquityRadians );
 
 		}
 
@@ -332,7 +332,7 @@ class DecoratedPlanet {
 				break;
 
 			case 'Earth':
-				// The 200 is to get Earth to be only mag 5 (at default) from L2.
+				// The radiiToMoon + 2 is to get Earth to be only mag 5 (at default) from L2.
 				if ( dist > this.planet.radiiToMoon + 2 ) {
 
 					let earthMag = Math.max( sunMoonMag, planetMag );
@@ -1856,7 +1856,7 @@ DecoratedPlanet.prototype.setParent = function () {
 
 		} else {
 
-			this.orbitQ.setFromAxisAngle( Utils.xaxis, Utils.radians( j2000obliquity ) );
+			this.orbitQ.setFromAxisAngle( Utils.xaxis, j2000obliquityRadians );
 
 		}
 
@@ -2444,7 +2444,7 @@ function updateSunColor() {
 export default DecoratedPlanet;
 export {
 	getPositionInSolarSystem,
-	j2000obliquity,
+	j2000obliquityRadians,
 	planets,
 	moons,
 	planetMeshes,
