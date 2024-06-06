@@ -22,10 +22,14 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+import { unit } from './StarBase.js';
 import {
-	Vector3,
 	Quaternion,
 } from '../../js/three.js/three.module.js';
+import {
+	AVector,
+	ASpherical,
+} from './AVector.js';
 import Utils from './Utils.js';
 import { moonElements } from './MoonRealOrbit.js';
 //import { moonCoordinates } from './ElpMeeus.js';
@@ -93,9 +97,10 @@ const julianCenturiesSinceEpoch = function ( unixtime, epochMillis ) {
 
 };
 
+
+const tmp = new AVector();
 const earth_keplerEclipticCoords = function () {
 
-	const tmp = new Vector3();
 	return function ( unixtime, T ) {
 
 		if ( unixtime === this.lastPositionTime ) return;
@@ -112,6 +117,10 @@ const earth_keplerEclipticCoords = function () {
 
 }();
 
+
+const polar = new ASpherical();
+const refPlaneNormal = new AVector();
+
 class Planet {
 
 	constructor( planetInfoItem ) {
@@ -126,7 +135,7 @@ class Planet {
 		this.eqRadius2 = this.eqRadius2 ? this.eqRadius2 / AU : this.eqRadius;
 		this.polarRadius =
 			this.polarRadius ? this.polarRadius / AU : this.radius;
-		this.ecl = new Vector3();
+		this.ecl = new AVector();
 
 		this.lastPositionTime = 0;
 
@@ -147,14 +156,60 @@ class Planet {
 
 		}
 
+		this.refQ = new Quaternion();
 		if ( this.refPlane ) {
 
-			this.refQ = new Quaternion();
+			polar.ra = this.refPlane.ra;
+			polar.decl = this.refPlane.decl;
+			refPlaneNormal.setFromSpherical( polar );
+
 			// At this level, z-axis is the vertical pole.
 			// Switches to y-axis in DecoratedPlanet.updatePosition.
-			this.refQ.setFromAxisAngle( Utils.zaxis, Utils.radians( this.refPlane.ra ) );
+			this.refQ.setFromUnitVectors( Utils.yaxis, refPlaneNormal );
+
+		} else {
+
+			this.refQ.setFromAxisAngle( Utils.xaxis, j2000obliquityRadians );
 
 		}
+
+		// This should vary with time since many moons have a short
+		// precession period.
+
+		if ( this.celestialPole ) {
+
+			this._northPole = new ASpherical();
+			this._northPole.ra = this.celestialPole.ra;
+			this._northPole.decl = this.celestialPole.decl;
+			this._northPoleDir = new AVector().setFromSpherical( this.northPole );
+
+		}
+
+	}
+
+	get northPole() {
+
+		if ( this._northPole === undefined ) {
+
+			this._northPole = new ASpherical();
+			this.computeOrbitalPole( undefined, this._northPole );
+
+		}
+
+		return this._northPole;
+
+	}
+
+	get northPoleDir() {
+
+		if ( this._northPoleDir === undefined ) {
+
+			this._northPoleDir = new AVector();
+			this._northPoleDir.setFromSpherical( this.northPole );
+
+		}
+
+		return this._northPoleDir;
 
 	}
 
@@ -268,10 +323,10 @@ class Planet {
 
 		const zecl = sind( omega ) * sind( i ) * xpr +
 			cosd( omega ) * sind( i ) * ypr;
-		this.ecl.set( xecl, yecl, zecl );
+		this.ecl.setA( xecl, yecl, zecl );
 
 		// rotate to node of ref plane if applicable
-		if ( this.refQ ) this.ecl.applyQuaternion( this.refQ );
+		this.ecl.applyQuaternion( this.refQ );
 
 	}
 
@@ -287,6 +342,16 @@ class Planet {
 			this.keplerEclipticCoords( unixtime );
 
 			pos.copy( this.ecl );
+			//pos.applyQuaternion( this.refQ );
+
+		}
+
+		pos.multiplyScalar( unit );
+
+		if ( this.parent && this.parent !== 'sun' ) {
+
+			planetObjects[ this.parent ].getPosition( unixtime, tmp );
+			pos.add( tmp );
 
 		}
 
@@ -614,7 +679,7 @@ let moonInfo = {
 		a_0: 9376 / AU, a_dot: 0,
 		e_0: 0.0151, e_dot: 0,
 		obar_0: 150.057, obar_dot: 360000000 / 11316,
-		M_0: 91.059, M_dot: 1128.8447569 * 36525,
+		M_0: 91.059, M_daxiot: 1128.8447569 * 36525,
 		i_0: 1.075, i_dot: 0,
 		oMega_0: 207.784, oMega_dot: 360000000 / 22617,
 		refPlane: { ra: 317.671, decl: 52.893 },
@@ -654,6 +719,7 @@ let moonInfo = {
 		oMega_0: 43.977, oMega_dot: 36000000 / 7420,
 		refPlane: { ra: 268.057, decl: 64.495 },
 		rotationRate: 'synchronous', //203.4889583 / 24, // synchronous
+		// axis not found
 		rotationAtEpoch: 0,
 	},
 	europa: {
@@ -720,7 +786,7 @@ let moonInfo = {
 		obar_0: 155.873, obar_dot: 36000000 / 196,
 		oMega_0: 108.946, oMega_dot: 36000000 / 393,
 		refPlane: { ra: 268.057, decl: 64.495 },
-		celestialPole: { ra: 268.639, decl: 64.749 },
+		//celestialPole: { ra: 268.639, decl: 64.749 }, // zero tilt
 		rotationRate: 'synchronous', //15000 / 498, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -1018,6 +1084,7 @@ let moonInfo = {
 		i_0: 0.000, i_dot: 0,
 		oMega_0: 147.272, oMega_dot: 36000000 / 381,
 		refPlane: { ra: 40.585, decl: 83.538 },
+		// Axial tilt unknown
 		rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -1040,6 +1107,7 @@ let moonInfo = {
 		rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
+	// Uranus
 	epimetheus: {
 		parent: 'saturn',
 		name: 'Epimetheus',
@@ -1190,9 +1258,11 @@ let moonInfo = {
 		i_0: 57.367, i_dot: 0,
 		oMega_0: 7.067, oMega_dot: 36000000 / 987080,
 		// elements referred to ecliptic
+		// Axial tilt 7 degrees.
 		rotationRate: 'synchronous', // for convenience - actually unknown
 		rotationAtEpoch: 0,
 	},
+	// Neptune
 	triton: {
 		parent: 'neptune',
 		name: 'Triton',
@@ -1205,7 +1275,8 @@ let moonInfo = {
 		M_0: 352.257, M_dot: 61.2572638 * 36525,
 		i_0: 156.865, i_dot: 0,
 		oMega_0: 177.608, oMega_dot: 36000000 / 687446,
-		refPlane: { ra: 299.456, decl: 43.414 }, // Nepture equatorial plane
+		refPlane: { ra: 299.456, decl: 43.414 },
+		// celestialPole same as orbital pole.
 		rotationRate: 'synchronous', //- 61.2572638 / 24, // synchronous, backwards
 		rotationAtEpoch: 0,
 	},
@@ -1225,7 +1296,7 @@ let moonInfo = {
 		obar_0: 67.968, obar_dot: 36000000 / 6380,
 		oMega_0: 315.131, oMega_dot: 36000000 / 12727,
 		refPlane: { ra: 299.456, decl: 43.414 },
-		celestialPole: { ra: 299.406, decl: 42.432 },
+		celestialPole: { ra: 299.406, decl: 42.432 }, // Should be same as orbital pole
 		rotationRate: 'synchronous', //15000 / 1122, // synchronous, backwards
 		rotationAtEpoch: 0,
 	},
@@ -1245,7 +1316,7 @@ let moonInfo = {
 		obar_0: 249.891, obar_dot: 36000000 / 1257,
 		oMega_0: 308.127, oMega_dot: 36000000 / 2516,
 		refPlane: { ra: 299.456, decl: 43.414 },
-		//celestialPole: { ra: 299.456, decl: 43.414 },
+		//celestialPole: { ra: 299.456, decl: 43.414 },  // should be orbital pole
 		rotationRate: 'synchronous', //15000 / 1122, // synchronous, backwards
 		rotationAtEpoch: 0,
 	},
@@ -1351,8 +1422,10 @@ function moon_keplerEclipticCoords( unixtime, T ) {
 
 	const zecl = sind( omega ) * sind( i ) * xpr +
 		cosd( omega ) * sind( i ) * ypr;
-	this.ecl.set(
+	this.ecl.setA(
 		xecl / ( AU * 1000 ), yecl / ( AU * 1000 ), zecl / ( AU * 1000 ) );
+
+	this.ecl.applyQuaternion( this.refQ );
 
 }
 
@@ -1377,6 +1450,7 @@ function moon_keplerEclipticCoords( unixtime, T ) {
 function moon_getPosition( unixtime, pos ) {
 
 	// also computes our keplerEclipticCoords
+	moon.keplerEclipticCoords( unixtime );
 	earth.keplerEclipticCoords( unixtime );
 
 	// According to book moon.ecl is position relative to center of Earth.
@@ -1391,6 +1465,86 @@ function isPlanetOrMoonName( name ) {
 	return planetObjects[ name ] || moonObjects[ name ];
 
 }
+
+Planet.prototype.computeOrbitalPole = function () {
+
+	const stmpRAAN = new ASpherical();
+	const tmp = new AVector();
+	const tmp2 = new AVector();
+
+	return function ( unixtime, sph ) {
+
+		let planet = this;
+		if ( this === planetObjects.moon ||
+			 this === planetObjects.earth ||
+			 this === planetObjects.earth_l2 ) {
+
+			// can't compute for earth and moon, so use the barycenter
+			planet = planetObjects[ 'earth-moon' ];
+
+		} else if ( this === planetObjects.sun || this === planetObjects.barycenter ) {
+
+			// For Sun, we would like it to be pole of weighted
+			// average all the earth's orbits.  Use Jupiter as best
+			// approximation since it has most of the planetary mass.
+			planet = planetObjects.jupiter;
+
+		}
+
+		let T = unixtime === undefined ? 0 : julianCenturiesSinceEpoch( unixtime );
+
+		// For moons, we must do all this relative to the moon's
+		// reference plane instead of Earth's ecliptic.
+		// Should work the same for planets except with earth's
+		// ecliptic as the ref plane.
+
+		// RAAN wrt refPlane.
+		let oMega = planet.oMega_0 + planet.oMega_dot * T;
+
+		// Inclination
+		let i = planet.i_0 + planet.i_dot * T;
+
+		// Long. of ascending node wrt refPlane
+		stmpRAAN.decl = 0;
+		stmpRAAN.ra = oMega;
+		tmp.setFromSpherical( stmpRAAN );
+
+		tmp2.copy( Utils.yaxis );
+		tmp2.applyAxisAngle( tmp, - Utils.radians( i ) );
+
+		// Now rotate tp standard coordinates.
+		tmp2.applyQuaternion( this.refQ );
+
+		sph.setFromVector3( tmp2 );
+		return sph;
+
+	};
+
+}();
+
+// Ascending node is wrt some plane, defined here by its normal.
+// Usually the plane is the equator and the normal is the north pole.
+Planet.prototype.findAscendingNode = function () {
+
+	const orbitalPole = new ASpherical();
+	const axis = new AVector();
+	return function ( normal, node ) {
+
+		let polePlanet = this.parent === undefined || this.parent === 'sun'
+			? this
+			: planetObjects[ this.parent ];
+		polePlanet.computeOrbitalPole( undefined, orbitalPole );
+		normal = normal || this.northPole;
+		axis.setFromSpherical( normal );
+		node.setFromSpherical( orbitalPole );
+		node.cross( axis ).multiplyScalar( - 1 ).normalize();
+
+		return node;
+
+	};
+
+}();
+
 
 export {
 	AU,

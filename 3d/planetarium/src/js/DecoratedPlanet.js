@@ -51,6 +51,7 @@ import MaterialBuilder from './MaterialBuilder.js';
 import Geometry from './Geometry.js';
 import Viewer from './Viewer.js';
 import { getShadowImageData } from './MoonShadowMaps.js';
+import { ASpherical } from './AVector.js';
 
 import {
 	phobosModel,
@@ -108,27 +109,6 @@ class DecoratedPlanet {
 
 		this.spherical = new Spherical();
 
-		this.orbitQPole = new Quaternion();
-		if ( this.planet.refPlane ) {
-
-			refPlaneNormal.set(
-				1.0,
-				Math.PI / 2 - Utils.radians( this.planet.refPlane.decl ),
-				Utils.radians( this.planet.refPlane.ra ) + Math.PI / 2
-			);
-			let tmp = new Vector3();
-			tmp.setFromSpherical( refPlaneNormal );
-			//parent.worldToLocal( tmp );
-			// Quaternion that will turn y-axis of our posGroup to our
-			// actual celestial pole.
-			this.orbitQPole.setFromUnitVectors( Utils.yaxis, tmp );
-
-		} else {
-
-			this.orbitQPole.setFromAxisAngle( Utils.xaxis, j2000obliquityRadians );
-
-		}
-
 		this.rotationOffset = 0;
 
 	}
@@ -142,6 +122,18 @@ class DecoratedPlanet {
 	get isPseudoplanet() {
 
 		return !! this.planet.isPseudoplanet;
+
+	}
+
+	get northPole() {
+
+		return this.planet.northPole;
+
+	}
+
+	get northPoleDir() {
+
+		return this.planet.northPoleDir;
 
 	}
 
@@ -1234,7 +1226,7 @@ class DecoratedPlanet {
 	setParentPlanet( planet ) {
 
 		this._parentPlanet = planet;
-		this.setParent( planet.posGroup );
+		//this.setParent( planet.posGroup );
 
 	}
 
@@ -1788,13 +1780,13 @@ DecoratedPlanet.prototype.getSynchronousRotationDegrees = function () {
 
 
 /**
- *  Find the longitude of the ascending node where the reference
+ *  Find the ra of the ascending node where the reference
  *  plane is the equatorial plane of the planet.
  */
 DecoratedPlanet.prototype.findLocalRAAN = function () {
 
 	const tmp = new Vector3();
-	const stmpRAAN = new Spherical();
+	const stmpRAAN = new ASpherical();
 	return function () {
 
 		this.findAscendingNode( this.northPole, tmp );
@@ -1820,26 +1812,6 @@ DecoratedPlanet.prototype.setParent = function () {
 		parent.add( this.posGroup );
 		this.updateWorldMatrix( true );
 
-		this.northPole = this.northPole || new Spherical();
-		if ( this.planet.celestialPole ) {
-
-			// Compute quaternion that will rotate the group so that
-			// local y-axis moves to local north pole.
-			this.northPole.set(
-				1.0,
-				Math.PI / 2 - Utils.radians( this.planet.celestialPole.decl ),
-				Utils.radians( this.planet.celestialPole.ra ) + Math.PI / 2
-			);
-
-		} else {
-
-			// if it depends on time, should we compute it every time?
-			this.computeOrbitalPole( undefined, this.northPole );
-
-		}
-
-		this.northPoleDir = this.northPoleDir || new Vector3();
-		this.northPoleDir.setFromSpherical( this.northPole );
 		this.orbitQ = this.orbitQ || new Quaternion();
 		if ( this.planet.refPlane ) {
 
@@ -1852,14 +1824,15 @@ DecoratedPlanet.prototype.setParent = function () {
 			parent.worldToLocal( tmp );
 			// Quaternion that will turn y-axis of our posGroup to our
 			// actual celestial pole.
-			this.orbitQ.setFromUnitVectors( Utils.yaxis, tmp );
+			//this.orbitQ.setFromUnitVectors( Utils.yaxis, tmp );
 
 		} else {
 
-			this.orbitQ.setFromAxisAngle( Utils.xaxis, j2000obliquityRadians );
+			//this.orbitQ.setFromAxisAngle( Utils.xaxis, j2000obliquityRadians );
 
 		}
 
+		// XXX: What does this do?
 		tmp.setFromSpherical( this.northPole );
 		parent.worldToLocal( tmp );
 		tmp.normalize();
@@ -1894,14 +1867,12 @@ DecoratedPlanet.prototype.updatePosition = function () {
 
 			unixtime = unixtime || time.getTime();
 
-			this.planet.getPosition( unixtime, tmp );
-			this.posGroup.position.set( tmp.x, tmp.z, - tmp.y );
-			this.posGroup.position.multiplyScalar( unit );
-			if ( this.orbitQ ) {
+			this.planet.getPosition( unixtime, this.posGroup.position );
+			// if ( this.orbitQ ) {
 
-				this.posGroup.position.applyQuaternion( this.orbitQ );
+			// 	this.posGroup.position.applyQuaternion( this.orbitQ );
 
-			}
+			// }
 
 		}
 
@@ -1911,49 +1882,23 @@ DecoratedPlanet.prototype.updatePosition = function () {
 
 }();
 
-DecoratedPlanet.prototype.getPositionAtTime = function () {
 
-	const tmp = new Vector3();
-	return function ( unixtime, pos ) {
+DecoratedPlanet.prototype.getPositionAtTime = function ( unixtime, pos ) {
 
-		this.planet.getPosition( unixtime, tmp );
-		pos.set( tmp.x, tmp.z, - tmp.y );
-		pos.multiplyScalar( unit );
-		if ( this.orbitQ ) {
-
-			pos.applyQuaternion( this.orbitQ );
-
-		}
-
-	};
-
-}();
-
-DecoratedPlanet.prototype.getWorldPositionAtTime = function ( unixtime, wPos ) {
-
-	this.getPositionAtTime( unixtime, wPos );
+	this.getWorldPositionAtTime( unixtime, pos );
 	this.group.updateWorldMatrix( true );
-	this.group.localToWorld( wPos );
-	return wPos;
+	this.group.worldToLocal( pos );
+	return pos;
 
 };
 
-DecoratedPlanet.prototype.getPositionAtTime = function () {
+DecoratedPlanet.prototype.getWorldPositionAtTime = function () {
 
 	const tmp = new Vector3();
 	return function ( unixtime, wPos ) {
 
-		this.planet.getPosition( unixtime, tmp );
-		wPos.set( tmp.x, tmp.z, - tmp.y );
-		wPos.multiplyScalar( unit );
-		if ( this.orbitQ ) {
+		this.planet.getPosition( unixtime, wPos );
 
-			wPos.applyQuaternion( this.orbitQ );
-
-		}
-
-		this.group.updateWorldMatrix( true );
-		this.group.localToWorld( wPos );
 		return wPos;
 
 	};
@@ -2003,77 +1948,19 @@ DecoratedPlanet.prototype.getRaDeclDistance = function () {
 
 }();
 
-DecoratedPlanet.prototype.findAscendingNode = function () {
+DecoratedPlanet.prototype.findAscendingNode = function ( normal, node ) {
 
-	const stmpRAAN = new Spherical();
-	const tmp = new Vector3();
-	return function ( normal, node ) {
+	return this.planet.findAscendingNode( normal, node );
 
-		let polePlanet = this._parentPlanet || this;
-		polePlanet.computeOrbitalPole( undefined, stmpRAAN );
-		normal = normal || this.northPole || stmpRAAN;
-		let axis = tmp.setFromSpherical( normal );
-		node.setFromSpherical( stmpRAAN );
-		node.cross( axis ).multiplyScalar( - 1 ).normalize();
+};
 
-		return node;
 
-	};
+DecoratedPlanet.prototype.computeOrbitalPole = function ( unixtime, sph ) {
 
-}();
+	unixtime = unixtime === undefined ? time.currentTime : unixtime;
+	return this.planet.computeOrbitalPole( unixtime, sph );
 
-DecoratedPlanet.prototype.computeOrbitalPole = function () {
-
-	const stmpRAAN = new Spherical();
-	const tmp = new Vector3();
-	const tmp2 = new Vector3();
-
-	return function ( unixtime, sph ) {
-
-		unixtime = unixtime === undefined ? time.currentTime : unixtime;
-
-		let planet = this.planet;
-		if ( this === planets.moon ||
-			 this === planets.earth ||
-			 this === planets.sun ||
-			 this === planets.earth_l2 ) {
-
-			// can't compute for earth and moon, so use the barycenter
-			planet = planetObjects[ 'earth-moon' ];
-
-		} else if ( this === planets.barycenter ) {
-
-			planet = planetObjects.jupiter;
-
-		}
-
-		let T = julianCenturiesSinceEpoch( unixtime );
-
-		// For moons, we must do all this relative to the moon's
-		// reference plane instead of Earth's ecliptic.
-		// Should work the same for planets except with earth's
-		// ecliptic as the ref plane.
-
-		// RAAN
-		let oMega = planet.oMega_0 + planet.oMega_dot * T;
-
-		// Inclination
-		let i = planet.i_0 + planet.i_dot * T;
-
-		// Ascending node
-		stmpRAAN.set( 1, Math.PI / 2, Utils.radians( oMega ) - Math.PI / 2 );
-		tmp.setFromSpherical( stmpRAAN );
-
-		tmp2.copy( Utils.yaxis );
-		tmp2.applyAxisAngle( tmp, - Utils.radians( i ) );
-		tmp2.applyQuaternion( this.orbitQPole );
-
-		sph.setFromVector3( tmp2 );
-		return sph;
-
-	};
-
-}();
+};
 
 DecoratedPlanet.prototype.radiusAtLatLong = function () {
 
@@ -2400,6 +2287,7 @@ DecoratedPlanet.init = function ( parent ) {
 
 			for ( let key in planet.moons ) {
 
+				planet.moons[ key ].setParent( parent );
 				planet.moons[ key ].setParentPlanet( planet );
 
 			}
