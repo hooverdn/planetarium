@@ -501,6 +501,7 @@ var defaultSettings = {
 		cwq: { x: 0, y: 0, z: 0, w: 1 },
 		pcq: { x: 0, y: 0, z: 0, w: 1 },
 		baseTimeUpdateInterval: 1250,
+		coordstyle: 'Home Planet',
 	},
 	time: {
 		realtime: true,
@@ -539,7 +540,7 @@ var defaultSettings = {
 
 let ssettingsOptions = {
 	location: [ 'floatModeCt', 'jauntAltFactor', ],
-	//view: [ 'baseTimeUpdateInterval', ],
+	view: [ 'coordstyle', ], //'baseTimeUpdateInterval', ],
 	information: [ 'labelpalette', 'controlpanel', 'os_controls_on', ],
 };
 

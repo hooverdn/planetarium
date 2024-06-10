@@ -138,7 +138,8 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				<tr>
 				  <td><input type="button" style="width: 1em;" id="location-button" value="&plus;" tabindex="0"></td>
 				  <td>Location:</td>
-				  <td class="data" id="longitude-span">&nbsp;&nbsp;</td>
+				  <td class="data" id="longitude-span"></td>
+				  <td></td>
 				  <td class="data" id="latitude-span"></td>
 				</tr>
 			  </table>
@@ -544,7 +545,7 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 				<input type="number" id="datetime-year" class="d5" min="-999" max="9999"
 			  title="Year" tabindex="0">&nbsp;
 			  <div style="display: inline-block; background-color: #38307f;">
-		  		<input type="button" id="datetime-month-down"
+				<input type="button" id="datetime-month-down"
 					   class="optionnonblock"
 					   style="margin-right: 0; padding: 0; color: #cf0;"
 					   value="&#x25bc;" tabindex="0">
@@ -838,6 +839,12 @@ WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 		  <td>Mag Style</td>
 		  <td title="Whether planet magnification is exact or is gradually adjusted according to distance (default).">
 			&nbsp;<input type="button" id="magstyle" value="Gradual" tabindex="0">
+		  </td>
+		</tr>
+        <tr class="advanced">
+		  <td>Coord Style</td>
+		  <td title="Whether view coordinates and lines are based on home planet or Earth (standard coordinates).">
+			&nbsp;<input type="button" id="coordstyle" value="Home Planet" tabindex="0">
 		  </td>
 		</tr>
         <!-- <tr class="advanced"> -->

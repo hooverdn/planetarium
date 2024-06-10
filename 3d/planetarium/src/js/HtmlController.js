@@ -451,6 +451,27 @@ class HtmlController {
 
 	}
 
+	static updateCoordStyle() {
+
+		let coordStyle = undefined;
+
+		switch ( document.getElementById( 'coordstyle' ).value ) {
+
+		case 'Earth':
+			coordStyle = 'Home Planet';
+			break;
+
+		default: // 'Home Planet'
+			coordStyle = 'Earth';
+			break;
+
+		}
+
+		if ( coordStyle )
+			API.setSetting( 'view', 'coordstyle', coordStyle );
+
+	}
+
 	static updateOsControls() {
 
 		let osControlsState;

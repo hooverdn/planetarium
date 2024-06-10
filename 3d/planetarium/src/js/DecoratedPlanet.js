@@ -81,6 +81,8 @@ const planetGeom = new SphereGeometry( 1, 180, 90 );
 const sunBaseBrightness = 2.0;
 const refPlaneNormal = new Spherical();
 
+const localCoords =
+	  ssettings.get( 'view', 'coordstyle' ) === 'Home Planet';
 
 class DecoratedPlanet {
 
@@ -127,13 +129,13 @@ class DecoratedPlanet {
 
 	get northPole() {
 
-		return this.planet.northPole;
+		return localCoords ? this.planet.northPole : Utils.yaxisSpherical;
 
 	}
 
 	get northPoleDir() {
 
-		return this.planet.northPoleDir;
+		return localCoords ? this.planet.northPoleDir : Utils.yaxis;
 
 	}
 
@@ -1789,15 +1791,22 @@ DecoratedPlanet.prototype.findLocalRAAN = function () {
 	const stmpRAAN = new ASpherical();
 	return function () {
 
-		this.findAscendingNode( this.northPole, tmp );
-		tmp.applyQuaternion( this.poleQ );
+		if ( localCoords ) {
 
-		//this.posGroup.worldToLocal( tmp );
-		stmpRAAN.setFromVector3( tmp );
-		let angle = Utils.degrees( stmpRAAN.theta ) - 90;
-		if ( angle < - 180 ) angle += 360;
+			this.findAscendingNode( this.northPole, tmp );
+			tmp.applyQuaternion( this.poleQ );
 
-		return angle;
+			//this.posGroup.worldToLocal( tmp );
+			stmpRAAN.setFromVector3( tmp );
+			let angle = Utils.degrees( stmpRAAN.theta ) - 90;
+			if ( angle < 0 ) angle += 360;
+			return angle;
+
+		} else {
+
+			return 0;
+
+		}
 
 	};
 
@@ -1834,8 +1843,6 @@ DecoratedPlanet.prototype.setParent = function () {
 
 		// XXX: What does this do?
 		tmp.setFromSpherical( this.northPole );
-		parent.worldToLocal( tmp );
-		tmp.normalize();
 
 		// Should these two take orbitQ into account if it exists?
 
@@ -1843,10 +1850,9 @@ DecoratedPlanet.prototype.setParent = function () {
 		this.posGroup.quaternion.setFromUnitVectors( Utils.yaxis, tmp );
 
 		// World quaternion that rotates our north pole to the Y-axis.
-		pole.setFromSpherical( this.northPole );
 		this.poleQ =
 			this.poleQ ||
-			new Quaternion().setFromUnitVectors( pole, Utils.yaxis );
+			new Quaternion().setFromUnitVectors( this.northPoleDir, Utils.yaxis );
 
 	};
 
@@ -1950,7 +1956,16 @@ DecoratedPlanet.prototype.getRaDeclDistance = function () {
 
 DecoratedPlanet.prototype.findAscendingNode = function ( normal, node ) {
 
-	return this.planet.findAscendingNode( normal, node );
+	if ( localCoords ) {
+
+		return this.planet.findAscendingNode( normal, node );
+
+	} else {
+
+		return planets.earth.planet.findAscendingNode( normal, node );
+		// return node.copy( Utils.xaxis );
+
+	}
 
 };
 
@@ -1958,7 +1973,16 @@ DecoratedPlanet.prototype.findAscendingNode = function ( normal, node ) {
 DecoratedPlanet.prototype.computeOrbitalPole = function ( unixtime, sph ) {
 
 	unixtime = unixtime === undefined ? time.currentTime : unixtime;
-	return this.planet.computeOrbitalPole( unixtime, sph );
+
+	if ( localCoords ) {
+
+		return this.planet.computeOrbitalPole( unixtime, sph );
+
+	} else {
+
+		planets.earth.planet.computeOrbitalPole( unixtime, sph );
+
+	}
 
 };
 

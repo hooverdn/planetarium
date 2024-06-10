@@ -292,6 +292,10 @@ class HtmlView {
 			Thizz.setPlanetOptionVisibility( undefined, val );
 
 		} );
+		API.addSettingsListener(
+			'view', 'coordstyle',
+			( sb ) => Thizz.setValue( 'view', 'coordstyle', sb )
+		);
 
 		API.addSettingsListener( 'information', 'lines', function ( val ) {
 
@@ -970,6 +974,7 @@ class HtmlView {
 		Thizz.setNumberLogarithmic( 'view', 'zoom' );
 		Thizz.setNumber( 'view', 'baseTimeUpdateInterval' );
 		Thizz.setPlanetOptionVisibility();
+		Thizz.setValue( 'view', 'coordstyle' );
 		//Thizz.setVisibilityByAltitude( API.getSetting( 'location', 'altitude' ) );
 		Thizz.setNoRoll();
 
