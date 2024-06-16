@@ -192,7 +192,13 @@ class Planet {
 		if ( this._northPole === undefined ) {
 
 			this._northPole = new ASpherical();
-			this.computeOrbitalPole( undefined, this._northPole );
+
+			if ( this.celestialPole ) {
+
+				this._northPole.ra = this.celestialPole.ra;
+				this.northPole.decl = this.celestialPole.decl;
+
+			}
 
 		}
 
@@ -1510,9 +1516,9 @@ Planet.prototype.computeOrbitalPole = function () {
 		tmp.setFromSpherical( stmpRAAN );
 
 		tmp2.copy( Utils.yaxis );
-		tmp2.applyAxisAngle( tmp, - Utils.radians( i ) );
+		tmp2.applyAxisAngle( tmp, Utils.radians( i ) );
 
-		// Now rotate tp standard coordinates.
+		// Now rotate to standard coordinates.
 		tmp2.applyQuaternion( this.refQ );
 
 		sph.setFromVector3( tmp2 );

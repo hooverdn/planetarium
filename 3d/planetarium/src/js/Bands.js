@@ -205,20 +205,24 @@ class Bands {
 	// Rotate bands around an axis, which will normally be the planet's axis
 	rotateBands( axis, angle ) {
 
-		this._bandGroup.rotateOnAxis( Utils.yaxis, angle );
+		this._bandGroup.rotateOnAxis( axis, angle );
 
 	}
 
-	orientBands( phi, theta ) {
+	orientBands( poleQ ) {
 
-		this._bandGroup.rotation.set( 0, theta + Math.PI / 2, phi );
+		poleQ.conjugate();
+		this._bandGroup.rotation.setFromQuaternion( poleQ );
+		poleQ.conjugate();
+
+		// Should use updateWorldMatrix ?
 		this._bandGroup.updateMatrixWorld();
 
 	}
 
-	orientEcliptic( phi, theta ) {
+	orientEcliptic( orbitQ ) {
 
-		this._eclipticMesh.rotation.set( 0, theta + Math.PI / 2, phi );
+		this._eclipticMesh.rotation.setFromQuaternion( orbitQ );
 
 	}
 
@@ -240,7 +244,7 @@ Bands.prototype.setPlanet = function () {
 
 		let northPole = planet.northPole;
 		planet.findAscendingNode( northPole, node );
-		this.orientBands( northPole.phi, northPole.theta );
+		this.orientBands( planet.poleQ );
 		if ( planet.parentPlanet ) {
 
 			planet.parentPlanet.computeOrbitalPole( undefined, sph );
@@ -251,10 +255,10 @@ Bands.prototype.setPlanet = function () {
 
 		}
 
-		this.orientEcliptic( sph.phi, sph.theta );
+		this.orientEcliptic( planet.orbitQ );
 		this._bandGroup.worldToLocal( node );
 		sph.setFromVector3( node );
-		this.rotateBands( axis, sph.theta - Math.PI / 2 );
+		this.rotateBands( Utils.yaxis, sph.theta - Math.PI / 2 );
 
 	};
 

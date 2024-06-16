@@ -79,7 +79,6 @@ import {
 const planetGeom = new SphereGeometry( 1, 180, 90 );
 
 const sunBaseBrightness = 2.0;
-const refPlaneNormal = new Spherical();
 
 const localCoords =
 	  ssettings.get( 'view', 'coordstyle' ) === 'Home Planet';
@@ -100,6 +99,10 @@ class DecoratedPlanet {
 		this.eqRadius1 = this._eqRadius1 = this.planet.eqRadius1 * unit;
 		this.eqRadius2 = this._eqRadius2 = this.planet.eqRadius2 * unit;
 		this.polarRadius = this._polarRadius = this.planet.polarRadius * unit;
+
+		// World quaternion that rotates our north pole to the Y-axis.
+		this.poleQ = new Quaternion().setFromUnitVectors( this.northPoleDir, Utils.yaxis );
+
 
 		this.group = new Group(); //    rotation group
 		this.group.name = this.name + '_rotation_group';
@@ -1815,6 +1818,7 @@ DecoratedPlanet.prototype.findLocalRAAN = function () {
 DecoratedPlanet.prototype.setParent = function () {
 
 	const pole = new Vector3();
+	const orbitalPole = new ASpherical();
 	const tmp = new Vector3();
 	return function ( parent ) {
 
@@ -1822,37 +1826,18 @@ DecoratedPlanet.prototype.setParent = function () {
 		this.updateWorldMatrix( true );
 
 		this.orbitQ = this.orbitQ || new Quaternion();
-		if ( this.planet.refPlane ) {
 
-			refPlaneNormal.set(
-				1.0,
-				Math.PI / 2 - Utils.radians( this.planet.refPlane.decl ),
-				Utils.radians( this.planet.refPlane.ra ) + Math.PI / 2
-			);
-			tmp.setFromSpherical( refPlaneNormal );
-			parent.worldToLocal( tmp );
-			// Quaternion that will turn y-axis of our posGroup to our
-			// actual celestial pole.
-			//this.orbitQ.setFromUnitVectors( Utils.yaxis, tmp );
+		this.planet.computeOrbitalPole( undefined, orbitalPole );
+		tmp.setFromSpherical( orbitalPole );
 
-		} else {
-
-			//this.orbitQ.setFromAxisAngle( Utils.xaxis, j2000obliquityRadians );
-
-		}
-
-		// XXX: What does this do?
-		tmp.setFromSpherical( this.northPole );
+		// Quaternion that will turn y-axis of our posGroup to our
+		// actual celestial pole.
+		this.orbitQ.setFromUnitVectors( Utils.yaxis, tmp );
 
 		// Should these two take orbitQ into account if it exists?
 
 		// rotate posGroup so y-axis points to celestial north pole
-		this.posGroup.quaternion.setFromUnitVectors( Utils.yaxis, tmp );
-
-		// World quaternion that rotates our north pole to the Y-axis.
-		this.poleQ =
-			this.poleQ ||
-			new Quaternion().setFromUnitVectors( this.northPoleDir, Utils.yaxis );
+		this.posGroup.quaternion.setFromUnitVectors( Utils.yaxis, this.northPoleDir );
 
 	};
 
@@ -1920,7 +1905,6 @@ DecoratedPlanet.prototype.getSpherical = function () {
 		this.updatePositionAndRotation( unixtime );
 		getPositionInSolarSystem( this.mesh, tmp );
 		tmp.sub( fromPosition );
-		tmp.applyQuaternion( refPlanet.poleQ );
 
 		sph.setFromVector3( tmp );
 
@@ -1946,7 +1930,7 @@ DecoratedPlanet.prototype.getRaDeclDistance = function () {
 		out = out || raDeclDist;
 
 		this.getSpherical( unixtime, fromPosition, sph, refPlanet );
-		Utils.sphericalToAstro( sph, refPlanet.findLocalRAAN(), out );
+		Utils.sphericalToAstro( sph, 0, out );
 
 		return out;
 

@@ -117,7 +117,9 @@ class Trackball {
 
 				group.add( pointerDim );
 				pointerDim.position.set( 0, 0, 0 );
-				pointerDim.rotation.x += Math.PI;
+				pointerDim.rotation.x = 0;
+				pointerDim.rotation.y = 0;
+				pointerDim.rotation.z = Math.PI;
 
 			}
 
@@ -218,7 +220,14 @@ class Trackball {
 			orbitalPole.setFromSpherical( sph );
 			northPole.setFromSpherical( planet.northPole );
 
-			ecliptic.rotation.z = - northPole.angleTo( orbitalPole );
+			const poleAngle = - Utils.yaxis.angleTo( northPole );
+			self.poleGroup.children[ 0 ].rotation.z = poleAngle;
+			self.poleGroup.children[ 1 ].rotation.z = Math.PI + poleAngle;
+			equator.rotation.z = poleAngle;
+			ecliptic.rotation.z = - Utils.yaxis.angleTo( orbitalPole );
+			prime.rotation.z = Math.PI / 2 + poleAngle;
+
+			self.poleGroup.updateWorldMatrix( true, true );
 
 			if ( parentPlanet ) {
 

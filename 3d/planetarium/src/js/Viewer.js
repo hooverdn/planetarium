@@ -1327,12 +1327,7 @@ Viewer.prototype.rotateEquatorial = function () {
 
 	return function ( ra, decl, bearing ) {
 
-		ra += DecoratedPlanet.homePlanet.findLocalRAAN();
-		eqQ.multiplyQuaternions(
-			DecoratedPlanet.homePlanet.poleQ,
-			this.cameraWorldQuaternion
-		);
-
+		eqQ.copy( this.cameraWorldQuaternion );
 		wEuler.setFromQuaternion( eqQ, 'YXZ' );
 		wEuler.x = Utils.radians( decl );
 		wEuler.y = Utils.radians( ra - 90 );
@@ -1343,10 +1338,6 @@ Viewer.prototype.rotateEquatorial = function () {
 		}
 
 		this.cameraWorldQuaternion.setFromEuler( wEuler );
-		this.cameraWorldQuaternion.premultiply(
-			DecoratedPlanet.homePlanet.poleQ.conjugate()
-		);
-		DecoratedPlanet.homePlanet.poleQ.conjugate();
 
 		this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
 		this.computePlanetToCameraQuaternion();
@@ -1370,14 +1361,6 @@ Viewer.prototype.viewEquatorial = function () {
 		);
 		wPosTmp.setFromSpherical( sphTmp );
 		let pole = new Vector3().setFromSpherical( refPlanet.northPole );
-		let q = new Quaternion().setFromUnitVectors( Utils.yaxis, pole );
-		wPosTmp.applyQuaternion( q );
-		// if ( refPlanet ) {
-
-		// 	refPlanet.updateWorldMatrix( true );
-		// 	refPlanet.posGroup.localToWorld( wPosTmp );
-
-		// }
 
 		this.viewWPos( wPosTmp, pole );
 
@@ -1539,14 +1522,10 @@ Viewer.prototype.saveViewElements = function () {
 		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
 		this.camera.getWorldPosition( this.cameraWorldPosition );
 
-		eqQ.multiplyQuaternions(
-			DecoratedPlanet.homePlanet.poleQ,
-			this.cameraWorldQuaternion
-		);
+		eqQ.copy( this.cameraWorldQuaternion );
 
 		wEuler.setFromQuaternion( eqQ, 'YXZ' );
 		let ra = Utils.degrees( Math.PI / 2 + wEuler.y );
-		ra -= DecoratedPlanet.homePlanet.findLocalRAAN();
 		if ( ra < 0 ) ra += 360;
 		if ( ra > 360 ) ra -= 360;
 		let decl = Utils.clamp( Utils.degrees( wEuler.x ), - 90, 90 );
