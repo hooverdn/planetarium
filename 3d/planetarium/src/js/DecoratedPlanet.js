@@ -142,6 +142,12 @@ class DecoratedPlanet {
 
 	}
 
+	get orbitQ() {
+
+		return this.planet.orbitQ;
+
+	}
+
 	isInnerPlanet() {
 
 		return innerPlanets.includes( this );
@@ -1817,25 +1823,12 @@ DecoratedPlanet.prototype.findLocalRAAN = function () {
 
 DecoratedPlanet.prototype.setParent = function () {
 
-	const pole = new Vector3();
-	const orbitalPole = new ASpherical();
-	const tmp = new Vector3();
 	return function ( parent ) {
 
 		parent.add( this.posGroup );
 		this.updateWorldMatrix( true );
 
-		this.orbitQ = this.orbitQ || new Quaternion();
-
-		this.planet.computeOrbitalPole( undefined, orbitalPole );
-		tmp.setFromSpherical( orbitalPole );
-
-		// Quaternion that will turn y-axis of our posGroup to our
-		// actual celestial pole.
-		this.orbitQ.setFromUnitVectors( Utils.yaxis, tmp );
-
-		// Should these two take orbitQ into account if it exists?
-
+		// Should this take orbitQ into account if it exists?
 		// rotate posGroup so y-axis points to celestial north pole
 		this.posGroup.quaternion.setFromUnitVectors( Utils.yaxis, this.northPoleDir );
 

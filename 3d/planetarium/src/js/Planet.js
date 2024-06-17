@@ -117,6 +117,7 @@ const earth_keplerEclipticCoords = function () {
 
 }();
 
+const orbitalPole = new ASpherical();
 
 const polar = new ASpherical();
 const refPlaneNormal = new AVector();
@@ -173,21 +174,11 @@ class Planet {
 
 		}
 
-		// This should vary with time since many moons have a short
-		// precession period.
-
-		if ( this.celestialPole ) {
-
-			this._northPole = new ASpherical();
-			this._northPole.ra = this.celestialPole.ra;
-			this._northPole.decl = this.celestialPole.decl;
-			this._northPoleDir = new AVector().setFromSpherical( this.northPole );
-
-		}
-
 	}
 
 	get northPole() {
+
+		// Account for precession?
 
 		if ( this._northPole === undefined ) {
 
@@ -216,6 +207,21 @@ class Planet {
 		}
 
 		return this._northPoleDir;
+
+	}
+
+	get orbitQ() {
+
+		if ( ! this._orbitQ ) this._orbitQ = new Quaternion();
+
+		this.computeOrbitalPole( undefined, orbitalPole );
+		tmp.setFromSpherical( orbitalPole );
+
+		// Quaternion that will turn y-axis of our posGroup to our
+		// actual celestial pole.
+		this._orbitQ.setFromUnitVectors( Utils.yaxis, tmp );
+
+		return this._orbitQ;
 
 	}
 
