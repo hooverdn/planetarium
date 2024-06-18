@@ -486,6 +486,7 @@ var defaultSettings = {
 		cwp: { x: 0, y: 0, z: 0 },
 		jauntSpeed: NORMAL,
 		jauntAltFactor: 100,
+		altBase: 'Surface',
 	},
 	view: {
 		tracking: 'none',
@@ -519,6 +520,7 @@ var defaultSettings = {
 		sunmoonmag: 5,
 		sunbrightness: 2,
 		magstyle: 'Gradual',
+		planetsize: 'Normal',
 	},
 	stars: {
 		starbrightness: 60,
@@ -539,7 +541,7 @@ var defaultSettings = {
 };
 
 let ssettingsOptions = {
-	location: [ 'floatModeCt', 'jauntAltFactor', ],
+	location: [ 'floatModeCt', 'jauntAltFactor', 'altBase' ],
 	view: [ 'coordstyle', ], //'baseTimeUpdateInterval', ],
 	information: [ 'labelpalette', 'controlpanel', 'os_controls_on', ],
 };

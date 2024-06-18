@@ -31,6 +31,8 @@ let dateTimeInterval = undefined;
 let dateTimeTimeout = undefined;
 let altInterval = undefined;
 
+let minAlt = 0;
+
 function getTimeUnit( ev ) {
 
 	let id = ev.target.id;
@@ -128,15 +130,6 @@ class HtmlController {
 			let val = Math.pow( 10, parseFloat( input.value ) );
 			if ( isNaN( val ) ) return;
 
-			var disp = document.getElementById( item + '-' + type2 );
-			if ( disp ) {
-
-				// This is only used for altitude - subtract 1 so
-				// surface is shown as altitude 0.
-				disp.value = roundToStepAsString( val - 1, disp.step );
-
-			}
-
 			switch ( section + '-' + item ) {
 
 			case 'location-altitude':
@@ -171,18 +164,18 @@ class HtmlController {
 			let val = parseFloat( input.value );
 
 			// surface is alt 0 on UI but 1 in settings.
-			if ( section === 'location' && item === 'altitude' ) val += 1;
+			if ( section === 'location' && item === 'altitude' ) val += minAlt;
 
 			if ( val !== max && val !== min ) {
 
 				if ( Math.abs( val - ( valOld + step ) ) < step / 2 ) {
 
-					val = Math.min( valOld * ( 1 + step ), max );
+					val = Math.min( Math.max( valOld * ( 1 + step ), valOld + step ), max );
 					input.value = roundToStepAsString( val, step );
 
 				} else if ( Math.abs( val - ( valOld - step ) ) < step / 2 ) {
 
-					val = Math.max( valOld * ( 1 - step ), min );
+					val = Math.max( Math.min( valOld * ( 1 - step ), valOld - step ), min );
 					input.value = roundToStepAsString( val, step );
 
 				}
@@ -192,12 +185,19 @@ class HtmlController {
 			var disp = document.getElementById( item + '-' + type2 );
 			if ( disp ) {
 
-				let log = Math.log10( input.value );
+				let log = Math.log10( input.value + 1 - minAlt );
 				disp.value = roundToStepAsString( log, disp.step );
 
 			}
 
-			if ( isNaN( val ) ) return;
+			if ( isNaN( val ) ) {
+
+				console.log(
+					`updateNumberLogarithmic( ${section}, ${item}, ${type1}, ${type2} ), isNaN`
+				);
+				return;
+
+			}
 
 			switch ( section + '-' + item ) {
 
@@ -469,6 +469,29 @@ class HtmlController {
 
 		if ( coordStyle )
 			API.setSetting( 'view', 'coordstyle', coordStyle );
+
+	}
+
+	static updateAltBase() {
+
+		let altBase = undefined;
+
+		switch ( document.getElementById( 'altBase' ).value ) {
+
+		case 'Center':
+			altBase = 'Surface';
+			minAlt = 1;
+			break;
+
+		default: // 'Surface'
+			altBase = 'Center';
+			minAlt = 0;
+			break;
+
+		}
+
+		if ( altBase )
+			API.setSetting( 'location', 'altBase', altBase );
 
 	}
 
@@ -969,3 +992,4 @@ class HtmlController {
 let Thizz = HtmlController;
 
 export default HtmlController;
+export { minAlt };

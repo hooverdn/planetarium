@@ -25,6 +25,7 @@
 import Utils from './Utils.js';
 import API from './API.js';
 import Annotation from './Annotation.js';
+import { minAlt } from './HtmlController.js';
 
 const floatModeNames = Utils.floatModeNames;
 
@@ -145,6 +146,11 @@ class HtmlView {
 			Thizz.setValue( 'view', 'view-decimals', decimals );
 
 		} );
+
+		API.addSettingsListener(
+			'location', 'altBase',
+			( sb ) => Thizz.setValue( 'location', 'altBase', sb )
+		);
 
 		API.addSettingsListener(
 			'view', 'baseTimeUpdateInterval', function ( millis ) {
@@ -522,7 +528,7 @@ class HtmlView {
 	static setNumberLogarithmic( section, item, value ) {
 
 		value = value === undefined ? API.getSetting( section, item ) : value;
-		let offset = section === 'location' && item === 'altitude' ? 1 : 0;
+		let offset = section === 'location' && item === 'altitude' ? minAlt : 0;
 
 		var number = document.getElementById( item + '-number' );
 		if ( number ) {
@@ -540,7 +546,7 @@ class HtmlView {
 		var range = document.getElementById( item + '-range' );
 		if ( range ) {
 
-			const log = Math.log10( value );
+			const log = Math.log10( value + 1 - minAlt );
 			range.value = roundToStepAsString( log, range.step );
 
 		}
@@ -1155,6 +1161,7 @@ class HtmlView {
 		Thizz.setValue( 'location', 'floatModeCt' );
 		Thizz.setValue( 'location', 'jauntSpeed' );
 		Thizz.setNumber( 'location', 'jauntAltFactor' );
+		Thizz.setValue( 'location', 'altBase' );
 
 		if ( document.getElementById( 'home-planet' ) ) {
 

@@ -41,10 +41,16 @@ import LabelManager from './LabelManager.js';
 import Bands from './Bands.js';
 import Utils from './Utils.js';
 import Annotation from './Annotation.js';
+import { minAlt } from './HtmlController.js';
 
 let viewer;
 
-const MIN_ALT = 1.001;
+function MIN_ALT() {
+
+	return minAlt === 0 ? 0 : 1.001;
+
+}
+
 const MIN_LAT = - 89.99999;
 const MAX_LAT = 89.99999;
 
@@ -1126,7 +1132,7 @@ class Viewer {
 			this.cameraInnerGroup.position.set(
 				0,
 				Math.max( this.altitude * homePlanet.radius,
-						  MIN_ALT * homePlanet.radiusAtLatLong( latitude, longitude ) ),
+						  MIN_ALT() * homePlanet.radiusAtLatLong( latitude, longitude ) ),
 				0
 			);
 			this.camera.updateWorldMatrix( true );
@@ -1178,7 +1184,7 @@ class Viewer {
 			this.cameraInnerGroup.position.set(
 				0,
 				Math.max( this.altitude * homePlanet.radius,
-						  MIN_ALT * homePlanet.radiusAtLatLong( this.latitude, longitude ) ),
+						  MIN_ALT() * homePlanet.radiusAtLatLong( this.latitude, longitude ) ),
 				0
 			);
 
