@@ -189,6 +189,10 @@ class Planet {
 				this._northPole.ra = this.celestialPole.ra;
 				this.northPole.decl = this.celestialPole.decl;
 
+			} else {
+
+				this._northPole.copy( planetObjects[ this.parent ]._northPole );
+
 			}
 
 		}
