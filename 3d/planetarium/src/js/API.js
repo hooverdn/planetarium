@@ -634,12 +634,6 @@ class API {
 
 	}
 
-	static findLocalRAAN( planetName ) {
-
-		return API.getPlanetOrMoon( planetName ).findLocalRAAN();
-
-	}
-
 	static getNorthPole( planetName, sph ) {
 
 		sph.copy( API.getPlanetOrMoon( planetName ).northPole );

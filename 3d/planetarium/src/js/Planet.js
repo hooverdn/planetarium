@@ -214,6 +214,17 @@ class Planet {
 
 	}
 
+	get poleQ() {
+
+		if ( ! this._poleQ ) this._poleQ = new Quaternion();
+
+		// World quaternion that rotates our north pole to the Y-axis.
+		this._poleQ.setFromUnitVectors( this.northPoleDir, Utils.yaxis );
+
+		return this._poleQ;
+
+	}
+
 	get orbitQ() {
 
 		if ( ! this._orbitQ ) this._orbitQ = new Quaternion();
@@ -1471,6 +1482,7 @@ function moon_getPosition( unixtime, pos ) {
 
 	// According to book moon.ecl is position relative to center of Earth.
 	pos.addVectors( this.ecl, earth.ecl );
+	pos.multiplyScalar( unit );
 
 	return pos;
 

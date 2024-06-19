@@ -80,9 +80,6 @@ const planetGeom = new SphereGeometry( 1, 180, 90 );
 
 const sunBaseBrightness = 2.0;
 
-const localCoords =
-	  ssettings.get( 'view', 'coordstyle' ) === 'Home Planet';
-
 class DecoratedPlanet {
 
 	/**
@@ -99,10 +96,6 @@ class DecoratedPlanet {
 		this.eqRadius1 = this._eqRadius1 = this.planet.eqRadius1 * unit;
 		this.eqRadius2 = this._eqRadius2 = this.planet.eqRadius2 * unit;
 		this.polarRadius = this._polarRadius = this.planet.polarRadius * unit;
-
-		// World quaternion that rotates our north pole to the Y-axis.
-		this.poleQ = new Quaternion().setFromUnitVectors( this.northPoleDir, Utils.yaxis );
-
 
 		this.group = new Group(); //    rotation group
 		this.group.name = this.name + '_rotation_group';
@@ -132,13 +125,19 @@ class DecoratedPlanet {
 
 	get northPole() {
 
-		return localCoords ? this.planet.northPole : Utils.yaxisSpherical;
+		return this.planet.northPole;
 
 	}
 
 	get northPoleDir() {
 
-		return localCoords ? this.planet.northPoleDir : Utils.yaxis;
+		return this.planet.northPoleDir;
+
+	}
+
+	get poleQ() {
+
+		return this.planet.poleQ;
 
 	}
 
@@ -1789,38 +1788,6 @@ DecoratedPlanet.prototype.getSynchronousRotationDegrees = function () {
 
 }();
 
-
-/**
- *  Find the ra of the ascending node where the reference
- *  plane is the equatorial plane of the planet.
- */
-DecoratedPlanet.prototype.findLocalRAAN = function () {
-
-	const tmp = new Vector3();
-	const stmpRAAN = new ASpherical();
-	return function () {
-
-		if ( localCoords ) {
-
-			this.findAscendingNode( this.northPole, tmp );
-			tmp.applyQuaternion( this.poleQ );
-
-			//this.posGroup.worldToLocal( tmp );
-			stmpRAAN.setFromVector3( tmp );
-			let angle = Utils.degrees( stmpRAAN.theta ) - 90;
-			if ( angle < 0 ) angle += 360;
-			return angle;
-
-		} else {
-
-			return 0;
-
-		}
-
-	};
-
-}();
-
 DecoratedPlanet.prototype.setParent = function () {
 
 	return function ( parent ) {
@@ -1852,11 +1819,6 @@ DecoratedPlanet.prototype.updatePosition = function () {
 			unixtime = unixtime || time.getTime();
 
 			this.planet.getPosition( unixtime, this.posGroup.position );
-			// if ( this.orbitQ ) {
-
-			// 	this.posGroup.position.applyQuaternion( this.orbitQ );
-
-			// }
 
 		}
 
@@ -1933,16 +1895,7 @@ DecoratedPlanet.prototype.getRaDeclDistance = function () {
 
 DecoratedPlanet.prototype.findAscendingNode = function ( normal, node ) {
 
-	if ( localCoords ) {
-
-		return this.planet.findAscendingNode( normal, node );
-
-	} else {
-
-		return planets.earth.planet.findAscendingNode( normal, node );
-		// return node.copy( Utils.xaxis );
-
-	}
+	return this.planet.findAscendingNode( normal, node );
 
 };
 
@@ -1951,15 +1904,7 @@ DecoratedPlanet.prototype.computeOrbitalPole = function ( unixtime, sph ) {
 
 	unixtime = unixtime === undefined ? time.currentTime : unixtime;
 
-	if ( localCoords ) {
-
-		return this.planet.computeOrbitalPole( unixtime, sph );
-
-	} else {
-
-		planets.earth.planet.computeOrbitalPole( unixtime, sph );
-
-	}
+	return this.planet.computeOrbitalPole( unixtime, sph );
 
 };
 
