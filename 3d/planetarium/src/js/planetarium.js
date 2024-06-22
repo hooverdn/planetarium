@@ -299,7 +299,7 @@ function init2( window ) {
 	controlpanelDiv.addEventListener( 'touchstart', dropMultiTouch, options1 );
 	osTimeDiv.addEventListener( 'touchstart', dropMultiTouch, options1 );
 
-	webglDiv.addEventListener( 'touchstart', onDocumentTouchStart, options1 );
+	webglDiv.addEventListener( 'touchstart', onDocumentTouchStart, { passive: true } );
 	webglDiv.addEventListener( 'touchmove', onDocumentTouchMove, options1 );
 	webglDiv.addEventListener( 'touchend', onDocumentTouchEnd, options1 );
 

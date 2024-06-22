@@ -656,7 +656,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'restoreViewDefaults',
 			HC.restoreViewDefaults
 		);
-		enableButton( 'coordstyle', HC.updateCoordStyle );
+		enableButton( 'coordStyle', HC.updateCoordStyle );
 		enableButton( 'altBase', HC.updateAltBase );
 		// addListenerById(
 		// 	'restoreViewDefaults', 'touchend', HC.restoreViewDefaults );

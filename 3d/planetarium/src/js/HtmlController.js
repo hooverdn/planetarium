@@ -22,9 +22,15 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-import API, { DISABLED } from './API.js';
+import {
+	MOUSE,
+	Euler,
+	Quaternion
+} from '../../js/three.js/three.module.js';
+
+import API from './API.js';
+import DecoratedPlanet from './DecoratedPlanet.js';
 import Utils from './Utils.js';
-import { MOUSE } from '../../js/three.js/three.module.js';
 
 const roundToStepAsString = Utils.roundToStepAsString;
 let dateTimeInterval = undefined;
@@ -32,6 +38,38 @@ let dateTimeTimeout = undefined;
 let altInterval = undefined;
 
 let minAlt = 0;
+
+let obj = {};
+let euler = new Euler( 0, 0, 0, 'YXZ' );
+let conversionQ = new Quaternion();
+
+function convertLocalCoordsToStandard( obj, euler ) {
+
+	if ( API.getSetting( 'view', 'coordStyle' ) !== 'Home Planet' ) return;
+
+	//console.log( `local to std before ${obj.ra}, ${obj.decl}, ${obj.bearing},` );
+
+	obj.decl = Utils.clamp( obj.decl, - 89.9999, 89.9999 );
+	euler.y = ( obj.ra - 180 ) * Math.PI / 180;
+	euler.x = obj.decl / 180 * Math.PI;
+	euler.z = obj.bearing / 180 * Math.PI;
+
+	let q2 = DecoratedPlanet.homePlanet.poleQ.conjugate();
+	conversionQ.setFromEuler( euler );
+	conversionQ.premultiply( q2 );
+	q2.conjugate();
+
+	euler.setFromQuaternion( conversionQ );
+	obj.ra = euler.y / Math.PI * 180 + 90;
+	if ( obj.ra < 0 ) obj.ra += 360;
+	if ( obj.ra >= 360 ) obj.ra -= 360;
+	obj.decl = euler.x / Math.PI * 180;
+	obj.bearing = euler.z / Math.PI * 90;
+
+	//console.log( `local to std after ${obj.ra}, ${obj.decl}, ${obj.bearing},` );
+	return obj;
+
+}
 
 function getTimeUnit( ev ) {
 
@@ -92,15 +130,33 @@ class HtmlController {
 				break;
 
 			case 'view-declination':
-				API.rotateEquatorial( undefined, value );
+				obj.decl = value;
+				obj.ra = document.getElementById( 'rt_ascension-number' ).value;
+				obj.bearing = document.getElementById( 'bearing-number' ).value;
+
+				convertLocalCoordsToStandard( obj, euler );
+
+				API.rotateEquatorial( obj.ra, obj.decl, obj.bearing );
 				break;
 
 			case 'view-rt_ascension':
-				API.rotateEquatorial( value, undefined );
+				obj.ra = value;
+				obj.decl = document.getElementById( 'declination-number' ).value;
+				obj.bearing = document.getElementById( 'bearing-number' ).value;
+
+				convertLocalCoordsToStandard( obj, euler );
+
+				API.rotateEquatorial( obj.ra, obj.decl, obj.bearing );
 				break;
 
 			case 'view-bearing':
-				API.rotateEquatorial( undefined, undefined, value );
+				obj.ra = document.getElementById( 'rt_ascension-number' ).value;
+				obj.decl = document.getElementById( 'declination-number' ).value;
+				obj.bearing = value;
+
+				convertLocalCoordsToStandard( obj, euler );
+
+				API.rotateEquatorial( obj.ra, obj.decl, obj.bearing );
 				break;
 
 			case 'view-roll':
@@ -455,7 +511,7 @@ class HtmlController {
 
 		let coordStyle = undefined;
 
-		switch ( document.getElementById( 'coordstyle' ).value ) {
+		switch ( document.getElementById( 'coordStyle' ).value ) {
 
 		case 'Earth':
 			coordStyle = 'Home Planet';
@@ -468,7 +524,7 @@ class HtmlController {
 		}
 
 		if ( coordStyle )
-			API.setSetting( 'view', 'coordstyle', coordStyle );
+			API.setSetting( 'view', 'coordStyle', coordStyle );
 
 	}
 

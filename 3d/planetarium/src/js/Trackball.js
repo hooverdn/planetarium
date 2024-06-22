@@ -429,8 +429,7 @@ class Trackball {
 		const mouseq = new Quaternion();
 
 		domElement.addEventListener( 'mousedown', mousedown, { passive: false } );
-		domElement.addEventListener( 'mousemove', mousemove, { passive: false } );
-		domElement.addEventListener( 'touchstart', touchstart, { passive: false } );
+		domElement.addEventListener( 'touchstart', touchstart, { passive: true } );
 		//domElement.addEventListener( 'click', dropEvent, { passive: false } );
 
 		// function dropEvent( event ) {
@@ -459,6 +458,7 @@ class Trackball {
 			event.stopPropagation();
 			self.controls.disable();
 
+			domElement.addEventListener( 'mousemove', mousemove, { passive: false } );
 			domElement.addEventListener( 'mouseup', mouseup, { passive: false } );
 			domElement.addEventListener( 'mouseout', mouseup, { passive: false } );
 
@@ -481,6 +481,7 @@ class Trackball {
 			self.positionPointers();
 
 			// IE needs the parameter for remove to work.
+			domElement.removeEventListener( 'mousemove', mousemove, { passive: false } );
 			domElement.removeEventListener( 'mouseup', mouseup, { passive: false } );
 			domElement.removeEventListener( 'mouseout', mouseup, { passive: false } );
 
