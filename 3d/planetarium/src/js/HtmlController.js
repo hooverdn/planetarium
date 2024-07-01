@@ -38,36 +38,6 @@ let altInterval = undefined;
 
 let minAlt = 0;
 
-/*
-function convertLocalCoordsToStandard( obj, euler ) {
-
-	if ( API.getSetting( 'view', 'coordStyle' ) !== 'Home Planet' ) return;
-
-	//console.log( `local to std before ${obj.ra}, ${obj.decl}, ${obj.bearing},` );
-
-	obj.decl = Utils.clamp( obj.decl, - 89.9999, 89.9999 );
-	euler.y = ( obj.ra - 180 ) * Math.PI / 180;
-	euler.x = obj.decl / 180 * Math.PI;
-	euler.z = obj.bearing / 180 * Math.PI;
-
-	let q2 = DecoratedPlanet.homePlanet.poleQ.conjugate();
-	conversionQ.setFromEuler( euler );
-	conversionQ.premultiply( q2 );
-	q2.conjugate();
-
-	euler.setFromQuaternion( conversionQ );
-	obj.ra = euler.y / Math.PI * 180 + 90;
-	if ( obj.ra < 0 ) obj.ra += 360;
-	if ( obj.ra >= 360 ) obj.ra -= 360;
-	obj.decl = euler.x / Math.PI * 180;
-	obj.bearing = euler.z / Math.PI * 90;
-
-	//console.log( `local to std after ${obj.ra}, ${obj.decl}, ${obj.bearing},` );
-	return obj;
-
-}
-*/
-
 function getTimeUnit( ev ) {
 
 	let id = ev.target.id;

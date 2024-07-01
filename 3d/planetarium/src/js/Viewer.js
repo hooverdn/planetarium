@@ -170,8 +170,6 @@ class Viewer {
 
 		}
 
-		//document.addEventListener( 'visibilitychange', viewer.saveViewElements.bind( viewer ) );
-
 		return viewer;
 
 	}
@@ -263,12 +261,7 @@ class Viewer {
 
 		const floating = ssettings.get( 'location', 'floating' );
 
-		//if ( floating === freeMode )
-		//	this.setLatLongAltFromWorldPosition( this.cameraWorldPosition );
-
 		this.setCameraPosition();
-		// Did we need to do this twice?
-		//DecoratedPlanet.homePlanet.updatePositionAndRotation();
 
 		// set elev and rotation
 		const tracking = ssettings.get( 'view', 'tracking' );
@@ -292,15 +285,6 @@ class Viewer {
 				this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
 
 			}
-
-			// } else {
-
-			// 	// Is this wrong in floating mode?
-			// 	this.rotateDegrees(
-			// 		ssettings.get( 'view', 'elevation' ),
-			// 		ssettings.get( 'view', 'rotation' ),
-			// 		ssettings.get( 'view', 'roll' )
-			// 	);
 
 			break;
 
@@ -837,10 +821,6 @@ class Viewer {
 		newHomePlanet = newHomePlanet || planets.earth;
 		let oldHomePlanet = DecoratedPlanet.homePlanet;
 
-		// if ( ssettings.get( 'location', 'floating' ) === freeMode )
-		// 	return this.setHomePlanetFree( oldHomePlanet, newHomePlanet );
-
-
 		if ( ! jaunt )
 			return this.setHomePlanetPlain( newHomePlanet );
 
@@ -914,7 +894,6 @@ class Viewer {
 
 		if ( this.tracking === 'point' ) {
 
-			// || ( this.tracking === 'none' && ssettings.get( 'location', 'floating' ) === freeMode ) ) {
 			this.camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
 
 		} else if ( this.tracking !== 'none' &&
@@ -978,7 +957,7 @@ class Viewer {
 		// Can't treat camera mode as *fixed* during slow jaunt.
 		// Free seems to work well.
 		const floating = ssettings.get( 'location', 'floating' );
-		if ( /* floating === freeMode || */ this.slowJauntIntervalId !== undefined ) {
+		if ( this.slowJauntIntervalId !== undefined ) {
 
 			this.setLatLongAltFromWorldPosition( this.cameraWorldPosition );
 			this.setCameraPosition();
@@ -1029,27 +1008,11 @@ class Viewer {
 		// Difference between tracking a point and not tracking will
 		// be slight, but real, if position is floating.
 		const tracking = ssettings.get( 'view', 'tracking' );
-		//const floating = ssettings.get( 'location', 'floating' );
 
 		switch ( tracking ) {
 
 		case 'none':
-			// if ( floating === freeMode ) {
-
-			// 	if ( this.cameraWorldQuaternion ) {
-
-			// 		this.setCameraRotationByWorldQuaternion(
-			// 			this.cameraWorldQuaternion
-			// 		);
-
-			// 	}
-
-			// } else {
-
 			this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
-
-			// }
-
 			break;
 
 		case 'point':
@@ -1233,27 +1196,6 @@ class Viewer {
 
 	}
 
-	// rotate( elevation, rotation, roll ) {
-
-	// 	Utils.rotate( this.camera, elevation, rotation + Math.PI / 2, roll );
-	// 	this.camera.updateWorldMatrix( true );
-	// 	this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
-	// 	this.computePlanetToCameraQuaternion();
-
-	// 	this.saveViewElements();
-
-	// }
-
-	// rotateDegrees( elevation, rotation, roll ) {
-
-	// 	this.rotate(
-	// 		Utils.radians( elevation ),
-	// 		Utils.radians( rotation ),
-	// 		Utils.radians( roll )
-	// 	);
-
-	// }
-
 	updateProjectionMatrix() {
 
 		this.camera.updateProjectionMatrix();
@@ -1339,7 +1281,6 @@ class Viewer {
 }
 
 let euler = new Euler( 0, 0, 0, 'YXZ' );
-//let conversionQ = new Quaternion();
 
 function convertLocalCoordsToStandard( ra, decl, bearing, quaternion ) {
 
@@ -1494,35 +1435,7 @@ Viewer.prototype.getQuaternionToPlanet = function () {
 // But updates are still changing it.
 Viewer.prototype.saveViewElements = function () {
 
-	// const euler = new Euler( 0, 0, 0, 'YXZ' );
-	// const equ = {};
-
 	return function () {
-
-		// euler.setFromQuaternion( this.camera.quaternion, 'YXZ' );
-
-		// let elevation = Utils.clamp( Utils.degrees( euler.x ), - 90, 90 );
-		// let rotation = Utils.degrees( euler.y ) - 90;
-		// let roll = this.noRoll() ? 0 : Utils.degrees( euler.z );
-
-		// if ( rotation > 180 ) rotation -= 360;
-		// else if ( rotation < - 180 ) rotation += 360;
-
-		// if ( Math.abs( elevation ) > 89.8 && roll === 0 ) {
-
-		// 	// A hack to prevent roll from getting lumped into
-		// 	// rotation in gimbal lock situation.
-		// 	// A better solution would be to make set from quaternion
-		// 	// give the closest solution to the old rotation.
-		// 	let oldRotation = ssettings.get( 'view', 'rotation' );
-		// 	roll = rotation - oldRotation;
-		// 	rotation = oldRotation;
-
-		// }
-
-		// ssettings.set( 'view', 'elevation', elevation, false );
-		// ssettings.set( 'view', 'rotation', rotation, false );
-		// ssettings.set( 'view', 'roll', roll, false );
 
 		this.camera.updateWorldMatrix( true );
 		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
@@ -1655,7 +1568,6 @@ Viewer.prototype.rotateCameraByPlanetQuaternion = function () {
 
 Viewer.prototype.getViewEquatorial = function () {
 
-	//const pole = new Vector3();
 	const q = new Quaternion();
 	const euler = new Euler();
 	return function ( equ ) {

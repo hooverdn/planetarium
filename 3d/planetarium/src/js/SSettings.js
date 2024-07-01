@@ -491,11 +491,7 @@ var defaultSettings = {
 	view: {
 		tracking: 'none',
 		'view-decimals': '1',
-		//elevation: - 89,
-		//rotation: 0,
-		//roll: 0,
 		noroll: false,
-		//equatorial: { ra: 0, decl: 0, bearing: 0 },
 		zoom: 1,
 		cwq: { x: 0, y: 0, z: 0, w: 1 },
 		pcq: { x: 0, y: 0, z: 0, w: 1 },
