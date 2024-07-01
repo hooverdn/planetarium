@@ -98,7 +98,7 @@ let ZoomControl = function ( viewer, domElement ) {
 
 	this.dispose = function () {
 
-		scope.domElement.removeEventListener( 'wheel', onMouseWheel, false );
+		scope.domElement.removeEventListener( 'wheel', onMouseWheel, { passive: true } );
 
 		scope.domElement.removeEventListener( 'touchstart', onTouchStart, false );
 		scope.domElement.removeEventListener( 'touchend', onTouchEnd, false );
@@ -250,7 +250,7 @@ let ZoomControl = function ( viewer, domElement ) {
 			 scope.enableZoom === false ||
 			 scope.active ) return;
 
-		event.preventDefault();
+		//event.preventDefault();
 		event.stopPropagation();
 
 		Annotation.annotate(
@@ -363,7 +363,7 @@ let ZoomControl = function ( viewer, domElement ) {
 
 	}
 
-	scope.domElement.addEventListener( 'wheel', onMouseWheel, false );
+	scope.domElement.addEventListener( 'wheel', onMouseWheel, { passive: true } );
 
 	scope.domElement.addEventListener( 'touchstart', onTouchStart, false );
 	scope.domElement.addEventListener( 'touchend', onTouchEnd, false );

@@ -300,7 +300,7 @@ function init2( window ) {
 	osTimeDiv.addEventListener( 'touchstart', dropMultiTouch, options1 );
 
 	webglDiv.addEventListener( 'touchstart', onDocumentTouchStart, { passive: true } );
-	webglDiv.addEventListener( 'touchmove', onDocumentTouchMove, options1 );
+	webglDiv.addEventListener( 'touchmove', onDocumentTouchMove, { passive: true } );
 	webglDiv.addEventListener( 'touchend', onDocumentTouchEnd, options1 );
 
 
@@ -1087,7 +1087,7 @@ function init2( window ) {
 	}
 
 	ctrlTab.addEventListener( 'mousedown', tdHandler, true );
-	ctrlTab.addEventListener( 'touchstart', tdHandler, true );
+	ctrlTab.addEventListener( 'touchstart', tdHandler, { passive: true } );
 	ctrlTab.addEventListener( 'keydown', ev => {
 
 		if ( ev.code === 'Enter' )
@@ -1192,7 +1192,7 @@ function init2( window ) {
 		switch ( touches.length ) {
 
 		case 1:
-			ev.preventDefault();
+			//ev.preventDefault();
 			//ev.stopPropagation();
 			singleTouch = true;
 			downX = pageX;
@@ -1271,7 +1271,7 @@ function init2( window ) {
 		switch ( touches.length ) {
 
 		case 1:
-			ev.preventDefault();
+			//ev.preventDefault();
 			//ev.stopPropagation();
 
 			if ( Math.abs( downX - pageX ) + Math.abs( downY - pageY ) > 20 ) {
@@ -1306,7 +1306,7 @@ function init2( window ) {
 			break;
 
 		case 2:
-			ev.preventDefault();
+			//ev.preventDefault();
 			if ( jauntTimeout !== undefined ) {
 
 				window.clearTimeout( jauntTimeout );
@@ -1317,7 +1317,7 @@ function init2( window ) {
 			break;
 
 		default:
-			ev.preventDefault();
+			//ev.preventDefault();
 			if ( jauntTimeout !== undefined ) {
 
 				window.clearTimeout( jauntTimeout );
@@ -1343,7 +1343,7 @@ function init2( window ) {
 		let pageX = touches[ 0 ].pageX || touches[ 0 ].clientX;
 		let pageY = touches[ 0 ].pageY || touches[ 0 ].clientY;
 
-		ev.preventDefault();
+		//ev.preventDefault();
 
 		switch ( touches.length ) {
 

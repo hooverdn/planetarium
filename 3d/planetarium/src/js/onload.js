@@ -79,7 +79,11 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		let element = document.getElementById( id );
 		if ( element !== null ) {
 
-			element.addEventListener( eventType, handler, { passive: false } );
+			element.addEventListener(
+				eventType,
+				handler,
+				{ passive: eventType.indexOf( 'touch' ) === 0 }
+			);
 
 		} else {
 
@@ -101,24 +105,23 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 			function touchstartListener( ev ) {
 
-				ev.preventDefault();
+				//ev.preventDefault();
 				//ev.stopPropagation();
 				element.addEventListener(
 					'touchend',
-					touchendListener,
-					false );
+					touchendListener, { passive: true } );
 				element.addEventListener(
 					'touchmove',
-					touchmoveListener, false );
+					touchmoveListener, { passive: true } );
 
 			}
 
 			function touchendListener( ev ) {
 
-				ev.preventDefault();
+				//ev.preventDefault();
 				//ev.stopPropagation();
-				element.removeEventListener( 'touchend', touchendListener, false );
-				element.removeEventListener( 'touchmove', touchmoveListener, false );
+				element.removeEventListener( 'touchend', touchendListener, { passive: true } );
+				element.removeEventListener( 'touchmove', touchmoveListener, { passive: true } );
 				handler( ev );
 
 			}
@@ -130,8 +133,8 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 				let touch = ev.touches[ 0 ];
 				if ( element !== document.elementFromPoint( touch.pageX, touch.pageY ) ) {
 
-					element.removeEventListener( 'touchend', touchendListener, false );
-					element.removeEventListener( 'touchmove', touchmoveListener, false );
+					element.removeEventListener( 'touchend', touchendListener, { passive: true } );
+					element.removeEventListener( 'touchmove', touchmoveListener, { passive: true } );
 
 				}
 
@@ -139,18 +142,16 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 			function touchcancelListener( ev ) {
 
-				ev.preventDefault();
-				element.removeEventListener( 'touchend', touchendListener, false );
-				element.removeEventListener( 'touchmove', touchmoveListener, false );
+				//ev.preventDefault();
+				element.removeEventListener( 'touchend', touchendListener, { passive: true } );
+				element.removeEventListener( 'touchmove', touchmoveListener, { passive: true } );
 
 			}
 
-			element.addEventListener(
-				'touchstart',
-				touchstartListener, false );
+			element.addEventListener( 'touchstart', touchstartListener, { passive: true } );
 			element.addEventListener(
 				'touchcancel',
-				touchcancelListener, false );
+				touchcancelListener, { passive: true } );
 
 
 			function mousedownListener( ev ) {
@@ -273,11 +274,11 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 			top = controls.scrollTop;
 			y = ev.touches[ 0 ].clientY;
-			controls.addEventListener( 'touchmove', touchmoveHandler, true );
-			controls.addEventListener( 'touchend', touchendHandler, true );
-			controls.addEventListener( 'touchcancel', touchendHandler, true );
+			controls.addEventListener( 'touchmove', touchmoveHandler, { passive: true } );
+			controls.addEventListener( 'touchend', touchendHandler, { passive: true } );
+			controls.addEventListener( 'touchcancel', touchendHandler, { passive: true } );
 
-		}, true );
+		}, { passive: true } );
 
 		function touchmoveHandler( ev ) {
 
@@ -290,9 +291,9 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		function touchendHandler() {
 
-			controls.removeEventListener( 'touchmove', touchmoveHandler, true );
-			controls.removeEventListener( 'touchend', touchendHandler, true );
-			controls.removeEventListener( 'touchcancel', touchendHandler, true );
+			controls.removeEventListener( 'touchmove', touchmoveHandler, { passive: true } );
+			controls.removeEventListener( 'touchend', touchendHandler, { passive: true } );
+			controls.removeEventListener( 'touchcancel', touchendHandler, { passive: true } );
 
 		}
 
