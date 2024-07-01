@@ -24,7 +24,6 @@
 
 import {
 	MOUSE,
-	Euler,
 	Quaternion
 } from '../../js/three.js/three.module.js';
 
@@ -39,10 +38,7 @@ let altInterval = undefined;
 
 let minAlt = 0;
 
-let obj = {};
-let euler = new Euler( 0, 0, 0, 'YXZ' );
-let conversionQ = new Quaternion();
-
+/*
 function convertLocalCoordsToStandard( obj, euler ) {
 
 	if ( API.getSetting( 'view', 'coordStyle' ) !== 'Home Planet' ) return;
@@ -70,6 +66,7 @@ function convertLocalCoordsToStandard( obj, euler ) {
 	return obj;
 
 }
+*/
 
 function getTimeUnit( ev ) {
 
@@ -111,6 +108,9 @@ class HtmlController {
 
 			}
 
+			let ra;
+			let decl;
+			let bearing;
 			switch ( section + '-' + item ) {
 
 			case 'location-latitude':
@@ -121,42 +121,25 @@ class HtmlController {
 				API.setLatLong( undefined, value );
 				break;
 
-			case 'view-elevation':
-				API.rotate( value, undefined, undefined );
-				break;
-
-			case 'view-rotation':
-				API.rotate( undefined, value, undefined );
-				break;
-
 			case 'view-declination':
-				obj.decl = value;
-				obj.ra = document.getElementById( 'rt_ascension-number' ).value;
-				obj.bearing = document.getElementById( 'bearing-number' ).value;
+				ra = document.getElementById( 'rt_ascension-number' ).value;
+				bearing = document.getElementById( 'bearing-number' ).value;
 
-				convertLocalCoordsToStandard( obj, euler );
-
-				API.rotateEquatorial( obj.ra, obj.decl, obj.bearing );
+				API.rotateEquatorial( ra, value, bearing );
 				break;
 
 			case 'view-rt_ascension':
-				obj.ra = value;
-				obj.decl = document.getElementById( 'declination-number' ).value;
-				obj.bearing = document.getElementById( 'bearing-number' ).value;
+				decl = document.getElementById( 'declination-number' ).value;
+				bearing = document.getElementById( 'bearing-number' ).value;
 
-				convertLocalCoordsToStandard( obj, euler );
-
-				API.rotateEquatorial( obj.ra, obj.decl, obj.bearing );
+				API.rotateEquatorial( value, decl, bearing );
 				break;
 
 			case 'view-bearing':
-				obj.ra = document.getElementById( 'rt_ascension-number' ).value;
-				obj.decl = document.getElementById( 'declination-number' ).value;
-				obj.bearing = value;
+				ra = document.getElementById( 'rt_ascension-number' ).value;
+				decl = document.getElementById( 'declination-number' ).value;
 
-				convertLocalCoordsToStandard( obj, euler );
-
-				API.rotateEquatorial( obj.ra, obj.decl, obj.bearing );
+				API.rotateEquatorial( ra, decl, value );
 				break;
 
 			case 'view-roll':

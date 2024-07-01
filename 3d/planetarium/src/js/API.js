@@ -76,12 +76,15 @@ class API {
 
 	static rotateEquatorial( ra, decl, bearing ) {
 
-		ra = ra === undefined ? ssettings.get( 'view', 'rt_ascension' ) : ra;
-		decl = decl === undefined
-			? ssettings.get( 'view', 'declination' )
-			: decl;
-		bearing = bearing === undefined ? ssettings.get( 'view', 'bearing' ) : bearing;
-		if ( viewer ) viewer.rotateEquatorial( ra, decl, bearing );
+		if ( viewer ) {
+
+			// If we convert to standard inside
+			// viewer.rotateEquatorial, then it is too expensive to
+			// get local values to fill in any undefineds.
+
+			viewer.rotateEquatorial( ra, decl, bearing );
+
+		}
 
 	}
 
@@ -541,17 +544,9 @@ class API {
 
 	}
 
-	static viewEquatorial( ra, decl, refPlanetName ) {
+	static getViewEquatorial( equ ) {
 
-		let refPlanet = API.getPlanetOrMoon( refPlanetName || 'earth' );
-		viewer.viewEquatorial( ra, decl, refPlanet );
-
-	}
-
-	static getViewEquatorial( refPlanetName, equ ) {
-
-		let refPlanet = API.getPlanetOrMoon( refPlanetName || 'earth' );
-		return viewer.getViewEquatorial( refPlanet, equ );
+		return viewer.getViewEquatorial( equ );
 
 	}
 
@@ -647,14 +642,13 @@ class API {
 	 *  of the target planet, in the coordinate system of the reference
 	 *  planet.  Return them in out.
 	 */
-	static getRaDecl( planetName, out, refPlanetName ) {
+	static getRaDecl( planetName, out ) {
 
 		let planet = API.getPlanetOrMoon( planetName );
-		let refPlanet = API.getPlanetOrMoon( refPlanetName );
 		let cameraWorldPos = API.getPositionInSolarSystem( viewer.camera, tmp );
 
 		return planet.getRaDeclDistance(
-			time.getTime(), cameraWorldPos, out, refPlanet
+			time.getTime(), cameraWorldPos, out
 		);
 
 	}

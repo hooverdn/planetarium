@@ -34,7 +34,7 @@ import {
 } from '../../js/three.js/three.module.js';
 
 import CameraWrapper from './CameraWrapper.js';
-import { unit, distance } from './StarBase.js';
+import { unit } from './StarBase.js';
 import { ssettings } from './SSettings.js';
 import DecoratedPlanet, { planets, moons } from './DecoratedPlanet.js';
 import LabelManager from './LabelManager.js';
@@ -68,10 +68,8 @@ const curCameraWPos = new Vector3();
 const localPos = new Vector3();
 const localSpherical = new Spherical();
 
-const wEuler = new Euler( 0, 0, 0, 'YXZ' );
-
 const floatingMode = Utils.floatingMode;
-const freeMode = Utils.freeMode;
+const fixedMode = Utils.fixedMode;
 
 
 function modLat( lat ) {
@@ -172,6 +170,8 @@ class Viewer {
 
 		}
 
+		//document.addEventListener( 'visibilitychange', viewer.saveViewElements.bind( viewer ) );
+
 		return viewer;
 
 	}
@@ -263,11 +263,12 @@ class Viewer {
 
 		const floating = ssettings.get( 'location', 'floating' );
 
-		if ( floating === freeMode )
-			this.setLatLongAltFromWorldPosition( this.cameraWorldPosition );
+		//if ( floating === freeMode )
+		//	this.setLatLongAltFromWorldPosition( this.cameraWorldPosition );
 
 		this.setCameraPosition();
-		DecoratedPlanet.homePlanet.updatePositionAndRotation();
+		// Did we need to do this twice?
+		//DecoratedPlanet.homePlanet.updatePositionAndRotation();
 
 		// set elev and rotation
 		const tracking = ssettings.get( 'view', 'tracking' );
@@ -277,19 +278,29 @@ class Viewer {
 
 		case '':
 		case 'none':
-			if ( floating === freeMode ) {
+			if ( floating === fixedMode ) {
 
-				this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
+				//this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
+				this.rotateCameraByPlanetQuaternion(
+					DecoratedPlanet.homePlanet,
+					this.planetCameraQuaternion
+				);
+				this.computePlanetToCameraQuaternion( DecoratedPlanet.homePlanet );
 
 			} else {
 
-				this.rotateDegrees(
-					ssettings.get( 'view', 'elevation' ),
-					ssettings.get( 'view', 'rotation' ),
-					ssettings.get( 'view', 'roll' )
-				);
+				this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
 
 			}
+
+			// } else {
+
+			// 	// Is this wrong in floating mode?
+			// 	this.rotateDegrees(
+			// 		ssettings.get( 'view', 'elevation' ),
+			// 		ssettings.get( 'view', 'rotation' ),
+			// 		ssettings.get( 'view', 'roll' )
+			// 	);
 
 			break;
 
@@ -826,8 +837,8 @@ class Viewer {
 		newHomePlanet = newHomePlanet || planets.earth;
 		let oldHomePlanet = DecoratedPlanet.homePlanet;
 
-		if ( ssettings.get( 'location', 'floating' ) === freeMode )
-			return this.setHomePlanetFree( oldHomePlanet, newHomePlanet );
+		// if ( ssettings.get( 'location', 'floating' ) === freeMode )
+		// 	return this.setHomePlanetFree( oldHomePlanet, newHomePlanet );
 
 
 		if ( ! jaunt )
@@ -901,9 +912,9 @@ class Viewer {
 
 		}
 
-		if ( this.tracking === 'point' ||
-			 ( this.tracking === 'none' && ssettings.get( 'location', 'floating' ) === freeMode ) ) {
+		if ( this.tracking === 'point' ) {
 
+			// || ( this.tracking === 'none' && ssettings.get( 'location', 'floating' ) === freeMode ) ) {
 			this.camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
 
 		} else if ( this.tracking !== 'none' &&
@@ -967,7 +978,7 @@ class Viewer {
 		// Can't treat camera mode as *fixed* during slow jaunt.
 		// Free seems to work well.
 		const floating = ssettings.get( 'location', 'floating' );
-		if ( floating === freeMode || this.slowJauntIntervalId !== undefined ) {
+		if ( /* floating === freeMode || */ this.slowJauntIntervalId !== undefined ) {
 
 			this.setLatLongAltFromWorldPosition( this.cameraWorldPosition );
 			this.setCameraPosition();
@@ -1018,26 +1029,26 @@ class Viewer {
 		// Difference between tracking a point and not tracking will
 		// be slight, but real, if position is floating.
 		const tracking = ssettings.get( 'view', 'tracking' );
-		const floating = ssettings.get( 'location', 'floating' );
+		//const floating = ssettings.get( 'location', 'floating' );
 
 		switch ( tracking ) {
 
 		case 'none':
-			if ( floating === freeMode ) {
+			// if ( floating === freeMode ) {
 
-				if ( this.cameraWorldQuaternion ) {
+			// 	if ( this.cameraWorldQuaternion ) {
 
-					this.setCameraRotationByWorldQuaternion(
-						this.cameraWorldQuaternion
-					);
+			// 		this.setCameraRotationByWorldQuaternion(
+			// 			this.cameraWorldQuaternion
+			// 		);
 
-				}
+			// 	}
 
-			} else {
+			// } else {
 
-				this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
+			this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
 
-			}
+			// }
 
 			break;
 
@@ -1222,26 +1233,26 @@ class Viewer {
 
 	}
 
-	rotate( elevation, rotation, roll ) {
+	// rotate( elevation, rotation, roll ) {
 
-		Utils.rotate( this.camera, elevation, rotation + Math.PI / 2, roll );
-		this.camera.updateWorldMatrix( true );
-		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
-		this.computePlanetToCameraQuaternion();
+	// 	Utils.rotate( this.camera, elevation, rotation + Math.PI / 2, roll );
+	// 	this.camera.updateWorldMatrix( true );
+	// 	this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
+	// 	this.computePlanetToCameraQuaternion();
 
-		this.saveViewElements();
+	// 	this.saveViewElements();
 
-	}
+	// }
 
-	rotateDegrees( elevation, rotation, roll ) {
+	// rotateDegrees( elevation, rotation, roll ) {
 
-		this.rotate(
-			Utils.radians( elevation ),
-			Utils.radians( rotation ),
-			Utils.radians( roll )
-		);
+	// 	this.rotate(
+	// 		Utils.radians( elevation ),
+	// 		Utils.radians( rotation ),
+	// 		Utils.radians( roll )
+	// 	);
 
-	}
+	// }
 
 	updateProjectionMatrix() {
 
@@ -1327,52 +1338,41 @@ class Viewer {
 
 }
 
-Viewer.prototype.rotateEquatorial = function () {
+let euler = new Euler( 0, 0, 0, 'YXZ' );
+//let conversionQ = new Quaternion();
 
-	const eqQ = new Quaternion();
+function convertLocalCoordsToStandard( ra, decl, bearing, quaternion ) {
 
-	return function ( ra, decl, bearing ) {
+	decl = Utils.clamp( decl, - 89.99999, 89.99999 );
+	euler.set(
+		Utils.radians( decl ),
+		Utils.radians( ra - 90 ),
+		Utils.radians( bearing ),
+		'YXZ'
+	);
+	quaternion.setFromEuler( euler );
 
-		eqQ.copy( this.cameraWorldQuaternion );
-		wEuler.setFromQuaternion( eqQ, 'YXZ' );
-		wEuler.x = Utils.radians( decl );
-		wEuler.y = Utils.radians( ra - 90 );
-		if ( bearing !== undefined ) {
+	if ( ssettings.get( 'view', 'coordStyle' ) === 'Home Planet' ) {
 
-			wEuler.z = Utils.radians( bearing );
+		let q2 = DecoratedPlanet.homePlanet.poleQ.conjugate();
+		quaternion.premultiply( q2 );
+		q2.conjugate();
 
-		}
+	}
 
-		this.cameraWorldQuaternion.setFromEuler( wEuler );
+	return quaternion;
 
-		this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
-		this.computePlanetToCameraQuaternion();
-		this.saveViewElements();
+}
 
-	};
+Viewer.prototype.rotateEquatorial = function ( ra, decl, bearing ) {
 
-}();
+	convertLocalCoordsToStandard( ra, decl, bearing, this.cameraWorldQuaternion );
 
-Viewer.prototype.viewEquatorial = function () {
+	this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
+	this.computePlanetToCameraQuaternion();
+	this.saveViewElements();
 
-	const sphTmp = new Spherical();
-	const wPosTmp = new Vector3();
-
-	return function ( ra, decl, refPlanet ) {
-
-		sphTmp.set(
-			distance,
-			Utils.radians( 90 - decl ),
-			Utils.radians( ra + 90 )
-		);
-		wPosTmp.setFromSpherical( sphTmp );
-		let pole = new Vector3().setFromSpherical( refPlanet.northPole );
-
-		this.viewWPos( wPosTmp, pole );
-
-	};
-
-}();
+};
 
 Viewer.prototype.viewWPos = function () {
 
@@ -1494,54 +1494,39 @@ Viewer.prototype.getQuaternionToPlanet = function () {
 // But updates are still changing it.
 Viewer.prototype.saveViewElements = function () {
 
-	const euler = new Euler( 0, 0, 0, 'YXZ' );
-	const eqQ = new Quaternion();
+	// const euler = new Euler( 0, 0, 0, 'YXZ' );
+	// const equ = {};
 
 	return function () {
 
-		euler.setFromQuaternion( this.camera.quaternion, 'YXZ' );
+		// euler.setFromQuaternion( this.camera.quaternion, 'YXZ' );
 
-		let elevation = Utils.clamp( Utils.degrees( euler.x ), - 90, 90 );
-		let rotation = Utils.degrees( euler.y ) - 90;
-		let roll = this.noRoll() ? 0 : Utils.degrees( euler.z );
+		// let elevation = Utils.clamp( Utils.degrees( euler.x ), - 90, 90 );
+		// let rotation = Utils.degrees( euler.y ) - 90;
+		// let roll = this.noRoll() ? 0 : Utils.degrees( euler.z );
 
-		if ( rotation > 180 ) rotation -= 360;
-		else if ( rotation < - 180 ) rotation += 360;
+		// if ( rotation > 180 ) rotation -= 360;
+		// else if ( rotation < - 180 ) rotation += 360;
 
-		if ( Math.abs( elevation ) > 89.8 && roll === 0 ) {
+		// if ( Math.abs( elevation ) > 89.8 && roll === 0 ) {
 
-			// A hack to prevent roll from getting lumped into
-			// rotation in gimbal lock situation.
-			// A better solution would be to make set from quaternion
-			// give the closest solution to the old rotation.
-			let oldRotation = ssettings.get( 'view', 'rotation' );
-			roll = rotation - oldRotation;
-			rotation = oldRotation;
+		// 	// A hack to prevent roll from getting lumped into
+		// 	// rotation in gimbal lock situation.
+		// 	// A better solution would be to make set from quaternion
+		// 	// give the closest solution to the old rotation.
+		// 	let oldRotation = ssettings.get( 'view', 'rotation' );
+		// 	roll = rotation - oldRotation;
+		// 	rotation = oldRotation;
 
-		}
+		// }
 
-		ssettings.set( 'view', 'elevation', elevation, false );
-		ssettings.set( 'view', 'rotation', rotation, false );
-		ssettings.set( 'view', 'roll', roll, false );
+		// ssettings.set( 'view', 'elevation', elevation, false );
+		// ssettings.set( 'view', 'rotation', rotation, false );
+		// ssettings.set( 'view', 'roll', roll, false );
 
 		this.camera.updateWorldMatrix( true );
 		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
 		this.camera.getWorldPosition( this.cameraWorldPosition );
-
-		eqQ.copy( this.cameraWorldQuaternion );
-
-		wEuler.setFromQuaternion( eqQ, 'YXZ' );
-		let ra = Utils.degrees( Math.PI / 2 + wEuler.y );
-		if ( ra < 0 ) ra += 360;
-		if ( ra > 360 ) ra -= 360;
-		let decl = Utils.clamp( Utils.degrees( wEuler.x ), - 90, 90 );
-		let bearing = Utils.degrees( wEuler.z );
-		if ( bearing < - 180 ) bearing += 360;
-		if ( bearing > 180 ) bearing -= 360;
-
-		ssettings.set( 'view', 'declination', decl, false );
-		ssettings.set( 'view', 'rt_ascension', ra, false );
-		ssettings.set( 'view', 'bearing', bearing, true );
 
 		ssettings.set(
 			'view', 'cwq',
@@ -1553,7 +1538,10 @@ Viewer.prototype.saveViewElements = function () {
 			Utils.positionToObject( this.cameraWorldPosition )
 		);
 
-		if ( this.trackedPlanet ) this.savePlanetCameraQuaternion();
+		if ( ! this.trackedPlanet )
+			this.computePlanetToCameraQuaternion( DecoratedPlanet.homePlanet );
+
+		this.savePlanetCameraQuaternion();
 
 		this.fireViewListeners();
 
@@ -1667,24 +1655,30 @@ Viewer.prototype.rotateCameraByPlanetQuaternion = function () {
 
 Viewer.prototype.getViewEquatorial = function () {
 
-	const pole = new Vector3();
+	//const pole = new Vector3();
 	const q = new Quaternion();
 	const euler = new Euler();
-	return function ( refPlanet, equ ) {
+	return function ( equ ) {
 
 		equ = equ || {};
 
-		pole.setFromSpherical( refPlanet.northPole );
-		q.setFromUnitVectors( pole, Utils.yaxis );
-		q.multiply( this.cameraWorldQuaternion );
-		euler.setFromQuaternion( q, 'YXZ' );
-		let ra = Utils.degrees( Math.PI / 2 + euler.y );
-		if ( ra < 0 ) ra += 360;
-		if ( ra > 360 ) ra -= 360;
-		let decl = Utils.clamp( Utils.degrees( euler.x ), - 90, 90 );
+		q.copy( this.cameraWorldQuaternion );
 
+		if ( ssettings.get( 'view', 'coordStyle' ) === 'Home Planet' ) {
+
+			q.premultiply( DecoratedPlanet.homePlanet.poleQ );
+
+		}
+
+		euler.setFromQuaternion( q, 'YXZ' );
+
+		let ra = 90 + Utils.degrees( euler.y );
+		if ( ra < 0 ) ra += 360;
+		if ( ra >= 360 ) ra -= 360;
 		equ.ra = ra;
-		equ.decl = decl;
+
+		equ.decl = Utils.clamp( Utils.degrees( euler.x ), - 89.99999, 89.99999 );
+		equ.bearing = Utils.degrees( euler.z );
 
 		return equ;
 

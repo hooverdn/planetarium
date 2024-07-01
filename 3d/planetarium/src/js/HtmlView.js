@@ -22,19 +22,20 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-import {
-	Euler,
-	Quaternion
-} from '../../js/three.js/three.module.js';
+// import {
+// 	Euler,
+// 	Quaternion
+// } from '../../js/three.js/three.module.js';
 import Utils from './Utils.js';
 import API from './API.js';
 import Annotation from './Annotation.js';
 import { minAlt } from './HtmlController.js';
-import DecoratedPlanet from './DecoratedPlanet.js';
+//import DecoratedPlanet from './DecoratedPlanet.js';
+//import { viewer } from './Viewer.js';
 const floatModeNames = Utils.floatModeNames;
 
-let isMobile = navigator && navigator.userAgent ?
-	navigator.userAgent.indexOf( 'Mobile' ) >= 0 : false;
+//let isMobile = navigator && navigator.userAgent ?
+//	navigator.userAgent.indexOf( 'Mobile' ) >= 0 : false;
 
 const roundToStepAsString = Utils.roundToStepAsString;
 
@@ -99,34 +100,34 @@ function capitalize( str ) {
 }
 
 let obj = {};
-let euler = new Euler( 0, 0, 0, 'YXZ' );
-let conversionQ = new Quaternion();
+// let euler = new Euler( 0, 0, 0, 'YXZ' );
+// let conversionQ = new Quaternion();
 
-function convertStandardCoordsToLocal( obj, euler ) {
+// function convertStandardCoordsToLocal( obj, euler ) {
 
-	if ( API.getSetting( 'view', 'coordStyle' ) !== 'Home Planet' ) return;
+// 	if ( API.getSetting( 'view', 'coordStyle' ) !== 'Home Planet' ) return;
 
-	//console.log( `std to local before ${obj.ra}, ${obj.decl}, ${obj.bearing},` );
-	obj.decl = Utils.clamp( obj.decl, - 89.9999, 89.9999 );
-	euler.y = ( obj.ra - 90 ) * Math.PI / 180;
-	euler.x = obj.decl / 180 * Math.PI;
-	euler.z = obj.bearing / 180 * Math.PI;
+// 	//console.log( `std to local before ${obj.ra}, ${obj.decl}, ${obj.bearing},` );
+// 	obj.decl = Utils.clamp( obj.decl, - 89.9999, 89.9999 );
+// 	euler.y = ( obj.ra - 90 ) * Math.PI / 180;
+// 	euler.x = obj.decl / 180 * Math.PI;
+// 	euler.z = obj.bearing / 180 * Math.PI;
 
-	conversionQ.setFromEuler( euler );
-	let q2 = DecoratedPlanet.homePlanet.poleQ;
-	conversionQ.premultiply( q2 );
+// 	conversionQ.setFromEuler( euler );
+// 	let q2 = DecoratedPlanet.homePlanet.poleQ;
+// 	conversionQ.premultiply( q2 );
 
-	euler.setFromQuaternion( conversionQ );
-	obj.ra = euler.y / Math.PI * 180 + 180;
-	if ( obj.ra < 0 ) obj.ra += 360;
-	if ( obj.ra >= 360 ) obj.ra -= 360;
-	obj.decl = euler.x / Math.PI * 180;
-	obj.bearing = euler.z / Math.PI * 180;
+// 	euler.setFromQuaternion( conversionQ );
+// 	obj.ra = euler.y / Math.PI * 180 + 180;
+// 	if ( obj.ra < 0 ) obj.ra += 360;
+// 	if ( obj.ra >= 360 ) obj.ra -= 360;
+// 	obj.decl = euler.x / Math.PI * 180;
+// 	obj.bearing = euler.z / Math.PI * 180;
 
-	//console.log( `std to local after ${obj.ra}, ${obj.decl}, ${obj.bearing},` );
-	return obj;
+// 	//console.log( `std to local after ${obj.ra}, ${obj.decl}, ${obj.bearing},` );
+// 	return obj;
 
-}
+// }
 
 
 
@@ -298,34 +299,9 @@ class HtmlView {
 
 		API.addSettingsListener( 'view', 'tracking', Thizz.setTracking );
 
-		API.addSettingsListener( 'view', 'declination', function ( decl ) {
+		API.addSettingsListener( 'view', 'cwq', function () {
 
-			Thizz.setNumber( 'view', 'declination', decl );
-			Thizz.setRaAndDecl(
-				API.getSetting( 'view', 'rt_ascension' ),
-				decl,
-				API.getSetting( 'view', 'bearing' )
-			);
-
-		} );
-		API.addSettingsListener( 'view', 'rt_ascension', function ( ra ) {
-
-			Thizz.setNumber( 'view', 'rt_ascension', ra );
-			Thizz.setRaAndDecl(
-				ra,
-				API.getSetting( 'view', 'declination' ),
-				API.getSetting( 'view', 'bearing' )
-			);
-
-		} );
-		API.addSettingsListener( 'view', 'bearing', function ( bearing ) {
-
-			Thizz.setNumber( 'view', 'bearing', bearing );
-			Thizz.setRaAndDecl(
-				API.getSetting( 'view', 'rt_ascension' ),
-				API.getSetting( 'view', 'declination' ),
-				bearing
-			);
+			Thizz.setViewEquatorial();
 
 		} );
 		API.addSettingsListener( 'view', 'zoom', function ( val ) {
@@ -339,7 +315,7 @@ class HtmlView {
 			( sb ) => {
 
 				Thizz.setValue( 'view', 'coordStyle', sb );
-				Thizz.setRaAndDecl();
+				Thizz.setViewEquatorial();
 
 			}
 		);
@@ -489,7 +465,7 @@ class HtmlView {
 
 	static setNumber( section, item, value ) {
 
-		value = value || API.getSetting( section, item );
+		value = value === undefined ? API.getSetting( section, item ) : value;
 
 		const range = document.getElementById( item + '-range' );
 		if ( range ) range.value = roundToStepAsString( value, range.step );
@@ -717,29 +693,30 @@ class HtmlView {
 
 	}
 
-	static setRaAndDecl( ra, decl, bearing ) {
+	static setViewEquatorial() {
 
-		obj.ra = ra || API.getSetting( 'view', 'rt_ascension' );
-		obj.decl = decl || API.getSetting( 'view', 'declination' );
-		obj.bearing = bearing || API.getSetting( 'view', 'bearing' );
+		API.getViewEquatorial( obj );
+		// obj.ra = ra || API.getSetting( 'view', 'rt_ascension' );
+		// obj.decl = decl || API.getSetting( 'view', 'declination' );
+		// obj.bearing = bearing || API.getSetting( 'view', 'bearing' );
 
-		convertStandardCoordsToLocal( obj, euler );
+		// convertStandardCoordsToLocal( obj, euler );
 
-		let elem = document.getElementById( 'os-RA' );
-		if ( elem ) {
+		// let elem = document.getElementById( 'os-RA' );
+		// if ( elem ) {
 
-			elem.innerHTML =
-				'RA: ' + roundToStepAsString( obj.ra, 0.01 );
+		// 	elem.innerHTML =
+		// 		'RA: ' + roundToStepAsString( obj.ra, 0.01 );
 
-		}
+		// }
 
-		elem = document.getElementById( 'os-D' );
-		if ( elem ) {
+		// elem = document.getElementById( 'os-D' );
+		// if ( elem ) {
 
-			elem.innerHTML =
-				'D: ' + roundToStepAsString( obj.decl, 0.01 );
+		// 	elem.innerHTML =
+		// 		'D: ' + roundToStepAsString( obj.decl, 0.01 );
 
-		}
+		// }
 		// elem = document.getElementById( 'os-B' );
 		// if ( elem ) {
 
@@ -1017,9 +994,9 @@ class HtmlView {
 		//Thizz.setNumber( 'view', 'rotation' );
 		//Thizz.setNumber( 'view', 'roll' );
 		Thizz.setValue( 'view', 'view-decimals' );
-		Thizz.setNumber( 'view', 'declination' );
-		Thizz.setNumber( 'view', 'rt_ascension' );
-		Thizz.setNumber( 'view', 'bearing' );
+		//Thizz.setNumber( 'view', 'declination' );
+		//Thizz.setNumber( 'view', 'rt_ascension' );
+		//Thizz.setNumber( 'view', 'bearing' );
 		Thizz.setNumberLogarithmic( 'view', 'zoom' );
 		Thizz.setNumber( 'view', 'baseTimeUpdateInterval' );
 		Thizz.setPlanetOptionVisibility();
@@ -1027,7 +1004,7 @@ class HtmlView {
 		//Thizz.setVisibilityByAltitude( API.getSetting( 'location', 'altitude' ) );
 		Thizz.setNoRoll();
 
-		//Thizz.setRaAndDecl();
+		Thizz.setViewEquatorial();
 
 	}
 	static setTimeValues() {
@@ -1144,9 +1121,9 @@ class HtmlView {
 		}
 
 	}
-	static initValues( window, isMobileIn ) {
+	static initValues() {
 
-		isMobile = isMobileIn;
+		//isMobile = isMobileIn;
 
 		// initialize controls from settings
 		Thizz.setLocationValues();

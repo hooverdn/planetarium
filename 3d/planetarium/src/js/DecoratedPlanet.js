@@ -1875,6 +1875,8 @@ DecoratedPlanet.prototype.getSpherical = function () {
  *
  *  <p>If <code>refPlanet</code> is defined and is not Earth, give RA
  *  and declination in its coordinate system.
+ *
+ *  <p>The time argument is needed to support finite speed of light.
  */
 DecoratedPlanet.prototype.getRaDeclDistance = function () {
 

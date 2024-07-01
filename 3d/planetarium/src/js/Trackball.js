@@ -57,6 +57,8 @@ const sph = new Spherical();
 const northPole = new Vector3();
 const orbitalPole = new Vector3();
 
+const equ = {}; // Equatorial coordinates of view.
+
 class Trackball {
 
 	constructor( renderer, controls, render ) {
@@ -374,14 +376,16 @@ class Trackball {
 		// camera location to be the same.
 		if ( viewer && DecoratedPlanet.homePlanet ) {
 
+			viewer.getViewEquatorial( equ );
+
 			this.poleGroup.rotation.reorder( 'YXZ' );
 			this.poleGroup.rotation.z = 0;
 			this.poleGroup.rotation.x =
-				- Math.PI / 2 + ssettings.get( 'view', 'declination' ) * Math.PI / 180;
+				- Math.PI / 2 + Utils.radians( equ.decl );
 			this.poleGroup.rotation.y =
-				Math.PI / 2 - ssettings.get( 'view', 'bearing' ) * Math.PI / 180;
+				Math.PI / 2 - Utils.radians( equ.bearing );
 
-			this.poleGroup.rotateOnAxis( Utils.yaxis, ssettings.get( 'view', 'rt_ascension' ) * Math.PI / 180 );
+			this.poleGroup.rotateOnAxis( Utils.yaxis, Utils.radians( equ.ra ) );
 
 		}
 

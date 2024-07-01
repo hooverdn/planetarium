@@ -45,7 +45,7 @@ class Utils {
 
 Utils.fixedMode = 0;
 Utils.floatingMode = 1;
-Utils.freeMode = 2;
+//Utils.freeMode = 2;
 
 Utils.floatModeNames = [ 'Fixed', 'Floating', 'Free' ];
 
