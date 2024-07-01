@@ -106,12 +106,7 @@ let CameraControl = function ( viewer, renderer ) {
 		inHomePlanet = undefined;
 		mouseMoved = false;
 
-		if ( ssettings.get( 'information', 'crosshairs' ) ) {
-
-			let crosshairs = document.getElementById( 'crosshairs' );
-			if ( crosshairs ) crosshairs.style.display = 'block';
-
-		}
+		API.showCrosshairs();
 
 	}
 
@@ -137,12 +132,7 @@ let CameraControl = function ( viewer, renderer ) {
 			crossedBounds = false;
 			inHomePlanet = undefined;
 
-			if ( ssettings.get( 'information', 'crosshairs' ) ) {
-
-				let crosshairs = document.getElementById( 'crosshairs' );
-				if ( crosshairs ) crosshairs.style.display = 'block';
-
-			}
+			API.showCrosshairs();
 
 			break;
 
@@ -343,8 +333,7 @@ let CameraControl = function ( viewer, renderer ) {
 
 		}
 
-		let crosshairs = document.getElementById( 'crosshairs' );
-		if ( crosshairs ) crosshairs.style.display = 'none';
+		API.hideCrosshairs();
 
 	}
 
@@ -357,8 +346,7 @@ let CameraControl = function ( viewer, renderer ) {
 		domElement.addEventListener( 'mousedown', mousedown, { passive: false } );
 		domElement.addEventListener( 'keydown', key, true );
 
-		let crosshairs = document.getElementById( 'crosshairs' );
-		if ( crosshairs ) crosshairs.style.display = 'none';
+		API.hideCrosshairs();
 
 	}
 

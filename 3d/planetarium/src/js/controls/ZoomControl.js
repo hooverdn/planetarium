@@ -72,6 +72,7 @@ import Utils from '../Utils.js';
 import DecoratedPlanet from '../DecoratedPlanet.js';
 import ShadowStar from '../ShadowStar.js';
 import Annotation from '../Annotation.js';
+import API from '../API.js';
 
 
 let ZoomControl = function ( viewer, domElement ) {
@@ -269,7 +270,6 @@ let ZoomControl = function ( viewer, domElement ) {
 
 		case 2:
 
-			event.preventDefault();
 			// Propagate to planetarium.js handler so it can kill
 			// context menu timeout.
 			//event.stopPropagation();
@@ -279,6 +279,7 @@ let ZoomControl = function ( viewer, domElement ) {
 			Annotation.annotate( 'Two-finger pinch', 'quickfade' );
 			handleTouchStartZoom( event );
 			scope.active = true;
+			API.showCrosshairs();
 
 			break;
 
@@ -322,6 +323,7 @@ let ZoomControl = function ( viewer, domElement ) {
 		handleTouchEnd( event );
 
 		scope.active = false;
+		API.hideCrosshairs();
 
 	}
 

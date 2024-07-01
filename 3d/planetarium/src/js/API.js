@@ -694,6 +694,24 @@ class API {
 
 	}
 
+	static showCrosshairs() {
+
+		if ( ssettings.get( 'information', 'crosshairs' ) ) {
+
+			let crosshairs = document.getElementById( 'crosshairs' );
+			if ( crosshairs ) crosshairs.style.display = 'block';
+
+		}
+
+	}
+
+	static hideCrosshairs() {
+
+		let crosshairs = document.getElementById( 'crosshairs' );
+		if ( crosshairs ) crosshairs.style.display = 'none';
+
+	}
+
 }
 
 

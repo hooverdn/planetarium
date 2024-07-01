@@ -35,6 +35,7 @@ import {
 	Spherical,
 	Vector3,
 } from '../../js/three.js/three.module.js';
+import API from './API.js';
 import DecoratedPlanet, { planets, moons } from './DecoratedPlanet.js';
 import { viewer } from './Viewer.js';
 import { ssettings } from './SSettings.js';
@@ -466,12 +467,7 @@ class Trackball {
 			domElement.addEventListener( 'mouseup', mouseup, { passive: false } );
 			domElement.addEventListener( 'mouseout', mouseup, { passive: false } );
 
-			// if ( ssettings.get( 'information', 'crosshairs' ) ) {
-
-			// 	let crosshairs = document.getElementById( 'crosshairs' );
-			// 	if ( crosshairs ) crosshairs.style.display = 'block';
-
-			// }
+			API.showCrosshairs();
 
 		}
 
@@ -493,6 +489,8 @@ class Trackball {
 			self.globalRender();
 
 			self.controls.enable();
+
+			API.hideCrosshairs();
 
 		}
 
@@ -574,8 +572,7 @@ class Trackball {
 				domElement.addEventListener( 'touchmove', touchmove, { passive: false } );
 				domElement.addEventListener( 'touchend', touchend, { passive: false } );
 
-				let crosshairs = document.getElementById( 'crosshairs' );
-				if ( crosshairs ) crosshairs.style.display = 'block';
+				API.showCrosshairs();
 
 				break;
 
@@ -593,9 +590,7 @@ class Trackball {
 
 			self.positionPointers();
 
-			// IE needs the parameter for remove to work.
-			domElement.removeEventListener( 'touchmove', touchmove, { passive: false } );
-			domElement.removeEventListener( 'touchend', touchend, { passive: false } );
+			API.hideCrosshairs();
 
 			// Avoid jerk after mouseup.
 			self.globalRender();

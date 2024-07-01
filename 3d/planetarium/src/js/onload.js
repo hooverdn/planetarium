@@ -591,6 +591,10 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'declination-number', 'blur', HtmlView.blurNumber );
 		addListenerById(
 			'declination-number', 'mouseup', preventMouseWheelDefault );
+		addListenerById( 'declination-number', 'mouseenter', API.showCrosshairs );
+		addListenerById( 'declination-number', 'mouseleave', API.hideCrosshairs );
+		addListenerById( 'declination-range', 'mouseenter', API.showCrosshairs );
+		addListenerById( 'declination-range', 'mouseleave', API.hideCrosshairs );
 
 		addListenerById(
 			'rt_ascension-range', input,
@@ -609,6 +613,10 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'rt_ascension-number', 'blur', HtmlView.blurNumber );
 		addListenerById(
 			'rt_ascension-number', 'mouseup', preventMouseWheelDefault );
+		addListenerById( 'rt_ascension-number', 'mouseenter', API.showCrosshairs );
+		addListenerById( 'rt_ascension-number', 'mouseleave', API.hideCrosshairs );
+		addListenerById( 'rt_ascension-range', 'mouseenter', API.showCrosshairs );
+		addListenerById( 'rt_ascension-range', 'mouseleave', API.hideCrosshairs );
 
 		addListenerById(
 			'bearing-range', input,
@@ -626,6 +634,10 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		// 		'view', 'bearing', 'number', 'range', - 180, 180 ) );
 		addListenerById( 'bearing-number', 'blur', HtmlView.blurNumber );
 		addListenerById( 'bearing-number', 'mouseup', preventMouseWheelDefault );
+		addListenerById( 'bearing-number', 'mouseenter', API.showCrosshairs );
+		addListenerById( 'bearing-number', 'mouseleave', API.hideCrosshairs );
+		addListenerById( 'bearing-range', 'mouseenter', API.showCrosshairs );
+		addListenerById( 'bearing-range', 'mouseleave', API.hideCrosshairs );
 
 		addListenerById(
 			'zoom-range', input,
@@ -645,6 +657,10 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		// );
 		addListenerById( 'zoom-number', 'blur', HtmlView.blurNumber );
 		addListenerById( 'zoom-number', 'mouseup', preventMouseWheelDefault );
+		addListenerById( 'zoom-number', 'mouseenter', API.showCrosshairs );
+		addListenerById( 'zoom-number', 'mouseleave', API.hideCrosshairs );
+		addListenerById( 'zoom-range', 'mouseenter', API.showCrosshairs );
+		addListenerById( 'zoom-range', 'mouseleave', API.hideCrosshairs );
 
 		addListenerById( 'view-planet', 'change',
 						 () => HC.viewPlanet( 'view', 'view-planet' ) );
