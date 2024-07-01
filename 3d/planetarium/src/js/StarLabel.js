@@ -77,7 +77,7 @@ const colorBlindFriendlyColors = [
 
 const naturalColors = [
 
-	'hsl(3,80%,60%)', // orange
+	'hsl(3,85%,60%)', // orange
 	'hsl(60,80%,52%)', // yellow
 	'hsl(105,80%,52%)', // yellow-green
 	'hsl(180,80%,50%)', // blue-green
