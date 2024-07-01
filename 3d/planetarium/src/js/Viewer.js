@@ -1081,13 +1081,8 @@ class Viewer {
 			homePlanet.computeLightAndRotationOffsets( this.altitude * homePlanet.radius );
 			// Compensate for planet appearing lightOffset behind in time.
 			longitude += homePlanet.rotationOffset;
-
-			// console.log(
-			// 	homePlanet.name,
-			// 	this.longitude.toFixed( 1 ),
-			// 	longitude.toFixed( 1 ),
-			// 	homePlanet.rotationOffset.toFixed( 2 )
-			// );
+			if ( longitude > 180 ) this.longitude -= 360;
+			else if ( longitude < - 180 ) this.longitude += 360;
 
 		}
 
@@ -1137,15 +1132,15 @@ class Viewer {
 		this.latitude = latitude === undefined ?
 			this.latitude :
 			modLat( latitude );
-		this.longitude = longitude === undefined ?
-			this.longitude :
-			longitude;
+		if ( longitude !== undefined ) this.longitude = longitude;
 
 		const homePlanet = DecoratedPlanet.homePlanet;
 		if ( homePlanet ) {
 
 			homePlanet.computeLightAndRotationOffsets( this.altitude * homePlanet.radius );
 			longitude += homePlanet.rotationOffset;
+			if ( longitude > 180 ) longitude -= 360;
+			else if ( longitude < - 180 ) longitude += 360;
 
 		}
 
@@ -1243,6 +1238,9 @@ class Viewer {
 			this.longitude -= homePlanet.rotationOffset;
 
 		}
+
+		if ( this.longitude > 180 ) this.longitude -= 360;
+		if ( this.longitude < - 180 ) this.longitude += 360;
 
 		this.setCameraPosition();
 
@@ -1591,6 +1589,9 @@ Viewer.prototype.getViewEquatorial = function () {
 
 		equ.decl = Utils.clamp( Utils.degrees( euler.x ), - 89.99999, 89.99999 );
 		equ.bearing = Utils.degrees( euler.z );
+
+		if ( equ.bearing > 180 ) equ.bearing -= 360;
+		else if ( equ.bearing < - 180 ) equ.bearing += 360;
 
 		return equ;
 
