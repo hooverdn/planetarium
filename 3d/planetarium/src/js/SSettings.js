@@ -28,6 +28,45 @@ function deepCopy( obj ) {
 
 }
 
+/**
+ *  I think this function covers arrays, though not efficiently,
+ *  because they are objects, too.  But we don't presently have any
+ *  arrays, anyway.
+ */
+function equal( a, b ) {
+
+	if ( typeof a !== 'object' ) return a === b;
+
+	if ( typeof b !== 'object' ) return false;
+
+	let key;
+
+	for ( key in a ) {
+
+		if ( a.hasOwnProperty( key ) ) {
+
+			if ( ! b.hasOwnProperty( key ) || a[ key ] !== b[ key ] )
+				return false;
+
+		}
+
+	}
+
+	for ( key in b ) {
+
+		if ( b.hasOwnProperty( key ) ) {
+
+			if ( ! a.hasOwnProperty( key ) || a[ key ] !== b[ key ] )
+				return false;
+
+		}
+
+	}
+
+	return true;
+
+}
+
 
 class SSettings {
 
@@ -351,7 +390,7 @@ class SSettings {
 		// }
 
 		if ( ! this.settings[ section ] ||
-			 this.settings[ section ][ item ] !== value ) {
+			 ! equal( this.settings[ section ][ item ], value ) ) {
 
 			if ( ! this.settings[ section ] ) {
 
@@ -370,8 +409,8 @@ class SSettings {
 
 					 }
 
-				 } else if ( typeof this.settings[ section ][ item ] === 'object' &&
-				 typeof value === 'object' ) {
+			} else if ( typeof this.settings[ section ][ item ] === 'object' &&
+						typeof value === 'object' ) {
 
 				// for an object, should we copy?
 				Object.assign( this.settings[ section ][ item ], value );
