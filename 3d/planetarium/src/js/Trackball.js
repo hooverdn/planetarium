@@ -55,7 +55,6 @@ const localColor = 'hsl(60, 0%, 100%)'; //0xffff00;
 const localOppColor = 'hsl(60, 0%, 45%)'; //0x3f3f00;
 
 const sph = new Spherical();
-const northPole = new Vector3();
 const orbitalPole = new Vector3();
 
 const equ = {}; // Equatorial coordinates of view.
@@ -212,16 +211,16 @@ class Trackball {
 
 			if ( parentPlanet ) {
 
-				parentPlanet.computeOrbitalPole( undefined, sph );
+				// Moons
+				parentPlanet.computeOrbitalPole( undefined, orbitalPole );
 
 			} else {
 
-				planet.computeOrbitalPole( undefined, sph );
+				planet.computeOrbitalPole( undefined, orbitalPole );
 
 			}
 
-			orbitalPole.setFromSpherical( sph );
-			northPole.setFromSpherical( planet.northPole );
+			let northPole = planet.northPoleDir;
 
 			const poleAngle = - Utils.yaxis.angleTo( northPole );
 			self.poleGroup.children[ 0 ].rotation.z = poleAngle;

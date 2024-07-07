@@ -625,7 +625,7 @@ class API {
 	static findAscendingNode( planetName, normal, node ) {
 
 		let planet = API.getPlanetOrMoon( planetName );
-		return planet.findAscendingNode( normal || planet.northPole, node );
+		return planet.findAscendingNode( normal, node );
 
 	}
 

@@ -430,9 +430,9 @@ class Viewer {
 			if ( this.trackedPlanet !== DecoratedPlanet.homePlanet ) {
 
 				this.getQuaternionToWorldPosition( this.camera, wPosTracked,
-												   this.trackedPlanet.northPole, qToTracked1 );
+												   this.trackedPlanet.northPoleDir, qToTracked1 );
 				this.getQuaternionToWorldPosition( newHomePlanet.mesh, wPosTracked,
-												   this.trackedPlanet.northPole, qToTracked2 );
+												   this.trackedPlanet.northPoleDir, qToTracked2 );
 				qDirChange.multiplyQuaternions( qToTracked2, qToTracked1.conjugate() );
 
 			}
@@ -465,7 +465,7 @@ class Viewer {
 				this.setCameraPosition();
 
 				this.getQuaternionToWorldPosition( this.camera, wPosTracked,
-												   this.trackedPlanet.northPole, qToTracked1 );
+												   this.trackedPlanet.northPoleDir, qToTracked1 );
 				qDirChange.multiplyQuaternions( qToTracked1, qToTracked2.conjugate() );
 
 				this.worldZenith.applyQuaternion( qDirChange );
@@ -1420,7 +1420,7 @@ Viewer.prototype.getQuaternionToPlanet = function () {
 		planet.updateWorldMatrix( true );
 		planet.getWorldPosition( wPosTmp );
 		return this.getQuaternionToWorldPosition(
-			this.camera, wPosTmp, planet.northPole, planetWQ
+			this.camera, wPosTmp, planet.northPoleDir, planetWQ
 		);
 
 	};
@@ -1481,7 +1481,7 @@ Viewer.prototype.computePlanetToCameraQuaternion = function () {
 		planet.getWorldPosition( wPosTmp );
 
 		this.computeWPosToCameraQuaternion(
-			wPosTmp, planet.northPole,
+			wPosTmp, planet.northPoleDir,
 			quaternion );
 
 		return quaternion; //this.planetCameraQuaternion;

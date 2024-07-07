@@ -25,6 +25,8 @@
 import { unit } from './StarBase.js';
 import {
 	Quaternion,
+	Spherical,
+	Vector3,
 } from '../../js/three.js/three.module.js';
 import {
 	AVector,
@@ -98,13 +100,19 @@ const julianCenturiesSinceEpoch = function ( unixtime, epochMillis ) {
 };
 
 
+const precessionPole = new Spherical( 1, 0, 0 );
+const precessionAxis = new Vector3();
+const precessionQ = new Quaternion();
 const tmp = new AVector();
 const earth_keplerEclipticCoords = function () {
 
-	return function ( unixtime, T ) {
+	return function earth_keplerEclipticCoords( unixtime, T ) {
 
 		if ( unixtime === this.lastPositionTime ) return;
 		this.lastPositionTime = unixtime;
+
+		if ( T === undefined )
+			T = julianCenturiesSinceEpoch( unixtime, j2000_millis );
 
 		planetObjects[ 'earth-moon' ].keplerEclipticCoords( unixtime, T );
 		moon.keplerEclipticCoords( unixtime, T );
@@ -112,6 +120,25 @@ const earth_keplerEclipticCoords = function () {
 		this.ecl.copy( planetObjects[ 'earth-moon' ].ecl );
 		tmp.copy( moon.ecl );
 		this.ecl.sub( tmp.multiplyScalar( earthMoonOffset ) );
+
+		let precessionDegrees = this.precession( T );
+		if ( this.precessionPole ) {
+
+			precessionPole.phi = this.precessionPole.phi;
+			precessionPole.theta = this.precessionPole.theta;
+
+		} else {
+
+			this.computeOrbitalPole( T, precessionPole );
+
+		}
+
+		precessionAxis.setFromSpherical( precessionPole );
+		// Using cumulative precession makes sense only if precession
+		// pole stays more or less constant.
+		precessionQ.setFromAxisAngle( precessionAxis, Utils.radians( precessionDegrees ) );
+		this._northPoleDir.copy( this._northPoleOrig );
+		this._northPoleDir.applyQuaternion( precessionQ );
 
 	};
 
@@ -187,7 +214,7 @@ class Planet {
 			if ( this.celestialPole ) {
 
 				this._northPole.ra = this.celestialPole.ra;
-				this.northPole.decl = this.celestialPole.decl;
+				this._northPole.decl = this.celestialPole.decl;
 
 			} else {
 
@@ -207,6 +234,7 @@ class Planet {
 
 			this._northPoleDir = new AVector();
 			this._northPoleDir.setFromSpherical( this.northPole );
+			this._northPoleOrig = this._northPoleDir.clone();
 
 		}
 
@@ -237,6 +265,16 @@ class Planet {
 		this._orbitQ.setFromUnitVectors( Utils.yaxis, tmp );
 
 		return this._orbitQ;
+
+	}
+
+	precession( T ) {
+
+		let arcseconds = this.precession0 * T -
+			this.precession1 * this.precessionPeriod *
+			Math.cos( 2 * Math.PI * T / this.precessionPeriod ) / ( 2 * Math.PI );
+
+		return Utils.radians( arcseconds / 3600 );
 
 	}
 
@@ -517,6 +555,9 @@ const planetInfo = {
 		rotationAtEpoch: 18.697374558 * 15 - 0.2682,
 		radiiToNearest: 5973.5,
 		radiiToMoon: 56.44,
+		precession0: 5028.796195,
+		precession1: 2.2108696,
+		precessionPeriod: 41000,
 	},
 	mars: {
 		name: 'Mars',
@@ -670,7 +711,7 @@ const planetInfo = {
 		// l_dot has to be bigger than 36000, because a
 		// Julian century is longer tha n a century.
 		// Hence the correction.
-		l_0: 100.46457166, l_dot: 360 / 365.2425 * 36525, //35999.37244981, // L
+		l_0: 100.46457166, l_dot: /* 360 / 365.2425 * 36525,*/ 35999.37244981, // L
 		obar_0: 102.93768193, obar_dot: 0.32327364, // omega_bar
 		oMega_0: 0.0, oMega_dot: 0.0, // Omega
 		rotationRate: 'synchronous',
@@ -1543,7 +1584,11 @@ Planet.prototype.computeOrbitalPole = function () {
 		// Now rotate to standard coordinates.
 		tmp2.applyQuaternion( this.refQ );
 
-		sph.setFromVector3( tmp2 );
+		if ( sph instanceof Spherical )
+			sph.setFromVector3( tmp2 );
+		else // sph a Vector3
+			sph.copy( tmp2 );
+
 		return sph;
 
 	};
@@ -1562,8 +1607,12 @@ Planet.prototype.findAscendingNode = function () {
 			? this
 			: planetObjects[ this.parent ];
 		polePlanet.computeOrbitalPole( undefined, orbitalPole );
-		normal = normal || this.northPole;
-		axis.setFromSpherical( normal );
+
+		if ( normal )
+			axis.setFromSpherical( normal );
+		else
+			axis.copy( this._northPoleDir );
+
 		node.setFromSpherical( orbitalPole );
 		node.cross( axis ).multiplyScalar( - 1 ).normalize();
 

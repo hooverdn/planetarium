@@ -412,7 +412,8 @@ class SSettings {
 			} else if ( typeof this.settings[ section ][ item ] === 'object' &&
 						typeof value === 'object' ) {
 
-				// for an object, should we copy?
+				// For an object, should we copy?  This assumes that
+				// existing setting has the same fields as value;
 				Object.assign( this.settings[ section ][ item ], value );
 
 			} else {

@@ -477,6 +477,9 @@ class DecoratedPlanet {
 
 		let offsetUnixtime = unixtime - lightOffset;
 
+		// Precession
+		this.posGroup.quaternion.setFromUnitVectors( Utils.yaxis, this.northPoleDir );
+
 		// rotation
 		let rotation =
 			Utils.radians( this.getRotationDegrees( offsetUnixtime ) );
@@ -2259,7 +2262,7 @@ solarSystem.name = 'solarSystem';
 
 function getPositionInSolarSystem( obj, local ) {
 
-	obj.parent.updateMatrixWorld( true );
+	obj.parent.updateWorldMatrix( true );
 	obj.getWorldPosition( local );
 	solarSystem.updateWorldMatrix( true );
 	solarSystem.worldToLocal( local );

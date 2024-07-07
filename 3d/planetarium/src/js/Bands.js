@@ -234,7 +234,7 @@ Bands.prototype.setPlanet = function () {
 	const axis = new Vector3();
 	const node = new Vector3();
 
-	return function ( planet ) {
+	return function setPlanet( planet ) {
 
 		if ( typeof planet === 'string' ) {
 
@@ -242,18 +242,8 @@ Bands.prototype.setPlanet = function () {
 
 		}
 
-		let northPole = planet.northPole;
-		planet.findAscendingNode( northPole, node );
+		planet.findAscendingNode( undefined, node );
 		this.orientBands( planet.poleQ );
-		if ( planet.parentPlanet ) {
-
-			planet.parentPlanet.computeOrbitalPole( undefined, sph );
-
-		} else {
-
-			planet.computeOrbitalPole( undefined, sph );
-
-		}
 
 		this.orientEcliptic( planet.orbitQ );
 		this._bandGroup.worldToLocal( node );
