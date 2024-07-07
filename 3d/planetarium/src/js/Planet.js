@@ -100,7 +100,7 @@ const julianCenturiesSinceEpoch = function ( unixtime, epochMillis ) {
 };
 
 
-const precessionPole = new Spherical( 1, 0, 0 );
+const precessionSph = new ASpherical();
 const precessionAxis = new Vector3();
 const precessionQ = new Quaternion();
 const tmp = new AVector();
@@ -124,27 +124,27 @@ const earth_keplerEclipticCoords = function () {
 		let precessionDegrees = this.precession( T );
 		if ( this.precessionPole ) {
 
-			precessionPole.phi = this.precessionPole.phi;
-			precessionPole.theta = this.precessionPole.theta;
+			precessionSph.phi = this.precessionPole.phi;
+			precessionSph.theta = this.precessionPole.theta;
+			precessionAxis.setFromSpherical( precessionSph );
 
 		} else {
 
-			this.computeOrbitalPole( T, precessionPole );
+			this.computeOrbitalPole( T, precessionAxis );
 
 		}
 
-		precessionAxis.setFromSpherical( precessionPole );
 		// Using cumulative precession makes sense only if precession
 		// pole stays more or less constant.
 		precessionQ.setFromAxisAngle( precessionAxis, Utils.radians( precessionDegrees ) );
-		this._northPoleDir.copy( this._northPoleOrig );
-		this._northPoleDir.applyQuaternion( precessionQ );
+		this._northPole.copy( this._northPoleOrig );
+		this._northPole.applyQuaternion( precessionQ );
 
 	};
 
 }();
 
-const orbitalPole = new ASpherical();
+const orbitalPole = new Vector3();
 
 const polar = new ASpherical();
 const refPlaneNormal = new AVector();
@@ -209,36 +209,26 @@ class Planet {
 
 		if ( this._northPole === undefined ) {
 
-			this._northPole = new ASpherical();
+			let sph = new ASpherical();
 
 			if ( this.celestialPole ) {
 
-				this._northPole.ra = this.celestialPole.ra;
-				this._northPole.decl = this.celestialPole.decl;
+				sph.ra = this.celestialPole.ra;
+				sph.decl = this.celestialPole.decl;
+
+				this._northPole = new Vector3().setFromSpherical( sph );
 
 			} else {
 
-				this._northPole.copy( planetObjects[ this.parent ]._northPole );
+				this._northPole = planetObjects[ this.parent ].northPole.clone();
 
 			}
+
+			this._northPoleOrig = this._northPole.clone();
 
 		}
 
 		return this._northPole;
-
-	}
-
-	get northPoleDir() {
-
-		if ( this._northPoleDir === undefined ) {
-
-			this._northPoleDir = new AVector();
-			this._northPoleDir.setFromSpherical( this.northPole );
-			this._northPoleOrig = this._northPoleDir.clone();
-
-		}
-
-		return this._northPoleDir;
 
 	}
 
@@ -247,7 +237,7 @@ class Planet {
 		if ( ! this._poleQ ) this._poleQ = new Quaternion();
 
 		// World quaternion that rotates our north pole to the Y-axis.
-		this._poleQ.setFromUnitVectors( this.northPoleDir, Utils.yaxis );
+		this._poleQ.setFromUnitVectors( this.northPole, Utils.yaxis );
 
 		return this._poleQ;
 
@@ -258,11 +248,10 @@ class Planet {
 		if ( ! this._orbitQ ) this._orbitQ = new Quaternion();
 
 		this.computeOrbitalPole( undefined, orbitalPole );
-		tmp.setFromSpherical( orbitalPole );
 
 		// Quaternion that will turn y-axis of our posGroup to our
 		// actual celestial pole.
-		this._orbitQ.setFromUnitVectors( Utils.yaxis, tmp );
+		this._orbitQ.setFromUnitVectors( Utils.yaxis, orbitalPole );
 
 		return this._orbitQ;
 
@@ -1541,7 +1530,7 @@ Planet.prototype.computeOrbitalPole = function () {
 	const tmp = new AVector();
 	const tmp2 = new AVector();
 
-	return function ( unixtime, sph ) {
+	return function computeOrbitalPole( unixtime, vtr ) {
 
 		let planet = this;
 		if ( this === planetObjects.moon ||
@@ -1584,12 +1573,9 @@ Planet.prototype.computeOrbitalPole = function () {
 		// Now rotate to standard coordinates.
 		tmp2.applyQuaternion( this.refQ );
 
-		if ( sph instanceof Spherical )
-			sph.setFromVector3( tmp2 );
-		else // sph a Vector3
-			sph.copy( tmp2 );
+		vtr.copy( tmp2 );
 
-		return sph;
+		return vtr;
 
 	};
 
@@ -1599,8 +1585,8 @@ Planet.prototype.computeOrbitalPole = function () {
 // Usually the plane is the equator and the normal is the north pole.
 Planet.prototype.findAscendingNode = function () {
 
-	const orbitalPole = new ASpherical();
-	const axis = new AVector();
+	const orbitalPole = new Vector3();
+	const axis = new Vector3();
 	return function ( normal, node ) {
 
 		let polePlanet = this.parent === undefined || this.parent === 'sun'
@@ -1611,9 +1597,9 @@ Planet.prototype.findAscendingNode = function () {
 		if ( normal )
 			axis.setFromSpherical( normal );
 		else
-			axis.copy( this._northPoleDir );
+			axis.copy( this._northPole );
 
-		node.setFromSpherical( orbitalPole );
+		node.copy( orbitalPole );
 		node.cross( axis ).multiplyScalar( - 1 ).normalize();
 
 		return node;

@@ -129,12 +129,6 @@ class DecoratedPlanet {
 
 	}
 
-	get northPoleDir() {
-
-		return this.planet.northPoleDir;
-
-	}
-
 	get poleQ() {
 
 		return this.planet.poleQ;
@@ -478,7 +472,7 @@ class DecoratedPlanet {
 		let offsetUnixtime = unixtime - lightOffset;
 
 		// Precession
-		this.posGroup.quaternion.setFromUnitVectors( Utils.yaxis, this.northPoleDir );
+		this.posGroup.quaternion.setFromUnitVectors( Utils.yaxis, this.northPole );
 
 		// rotation
 		let rotation =
@@ -814,7 +808,7 @@ class DecoratedPlanet {
 							cameraWorldPosition.sub( planetWorldPosition );
 
 							let newSameSide = Geometry.sameSideOfPlane(
-								self.northPoleDir,
+								self.northPole,
 								sunWorldPosition,
 								cameraWorldPosition
 							);
@@ -1065,7 +1059,7 @@ class DecoratedPlanet {
 							sunWorldPosition,
 							planetWorldPosition );
 						let newSameSide = Geometry.sameSideOfPlane(
-							self.northPoleDir,
+							self.northPole,
 							sunWorldPosition2,
 							cameraWorldPosition.sub( planetWorldPosition )
 						);
@@ -1800,7 +1794,7 @@ DecoratedPlanet.prototype.setParent = function () {
 
 		// Should this take orbitQ into account if it exists?
 		// rotate posGroup so y-axis points to celestial north pole
-		this.posGroup.quaternion.setFromUnitVectors( Utils.yaxis, this.northPoleDir );
+		this.posGroup.quaternion.setFromUnitVectors( Utils.yaxis, this.northPole );
 
 	};
 
@@ -1905,11 +1899,11 @@ DecoratedPlanet.prototype.findAscendingNode = function ( normal, node ) {
 };
 
 
-DecoratedPlanet.prototype.computeOrbitalPole = function ( unixtime, sph ) {
+DecoratedPlanet.prototype.computeOrbitalPole = function computeOrbitalPole( unixtime, vtr ) {
 
 	unixtime = unixtime === undefined ? time.currentTime : unixtime;
 
-	return this.planet.computeOrbitalPole( unixtime, sph );
+	return this.planet.computeOrbitalPole( unixtime, vtr );
 
 };
 
@@ -1988,7 +1982,7 @@ DecoratedPlanet.prototype.getRingMeshes = function () {
 		vtrToCamera.sub( this.worldPosition );
 
 		if ( vtrToSun.dot( vtrToCamera ) < 0 &&
-			 this.northPoleDir.dot( vtrToCamera ) * this.northPoleDir.dot( vtrToSun ) < 0 ) {
+			 this.northPole.dot( vtrToCamera ) * this.northPole.dot( vtrToSun ) < 0 ) {
 
 			return this.ringMeshes;
 

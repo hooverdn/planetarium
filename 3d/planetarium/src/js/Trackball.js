@@ -220,9 +220,7 @@ class Trackball {
 
 			}
 
-			let northPole = planet.northPoleDir;
-
-			const poleAngle = - Utils.yaxis.angleTo( northPole );
+			const poleAngle = - Utils.yaxis.angleTo( planet.northPole );
 			self.poleGroup.children[ 0 ].rotation.z = poleAngle;
 			self.poleGroup.children[ 1 ].rotation.z = Math.PI + poleAngle;
 			equator.rotation.z = poleAngle;

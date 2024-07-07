@@ -67,6 +67,7 @@ const newCameraWPos = new Vector3();
 const curCameraWPos = new Vector3();
 const localPos = new Vector3();
 const localSpherical = new Spherical();
+const sph = new Spherical();
 
 const floatingMode = Utils.floatingMode;
 const fixedMode = Utils.fixedMode;
@@ -430,9 +431,9 @@ class Viewer {
 			if ( this.trackedPlanet !== DecoratedPlanet.homePlanet ) {
 
 				this.getQuaternionToWorldPosition( this.camera, wPosTracked,
-												   this.trackedPlanet.northPoleDir, qToTracked1 );
+												   this.trackedPlanet.northPole, qToTracked1 );
 				this.getQuaternionToWorldPosition( newHomePlanet.mesh, wPosTracked,
-												   this.trackedPlanet.northPoleDir, qToTracked2 );
+												   this.trackedPlanet.northPole, qToTracked2 );
 				qDirChange.multiplyQuaternions( qToTracked2, qToTracked1.conjugate() );
 
 			}
@@ -465,7 +466,7 @@ class Viewer {
 				this.setCameraPosition();
 
 				this.getQuaternionToWorldPosition( this.camera, wPosTracked,
-												   this.trackedPlanet.northPoleDir, qToTracked1 );
+												   this.trackedPlanet.northPole, qToTracked1 );
 				qDirChange.multiplyQuaternions( qToTracked1, qToTracked2.conjugate() );
 
 				this.worldZenith.applyQuaternion( qDirChange );
@@ -1227,7 +1228,7 @@ class Viewer {
 
 		// Set lat and long, without rotation.
 		let zenith = Utils.yaxis.clone().applyQuaternion( this.cameraGroup.quaternion );
-		let sph = new Spherical().setFromVector3( zenith );
+		sph.setFromVector3( zenith );
 		this.longitude = Utils.degrees( sph.theta ) - 90;
 		this.latitude = 90 - Utils.degrees( sph.phi );
 
@@ -1313,28 +1314,6 @@ Viewer.prototype.rotateEquatorial = function ( ra, decl, bearing ) {
 
 };
 
-Viewer.prototype.viewWPos = function () {
-
-	const wPosTmp = new Vector3();
-	const qTmp = new Quaternion();
-	return function ( wPos, upDir ) {
-
-		// If we don't have a home planet yet, we can't find direction
-		// to a planet in terms of elevation and rotation.
-		if ( ! DecoratedPlanet.homePlanet ) return;
-
-		if ( wPos instanceof Spherical )
-			wPos = wPosTmp.setFromSpherical( wPos );
-
-		this.getQuaternionToWorldPosition( this.camera, wPos, upDir, qTmp );
-		this.setCameraRotationByWorldQuaternion( qTmp );
-		this.camera.quaternion.normalize();
-
-		this.saveViewElements();
-
-	};
-
-}();
 
 /**
  *  Find a quaternion from the camera to a given world position
@@ -1420,7 +1399,7 @@ Viewer.prototype.getQuaternionToPlanet = function () {
 		planet.updateWorldMatrix( true );
 		planet.getWorldPosition( wPosTmp );
 		return this.getQuaternionToWorldPosition(
-			this.camera, wPosTmp, planet.northPoleDir, planetWQ
+			this.camera, wPosTmp, planet.northPole, planetWQ
 		);
 
 	};
@@ -1481,7 +1460,7 @@ Viewer.prototype.computePlanetToCameraQuaternion = function () {
 		planet.getWorldPosition( wPosTmp );
 
 		this.computeWPosToCameraQuaternion(
-			wPosTmp, planet.northPoleDir,
+			wPosTmp, planet.northPole,
 			quaternion );
 
 		return quaternion; //this.planetCameraQuaternion;
