@@ -1164,7 +1164,6 @@ let moonInfo = {
 		rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
-	// Uranus
 	epimetheus: {
 		parent: 'saturn',
 		name: 'Epimetheus',
@@ -1184,6 +1183,8 @@ let moonInfo = {
 		rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
+	// Uranus
+	// South pole for reference planes, because these moons orbit clockwise.
 	miranda: {
 		parent: 'uranus',
 		name: 'Miranda',
@@ -1199,7 +1200,7 @@ let moonInfo = {
 		M_0: 311.330, M_dot: 254.6906576 * 36525,
 		i_0: 4.338, i_dot: 0,
 		oMega_0: 326.438, oMega_dot: 36000000 / 17727,
-		refPlane: { ra: 257.31, decl: - 15.18 }, // Uranus's equatorial plane
+		refPlane: { ra: 77.31, decl: 15.18 }, // Uranus's south pole
 		rotationRate: 'synchronous', //254.6906576 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -1218,7 +1219,7 @@ let moonInfo = {
 		M_0: 39.481, M_dot: 142.8356579 * 36525,
 		i_0: 0.041, i_dot: 0,
 		oMega_0: 22.394, oMega_dot: 36000000 / 57248,
-		refPlane: { ra: 257.31, decl: - 15.18 }, // Uranus's equatorial plane
+		refPlane: { ra: 77.31, decl: 15.18 }, // Uranus's south pole
 		rotationRate: 'synchronous', //142.8356579 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -1234,7 +1235,7 @@ let moonInfo = {
 		M_0: 12.469, M_dot: 86.8688879 * 36525,
 		i_0: 0.128, i_dot: 0,
 		oMega_0: 33.485, oMega_dot: 36000000 / 126951,
-		refPlane: { ra: 257.31, decl: - 15.18 }, // Uranus's equatorial plane
+		refPlane: { ra: 77.31, decl: 15.18 }, // Uranus's south pole
 		rotationRate: 'synchronous', //86.8688879 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -1250,7 +1251,7 @@ let moonInfo = {
 		M_0: 24.614, M_dot: 41.3514246 * 36525,
 		i_0: 0.079, i_dot: 0,
 		oMega_0: 99.771, oMega_dot: 36000000 / 195369,
-		refPlane: { ra: 257.31, decl: - 15.18 }, // Uranus's equatorial plane
+		refPlane: { ra: 77.31, decl: 15.18 }, // Uranus's south pole
 		rotationRate: 'synchronous', //41.3514246 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -1266,7 +1267,7 @@ let moonInfo = {
 		M_0: 283.088, M_dot: 26.7394888 * 36525,
 		i_0: 0.068, i_dot: 0,
 		oMega_0: 279.771, oMega_dot: 36000000 / 195370,
-		refPlane: { ra: 257.31, decl: - 15.18 }, // Uranus's equatorial plane
+		refPlane: { ra: 77.31, decl: 15.18 }, // Uranus's south pole
 		rotationRate: 'synchronous', //26.7394888 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -1282,7 +1283,7 @@ let moonInfo = {
 		M_0: 254.805, M_dot: 1074.5183162 * 36525,
 		i_0: 0.085, i_dot: 0,
 		oMega_0: 38.374, oMega_dot: 36000000 / 657,
-		refPlane: { ra: 257.31, decl: - 15.18 }, // Uranus's equatorial plane
+		refPlane: { ra: 77.31, decl: 15.18 }, // Uranus's south pole
 		rotationRate: 'synchronous', //26.7394888 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -1298,7 +1299,7 @@ let moonInfo = {
 		M_0: 116.259, M_dot: 956.4283330 * 36525,
 		i_0: 0.104, i_dot: 0,
 		oMega_0: 164.048, oMega_dot: 36000000 / 862,
-		refPlane: { ra: 257.31, decl: - 15.18 }, // Uranus's equatorial plane
+		refPlane: { ra: 77.31, decl: 15.18 }, // Uranus's south pole
 		rotationRate: 'synchronous', //26.7394888 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -1314,6 +1315,7 @@ let moonInfo = {
 		M_0: 322.187, M_dot: 0.2167366 * 36525,
 		i_0: 57.367, i_dot: 0,
 		oMega_0: 7.067, oMega_dot: 36000000 / 987080,
+		refPlane: { ra: 90, decl: - 66.560708333 }, // Ecliptic south pole
 		// elements referred to ecliptic
 		// Axial tilt 7 degrees.
 		rotationRate: 'synchronous', // for convenience - actually unknown
