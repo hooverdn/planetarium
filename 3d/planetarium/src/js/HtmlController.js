@@ -466,12 +466,12 @@ class HtmlController {
 
 		switch ( document.getElementById( 'coordStyle' ).value ) {
 
-		case 'Earth':
+		case 'ICRF':
 			coordStyle = 'Home Planet';
 			break;
 
 		default: // 'Home Planet'
-			coordStyle = 'Earth';
+			coordStyle = 'ICRF';
 			break;
 
 		}

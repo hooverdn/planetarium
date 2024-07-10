@@ -1545,6 +1545,8 @@ Viewer.prototype.rotateCameraByPlanetQuaternion = function () {
 
 Viewer.prototype.getViewEquatorial = function () {
 
+	const node = new Vector3();
+	const sph = new Spherical();
 	const q = new Quaternion();
 	const euler = new Euler();
 	return function ( equ ) {
@@ -1553,15 +1555,21 @@ Viewer.prototype.getViewEquatorial = function () {
 
 		q.copy( this.cameraWorldQuaternion );
 
+		let longt = 0;
 		if ( ssettings.get( 'view', 'coordStyle' ) === 'Home Planet' ) {
 
-			q.premultiply( DecoratedPlanet.homePlanet.poleQ );
+			let poleQ = DecoratedPlanet.homePlanet.poleQ;
+			q.premultiply( poleQ );
+			node.copy( Utils.xaxis );
+			node.applyQuaternion( poleQ );
+			sph.setFromVector3( node );
+			longt = sph.theta - Math.PI / 2;
 
 		}
 
 		euler.setFromQuaternion( q, 'YXZ' );
 
-		let ra = 90 + Utils.degrees( euler.y );
+		let ra = 90 + Utils.degrees( euler.y - longt );
 		if ( ra < 0 ) ra += 360;
 		if ( ra >= 360 ) ra -= 360;
 		equ.ra = ra;

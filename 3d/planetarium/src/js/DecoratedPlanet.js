@@ -32,7 +32,6 @@ import {
 	Mesh,
 	MeshBasicMaterial,
 	MeshStandardMaterial,
-	Quaternion,
 	Ray,
 	RingGeometry,
 	//TorusBufferGeometry,
@@ -51,7 +50,6 @@ import MaterialBuilder from './MaterialBuilder.js';
 import Geometry from './Geometry.js';
 import Viewer from './Viewer.js';
 import { getShadowImageData } from './MoonShadowMaps.js';
-import { ASpherical } from './AVector.js';
 
 import {
 	phobosModel,
@@ -73,7 +71,6 @@ import {
 	planetObjects,
 	moonObjects,
 	j2000obliquityRadians,
-	julianCenturiesSinceEpoch,
 } from './Planet.js';
 
 const planetGeom = new SphereGeometry( 1, 180, 90 );
@@ -1802,7 +1799,6 @@ DecoratedPlanet.prototype.setParent = function () {
 
 DecoratedPlanet.prototype.updatePosition = function () {
 
-	const tmp = new Vector3();
 	return function ( unixtime ) {
 
 		if ( this === planets[ 'earth_l2' ] ) {
@@ -1837,7 +1833,6 @@ DecoratedPlanet.prototype.getPositionAtTime = function ( unixtime, pos ) {
 
 DecoratedPlanet.prototype.getWorldPositionAtTime = function () {
 
-	const tmp = new Vector3();
 	return function ( unixtime, wPos ) {
 
 		this.planet.getPosition( unixtime, wPos );

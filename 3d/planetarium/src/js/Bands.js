@@ -59,6 +59,10 @@ class Bands {
 
 		Bands.bands = this;
 
+		ssettings.addListener(
+			'view', 'coordStyle',
+			() => Bands.bands.setPlanet( this.planet ) );
+
 	}
 
 	setVisible( visible ) {
@@ -211,9 +215,17 @@ class Bands {
 
 	orientBands( poleQ ) {
 
-		poleQ.conjugate();
-		this._bandGroup.rotation.setFromQuaternion( poleQ );
-		poleQ.conjugate();
+		if ( poleQ ) {
+
+			poleQ.conjugate();
+			this._bandGroup.quaternion.copy( poleQ );
+			poleQ.conjugate();
+
+		} else {
+
+			this._bandGroup.quaternion.set( 0, 0, 0, 1 );
+
+		}
 
 		// Should use updateWorldMatrix ?
 		this._bandGroup.updateMatrixWorld();
@@ -222,7 +234,7 @@ class Bands {
 
 	orientEcliptic( orbitQ ) {
 
-		this._eclipticMesh.rotation.setFromQuaternion( orbitQ );
+		this._eclipticMesh.quaternion.copy( orbitQ );
 
 	}
 
@@ -242,13 +254,25 @@ Bands.prototype.setPlanet = function () {
 
 		}
 
-		planet.findAscendingNode( undefined, node );
-		this.orientBands( planet.poleQ );
+		this.planet = planet;
 
-		this.orientEcliptic( planet.orbitQ );
-		this._bandGroup.worldToLocal( node );
+		if ( ssettings.get( 'view', 'coordStyle' ) === 'ICRF' ) {
+
+			this.orientBands();
+			this.orientEcliptic( planets[ 'earth' ].orbitQ );
+			return;
+
+		}
+
+		const poleQ = planet.poleQ;
+		//planet.findPrimeMeridian( node );
+		this.orientBands( poleQ );
+
+		node.copy( Utils.xaxis ).applyQuaternion( poleQ );
 		sph.setFromVector3( node );
 		this.rotateBands( Utils.yaxis, sph.theta - Math.PI / 2 );
+
+		this.orientEcliptic( planet.orbitQ );
 
 	};
 

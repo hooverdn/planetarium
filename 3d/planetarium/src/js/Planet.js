@@ -250,7 +250,7 @@ class Planet {
 		this.computeOrbitalPole( undefined, orbitalPole );
 
 		// Quaternion that will turn y-axis of our posGroup to our
-		// actual celestial pole.
+		// actual orbital pole.
 		this._orbitQ.setFromUnitVectors( Utils.yaxis, orbitalPole );
 
 		return this._orbitQ;
@@ -261,9 +261,9 @@ class Planet {
 
 		let arcseconds = this.precession0 * T -
 			this.precession1 * this.precessionPeriod *
-			Math.cos( 2 * Math.PI * T / this.precessionPeriod ) / ( 2 * Math.PI );
+			( Math.cos( 2 * Math.PI * T / this.precessionPeriod ) - 1 ) / ( 2 * Math.PI );
 
-		return Utils.radians( arcseconds / 3600 );
+		return arcseconds / 3600;
 
 	}
 
@@ -671,7 +671,8 @@ const planetInfo = {
 		luminosity: 0, // Joules/sec. = watts
 		rotationRate: 0,
 		rotationAtEpoch: 0,
-
+		// Solar System invariable pole.
+		celestialPole: { ra: 273.85, decl: 66.99 },
 	},
 	moon: {
 		name: 'Moon',
@@ -1589,7 +1590,7 @@ Planet.prototype.findAscendingNode = function () {
 
 	const orbitalPole = new Vector3();
 	const axis = new Vector3();
-	return function ( normal, node ) {
+	return function findAscendingNode( normal, node ) {
 
 		let polePlanet = this.parent === undefined || this.parent === 'sun'
 			? this
