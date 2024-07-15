@@ -24,11 +24,9 @@
 
 import {
 	MOUSE,
-	Quaternion
 } from '../../js/three.js/three.module.js';
 
 import API from './API.js';
-import DecoratedPlanet from './DecoratedPlanet.js';
 import Utils from './Utils.js';
 
 const roundToStepAsString = Utils.roundToStepAsString;
@@ -36,7 +34,11 @@ let dateTimeInterval = undefined;
 let dateTimeTimeout = undefined;
 let altInterval = undefined;
 
-let minAlt = 0;
+function minAlt() {
+
+	return API.getSetting( 'location', 'altBase' ) === 'Center' ? 0 : 1;
+
+}
 
 function getTimeUnit( ev ) {
 
@@ -142,6 +144,7 @@ class HtmlController {
 			switch ( section + '-' + item ) {
 
 			case 'location-altitude':
+				val -= 1 - minAlt();
 				API.setAltitude( val );
 				break;
 
@@ -171,31 +174,25 @@ class HtmlController {
 
 			let valOld = API.getSetting( section, item );
 			let val = parseFloat( input.value );
+			let val1 = val;
+			let val2 = val;
 
 			// surface is alt 0 on UI but 1 in settings.
-			if ( section === 'location' && item === 'altitude' ) val += minAlt;
+			if ( section === 'location' && item === 'altitude' ) val1 += minAlt();
 
-			if ( val !== max && val !== min ) {
+			if ( val <= max && val >= min ) {
 
-				if ( Math.abs( val - ( valOld + step ) ) < step / 2 ) {
+				if ( Math.abs( val1 - ( valOld + step ) ) < step / 2 ) {
 
-					val = Math.min( Math.max( valOld * ( 1 + step ), valOld + step ), max );
-					input.value = roundToStepAsString( val, step );
+					val1 = Math.min( Math.max( valOld * ( 1 + step ), valOld + step ), max );
+					input.value = roundToStepAsString( val1, step );
 
-				} else if ( Math.abs( val - ( valOld - step ) ) < step / 2 ) {
+				} else if ( Math.abs( val1 - ( valOld - step ) ) < step / 2 ) {
 
-					val = Math.max( Math.min( valOld * ( 1 - step ), valOld - step ), min );
-					input.value = roundToStepAsString( val, step );
+					val1 = Math.max( Math.min( valOld * ( 1 - step ), valOld - step ), min );
+					input.value = roundToStepAsString( val1, step );
 
 				}
-
-			}
-
-			var disp = document.getElementById( item + '-' + type2 );
-			if ( disp ) {
-
-				let log = Math.log10( input.value + 1 - minAlt );
-				disp.value = roundToStepAsString( log, disp.step );
 
 			}
 
@@ -211,7 +208,7 @@ class HtmlController {
 			switch ( section + '-' + item ) {
 
 			case 'location-altitude':
-				API.setAltitude( val );
+				API.setAltitude( val1 );
 				break;
 
 			case 'view-zoom':
@@ -484,23 +481,27 @@ class HtmlController {
 	static updateAltBase() {
 
 		let altBase = undefined;
+		let alt = API.getSetting( 'location', 'altitude' );
 
 		switch ( document.getElementById( 'altBase' ).value ) {
 
 		case 'Center':
 			altBase = 'Surface';
-			minAlt = 1;
+			alt = Math.max( 1, alt );
 			break;
 
 		default: // 'Surface'
 			altBase = 'Center';
-			minAlt = 0;
 			break;
 
 		}
 
-		if ( altBase )
+		if ( altBase ) {
+
 			API.setSetting( 'location', 'altBase', altBase );
+			API.setAltitude( alt );
+
+		}
 
 	}
 
@@ -709,8 +710,9 @@ class HtmlController {
 
 		altInterval = window.setInterval( () => {
 
-			let val = Math.min( API.getAltitude() * ( 1 + step ), max );
-			API.setAltitude( val );
+			let offset = 1 - minAlt();
+			let val = Math.min( ( API.getAltitude() + offset ) * ( 1 + step ), max );
+			API.setAltitude( val - offset );
 
 		}, 50 );
 
@@ -738,8 +740,9 @@ class HtmlController {
 
 		altInterval = window.setInterval( () => {
 
-			let val = Math.max( API.getAltitude() * ( 1 - step ), min );
-			API.setAltitude( val );
+			let offset = 1 - minAlt();
+			let val = Math.max( ( API.getAltitude() + offset ) * ( 1 - step ), min );
+			API.setAltitude( val - offset );
 
 		}, 50 );
 

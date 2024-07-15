@@ -133,6 +133,12 @@ class HtmlView {
 			Thizz.setNoRoll();
 
 		} );
+		API.addSettingsListener( 'location', 'altBase', function ( sb ) {
+
+			Thizz.setValue( 'location', 'altBase', sb );
+			Thizz.setNumberLogarithmic( 'location', 'altitude' );
+
+		} );
 		API.addSettingsListener( 'location', 'location-decimals', function ( decimals ) {
 
 			Thizz.setValue( 'location', 'location-decimals', decimals );
@@ -144,11 +150,6 @@ class HtmlView {
 			Thizz.setValue( 'view', 'view-decimals', decimals );
 
 		} );
-
-		API.addSettingsListener(
-			'location', 'altBase',
-			( sb ) => Thizz.setValue( 'location', 'altBase', sb )
-		);
 
 		API.addSettingsListener(
 			'view', 'baseTimeUpdateInterval', function ( millis ) {
@@ -505,12 +506,12 @@ class HtmlView {
 	static setNumberLogarithmic( section, item, value ) {
 
 		value = value === undefined ? API.getSetting( section, item ) : value;
-		let offset = section === 'location' && item === 'altitude' ? minAlt : 0;
+		let offset = section === 'location' && item === 'altitude' ? minAlt() : 0;
 
 		var number = document.getElementById( item + '-number' );
 		if ( number ) {
 
-			const roundedString = roundToStepAsString( value - offset, number.step );
+			const roundedString = roundToStepAsString( Math.max( 0, value - offset ), number.step );
 			if ( number.value == value - offset || number.value === roundedString )
 				return; // neither number nor range needs update
 
@@ -523,7 +524,7 @@ class HtmlView {
 		var range = document.getElementById( item + '-range' );
 		if ( range ) {
 
-			const log = Math.log10( value + 1 - minAlt );
+			const log = Math.max( Math.log10( Math.max( 1, value + 1 - offset ) ), 0.1 );
 			range.value = roundToStepAsString( log, range.step );
 
 		}

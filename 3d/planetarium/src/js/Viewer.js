@@ -47,7 +47,7 @@ let viewer;
 
 function MIN_ALT() {
 
-	return minAlt === 0 ? 0 : 1.001;
+	return minAlt() === 0 ? 0 : 1.001;
 
 }
 
