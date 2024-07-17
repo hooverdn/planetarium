@@ -29,6 +29,7 @@ import {
 	Mesh,
 	MeshBasicMaterial,
 	Spherical,
+	Quaternion,
 	Vector3,
 } from '../../js/three.js/three.module.js';
 
@@ -36,6 +37,7 @@ import { ssettings, } from './SSettings.js';
 import { unit, distance } from './Star.js';
 import { planets, moons } from './DecoratedPlanet.js';
 import Utils from './Utils.js';
+import { j2000obliquityRadians } from './Planet.js';
 
 /**
  *  A class to help manage lines of longitude and latitude and the ecliptic.
@@ -245,6 +247,7 @@ Bands.prototype.setPlanet = function () {
 	const sph = new Spherical();
 	const axis = new Vector3();
 	const node = new Vector3();
+	const q = new Quaternion();
 
 	return function setPlanet( planet ) {
 
@@ -259,7 +262,7 @@ Bands.prototype.setPlanet = function () {
 		if ( ssettings.get( 'view', 'coordStyle' ) === 'ICRF' ) {
 
 			this.orientBands();
-			this.orientEcliptic( planets[ 'earth' ].orbitQ );
+			this.orientEcliptic( q.setFromAxisAngle( Utils.xaxis, j2000obliquityRadians ) );
 			return;
 
 		}
@@ -268,6 +271,7 @@ Bands.prototype.setPlanet = function () {
 		//planet.findPrimeMeridian( node );
 		this.orientBands( poleQ );
 
+		// Rotate bands so prime meridian has RA == 0.
 		node.copy( Utils.xaxis ).applyQuaternion( poleQ );
 		sph.setFromVector3( node );
 		this.rotateBands( Utils.yaxis, sph.theta - Math.PI / 2 );

@@ -1555,6 +1555,7 @@ Viewer.prototype.getViewEquatorial = function () {
 
 		q.copy( this.cameraWorldQuaternion );
 
+		// Adjust RA so prime meridian has RA == 0.
 		let longt = 0;
 		if ( ssettings.get( 'view', 'coordStyle' ) === 'Home Planet' ) {
 
@@ -1578,7 +1579,7 @@ Viewer.prototype.getViewEquatorial = function () {
 		equ.bearing = Utils.degrees( euler.z );
 
 		if ( equ.bearing > 180 ) equ.bearing -= 360;
-		else if ( equ.bearing < - 180 ) equ.bearing += 360;
+		else if ( equ.bearing <= - 180 ) equ.bearing += 360;
 
 		return equ;
 
