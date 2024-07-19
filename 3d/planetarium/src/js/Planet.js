@@ -103,6 +103,7 @@ const julianCenturiesSinceEpoch = function ( unixtime, epochMillis ) {
 const precessionSph = new ASpherical();
 const precessionAxis = new Vector3();
 const precessionQ = new Quaternion();
+const qTmp = new Quaternion();
 const tmp = new AVector();
 const earth_keplerEclipticCoords = function () {
 
@@ -194,9 +195,14 @@ class Planet {
 			// At this level, z-axis is the vertical pole.
 			// Switches to y-axis in DecoratedPlanet.updatePosition.
 			this.refQ.setFromUnitVectors( Utils.yaxis, refPlaneNormal );
+			tmp.copy( this.refQ ).normalize();
+			qTmp.setFromUnitVectors( Utils.xaxis, tmp );
+
+			this.refQ.multiply( qTmp );
 
 		} else {
 
+			// Ref plane is J2000 ecliptic.
 			this.refQ.setFromAxisAngle( Utils.xaxis, j2000obliquityRadians );
 
 		}
@@ -329,10 +335,21 @@ class Planet {
 		const a = this.a_0 + this.a_dot * T;
 		const e = this.e_0 + this.e_dot * T;
 		const i = this.i_0 + this.i_dot * T;
-		const obar = this.obar_0 + this.obar_dot * T;
 		const oMega = this.oMega_0 + this.oMega_dot * T;
 
-		const omega = obar - oMega;
+		let obar;
+		let omega;
+		if ( this.omega_0 ) {
+
+			omega = this.omega_0 + this.omega_dot * T;
+
+		} else {
+
+			obar = this.obar_0 + this.obar_dot * T;
+			omega = obar - oMega;
+
+		}
+
 		let M;
 		if ( this.M_0 ) {
 
@@ -379,7 +396,7 @@ class Planet {
 			cosd( omega ) * sind( i ) * ypr;
 		this.ecl.setA( xecl, yecl, zecl );
 
-		// rotate to node of ref plane if applicable
+		// rotate to ascending node of ref plane.
 		this.ecl.applyQuaternion( this.refQ );
 
 	}
@@ -736,7 +753,7 @@ let moonInfo = {
 		epoch: e1950_01_01_00TT,
 		a_0: 9376 / AU, a_dot: 0,
 		e_0: 0.0151, e_dot: 0,
-		obar_0: 150.057, obar_dot: 360000000 / 11316,
+		omega_0: 150.057, omega_dot: 360000000 / 11316,
 		M_0: 91.059, M_dot: 1128.8447569 * 36525,
 		i_0: 1.075, i_dot: 0,
 		oMega_0: 207.784, oMega_dot: 360000000 / 22617,
@@ -755,7 +772,7 @@ let moonInfo = {
 		epoch: e1950_01_01_00TT,
 		a_0: 23458 / AU, a_dot: 0,
 		e_0: 0.0002, e_dot: 0,
-		obar_0: 260.729, obar_dot: 360000000 / 273703,
+		omega_0: 260.729, omega_dot: 360000000 / 273703,
 		M_0: 325.329, M_dot: 285.1618790 * 36525,
 		i_0: 1.788, i_dot: 0,
 		oMega_0: 24.525, oMega_dot: 360000000 / 545367,
@@ -771,7 +788,7 @@ let moonInfo = {
 		epoch: e1997_01_16_00TT,
 		a_0: 421800 / AU, a_dot: 0,
 		e_0: 0.0041, e_dot: 0,
-		obar_0: 84.129, obar_dot: 36000000 / 1625,
+		omega_0: 84.129, omega_dot: 36000000 / 1625,
 		M_0: 342.021, M_dot: 203.4889583 * 36525,
 		i_0: 0.036, i_dot: 0,
 		oMega_0: 43.977, oMega_dot: 36000000 / 7420,
@@ -788,7 +805,7 @@ let moonInfo = {
 		epoch: e1997_01_16_00TT,
 		a_0: 671100 / AU, a_dot: 0,
 		e_0: 0.0094, e_dot: 0,
-		obar_0: 88.970, obar_dot: 36000000 / 1394,
+		omega_0: 88.970, omega_dot: 36000000 / 1394,
 		M_0: 171.016, M_dot: 101.3747242 * 36525,
 		i_0: 0.466, i_dot: 0,
 		oMega_0: 219.106, oMega_dot: 36000000 / 30184,
@@ -804,7 +821,7 @@ let moonInfo = {
 		epoch: e1997_01_16_00TT,
 		a_0: 1070400 / AU, a_dot: 0,
 		e_0: 0.0013, e_dot: 0,
-		obar_0: 192.417, obar_dot: 36000000 / 63549,
+		omega_0: 192.417, omega_dot: 36000000 / 63549,
 		M_0: 317.540, M_dot: 50.3176072 * 36525,
 		i_0: 0.177, i_dot: 0,
 		oMega_0: 63.552, oMega_dot: 36000000 / 132654,
@@ -820,7 +837,7 @@ let moonInfo = {
 		epoch: e1997_01_16_00TT,
 		a_0: 1882700 / AU, a_dot: 0,
 		e_0: 0.0074, e_dot: 0,
-		obar_0: 52.643, obar_dot: 36000000 / 205750,
+		omega_0: 52.643, omega_dot: 36000000 / 205750,
 		M_0: 181.408, M_dot: 21.5710728 * 36525,
 		i_0: 0.192, i_dot: 0,
 		oMega_0: 298.848, oMega_dot: 36000000 / 338820,
@@ -841,7 +858,7 @@ let moonInfo = {
 		e_0: 0.0032, e_dot: 0,
 		i_0: 0.380, i_dot: 0,
 		M_0: 185.194, M_dot: 722.6317143 * 36525,
-		obar_0: 155.873, obar_dot: 36000000 / 196,
+		omega_0: 155.873, omega_dot: 36000000 / 196,
 		oMega_0: 108.946, oMega_dot: 36000000 / 393,
 		refPlane: { ra: 268.057, decl: 64.495 },
 		//celestialPole: { ra: 268.639, decl: 64.749 }, // zero tilt
@@ -861,7 +878,7 @@ let moonInfo = {
 		e_0: 0.0176, e_dot: 0,
 		i_0: 1.080, i_dot: 0,
 		M_0: 135.956, M_dot: 533.7002568 * 36525,
-		obar_0: 234.269, obar_dot: 36000000 / 390,
+		omega_0: 234.269, omega_dot: 36000000 / 390,
 		oMega_0: 235.694, oMega_dot: 36000000 / 797,
 		refPlane: { ra: 268.057, decl: 64.495 },
 		//celestialPole: { ra: 268.639, decl: 64.749 },
@@ -876,7 +893,7 @@ let moonInfo = {
 		epoch: j2000_millis,
 		a_0: 1221865 / AU, a_dot: 0,
 		e_0: 0.0288, e_dot: 0,
-		obar_0: 180.532, obar_dot: 3600000 / 35212,
+		omega_0: 180.532, omega_dot: 3600000 / 35212,
 		M_0: 163.310, M_dot: 22.5769756 * 36525,
 		i_0: 0.306, i_dot: 0,
 		oMega_0: 28.060, oMega_dot: 3600000 / 70460,
@@ -895,7 +912,7 @@ let moonInfo = {
 		epoch: j2000_millis,
 		a_0: 527068 / AU, a_dot: 0,
 		e_0: 0.0002, e_dot: 0,
-		obar_0: 241.619, obar_dot: 36000000 / 17939,
+		omega_0: 241.619, omega_dot: 36000000 / 17939,
 		M_0: 179.781, M_dot: 79.6900459 * 36525,
 		i_0: 0.333, i_dot: 0,
 		oMega_0: 351.042, oMega_dot: 36000000 / 35832,
@@ -914,7 +931,7 @@ let moonInfo = {
 		epoch: j2000_millis,
 		a_0: 294672 / AU, a_dot: 0,
 		e_0: 0.0001, e_dot: 0,
-		obar_0: 45.202, obar_dot: 3600000 / 249,
+		omega_0: 45.202, omega_dot: 3600000 / 249,
 		M_0: 243.367, M_dot: 190.6979109 * 36525,
 		i_0: 1.091, i_dot: 0,
 		oMega_0: 259.842, oMega_dot: 36000000 / 4982,
@@ -933,7 +950,7 @@ let moonInfo = {
 	// 	epoch: j2000_millis,
 	// 	a_0: 377415 / AU, a_dot: 0,
 	// 	e_0: 0.0022, e_dot: 0,
-	// 	obar_0: 284.315, obar_dot: 36000000 / 5852,
+	// 	omega_0: 284.315, omega_dot: 36000000 / 5852,
 	// 	M_0: 322.232, M_dot: 131.5349307 * 36525,
 	// 	i_0: 0.028, i_dot: 0,
 	// 	oMega_0: 290.415, oMega_dot: 36000000 / 11709,
@@ -952,7 +969,7 @@ let moonInfo = {
 		epoch: j2000_millis,
 		a_0: 3560854 / AU, a_dot: 0,
 		e_0: 0.0293, e_dot: 0,
-		obar_0: 271.606, obar_dot: 3600000 / 167669,
+		omega_0: 271.606, omega_dot: 3600000 / 167669,
 		M_0: 201.789, M_dot: 4.5379416 * 36525,
 		i_0: 8.298, i_dot: 0,
 		oMega_0: 81.105, oMega_dot: 3600000 / 343873,
@@ -971,7 +988,7 @@ let moonInfo = {
 		epoch: j2000_millis,
 		a_0: 238042 / AU, a_dot: 0,
 		e_0: 0.0, e_dot: 0,
-		obar_0: 0.076, obar_dot: 36000000 / 1184,
+		omega_0: 0.076, omega_dot: 36000000 / 1184,
 		M_0: 199.686, M_dot: 262.7318978 * 36525,
 		i_0: 0.003, i_dot: 0,
 		oMega_0: 342.507, oMega_dot: 3600000 / 236,
@@ -989,7 +1006,7 @@ let moonInfo = {
 	// 	e_0: 0.0, e_dot: 0,
 	// 	i_0: 0.013, i_dot: 0,
 	// 	M_0: 71.189, M_dot: 356.5949252 * 36525,
-	// 	obar_0: 134.636, obar_dot: 36000000 / 250,
+	// 	omega_0: 134.636, omega_dot: 36000000 / 250,
 	// 	oMega_0: 313.562, oMega_dot: 3600000 / 1158,
 	// 	refPlane: { ra: 40.589, decl: 83.536 },
 	// 	rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
@@ -1006,7 +1023,7 @@ let moonInfo = {
 		epoch: j2000_millis,
 		a_0: 185539 / AU, a_dot: 0,
 		e_0: 0.0196, e_dot: 0,
-		obar_0: 332.499, obar_dot: 36000000 / 493,
+		omega_0: 332.499, omega_dot: 36000000 / 493,
 		M_0: 14.848, M_dot: 381.9944948 * 36525,
 		i_0: 1.574, i_dot: 0,
 		oMega_0: 173.027, oMega_dot: 36000000 / 986,
@@ -1024,7 +1041,7 @@ let moonInfo = {
 	// 	e_0: 0.0011, e_dot: 0,
 	// 	i_0: 0.015, i_dot: 0,
 	// 	M_0: 190.473, M_dot: 347.3587167 * 36525,
-	// 	obar_0: 138.902, obar_dot: 36000000 / 942,
+	// 	omega_0: 138.902, omega_dot: 36000000 / 942,
 	// 	oMega_0: 287.852, oMega_dot: 3600000 / 1232,
 	// 	refPlane: { ra: 40.583, decl: 83.537 },
 	// 	rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
@@ -1043,7 +1060,7 @@ let moonInfo = {
 		e_0: 0.0040, e_dot: 0,
 		i_0: 0.013, i_dot: 0,
 		M_0: 134.636, M_dot: 312.0270737 * 36525,
-		obar_0: 16.074, obar_dot: 36000000 / 862,
+		omega_0: 16.074, omega_dot: 36000000 / 862,
 		oMega_0: 123.180, oMega_dot: 3600000 / 1899,
 		refPlane: { ra: 40.579, decl: 83.537 },
 		rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
@@ -1060,7 +1077,7 @@ let moonInfo = {
 		epoch: j2000_millis,
 		a_0: 137774 / AU, a_dot: 0,
 		e_0: 0.0011, e_dot: 0,
-		obar_0: 210.851, obar_dot: 36000000 / 171,
+		omega_0: 210.851, omega_dot: 36000000 / 171,
 		M_0: 283.282, M_dot: 598.3147505 * 36525,
 		i_0: 0.003, i_dot: 0,
 		oMega_0: 236.422, oMega_dot: 36000000 / 344,
@@ -1079,7 +1096,7 @@ let moonInfo = {
 		epoch: j2000_millis,
 		a_0: 136504 / AU, a_dot: 0,
 		e_0: 0.0000, e_dot: 0,
-		obar_0: 266.931, obar_dot: 36000000 / 166,
+		omega_0: 266.931, omega_dot: 36000000 / 166,
 		M_0: 113.790, M_dot: 605.9791512 * 36525,
 		i_0: 0.003, i_dot: 0,
 		oMega_0: 132.867, oMega_dot: 36000000 / 334,
@@ -1099,7 +1116,7 @@ let moonInfo = {
 		//a_0: 133585 / AU, a_dot: 0,
 		a_0: 133770 / AU, a_dot: 0, // adjusted
 		e_0: 0.0000, e_dot: 0,
-		obar_0: 103.331, obar_dot: 36000000 / 154,
+		omega_0: 103.331, omega_dot: 36000000 / 154,
 		M_0: 351.187, M_dot: 626.0317341 * 36525,
 		i_0: 0.000, i_dot: 0,
 		oMega_0: 52.076, oMega_dot: 36000000 / 309,
@@ -1118,7 +1135,7 @@ let moonInfo = {
 		epoch: j2000_millis,
 		a_0: 139429 / AU, a_dot: 0,
 		e_0: 0.0022, e_dot: 0,
-		obar_0: 37.514, obar_dot: 36000000 / 179,
+		omega_0: 37.514, omega_dot: 36000000 / 179,
 		M_0: 96.886, M_dot: 587.2860142 * 36525,
 		i_0: 0.007, i_dot: 0,
 		oMega_0: 319.176, oMega_dot: 36000000 / 359,
@@ -1137,7 +1154,7 @@ let moonInfo = {
 		epoch: j2000_millis,
 		a_0: 141810 / AU, a_dot: 0,
 		e_0: 0.0042, e_dot: 0,
-		obar_0: 66.248, obar_dot: 36000000 / 190,
+		omega_0: 66.248, omega_dot: 36000000 / 190,
 		M_0: 125.112, M_dot: 572.7878754 * 36525,
 		i_0: 0.000, i_dot: 0,
 		oMega_0: 147.272, oMega_dot: 36000000 / 381,
@@ -1157,7 +1174,7 @@ let moonInfo = {
 		epoch: j2000_millis,
 		a_0: 151450 / AU, a_dot: 0,
 		e_0: 0.0098, e_dot: 0,
-		obar_0: 16.012, obar_dot: 36000000 / 240,
+		omega_0: 16.012, omega_dot: 36000000 / 240,
 		M_0: 17.342, M_dot: 518.3431513 * 36525,
 		i_0: 0.165, i_dot: 0,
 		oMega_0: 154.175, oMega_dot: 36000000 / 482,
@@ -1176,7 +1193,7 @@ let moonInfo = {
 		epoch: j2000_millis,
 		a_0: 151450 / AU, a_dot: 0,
 		e_0: 0.0161, e_dot: 0,
-		obar_0: 88.975, obar_dot: 36000000 / 240,
+		omega_0: 88.975, omega_dot: 36000000 / 240,
 		M_0: 80.377, M_dot: 518.0979676 * 36525,
 		i_0: 0.353, i_dot: 0,
 		oMega_0: 192.762, oMega_dot: 36000000 / 482,
@@ -1197,7 +1214,7 @@ let moonInfo = {
 		epoch: e1980_01_01_00TT,
 		a_0: 129900 / AU, a_dot: 0,
 		e_0: 0.0013, e_dot: 0,
-		obar_0: 68.312, obar_dot: 36000000 / 8913,
+		omega_0: 68.312, omega_dot: 36000000 / 8913,
 		M_0: 311.330, M_dot: 254.6906576 * 36525,
 		i_0: 4.338, i_dot: 0,
 		oMega_0: 326.438, oMega_dot: 36000000 / 17727,
@@ -1216,7 +1233,7 @@ let moonInfo = {
 		epoch: e1980_01_01_00TT,
 		a_0: 190900 / AU, a_dot: 0,
 		e_0: 0.0012, e_dot: 0,
-		obar_0: 115.349, obar_dot: 36000000 / 28788,
+		omega_0: 115.349, omega_dot: 36000000 / 28788,
 		M_0: 39.481, M_dot: 142.8356579 * 36525,
 		i_0: 0.041, i_dot: 0,
 		oMega_0: 22.394, oMega_dot: 36000000 / 57248,
@@ -1232,7 +1249,7 @@ let moonInfo = {
 		epoch: e1980_01_01_00TT,
 		a_0: 266000 / AU, a_dot: 0,
 		e_0: 0.0039, e_dot: 0,
-		obar_0: 84.709, obar_dot: 36000000 / 63146,
+		omega_0: 84.709, omega_dot: 36000000 / 63146,
 		M_0: 12.469, M_dot: 86.8688879 * 36525,
 		i_0: 0.128, i_dot: 0,
 		oMega_0: 33.485, oMega_dot: 36000000 / 126951,
@@ -1248,7 +1265,7 @@ let moonInfo = {
 		epoch: e1980_01_01_00TT,
 		a_0: 436300 / AU, a_dot: 0,
 		e_0: 0.0011, e_dot: 0,
-		obar_0: 284.400, obar_dot: 36000000 / 161525,
+		omega_0: 284.400, omega_dot: 36000000 / 161525,
 		M_0: 24.614, M_dot: 41.3514246 * 36525,
 		i_0: 0.079, i_dot: 0,
 		oMega_0: 99.771, oMega_dot: 36000000 / 195369,
@@ -1264,7 +1281,7 @@ let moonInfo = {
 		epoch: e1980_01_01_00TT,
 		a_0: 583500 / AU, a_dot: 0,
 		e_0: 0.0014, e_dot: 0,
-		obar_0: 104.400, obar_dot: 36000000 / 161520,
+		omega_0: 104.400, omega_dot: 36000000 / 161520,
 		M_0: 283.088, M_dot: 26.7394888 * 36525,
 		i_0: 0.068, i_dot: 0,
 		oMega_0: 279.771, oMega_dot: 36000000 / 195370,
@@ -1280,7 +1297,7 @@ let moonInfo = {
 		epoch: e1986_01_19_50TT,
 		a_0: 49800 / AU, a_dot: 0,
 		e_0: 0.0003, e_dot: 0,
-		obar_0: 136.827, obar_dot: 36000000 / 328,
+		omega_0: 136.827, omega_dot: 36000000 / 328,
 		M_0: 254.805, M_dot: 1074.5183162 * 36525,
 		i_0: 0.085, i_dot: 0,
 		oMega_0: 38.374, oMega_dot: 36000000 / 657,
@@ -1296,7 +1313,7 @@ let moonInfo = {
 		epoch: e1986_01_19_50TT,
 		a_0: 53800 / AU, a_dot: 0,
 		e_0: 0.0099, e_dot: 0,
-		obar_0: 17.761, obar_dot: 36000000 / 376,
+		omega_0: 17.761, omega_dot: 36000000 / 376,
 		M_0: 116.259, M_dot: 956.4283330 * 36525,
 		i_0: 0.104, i_dot: 0,
 		oMega_0: 164.048, oMega_dot: 36000000 / 862,
@@ -1312,7 +1329,7 @@ let moonInfo = {
 		epoch: e1986_01_19_50TT,
 		a_0: 14146700 / AU, a_dot: 0,
 		e_0: 0.6772, e_dot: 0,
-		obar_0: 90.017, obar_dot: 36000000 / 12057739220,
+		omega_0: 90.017, omega_dot: 36000000 / 12057739220,
 		M_0: 322.187, M_dot: 0.2167366 * 36525,
 		i_0: 57.367, i_dot: 0,
 		oMega_0: 7.067, oMega_dot: 36000000 / 987080,
@@ -1331,7 +1348,7 @@ let moonInfo = {
 		epoch: j2000_millis,
 		a_0: 354759 / AU, a_dot: 0,
 		e_0: 0, e_dot: 0,
-		obar_0: 66.142, obar_dot: 36000000 / 386371,
+		omega_0: 66.142, omega_dot: 36000000 / 386371,
 		M_0: 352.257, M_dot: 61.2572638 * 36525,
 		i_0: 156.865, i_dot: 0,
 		oMega_0: 177.608, oMega_dot: 36000000 / 687446,
@@ -1353,7 +1370,7 @@ let moonInfo = {
 		e_0: 0.0005, e_dot: 0,
 		i_0: 0.075, i_dot: 0,
 		M_0: 250.938, M_dot: 320.7656245 * 36525,
-		obar_0: 67.968, obar_dot: 36000000 / 6380,
+		omega_0: 67.968, omega_dot: 36000000 / 6380,
 		oMega_0: 315.131, oMega_dot: 36000000 / 12727,
 		refPlane: { ra: 299.456, decl: 43.414 },
 		celestialPole: { ra: 299.406, decl: 42.432 }, // Should be same as orbital pole
@@ -1373,7 +1390,7 @@ let moonInfo = {
 		e_0: 0.0014, e_dot: 0,
 		i_0: 0.205, i_dot: 0,
 		M_0: 166.246, M_dot: 649.0540770 * 36525,
-		obar_0: 249.891, obar_dot: 36000000 / 1257,
+		omega_0: 249.891, omega_dot: 36000000 / 1257,
 		oMega_0: 308.127, oMega_dot: 36000000 / 2516,
 		refPlane: { ra: 299.456, decl: 43.414 },
 		//celestialPole: { ra: 299.456, decl: 43.414 },  // should be orbital pole
@@ -1610,7 +1627,6 @@ Planet.prototype.findAscendingNode = function () {
 	};
 
 }();
-
 
 export {
 	AU,
