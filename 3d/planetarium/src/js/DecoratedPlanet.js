@@ -2025,7 +2025,7 @@ DecoratedPlanet.prototype.processIrregularMoon = function () {
 
 			// Find moon-planet-sun angle.
 			const angle = Geometry.getAngle( sphere.center, moonPos, sunWorldPosition );
-			//console.log( name, angle * 180 / Math.PI );
+
 			if ( getShadowImageData( name, angle * 180 / Math.PI, imageData ) ) {
 
 				moonStruct.shadeMap.image.data.set( imageData );
