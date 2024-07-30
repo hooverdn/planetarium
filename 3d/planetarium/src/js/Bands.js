@@ -39,6 +39,9 @@ import { planets, moons } from './DecoratedPlanet.js';
 import Utils from './Utils.js';
 import { j2000obliquityRadians } from './Planet.js';
 
+const node = new Vector3();
+const sph = new Spherical();
+
 /**
  *  A class to help manage lines of longitude and latitude and the ecliptic.
  */
@@ -219,9 +222,12 @@ class Bands {
 
 		if ( poleQ ) {
 
-			poleQ.conjugate();
-			this._bandGroup.quaternion.copy( poleQ );
-			poleQ.conjugate();
+			this._bandGroup.quaternion.copy( poleQ ).conjugate();
+
+			// Rotate bands so prime meridian has RA == 0.
+			node.copy( Utils.xaxis ).applyQuaternion( poleQ );
+			sph.setFromVector3( node );
+			this.rotateBands( Utils.yaxis, sph.theta - Math.PI / 2 );
 
 		} else {
 
@@ -244,9 +250,7 @@ class Bands {
 
 Bands.prototype.setPlanet = function () {
 
-	const sph = new Spherical();
 	const axis = new Vector3();
-	const node = new Vector3();
 	const q = new Quaternion();
 
 	return function setPlanet( planet ) {
@@ -271,12 +275,10 @@ Bands.prototype.setPlanet = function () {
 		//planet.findPrimeMeridian( node );
 		this.orientBands( poleQ );
 
-		// Rotate bands so prime meridian has RA == 0.
-		node.copy( Utils.xaxis ).applyQuaternion( poleQ );
-		sph.setFromVector3( node );
-		this.rotateBands( Utils.yaxis, sph.theta - Math.PI / 2 );
-
-		this.orientEcliptic( planet.orbitQ );
+		let eclipticPlanet =
+			( planet.parentPlanet === undefined || planet === planets.moon )
+				? planet : planet.parentPlanet;
+		this.orientEcliptic( eclipticPlanet.orbitQ );
 
 	};
 
