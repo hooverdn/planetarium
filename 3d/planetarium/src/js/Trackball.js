@@ -32,7 +32,6 @@ import {
 	Quaternion,
 	Scene,
 	SphereGeometry,
-	Spherical,
 	Vector3,
 } from '../../js/three.js/three.module.js';
 import API from './API.js';
@@ -42,19 +41,25 @@ import { ssettings } from './SSettings.js';
 import Annotation from './Annotation.js';
 import Utils from './Utils.js';
 import { clearShowInfoTimeout } from './planetarium.js';
+import { ASpherical } from './AVector';
+
 const wPos = new Vector3();
 const cameraDir = new Vector3();
+const q = new Quaternion();
 
 const homePlanetColor = 'hsl(240, 100%, 45%)';
 const homePlanetOppColor = 'hsl(240, 75%, 35%)';
 
 const northPoleColor = 'hsl(60, 0%, 0%)'; //0xffff00;
 const southPoleColor = 'hsl(60, 0%, 8%)'; //0x3f3f00;
+const northOrbitalColor = 'hsl(300, 50%, 0%)'; //0xffff00;
+const southOrbitalColor = 'hsl(300, 10%, 8%)'; //0x3f3f00;
 
 const localColor = 'hsl(60, 0%, 100%)'; //0xffff00;
 const localOppColor = 'hsl(60, 0%, 45%)'; //0x3f3f00;
 
-const sph = new Spherical();
+const vtr = new Vector3();
+const sph = new ASpherical();
 const orbitalPole = new Vector3();
 
 const equ = {}; // Equatorial coordinates of view.
@@ -72,6 +77,7 @@ class Trackball {
 
 		this.scene = new Scene();
 
+		this.trackballGroup = new Group();
 		this.trackball =
 			new Mesh(
 				new SphereGeometry( 50, 32, 16 ),
@@ -136,12 +142,16 @@ class Trackball {
 				color: 0x888800
 			} )
 		);
-		let ecliptic = new Mesh(
+
+		//this.ecliptic =
+		//	createPointerGroup( northOrbitalColor, southOrbitalColor, pointerGeometryPole );
+		this.ecliptic = new Mesh(
 			bandGeometry,
 			new MeshBasicMaterial( {
 				color: 0x880088
 			} )
 		);
+
 		let prime = new Mesh(
 			bandGeometry,
 			new MeshBasicMaterial( {
@@ -151,7 +161,6 @@ class Trackball {
 		prime.rotation.z = Math.PI / 2;
 
 		this.poleGroup.add( equator );
-		this.poleGroup.add( ecliptic );
 		this.poleGroup.add( prime );
 
 		this.planetGroup = createPointerGroup( homePlanetColor, homePlanetOppColor, pointerGeometryHome );
@@ -186,10 +195,12 @@ class Trackball {
 		this.camera.position.set( 0, 75, 0 );
 
 		this.scene.add( this.camera );
-		this.scene.add( this.poleGroup );
-		this.scene.add( this.planetGroup );
+		this.trackballGroup.add( this.ecliptic );
+		//this.scene.add( this.ecliptic );
+		this.trackballGroup.add( this.poleGroup );
+		this.trackballGroup.add( this.planetGroup );
 
-		this.camera.lookAt( this.poleGroup.position );
+		this.camera.lookAt( this.trackballGroup.position );
 		this.camera.rotation.z = Math.PI / 2;
 
 		const self = this;
@@ -197,37 +208,39 @@ class Trackball {
 
 			planetName = planetName || ssettings.get( 'location', 'planet' );
 			self.scene.clear();
-			self.scene.add( self.poleGroup );
+			self.scene.add( self.trackballGroup );
 			self.scene.add( self.planetGroup );
+			self.trackballGroup.clear();
+			self.trackballGroup.add( self.ecliptic );
+			self.trackballGroup.add( self.poleGroup );
 
 			const planet = planets[ planetName ] || moons[ planetName ];
 			self.homePlanet = planet;
+
+			self.poleGroup.quaternion.copy( planet.poleQ );
+			vtr.copy( Utils.xaxis ).applyQuaternion( planet.poleQ );
+			sph.setFromVector3( vtr );
+			self.poleGroup.rotateOnAxis( Utils.yaxis, sph.theta - Math.PI / 2 );
+
 			let parentPlanet = planet.parentPlanet;
+			if ( parentPlanet && parentPlanet !== planets.sun ) {
+
+				// Moons
+				self.ecliptic.quaternion.copy( parentPlanet.orbitQ );
+
+			} else {
+
+				self.ecliptic.quaternion.copy( planet.orbitQ );
+
+			}
+
+			self.trackballGroup.updateWorldMatrix( true, true );
+
 			if ( planet !== planets.sun && ! parentPlanet ) {
 
 				parentPlanet = planets.sun;
 
 			}
-
-			if ( parentPlanet ) {
-
-				// Moons
-				parentPlanet.computeOrbitalPole( undefined, orbitalPole );
-
-			} else {
-
-				planet.computeOrbitalPole( undefined, orbitalPole );
-
-			}
-
-			const poleAngle = - Utils.yaxis.angleTo( planet.northPole );
-			self.poleGroup.children[ 0 ].rotation.z = poleAngle;
-			self.poleGroup.children[ 1 ].rotation.z = Math.PI + poleAngle;
-			equator.rotation.z = poleAngle;
-			ecliptic.rotation.z = - Utils.yaxis.angleTo( orbitalPole );
-			prime.rotation.z = Math.PI / 2 + poleAngle;
-
-			self.poleGroup.updateWorldMatrix( true, true );
 
 			if ( parentPlanet ) {
 
@@ -237,7 +250,7 @@ class Trackball {
 					  {} :
 					  parentPlanet.name === 'Sun' ?
 					  planets :
-					  ( parentPlanet.moons || [] ) );
+					  ( parentPlanet.moons || {} ) );
 
 			} else {
 
@@ -250,7 +263,7 @@ class Trackball {
 				  { 'moon': planets.moon } :
 				  self.homePlanet.name === 'Sun' ?
 				  planets :
-				  ( self.homePlanet.moons || [] ) );
+				  ( self.homePlanet.moons || {} ) );
 
 			let idx = 0;
 			for ( let siblingName in self.siblings ) {
