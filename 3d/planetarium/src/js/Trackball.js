@@ -62,6 +62,7 @@ const vtr = new Vector3();
 const sph = new ASpherical();
 const orbitalPole = new Vector3();
 
+const cameraDistance = 75;
 const equ = {}; // Equatorial coordinates of view.
 
 class Trackball {
@@ -158,7 +159,7 @@ class Trackball {
 				color: 0x888800
 			} )
 		);
-		prime.rotation.z = Math.PI / 2;
+		prime.rotation.x = Math.PI / 2;
 
 		this.poleGroup.add( equator );
 		this.poleGroup.add( prime );
@@ -192,16 +193,16 @@ class Trackball {
 			- 60, 60,
 			60, - 60,
 			1, 500 ); // near and far
-		this.camera.position.set( 0, 75, 0 );
+		this.camera.position.set( 0, cameraDistance, 0 );
 
 		this.scene.add( this.camera );
-		this.trackballGroup.add( this.ecliptic );
+		//this.trackballGroup.add( this.ecliptic );
 		//this.scene.add( this.ecliptic );
-		this.trackballGroup.add( this.poleGroup );
-		this.trackballGroup.add( this.planetGroup );
+		//this.trackballGroup.add( this.poleGroup );
+		//this.trackballGroup.add( this.planetGroup );
 
-		this.camera.lookAt( this.trackballGroup.position );
-		this.camera.rotation.z = Math.PI / 2;
+		//this.camera.lookAt( this.trackballGroup.position );
+		//this.camera.rotation.z = Math.PI / 2;
 
 		const self = this;
 		function setPlanet( planetName ) {
@@ -217,10 +218,13 @@ class Trackball {
 			const planet = planets[ planetName ] || moons[ planetName ];
 			self.homePlanet = planet;
 
-			self.poleGroup.quaternion.copy( planet.poleQ );
+			// XXX: Rotating poleGroup seems to have no effect.
+			//self.poleGroup.quaternion.copy( planet.poleQ );
 			vtr.copy( Utils.xaxis ).applyQuaternion( planet.poleQ );
 			sph.setFromVector3( vtr );
-			self.poleGroup.rotateOnAxis( Utils.yaxis, sph.theta - Math.PI / 2 );
+			// These have no effect.  Cancelled by a later rotation?
+			//self.poleGroup.rotateOnAxis( Utils.yaxis, sph.theta - Math.PI / 2 );
+			//self.poleGroup.rotateOnAxis( Utils.zaxis, Math.PI );
 
 			let parentPlanet = planet.parentPlanet;
 			if ( parentPlanet && parentPlanet !== planets.sun ) {
@@ -233,6 +237,8 @@ class Trackball {
 				self.ecliptic.quaternion.copy( planet.orbitQ );
 
 			}
+
+			self.ecliptic.quaternion.conjugate();
 
 			self.trackballGroup.updateWorldMatrix( true, true );
 
@@ -389,14 +395,28 @@ class Trackball {
 
 			viewer.getViewEquatorial( equ );
 
-			this.poleGroup.rotation.reorder( 'YXZ' );
-			this.poleGroup.rotation.z = 0;
-			this.poleGroup.rotation.x =
-				- Math.PI / 2 + Utils.radians( equ.decl );
-			this.poleGroup.rotation.y =
-				Math.PI / 2 - Utils.radians( equ.bearing );
+			sph.radius = cameraDistance;
+			sph.decl = equ.decl;
+			sph.ra = - equ.ra;
+			vtr.setFromSpherical( sph );
 
-			this.poleGroup.rotateOnAxis( Utils.yaxis, Utils.radians( equ.ra ) );
+			this.camera.position.copy( vtr );
+			//this.camera.updateMatrix();
+			//this.camera.updateWorldMatrix( true );
+			vtr.multiplyScalar( - 1 ); // reflect in xy-plane.
+			this.camera.lookAt( 0, 0, 0 );
+			// '-' because vtr points away from trackballGroup.
+			this.camera.rotateOnWorldAxis( vtr.normalize(), - Utils.radians( equ.bearing ) );
+
+			// sph.bearing = equ.bearing;
+			// this.poleGroup.rotation.reorder( 'YXZ' );
+			// this.poleGroup.rotation.z = 0;
+			// this.poleGroup.rotation.x =
+			// 	- Math.PI / 2 + Utils.radians( equ.decl );
+			// this.poleGroup.rotation.y =
+			// 	Math.PI / 2 - Utils.radians( equ.bearing );
+
+			// this.poleGroup.rotateOnAxis( Utils.yaxis, Utils.radians( equ.ra ) );
 
 		}
 
@@ -404,18 +424,22 @@ class Trackball {
 
 	positionPointer( pos, group ) {
 
-		viewer.camera.worldToLocal( pos );
+		//viewer.camera.worldToLocal( pos );
+		pos.sub( viewer.cameraWorldPosition );
 		pos.normalize();
+		pos.z *= - 1;
 
-		cameraDir.copy( Utils.zaxis ).multiplyScalar( - 1 );
+		group.quaternion.setFromUnitVectors( Utils.yaxis, pos );
 
-		group.rotation.reorder( 'YXZ' );
-		group.rotation.z = 0;
+		// cameraDir.copy( Utils.zaxis ).multiplyScalar( - 1 );
 
-		group.rotation.x = cameraDir.angleTo( pos );
-		group.rotation.y =
-			Math.PI +
-			Math.atan2( pos.dot( Utils.yaxis ), pos.dot( Utils.xaxis ) );
+		// group.rotation.reorder( 'YXZ' );
+		// group.rotation.z = 0;
+
+		// group.rotation.x = cameraDir.angleTo( pos );
+		// group.rotation.y =
+		// 	Math.PI +
+		// 	Math.atan2( pos.dot( Utils.yaxis ), pos.dot( Utils.xaxis ) );
 
 	}
 
@@ -423,6 +447,8 @@ class Trackball {
 
 		planet.updateWorldMatrix( true );
 		planet.getWorldPosition( wPos );
+		//viewer.camera.worldToLocal( wPos );
+		//wPos.multiplyScalar( - 1 );
 		this.positionPointer( wPos, group );
 
 	}
