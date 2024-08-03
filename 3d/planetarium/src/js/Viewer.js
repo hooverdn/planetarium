@@ -1549,7 +1549,7 @@ Viewer.prototype.getViewEquatorial = function () {
 	const sph = new Spherical();
 	const q = new Quaternion();
 	const euler = new Euler();
-	return function ( equ ) {
+	return function ( equ, icrf ) {
 
 		equ = equ || {};
 
@@ -1557,7 +1557,7 @@ Viewer.prototype.getViewEquatorial = function () {
 
 		// Adjust RA so prime meridian has RA == 0.
 		let longt = 0;
-		if ( ssettings.get( 'view', 'coordStyle' ) === 'Home Planet' ) {
+		if ( ! icrf && ssettings.get( 'view', 'coordStyle' ) === 'Home Planet' ) {
 
 			let poleQ = DecoratedPlanet.homePlanet.poleQ;
 			q.premultiply( poleQ );
