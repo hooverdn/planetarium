@@ -137,7 +137,7 @@ const earth_keplerEclipticCoords = function () {
 
 		// Using cumulative precession makes sense only if precession
 		// pole stays more or less constant.
-		precessionQ.setFromAxisAngle( precessionAxis, Utils.radians( precessionDegrees ) );
+		precessionQ.setFromAxisAngle( precessionAxis, - Utils.radians( precessionDegrees ) );
 		this._northPole.copy( this._northPoleOrig );
 		this._northPole.applyQuaternion( precessionQ );
 
