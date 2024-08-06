@@ -68,6 +68,28 @@ class Bands {
 			'view', 'coordStyle',
 			() => Bands.bands.setPlanet( this.planet ) );
 
+		this.icrf = ssettings.get( 'view', 'coordStyle' ) === 'ICRF';
+
+	}
+
+	orientAll() {
+
+		if ( ! this.icrf && this.planet && this.planet.hasPrecession ) {
+
+			const poleQ = this.planet.poleQ;
+			this.orientBands( poleQ );
+
+			const eclipticPlanet =
+				( this.planet.parentPlanet === undefined ||
+				  this.planet === planets.moon )
+					? this.planet : this.planet.parentPlanet;
+
+			this.orientEcliptic( eclipticPlanet.orbitQ );
+
+			//this.parent.updateMatrixWorld( true, true );
+
+		}
+
 	}
 
 	setVisible( visible ) {
@@ -250,7 +272,6 @@ class Bands {
 
 Bands.prototype.setPlanet = function () {
 
-	const axis = new Vector3();
 	const q = new Quaternion();
 
 	return function setPlanet( planet ) {
@@ -265,17 +286,19 @@ Bands.prototype.setPlanet = function () {
 
 		if ( ssettings.get( 'view', 'coordStyle' ) === 'ICRF' ) {
 
+			this.icrf = true;
 			this.orientBands();
 			this.orientEcliptic( q.setFromAxisAngle( Utils.xaxis, j2000obliquityRadians ) );
 			return;
 
 		}
 
+		this.icrf = false;
 		const poleQ = planet.poleQ;
-		//planet.findPrimeMeridian( node );
+
 		this.orientBands( poleQ );
 
-		let eclipticPlanet =
+		const eclipticPlanet =
 			( planet.parentPlanet === undefined || planet === planets.moon )
 				? planet : planet.parentPlanet;
 		this.orientEcliptic( eclipticPlanet.orbitQ );

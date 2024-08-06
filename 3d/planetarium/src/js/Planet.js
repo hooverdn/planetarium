@@ -123,17 +123,17 @@ const earth_keplerEclipticCoords = function () {
 		this.ecl.sub( tmp.multiplyScalar( earthMoonOffset ) );
 
 		let precessionDegrees = this.precession( T );
-		if ( this.precessionPole ) {
+		// if ( this.precessionPole ) {
 
-			precessionSph.phi = this.precessionPole.phi;
-			precessionSph.theta = this.precessionPole.theta;
-			precessionAxis.setFromSpherical( precessionSph );
+		// 	precessionSph.phi = this.precessionPole.phi;
+		// 	precessionSph.theta = this.precessionPole.theta;
+		// 	precessionAxis.setFromSpherical( precessionSph );
 
-		} else {
+		// } else {
 
-			this.computeOrbitalPole( T, precessionAxis );
+		this.computeOrbitalPole( T, precessionAxis );
 
-		}
+		// }
 
 		// Using cumulative precession makes sense only if precession
 		// pole stays more or less constant.
@@ -240,10 +240,19 @@ class Planet {
 
 	get poleQ() {
 
-		if ( ! this._poleQ ) this._poleQ = new Quaternion();
+		if ( ! this._poleQ ) {
 
-		// World quaternion that rotates our north pole to the Y-axis.
-		this._poleQ.setFromUnitVectors( this.northPole, Utils.yaxis );
+			this._poleQ = new Quaternion();
+			this._poleQ.setFromUnitVectors( this.northPole, Utils.yaxis );
+
+		}
+
+		if ( this.hasPrecession ) {
+
+			// World quaternion that rotates our north pole to the Y-axis.
+			this._poleQ.setFromUnitVectors( this.northPole, Utils.yaxis );
+
+		}
 
 		return this._poleQ;
 
@@ -260,6 +269,12 @@ class Planet {
 		this._orbitQ.setFromUnitVectors( Utils.yaxis, orbitalPole );
 
 		return this._orbitQ;
+
+	}
+
+	get hasPrecession() {
+
+		return this.precession0 !== undefined;
 
 	}
 

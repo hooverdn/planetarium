@@ -138,6 +138,12 @@ class DecoratedPlanet {
 
 	}
 
+	get hasPrecession() {
+
+		return this.planet.hasPrecession;
+
+	}
+
 	isInnerPlanet() {
 
 		return innerPlanets.includes( this );

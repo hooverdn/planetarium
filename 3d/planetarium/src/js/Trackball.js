@@ -287,6 +287,10 @@ class Trackball {
 
 	}
 
+	/**
+	 *  Trackball is a reflection of the screen, so to position things
+	 *  on it, a reflection is required, not just the obvous rotations.
+	 */
 	positionPointers() {
 
 		this.positionCamera();

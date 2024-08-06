@@ -356,6 +356,9 @@ function init2( window ) {
 
 		// planets
 
+		// XXX: Investigate why two updates are needed and why Bands
+		// orientation has to go after one of them.
+
 		// Doing this twice irons out jitters during long-distance jaunts.
 		if ( viewer ) viewer.updateCameraPosition();
 		DecoratedPlanet.updatePlanetPositionsAndRotations( unixtime );
@@ -369,6 +372,9 @@ function init2( window ) {
 
 		updateSunColor();
 		if ( labelManager ) labelManager.updateDisplay( true, true );
+
+		// This has to be done *after* one of the DecoratedPlanet updates.
+		Bands.bands.orientAll();
 
 		if ( viewer && ! ssettings.scriptRunning ) render();
 
