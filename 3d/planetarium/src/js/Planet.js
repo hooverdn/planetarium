@@ -22,10 +22,16 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
+import { unit } from './StarBase.js';
 import {
-	Vector3,
 	Quaternion,
+	Spherical,
+	Vector3,
 } from '../../js/three.js/three.module.js';
+import {
+	AVector,
+	ASpherical,
+} from './AVector.js';
 import Utils from './Utils.js';
 import { moonElements } from './MoonRealOrbit.js';
 //import { moonCoordinates } from './ElpMeeus.js';
@@ -93,13 +99,21 @@ const julianCenturiesSinceEpoch = function ( unixtime, epochMillis ) {
 
 };
 
+
+const precessionSph = new ASpherical();
+const precessionAxis = new Vector3();
+const precessionQ = new Quaternion();
+const qTmp = new Quaternion();
+const tmp = new AVector();
 const earth_keplerEclipticCoords = function () {
 
-	const tmp = new Vector3();
-	return function ( unixtime, T ) {
+	return function earth_keplerEclipticCoords( unixtime, T ) {
 
 		if ( unixtime === this.lastPositionTime ) return;
 		this.lastPositionTime = unixtime;
+
+		if ( T === undefined )
+			T = julianCenturiesSinceEpoch( unixtime, j2000_millis );
 
 		planetObjects[ 'earth-moon' ].keplerEclipticCoords( unixtime, T );
 		moon.keplerEclipticCoords( unixtime, T );
@@ -108,9 +122,33 @@ const earth_keplerEclipticCoords = function () {
 		tmp.copy( moon.ecl );
 		this.ecl.sub( tmp.multiplyScalar( earthMoonOffset ) );
 
+		let precessionDegrees = this.precession( T );
+		// if ( this.precessionPole ) {
+
+		// 	precessionSph.phi = this.precessionPole.phi;
+		// 	precessionSph.theta = this.precessionPole.theta;
+		// 	precessionAxis.setFromSpherical( precessionSph );
+
+		// } else {
+
+		this.computeOrbitalPole( T, precessionAxis );
+
+		// }
+
+		// Using cumulative precession makes sense only if precession
+		// pole stays more or less constant.
+		precessionQ.setFromAxisAngle( precessionAxis, - Utils.radians( precessionDegrees ) );
+		this._northPole.copy( this._northPoleOrig );
+		this._northPole.applyQuaternion( precessionQ );
+
 	};
 
 }();
+
+const orbitalPole = new Vector3();
+
+const polar = new ASpherical();
+const refPlaneNormal = new AVector();
 
 class Planet {
 
@@ -126,7 +164,7 @@ class Planet {
 		this.eqRadius2 = this.eqRadius2 ? this.eqRadius2 / AU : this.eqRadius;
 		this.polarRadius =
 			this.polarRadius ? this.polarRadius / AU : this.radius;
-		this.ecl = new Vector3();
+		this.ecl = new AVector();
 
 		this.lastPositionTime = 0;
 
@@ -147,14 +185,106 @@ class Planet {
 
 		}
 
+		this.refQ = new Quaternion();
 		if ( this.refPlane ) {
 
-			this.refQ = new Quaternion();
+			polar.ra = this.refPlane.ra;
+			polar.decl = this.refPlane.decl;
+			refPlaneNormal.setFromSpherical( polar );
+
 			// At this level, z-axis is the vertical pole.
 			// Switches to y-axis in DecoratedPlanet.updatePosition.
-			this.refQ.setFromAxisAngle( Utils.zaxis, Utils.radians( this.refPlane.ra ) );
+			this.refQ.setFromUnitVectors( Utils.yaxis, refPlaneNormal );
+			tmp.copy( this.refQ ).normalize();
+			qTmp.setFromUnitVectors( Utils.xaxis, tmp );
+
+			this.refQ.multiply( qTmp );
+
+		} else {
+
+			// Ref plane is J2000 ecliptic.
+			this.refQ.setFromAxisAngle( Utils.xaxis, j2000obliquityRadians );
 
 		}
+
+	}
+
+	get northPole() {
+
+		// Account for precession?
+
+		if ( this._northPole === undefined ) {
+
+			let sph = new ASpherical();
+
+			if ( this.celestialPole ) {
+
+				sph.ra = this.celestialPole.ra;
+				sph.decl = this.celestialPole.decl;
+
+				this._northPole = new Vector3().setFromSpherical( sph );
+
+			} else {
+
+				this._northPole = planetObjects[ this.parent ].northPole.clone();
+
+			}
+
+			this._northPoleOrig = this._northPole.clone();
+
+		}
+
+		return this._northPole;
+
+	}
+
+	get poleQ() {
+
+		if ( ! this._poleQ ) {
+
+			this._poleQ = new Quaternion();
+			this._poleQ.setFromUnitVectors( this.northPole, Utils.yaxis );
+
+		}
+
+		if ( this.hasPrecession ) {
+
+			// World quaternion that rotates our north pole to the Y-axis.
+			this._poleQ.setFromUnitVectors( this.northPole, Utils.yaxis );
+
+		}
+
+		return this._poleQ;
+
+	}
+
+	get orbitQ() {
+
+		if ( ! this._orbitQ ) this._orbitQ = new Quaternion();
+
+		this.computeOrbitalPole( undefined, orbitalPole );
+
+		// Quaternion that will turn y-axis of our posGroup to our
+		// actual orbital pole.
+		this._orbitQ.setFromUnitVectors( Utils.yaxis, orbitalPole );
+
+		return this._orbitQ;
+
+	}
+
+	get hasPrecession() {
+
+		return this.precession0 !== undefined;
+
+	}
+
+	precession( T ) {
+
+		let arcseconds = this.precession0 * T -
+			this.precession1 * this.precessionPeriod *
+			( Math.cos( 2 * Math.PI * T / this.precessionPeriod ) - 1 ) / ( 2 * Math.PI );
+
+		return arcseconds / 3600;
 
 	}
 
@@ -220,12 +350,23 @@ class Planet {
 		const a = this.a_0 + this.a_dot * T;
 		const e = this.e_0 + this.e_dot * T;
 		const i = this.i_0 + this.i_dot * T;
-		const obar = this.obar_0 + this.obar_dot * T;
 		const oMega = this.oMega_0 + this.oMega_dot * T;
 
-		const omega = obar - oMega;
+		let obar;
+		let omega;
+		if ( this.omega_0 !== undefined ) {
+
+			omega = this.omega_0 + this.omega_dot * T;
+
+		} else {
+
+			obar = this.obar_0 + this.obar_dot * T;
+			omega = obar - oMega;
+
+		}
+
 		let M;
-		if ( this.M_0 ) {
+		if ( this.M_0 !== undefined ) {
 
 			M = this.M_0 + this.M_dot * T;
 
@@ -236,7 +377,7 @@ class Planet {
 
 		}
 
-		if ( this.b ) {
+		if ( this.b !== undefined ) {
 
 			M += this.b * T * T +
 				this.c * cosd( this.f * T ) + this.s * sind( this.f * T );
@@ -268,10 +409,10 @@ class Planet {
 
 		const zecl = sind( omega ) * sind( i ) * xpr +
 			cosd( omega ) * sind( i ) * ypr;
-		this.ecl.set( xecl, yecl, zecl );
+		this.ecl.setA( xecl, yecl, zecl );
 
-		// rotate to node of ref plane if applicable
-		if ( this.refQ ) this.ecl.applyQuaternion( this.refQ );
+		// rotate to ascending node of ref plane.
+		this.ecl.applyQuaternion( this.refQ );
 
 	}
 
@@ -287,6 +428,16 @@ class Planet {
 			this.keplerEclipticCoords( unixtime );
 
 			pos.copy( this.ecl );
+			//pos.applyQuaternion( this.refQ );
+
+		}
+
+		pos.multiplyScalar( unit );
+
+		if ( this.parent && this.parent !== 'sun' ) {
+
+			planetObjects[ this.parent ].getPosition( unixtime, tmp );
+			pos.add( tmp );
 
 		}
 
@@ -425,6 +576,9 @@ const planetInfo = {
 		rotationAtEpoch: 18.697374558 * 15 - 0.2682,
 		radiiToNearest: 5973.5,
 		radiiToMoon: 56.44,
+		precession0: 5028.796195,
+		precession1: 2.2108696,
+		precessionPeriod: 41000,
 	},
 	mars: {
 		name: 'Mars',
@@ -549,7 +703,8 @@ const planetInfo = {
 		luminosity: 0, // Joules/sec. = watts
 		rotationRate: 0,
 		rotationAtEpoch: 0,
-
+		// Solar System invariable pole.
+		celestialPole: { ra: 273.85, decl: 66.99 },
 	},
 	moon: {
 		name: 'Moon',
@@ -578,7 +733,7 @@ const planetInfo = {
 		// l_dot has to be bigger than 36000, because a
 		// Julian century is longer tha n a century.
 		// Hence the correction.
-		l_0: 100.46457166, l_dot: 360 / 365.2425 * 36525, //35999.37244981, // L
+		l_0: 100.46457166, l_dot: /* 360 / 365.2425 * 36525,*/ 35999.37244981, // L
 		obar_0: 102.93768193, obar_dot: 0.32327364, // omega_bar
 		oMega_0: 0.0, oMega_dot: 0.0, // Omega
 		rotationRate: 'synchronous',
@@ -610,13 +765,13 @@ let moonInfo = {
 		eqRadius2: 12.8,
 		polarRadius: 9.1,
 		color: 0x6e6e6e,
-		epoch: e1950_01_01_00TT,
+		epoch: j2000_millis,
 		a_0: 9376 / AU, a_dot: 0,
 		e_0: 0.0151, e_dot: 0,
-		obar_0: 150.057, obar_dot: 360000000 / 11316,
-		M_0: 91.059, M_dot: 1128.8447569 * 36525,
+		omega_0: 216.3, omega_dot: 360000000 / 11316,
+		M_0: 189.6, M_dot: 360000000 * 36525 / 319033,
 		i_0: 1.075, i_dot: 0,
-		oMega_0: 207.784, oMega_dot: 360000000 / 22617,
+		oMega_0: 169.2, oMega_dot: 360000000 / 22617,
 		refPlane: { ra: 317.671, decl: 52.893 },
 		rotationRate: 'synchronous', //1128.8447569 / 24, // synchronous
 		rotationAtEpoch: 270,
@@ -629,13 +784,13 @@ let moonInfo = {
 		eqRadius2: 7.0,
 		polarRadius: 5.8,
 		color: 0x6c6c6c,
-		epoch: e1950_01_01_00TT,
+		epoch: j2000_millis,
 		a_0: 23458 / AU, a_dot: 0,
-		e_0: 0.0002, e_dot: 0,
-		obar_0: 260.729, obar_dot: 360000000 / 273703,
-		M_0: 325.329, M_dot: 285.1618790 * 36525,
+		e_0: 0.000, e_dot: 0,
+		omega_0: 0, omega_dot: 0, //360000000 / 273703,
+		M_0: 205.0, M_dot: 360000000 * 36525 / 1262361,
 		i_0: 1.788, i_dot: 0,
-		oMega_0: 24.525, oMega_dot: 360000000 / 545367,
+		oMega_0: 54.4, oMega_dot: 360000000 / 545367,
 		refPlane: { ra: 316.657, decl: 53.529 },
 		rotationRate: 'synchronous', //285.1618790 / 24, // synchronous
 		rotationAtEpoch: 270, //- 19.41,
@@ -645,15 +800,16 @@ let moonInfo = {
 		name: 'Io',
 		diamKM: 1821.5 * 2,
 		color: 0x90804d,
-		epoch: e1997_01_16_00TT,
+		epoch: j2000_millis,
 		a_0: 421800 / AU, a_dot: 0,
 		e_0: 0.0041, e_dot: 0,
-		obar_0: 84.129, obar_dot: 36000000 / 1625,
-		M_0: 342.021, M_dot: 203.4889583 * 36525,
-		i_0: 0.036, i_dot: 0,
-		oMega_0: 43.977, oMega_dot: 36000000 / 7420,
+		omega_0: 49.1, omega_dot: 36000000 / 1333,
+		M_0: 330.9, M_dot: 360000000 * 36525 / 1762732,
+		i_0: 0.0, i_dot: 0,
+		oMega_0: 0, oMega_dot: 0,
 		refPlane: { ra: 268.057, decl: 64.495 },
 		rotationRate: 'synchronous', //203.4889583 / 24, // synchronous
+		// axis not found
 		rotationAtEpoch: 0,
 	},
 	europa: {
@@ -661,13 +817,13 @@ let moonInfo = {
 		name: 'Europa',
 		diamKM: 1560.8 * 2,
 		color: 0xbebebe,
-		epoch: e1997_01_16_00TT,
+		epoch: j2000_millis,
 		a_0: 671100 / AU, a_dot: 0,
 		e_0: 0.0094, e_dot: 0,
-		obar_0: 88.970, obar_dot: 36000000 / 1394,
-		M_0: 171.016, M_dot: 101.3747242 * 36525,
+		omega_0: 45.0, omega_dot: 36000000 / 1394,
+		M_0: 345.4, M_dot: 360000000 * 36525 / 3525463,
 		i_0: 0.466, i_dot: 0,
-		oMega_0: 219.106, oMega_dot: 36000000 / 30184,
+		oMega_0: 184.0, oMega_dot: 36000000 / 30202,
 		refPlane: { ra: 268.084, decl: 64.506 },
 		rotationRate: 'synchronous', //101.3747242 / 24, // synchronous
 		rotationAtEpoch: 0,
@@ -677,13 +833,13 @@ let moonInfo = {
 		name: 'Ganymede',
 		diamKM: 2631.2 * 2,
 		color: 0x9f9f9f,
-		epoch: e1997_01_16_00TT,
+		epoch: j2000_millis,
 		a_0: 1070400 / AU, a_dot: 0,
 		e_0: 0.0013, e_dot: 0,
-		obar_0: 192.417, obar_dot: 36000000 / 63549,
-		M_0: 317.540, M_dot: 50.3176072 * 36525,
+		omega_0: 198.3, omega_dot: 36000000 / 68301,
+		M_0: 324.8, M_dot: 360000000 * 36525 / 7155588,
 		i_0: 0.177, i_dot: 0,
-		oMega_0: 63.552, oMega_dot: 36000000 / 132654,
+		oMega_0: 58.5, oMega_dot: 36000000 / 137812,
 		refPlane: { ra: 268.168, decl: 64.543 },
 		rotationRate: 'synchronous', //50.3176072 / 24, // synchronous
 		rotationAtEpoch: 0,
@@ -693,13 +849,13 @@ let moonInfo = {
 		name: 'Callisto',
 		diamKM: 2410.3 * 2,
 		color: 0x767676,
-		epoch: e1997_01_16_00TT,
+		epoch: j2000_millis,
 		a_0: 1882700 / AU, a_dot: 0,
 		e_0: 0.0074, e_dot: 0,
-		obar_0: 52.643, obar_dot: 36000000 / 205750,
-		M_0: 181.408, M_dot: 21.5710728 * 36525,
-		i_0: 0.192, i_dot: 0,
-		oMega_0: 298.848, oMega_dot: 36000000 / 338820,
+		omega_0: 43.8, omega_dot: 36000000 / 277921,
+		M_0: 87.4, M_dot: 360000000 * 36525 / 16690440,
+		i_0: 0.3, i_dot: 0,
+		oMega_0: 309.1, oMega_dot: 36000000 / 577264,
 		refPlane: { ra: 268.639, decl: 64.749 },
 		rotationRate: 'synchronous', //21.5710728 / 24, // synchronous
 		rotationAtEpoch: 0,
@@ -712,15 +868,15 @@ let moonInfo = {
 		eqRadius2: 73,
 		polarRadius: 64,
 		color: 0xb96934,
-		epoch: e1997_01_16_00TT,
+		epoch: j2000_millis,
 		a_0: 181400 / AU, a_dot: 0,
 		e_0: 0.0032, e_dot: 0,
 		i_0: 0.380, i_dot: 0,
-		M_0: 185.194, M_dot: 722.6317143 * 36525,
-		obar_0: 155.873, obar_dot: 36000000 / 196,
-		oMega_0: 108.946, oMega_dot: 36000000 / 393,
+		M_0: 310.6, M_dot: 360000000 * 36525 / 499918,
+		omega_0: 180.1, omega_dot: 36000000 / 196,
+		oMega_0: 282.9, oMega_dot: 36000000 / 393,
 		refPlane: { ra: 268.057, decl: 64.495 },
-		celestialPole: { ra: 268.639, decl: 64.749 },
+		//celestialPole: { ra: 268.639, decl: 64.749 }, // zero tilt
 		rotationRate: 'synchronous', //15000 / 498, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -732,13 +888,13 @@ let moonInfo = {
 		eqRadius2: 49,
 		polarRadius: 42,
 		color: 0x878787,
-		epoch: e1997_01_16_00TT,
+		epoch: j2000_millis,
 		a_0: 221900 / AU, a_dot: 0,
 		e_0: 0.0176, e_dot: 0,
 		i_0: 1.080, i_dot: 0,
-		M_0: 135.956, M_dot: 533.7002568 * 36525,
-		obar_0: 234.269, obar_dot: 36000000 / 390,
-		oMega_0: 235.694, oMega_dot: 36000000 / 797,
+		M_0: 182.1, M_dot: 360000000 * 36525 / 676105,
+		omega_0: 26.6, omega_dot: 36000000 / 390,
+		oMega_0: 340.4, oMega_dot: 36000000 / 797,
 		refPlane: { ra: 268.057, decl: 64.495 },
 		//celestialPole: { ra: 268.639, decl: 64.749 },
 		rotationRate: 'synchronous', //15000 / 498, // synchronous
@@ -750,13 +906,13 @@ let moonInfo = {
 		diamKM: 2575 * 2,
 		color: 0xc69e59,
 		epoch: j2000_millis,
-		a_0: 1221865 / AU, a_dot: 0,
+		a_0: 1221900 / AU, a_dot: 0,
 		e_0: 0.0288, e_dot: 0,
-		obar_0: 180.532, obar_dot: 3600000 / 35212,
-		M_0: 163.310, M_dot: 22.5769756 * 36525,
+		omega_0: 78.3, omega_dot: 3600000 / 34668,
+		M_0: 11.7, M_dot: 360000000 * 36525 / 15945448,
 		i_0: 0.306, i_dot: 0,
-		oMega_0: 28.060, oMega_dot: 3600000 / 70460,
-		refPlane: { ra: 36.214, decl: 83.949 },
+		oMega_0: 78.6, oMega_dot: 36000 / 68737,
+		refPlane: { ra: 36.4, decl: 83.949 },
 		rotationRate: 'synchronous', //22.5769756 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -769,13 +925,13 @@ let moonInfo = {
 		polarRadius: 762,
 		color: 0x777664,
 		epoch: j2000_millis,
-		a_0: 527068 / AU, a_dot: 0,
-		e_0: 0.0002, e_dot: 0,
-		obar_0: 241.619, obar_dot: 36000000 / 17939,
-		M_0: 179.781, M_dot: 79.6900459 * 36525,
+		a_0: 527200 / AU, a_dot: 0,
+		e_0: 0.001, e_dot: 0,
+		omega_0: 44.3, omega_dot: 36000000 / 33939,
+		M_0: 31.5, M_dot: 360000000 * 36525 / 4517503,
 		i_0: 0.333, i_dot: 0,
-		oMega_0: 351.042, oMega_dot: 36000000 / 35832,
-		refPlane: { ra: 40.328, decl: 83.559 },
+		oMega_0: 133.7, oMega_dot: 36000000 / 35775,
+		refPlane: { ra: 40.6, decl: 83.5 },
 		rotationRate: 'synchronous', //79.6900459 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -788,12 +944,12 @@ let moonInfo = {
 		polarRadius: 526,
 		color: 0x807e71,
 		epoch: j2000_millis,
-		a_0: 294672 / AU, a_dot: 0,
-		e_0: 0.0001, e_dot: 0,
-		obar_0: 45.202, obar_dot: 3600000 / 249,
-		M_0: 243.367, M_dot: 190.6979109 * 36525,
+		a_0: 295000 / AU, a_dot: 0,
+		e_0: 0.001, e_dot: 0,
+		omega_0: 335.3, omega_dot: 36000000 / 5,
+		M_0: 0, M_dot: 360000000 * 36525 / 1887802,
 		i_0: 1.091, i_dot: 0,
-		oMega_0: 259.842, oMega_dot: 36000000 / 4982,
+		oMega_0: 273.0, oMega_dot: 36000000 / 4982,
 		refPlane: { ra: 40.578, decl: 83.537 },
 		rotationRate: 'synchronous', //190.6979109 / 24, // synchronous
 		rotationAtEpoch: 0,
@@ -809,7 +965,7 @@ let moonInfo = {
 	// 	epoch: j2000_millis,
 	// 	a_0: 377415 / AU, a_dot: 0,
 	// 	e_0: 0.0022, e_dot: 0,
-	// 	obar_0: 284.315, obar_dot: 36000000 / 5852,
+	// 	omega_0: 284.315, omega_dot: 36000000 / 5852,
 	// 	M_0: 322.232, M_dot: 131.5349307 * 36525,
 	// 	i_0: 0.028, i_dot: 0,
 	// 	oMega_0: 290.415, oMega_dot: 36000000 / 11709,
@@ -826,13 +982,13 @@ let moonInfo = {
 		polarRadius: 712,
 		color: 0x6e6b64,
 		epoch: j2000_millis,
-		a_0: 3560854 / AU, a_dot: 0,
-		e_0: 0.0293, e_dot: 0,
-		obar_0: 271.606, obar_dot: 3600000 / 167669,
-		M_0: 201.789, M_dot: 4.5379416 * 36525,
-		i_0: 8.298, i_dot: 0,
-		oMega_0: 81.105, oMega_dot: 3600000 / 343873,
-		refPlane: { ra: 284.715, decl: 78.749 },
+		a_0: 3561700 / AU, a_dot: 0,
+		e_0: 0.028, e_dot: 0,
+		omega_0: 254.5, omega_dot: 360000 / 16629,
+		M_0: 74.8, M_dot: 360000000 * 36525 / 79331002,
+		i_0: 7.6, i_dot: 0,
+		oMega_0: 86.5, oMega_dot: 36000000 / 3130302,
+		refPlane: { ra: 288.7, decl: 78.9 },
 		rotationRate: 'synchronous', //4.5379416 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -845,12 +1001,12 @@ let moonInfo = {
 		polarRadius: 248,
 		color: 0x948a80,
 		epoch: j2000_millis,
-		a_0: 238042 / AU, a_dot: 0,
-		e_0: 0.0, e_dot: 0,
-		obar_0: 0.076, obar_dot: 36000000 / 1184,
-		M_0: 199.686, M_dot: 262.7318978 * 36525,
-		i_0: 0.003, i_dot: 0,
-		oMega_0: 342.507, oMega_dot: 3600000 / 236,
+		a_0: 238400 / AU, a_dot: 0,
+		e_0: 0.005, e_dot: 0,
+		omega_0: 119.5, omega_dot: 36000000 / 2916,
+		M_0: 57.6, M_dot: 360000000 * 36525 / 1370218,
+		i_0: 0.0, i_dot: 0,
+		oMega_0: 0, oMega_dot: 0,
 		refPlane: { ra: 40.586, decl: 83.536 },
 		rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 		rotationAtEpoch: 0,
@@ -865,7 +1021,7 @@ let moonInfo = {
 	// 	e_0: 0.0, e_dot: 0,
 	// 	i_0: 0.013, i_dot: 0,
 	// 	M_0: 71.189, M_dot: 356.5949252 * 36525,
-	// 	obar_0: 134.636, obar_dot: 36000000 / 250,
+	// 	omega_0: 134.636, omega_dot: 36000000 / 250,
 	// 	oMega_0: 313.562, oMega_dot: 3600000 / 1158,
 	// 	refPlane: { ra: 40.589, decl: 83.536 },
 	// 	rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
@@ -880,12 +1036,12 @@ let moonInfo = {
 		polarRadius: 191,
 		color: 0x8a8a8a,
 		epoch: j2000_millis,
-		a_0: 185539 / AU, a_dot: 0,
-		e_0: 0.0196, e_dot: 0,
-		obar_0: 332.499, obar_dot: 36000000 / 493,
-		M_0: 14.848, M_dot: 381.9944948 * 36525,
+		a_0: 186000 / AU, a_dot: 0,
+		e_0: 0.026, e_dot: 0,
+		omega_0: 160.4, omega_dot: 36000000 / 493,
+		M_0: 275.3, M_dot: 360000000 * 36525 / 942422,
 		i_0: 1.574, i_dot: 0,
-		oMega_0: 173.027, oMega_dot: 36000000 / 986,
+		oMega_0: 66.2, oMega_dot: 36000000 / 986,
 		refPlane: { ra: 40.589, decl: 83.536 },
 		rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 		rotationAtEpoch: 0,
@@ -900,7 +1056,7 @@ let moonInfo = {
 	// 	e_0: 0.0011, e_dot: 0,
 	// 	i_0: 0.015, i_dot: 0,
 	// 	M_0: 190.473, M_dot: 347.3587167 * 36525,
-	// 	obar_0: 138.902, obar_dot: 36000000 / 942,
+	// 	omega_0: 138.902, omega_dot: 36000000 / 942,
 	// 	oMega_0: 287.852, oMega_dot: 3600000 / 1232,
 	// 	refPlane: { ra: 40.583, decl: 83.537 },
 	// 	rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
@@ -918,9 +1074,9 @@ let moonInfo = {
 		a_0: 212282 / AU, a_dot: 0,
 		e_0: 0.0040, e_dot: 0,
 		i_0: 0.013, i_dot: 0,
-		M_0: 134.636, M_dot: 312.0270737 * 36525,
-		obar_0: 16.074, obar_dot: 36000000 / 862,
-		oMega_0: 123.180, oMega_dot: 3600000 / 1899,
+		omega_0: 194.9, omega_dot: 36000000 / 1582,
+		M_0: 2.0, M_dot: 360000000 * 36525 / 1156059,
+		oMega_0: 304.3, oMega_dot: 36000000 / 1582,
 		refPlane: { ra: 40.579, decl: 83.537 },
 		rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 		rotationAtEpoch: 0,
@@ -934,12 +1090,12 @@ let moonInfo = {
 		polarRadius: 9,
 		color: 0x878787,
 		epoch: j2000_millis,
-		a_0: 137774 / AU, a_dot: 0,
+		a_0: 137700 / AU, a_dot: 0,
 		e_0: 0.0011, e_dot: 0,
-		obar_0: 210.851, obar_dot: 36000000 / 171,
-		M_0: 283.282, M_dot: 598.3147505 * 36525,
-		i_0: 0.003, i_dot: 0,
-		oMega_0: 236.422, oMega_dot: 36000000 / 344,
+		omega_0: 82.3, omega_dot: 36000000 / 342,
+		M_0: 289.1, M_dot: 360000000 * 36525 / 604602,
+		i_0: 0.0, i_dot: 0,
+		oMega_0: 0, oMega_dot: 0.0,
 		refPlane: { ra: 40.585, decl: 83.538 },
 		rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 		rotationAtEpoch: 0,
@@ -955,10 +1111,10 @@ let moonInfo = {
 		epoch: j2000_millis,
 		a_0: 136504 / AU, a_dot: 0,
 		e_0: 0.0000, e_dot: 0,
-		obar_0: 266.931, obar_dot: 36000000 / 166,
-		M_0: 113.790, M_dot: 605.9791512 * 36525,
-		i_0: 0.003, i_dot: 0,
-		oMega_0: 132.867, oMega_dot: 36000000 / 334,
+		omega_0: 0, omega_dot: 0,
+		M_0: 153.6, M_dot: 36000000 * 36525 / 59408,
+		i_0: 0, i_dot: 0,
+		oMega_0: 0, oMega_dot: 0,
 		refPlane: { ra: 40.583, decl: 83.538 },
 		rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 		rotationAtEpoch: 0,
@@ -973,12 +1129,12 @@ let moonInfo = {
 		color: 0x878787,
 		epoch: j2000_millis,
 		//a_0: 133585 / AU, a_dot: 0,
-		a_0: 133770 / AU, a_dot: 0, // adjusted
+		a_0: 133600 / AU, a_dot: 0, // adjusted
 		e_0: 0.0000, e_dot: 0,
-		obar_0: 103.331, obar_dot: 36000000 / 154,
-		M_0: 351.187, M_dot: 626.0317341 * 36525,
+		omega_0: 0, omega_dot: 0,
+		M_0: 146.6, M_dot: 360000000 * 36525 / 575051,
 		i_0: 0.000, i_dot: 0,
-		oMega_0: 52.076, oMega_dot: 36000000 / 309,
+		oMega_0: 0, oMega_dot: 0,
 		refPlane: { ra: 40.583, decl: 83.538 },
 		rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 		rotationAtEpoch: 0,
@@ -992,12 +1148,12 @@ let moonInfo = {
 		polarRadius: 31.5,
 		color: 0xacacac,
 		epoch: j2000_millis,
-		a_0: 139429 / AU, a_dot: 0,
+		a_0: 139400 / AU, a_dot: 0,
 		e_0: 0.0022, e_dot: 0,
-		obar_0: 37.514, obar_dot: 36000000 / 179,
-		M_0: 96.886, M_dot: 587.2860142 * 36525,
-		i_0: 0.007, i_dot: 0,
-		oMega_0: 319.176, oMega_dot: 36000000 / 359,
+		omega_0: 341.9, omega_dot: 36000000 / 357,
+		M_0: 135.4, M_dot: 360000000 * 36525 / 615878,
+		i_0: 0.0, i_dot: 0,
+		oMega_0: 0, oMega_dot: 0,
 		refPlane: { ra: 40.585, decl: 83.538 },
 		rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 		rotationAtEpoch: 0,
@@ -1011,13 +1167,14 @@ let moonInfo = {
 		polarRadius: 33.5,
 		color: 0xc7bbaf,
 		epoch: j2000_millis,
-		a_0: 141810 / AU, a_dot: 0,
+		a_0: 141700 / AU, a_dot: 0,
 		e_0: 0.0042, e_dot: 0,
-		obar_0: 66.248, obar_dot: 36000000 / 190,
-		M_0: 125.112, M_dot: 572.7878754 * 36525,
+		omega_0: 217.9, omega_dot: 36000000 / 379,
+		M_0: 123.9, M_dot: 360000000 * 36525 / 631369,
 		i_0: 0.000, i_dot: 0,
-		oMega_0: 147.272, oMega_dot: 36000000 / 381,
+		oMega_0: 0, oMega_dot: 0,
 		refPlane: { ra: 40.585, decl: 83.538 },
+		// Axial tilt unknown
 		rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -1030,13 +1187,14 @@ let moonInfo = {
 		polarRadius: 76,
 		color: 0xa28371,
 		epoch: j2000_millis,
-		a_0: 151450 / AU, a_dot: 0,
-		e_0: 0.0098, e_dot: 0,
-		obar_0: 16.012, obar_dot: 36000000 / 240,
-		M_0: 17.342, M_dot: 518.3431513 * 36525,
-		i_0: 0.165, i_dot: 0,
-		oMega_0: 154.175, oMega_dot: 36000000 / 482,
-		refPlane: { ra: 40.585, decl: 83.538 },
+		a_0: 151500 / AU, a_dot: 0,
+		e_0: 0.007, e_dot: 0,
+		omega_0: 11.1, omega_dot: 3600000 / 24,
+		M_0: 111.7, M_dot: 360000000 * 36525 / 697353,
+		i_0: 0.2, i_dot: 0,
+		oMega_0: 159.9, oMega_dot: 36000000 / 482,
+
+		efPlane: { ra: 40.585, decl: 83.538 },
 		rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -1049,16 +1207,18 @@ let moonInfo = {
 		polarRadius: 53,
 		color: 0x878787,
 		epoch: j2000_millis,
-		a_0: 151450 / AU, a_dot: 0,
-		e_0: 0.0161, e_dot: 0,
-		obar_0: 88.975, obar_dot: 36000000 / 240,
-		M_0: 80.377, M_dot: 518.0979676 * 36525,
-		i_0: 0.353, i_dot: 0,
-		oMega_0: 192.762, oMega_dot: 36000000 / 482,
+		a_0: 151400 / AU, a_dot: 0,
+		e_0: 0.02, e_dot: 0,
+		omega_0: 96.3, omega_dot: 3600000 / 24,
+		M_0: 197.2, M_dot: 360000000 * 36525 / 697012,
+		i_0: 0.3, i_dot: 0,
+		oMega_0: 189.8, oMega_dot: 36000000 / 482,
 		refPlane: { ra: 40.585, decl: 83.538 },
 		rotationRate: 'synchronous', //262.7318978 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
+	// Uranus
+	// South pole for reference planes, because these moons orbit clockwise.
 	miranda: {
 		parent: 'uranus',
 		name: 'Miranda',
@@ -1067,14 +1227,14 @@ let moonInfo = {
 		eqRadius2: 234.2,
 		polarRadius: 232.9,
 		color: 0x737373,
-		epoch: e1980_01_01_00TT,
+		epoch: j2000_millis,
 		a_0: 129900 / AU, a_dot: 0,
 		e_0: 0.0013, e_dot: 0,
-		obar_0: 68.312, obar_dot: 36000000 / 8913,
-		M_0: 311.330, M_dot: 254.6906576 * 36525,
-		i_0: 4.338, i_dot: 0,
-		oMega_0: 326.438, oMega_dot: 36000000 / 17727,
-		refPlane: { ra: 257.31, decl: - 15.18 }, // Uranus's equatorial plane
+		omega_0: 156.6, omega_dot: 36000000 / 8936,
+		M_0: 72.4, M_dot: 360000000 * 36525 / 1413784,
+		i_0: 4.4, i_dot: 0,
+		oMega_0: 100.7, oMega_dot: 36000000 / 17780,
+		refPlane: { ra: 77.31, decl: 15.18 }, // Uranus's south pole
 		rotationRate: 'synchronous', //254.6906576 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -1086,14 +1246,14 @@ let moonInfo = {
 		eqRadius2: 577.9,
 		polarRadius: 577.7,
 		color: 0x707070,
-		epoch: e1980_01_01_00TT,
+		epoch: j2000_millis,
 		a_0: 190900 / AU, a_dot: 0,
 		e_0: 0.0012, e_dot: 0,
-		obar_0: 115.349, obar_dot: 36000000 / 28788,
-		M_0: 39.481, M_dot: 142.8356579 * 36525,
+		omega_0: 83.3, omega_dot: 36000000 / 57778,
+		M_0: 119.8, M_dot: 360000000 * 36525 / 2520680,
 		i_0: 0.041, i_dot: 0,
-		oMega_0: 22.394, oMega_dot: 36000000 / 57248,
-		refPlane: { ra: 257.31, decl: - 15.18 }, // Uranus's equatorial plane
+		oMega_0: 0.0, oMega_dot: 0,
+		refPlane: { ra: 77.31, decl: 15.18 }, // Uranus's south pole
 		rotationRate: 'synchronous', //142.8356579 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -1102,14 +1262,14 @@ let moonInfo = {
 		name: 'Umbriel',
 		diamKM: 584.7 * 2,
 		color: 0x898989,
-		epoch: e1980_01_01_00TT,
+		epoch: j2000_millis,
 		a_0: 266000 / AU, a_dot: 0,
 		e_0: 0.0039, e_dot: 0,
-		obar_0: 84.709, obar_dot: 36000000 / 63146,
-		M_0: 12.469, M_dot: 86.8688879 * 36525,
+		omega_0: 157.5, omega_dot: 36000000 / 65761,
+		M_0: 258.3, M_dot: 360000000 * 36525 / 4144548,
 		i_0: 0.128, i_dot: 0,
-		oMega_0: 33.485, oMega_dot: 36000000 / 126951,
-		refPlane: { ra: 257.31, decl: - 15.18 }, // Uranus's equatorial plane
+		oMega_0: 195.5, oMega_dot: 36000000 / 136799,
+		refPlane: { ra: 77.31, decl: 15.18 }, // Uranus's south pole
 		rotationRate: 'synchronous', //86.8688879 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -1118,14 +1278,14 @@ let moonInfo = {
 		name: 'Titania',
 		diamKM: 788.9 * 2,
 		color: 0x898989,
-		epoch: e1980_01_01_00TT,
+		epoch: j2000_millis,
 		a_0: 436300 / AU, a_dot: 0,
 		e_0: 0.0011, e_dot: 0,
-		obar_0: 284.400, obar_dot: 36000000 / 161525,
-		M_0: 24.614, M_dot: 41.3514246 * 36525,
+		omega_0: 202.400, omega_dot: 36000000 / 367905,
+		M_0: 53.2, M_dot: 360000000 * 36525 / 8706444,
 		i_0: 0.079, i_dot: 0,
-		oMega_0: 99.771, oMega_dot: 36000000 / 195369,
-		refPlane: { ra: 257.31, decl: - 15.18 }, // Uranus's equatorial plane
+		oMega_0: 26.4, oMega_dot: 36000000 / 17295870,
+		refPlane: { ra: 77.31, decl: 15.18 }, // Uranus's south pole
 		rotationRate: 'synchronous', //41.3514246 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -1134,14 +1294,14 @@ let moonInfo = {
 		name: 'Oberon',
 		diamKM: 761.4 * 2,
 		color: 0x8d8d8d,
-		epoch: e1980_01_01_00TT,
-		a_0: 583500 / AU, a_dot: 0,
+		epoch: j2000_millis,
+		a_0: 583400 / AU, a_dot: 0,
 		e_0: 0.0014, e_dot: 0,
-		obar_0: 104.400, obar_dot: 36000000 / 161520,
-		M_0: 283.088, M_dot: 26.7394888 * 36525,
+		omega_0: 182.4, omega_dot: 36000000 / 522476,
+		M_0: 139.7, M_dot: 360000000 * 36525 / 13463606,
 		i_0: 0.068, i_dot: 0,
-		oMega_0: 279.771, oMega_dot: 36000000 / 195370,
-		refPlane: { ra: 257.31, decl: - 15.18 }, // Uranus's equatorial plane
+		oMega_0: 30.5, oMega_dot: 36000000 / 855045,
+		refPlane: { ra: 77.31, decl: 15.18 }, // Uranus's south pole
 		rotationRate: 'synchronous', //26.7394888 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -1150,14 +1310,14 @@ let moonInfo = {
 		name: 'Cordelia',
 		diamKM: 20 * 2,
 		color: 0x878787,
-		epoch: e1986_01_19_50TT,
+		epoch: j2000_millis,
 		a_0: 49800 / AU, a_dot: 0,
 		e_0: 0.0003, e_dot: 0,
-		obar_0: 136.827, obar_dot: 36000000 / 328,
-		M_0: 254.805, M_dot: 1074.5183162 * 36525,
-		i_0: 0.085, i_dot: 0,
-		oMega_0: 38.374, oMega_dot: 36000000 / 657,
-		refPlane: { ra: 257.31, decl: - 15.18 }, // Uranus's equatorial plane
+		omega_0: 0, omega_dot: 0,
+		M_0: 95.0, M_dot: 360000000 * 36525 / 334569,
+		i_0: 0.2, i_dot: 0,
+		oMega_0: 271.4, oMega_dot: 36000000 / 657,
+		refPlane: { ra: 77.31, decl: 15.18 }, // Uranus's south pole
 		rotationRate: 'synchronous', //26.7394888 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -1166,14 +1326,14 @@ let moonInfo = {
 		name: 'Ophelia',
 		diamKM: 21 * 2,
 		color: 0x878787,
-		epoch: e1986_01_19_50TT,
+		epoch: j2000_millis,
 		a_0: 53800 / AU, a_dot: 0,
-		e_0: 0.0099, e_dot: 0,
-		obar_0: 17.761, obar_dot: 36000000 / 376,
-		M_0: 116.259, M_dot: 956.4283330 * 36525,
+		e_0: 0.011, e_dot: 0,
+		omega_0: 344.3, omega_dot: 36000000 / 431,
+		M_0: 280.5, M_dot: 360000000 * 36525 / 376855,
 		i_0: 0.104, i_dot: 0,
-		oMega_0: 164.048, oMega_dot: 36000000 / 862,
-		refPlane: { ra: 257.31, decl: - 15.18 }, // Uranus's equatorial plane
+		oMega_0: 266.5, oMega_dot: 36000000 / 862,
+		refPlane: { ra: 77.31, decl: 15.18 }, // Uranus's south pole
 		rotationRate: 'synchronous', //26.7394888 / 24, // synchronous
 		rotationAtEpoch: 0,
 	},
@@ -1182,17 +1342,20 @@ let moonInfo = {
 		name: 'Margaret',
 		diamKM: 10 * 2,
 		color: 0x878787,
-		epoch: e1986_01_19_50TT,
-		a_0: 14146700 / AU, a_dot: 0,
-		e_0: 0.6772, e_dot: 0,
-		obar_0: 90.017, obar_dot: 36000000 / 12057739220,
-		M_0: 322.187, M_dot: 0.2167366 * 36525,
-		i_0: 57.367, i_dot: 0,
-		oMega_0: 7.067, oMega_dot: 36000000 / 987080,
+		epoch: j2000_millis,
+		a_0: 14425000 / AU, a_dot: 0,
+		e_0: 0.642, e_dot: 0,
+		omega_0: 90.7, omega_dot: 0,
+		M_0: 115.9, M_dot: 36000000 * 36525 / 1655163399,
+		i_0: 60.5, i_dot: 0,
+		oMega_0: 0.9, oMega_dot: 36000000 / 1001518,
+		refPlane: { ra: 90, decl: - 66.560708333 }, // Ecliptic south pole
 		// elements referred to ecliptic
+		// Axial tilt 7 degrees.
 		rotationRate: 'synchronous', // for convenience - actually unknown
 		rotationAtEpoch: 0,
 	},
+	// Neptune
 	triton: {
 		parent: 'neptune',
 		name: 'Triton',
@@ -1201,11 +1364,12 @@ let moonInfo = {
 		epoch: j2000_millis,
 		a_0: 354759 / AU, a_dot: 0,
 		e_0: 0, e_dot: 0,
-		obar_0: 66.142, obar_dot: 36000000 / 386371,
+		omega_0: 66.142, omega_dot: 36000000 / 386371,
 		M_0: 352.257, M_dot: 61.2572638 * 36525,
 		i_0: 156.865, i_dot: 0,
 		oMega_0: 177.608, oMega_dot: 36000000 / 687446,
-		refPlane: { ra: 299.456, decl: 43.414 }, // Nepture equatorial plane
+		refPlane: { ra: 299.456, decl: 43.414 },
+		// celestialPole same as orbital pole.
 		rotationRate: 'synchronous', //- 61.2572638 / 24, // synchronous, backwards
 		rotationAtEpoch: 0,
 	},
@@ -1222,10 +1386,10 @@ let moonInfo = {
 		e_0: 0.0005, e_dot: 0,
 		i_0: 0.075, i_dot: 0,
 		M_0: 250.938, M_dot: 320.7656245 * 36525,
-		obar_0: 67.968, obar_dot: 36000000 / 6380,
+		omega_0: 67.968, omega_dot: 36000000 / 6380,
 		oMega_0: 315.131, oMega_dot: 36000000 / 12727,
 		refPlane: { ra: 299.456, decl: 43.414 },
-		celestialPole: { ra: 299.406, decl: 42.432 },
+		celestialPole: { ra: 299.406, decl: 42.432 }, // Should be same as orbital pole
 		rotationRate: 'synchronous', //15000 / 1122, // synchronous, backwards
 		rotationAtEpoch: 0,
 	},
@@ -1242,10 +1406,10 @@ let moonInfo = {
 		e_0: 0.0014, e_dot: 0,
 		i_0: 0.205, i_dot: 0,
 		M_0: 166.246, M_dot: 649.0540770 * 36525,
-		obar_0: 249.891, obar_dot: 36000000 / 1257,
+		omega_0: 249.891, omega_dot: 36000000 / 1257,
 		oMega_0: 308.127, oMega_dot: 36000000 / 2516,
 		refPlane: { ra: 299.456, decl: 43.414 },
-		//celestialPole: { ra: 299.456, decl: 43.414 },
+		//celestialPole: { ra: 299.456, decl: 43.414 },  // should be orbital pole
 		rotationRate: 'synchronous', //15000 / 1122, // synchronous, backwards
 		rotationAtEpoch: 0,
 	},
@@ -1351,8 +1515,10 @@ function moon_keplerEclipticCoords( unixtime, T ) {
 
 	const zecl = sind( omega ) * sind( i ) * xpr +
 		cosd( omega ) * sind( i ) * ypr;
-	this.ecl.set(
+	this.ecl.setA(
 		xecl / ( AU * 1000 ), yecl / ( AU * 1000 ), zecl / ( AU * 1000 ) );
+
+	this.ecl.applyQuaternion( this.refQ );
 
 }
 
@@ -1377,10 +1543,12 @@ function moon_keplerEclipticCoords( unixtime, T ) {
 function moon_getPosition( unixtime, pos ) {
 
 	// also computes our keplerEclipticCoords
+	moon.keplerEclipticCoords( unixtime );
 	earth.keplerEclipticCoords( unixtime );
 
 	// According to book moon.ecl is position relative to center of Earth.
 	pos.addVectors( this.ecl, earth.ecl );
+	pos.multiplyScalar( unit );
 
 	return pos;
 
@@ -1391,6 +1559,90 @@ function isPlanetOrMoonName( name ) {
 	return planetObjects[ name ] || moonObjects[ name ];
 
 }
+
+Planet.prototype.computeOrbitalPole = function () {
+
+	const stmpRAAN = new ASpherical();
+	const tmp = new AVector();
+	const tmp2 = new AVector();
+
+	return function computeOrbitalPole( unixtime, vtr ) {
+
+		let planet = this;
+		if ( this === planetObjects.moon ||
+			 this === planetObjects.earth ||
+			 this === planetObjects.earth_l2 ) {
+
+			// can't compute for earth and moon, so use the barycenter
+			planet = planetObjects[ 'earth-moon' ];
+
+		} else if ( this === planetObjects.sun || this === planetObjects.barycenter ) {
+
+			// For Sun, we would like it to be pole of weighted
+			// average all the earth's orbits.  Use Jupiter as best
+			// approximation since it has most of the planetary mass.
+			planet = planetObjects.jupiter;
+
+		}
+
+		let T = unixtime === undefined ? 0 : julianCenturiesSinceEpoch( unixtime );
+
+		// For moons, we must do all this relative to the moon's
+		// reference plane instead of Earth's ecliptic.
+		// Should work the same for planets except with earth's
+		// ecliptic as the ref plane.
+
+		// RAAN wrt refPlane.
+		let oMega = planet.oMega_0 + planet.oMega_dot * T;
+
+		// Inclination
+		let i = planet.i_0 + planet.i_dot * T;
+
+		// Long. of ascending node wrt refPlane
+		stmpRAAN.decl = 0;
+		stmpRAAN.ra = oMega;
+		tmp.setFromSpherical( stmpRAAN );
+
+		tmp2.copy( Utils.yaxis );
+		tmp2.applyAxisAngle( tmp, Utils.radians( i ) );
+
+		// Now rotate to standard coordinates.
+		tmp2.applyQuaternion( this.refQ );
+
+		vtr.copy( tmp2 );
+
+		return vtr;
+
+	};
+
+}();
+
+// Ascending node is wrt some plane, defined here by its normal.
+// Usually the plane is the equator and the normal is the north pole.
+Planet.prototype.findAscendingNode = function () {
+
+	const orbitalPole = new Vector3();
+	const axis = new Vector3();
+	return function findAscendingNode( normal, node ) {
+
+		let polePlanet = this.parent === undefined || this.parent === 'sun'
+			? this
+			: planetObjects[ this.parent ];
+		polePlanet.computeOrbitalPole( undefined, orbitalPole );
+
+		if ( normal )
+			axis.setFromSpherical( normal );
+		else
+			axis.copy( this._northPole );
+
+		node.copy( orbitalPole );
+		node.cross( axis ).multiplyScalar( - 1 ).normalize();
+
+		return node;
+
+	};
+
+}();
 
 export {
 	AU,

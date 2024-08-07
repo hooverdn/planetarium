@@ -32,17 +32,19 @@ import {
 	Quaternion,
 	Scene,
 	SphereGeometry,
-	Spherical,
 	Vector3,
 } from '../../js/three.js/three.module.js';
+import API from './API.js';
 import DecoratedPlanet, { planets, moons } from './DecoratedPlanet.js';
 import { viewer } from './Viewer.js';
 import { ssettings } from './SSettings.js';
 import Annotation from './Annotation.js';
 import Utils from './Utils.js';
 import { clearShowInfoTimeout } from './planetarium.js';
+import { ASpherical } from './AVector';
+import { j2000obliquityRadians } from './Planet.js';
+
 const wPos = new Vector3();
-const cameraDir = new Vector3();
 
 const homePlanetColor = 'hsl(240, 100%, 45%)';
 const homePlanetOppColor = 'hsl(240, 75%, 35%)';
@@ -53,9 +55,13 @@ const southPoleColor = 'hsl(60, 0%, 8%)'; //0x3f3f00;
 const localColor = 'hsl(60, 0%, 100%)'; //0xffff00;
 const localOppColor = 'hsl(60, 0%, 45%)'; //0x3f3f00;
 
-const sph = new Spherical();
-const northPole = new Vector3();
+const vtr = new Vector3();
+const vtr2 = new Vector3();
+const sph = new ASpherical();
 const orbitalPole = new Vector3();
+
+const cameraDistance = 75;
+const equ = {}; // Equatorial coordinates of view.
 
 class Trackball {
 
@@ -70,6 +76,7 @@ class Trackball {
 
 		this.scene = new Scene();
 
+		this.trackballGroup = new Group();
 		this.trackball =
 			new Mesh(
 				new SphereGeometry( 50, 32, 16 ),
@@ -117,7 +124,9 @@ class Trackball {
 
 				group.add( pointerDim );
 				pointerDim.position.set( 0, 0, 0 );
-				pointerDim.rotation.x += Math.PI;
+				pointerDim.rotation.x = 0;
+				pointerDim.rotation.y = 0;
+				pointerDim.rotation.z = Math.PI;
 
 			}
 
@@ -132,22 +141,28 @@ class Trackball {
 				color: 0x888800
 			} )
 		);
-		let ecliptic = new Mesh(
+		//this.poleGroup2 = createPointerGroup( 0x008800, 0x115511, pointerGeometryPole );
+		//this.scene.add( this.poleGroup2 );
+
+		//this.eclipticMesh = new Mesh(
+		this.ecliptic = new Mesh(
 			bandGeometry,
 			new MeshBasicMaterial( {
 				color: 0x880088
 			} )
 		);
+		//this.ecliptic = createPointerGroup( 0x880088, 0x551155, pointerGeometryPole );
+		//this.ecliptic.add( this.eclipticMesh );
+
 		let prime = new Mesh(
 			bandGeometry,
 			new MeshBasicMaterial( {
 				color: 0x888800
 			} )
 		);
-		prime.rotation.z = Math.PI / 2;
+		prime.rotation.x = Math.PI / 2;
 
 		this.poleGroup.add( equator );
-		this.poleGroup.add( ecliptic );
 		this.poleGroup.add( prime );
 
 		this.planetGroup = createPointerGroup( homePlanetColor, homePlanetOppColor, pointerGeometryHome );
@@ -179,25 +194,25 @@ class Trackball {
 			- 60, 60,
 			60, - 60,
 			1, 500 ); // near and far
-		this.camera.position.set( 0, 75, 0 );
+		this.camera.position.set( 0, cameraDistance, 0 );
 
 		this.scene.add( this.camera );
-		this.scene.add( this.poleGroup );
-		this.scene.add( this.planetGroup );
-
-		this.camera.lookAt( this.poleGroup.position );
-		this.camera.rotation.z = Math.PI / 2;
 
 		const self = this;
 		function setPlanet( planetName ) {
 
 			planetName = planetName || ssettings.get( 'location', 'planet' );
 			self.scene.clear();
-			self.scene.add( self.poleGroup );
+			self.scene.add( self.trackballGroup );
+			//self.scene.add( self.poleGroup2 );
 			self.scene.add( self.planetGroup );
+			self.trackballGroup.clear();
+			self.trackballGroup.add( self.ecliptic );
+			self.trackballGroup.add( self.poleGroup );
 
 			const planet = planets[ planetName ] || moons[ planetName ];
 			self.homePlanet = planet;
+
 			let parentPlanet = planet.parentPlanet;
 			if ( planet !== planets.sun && ! parentPlanet ) {
 
@@ -207,28 +222,13 @@ class Trackball {
 
 			if ( parentPlanet ) {
 
-				parentPlanet.computeOrbitalPole( undefined, sph );
-
-			} else {
-
-				planet.computeOrbitalPole( undefined, sph );
-
-			}
-
-			orbitalPole.setFromSpherical( sph );
-			northPole.setFromSpherical( planet.northPole );
-
-			ecliptic.rotation.z = - northPole.angleTo( orbitalPole );
-
-			if ( parentPlanet ) {
-
 				self.scene.add( self.parentGroup );
 				self.siblings =
 					( parentPlanet.name === 'Earth' ?
 					  {} :
 					  parentPlanet.name === 'Sun' ?
 					  planets :
-					  ( parentPlanet.moons || [] ) );
+					  ( parentPlanet.moons || {} ) );
 
 			} else {
 
@@ -241,7 +241,7 @@ class Trackball {
 				  { 'moon': planets.moon } :
 				  self.homePlanet.name === 'Sun' ?
 				  planets :
-				  ( self.homePlanet.moons || [] ) );
+				  ( self.homePlanet.moons || {} ) );
 
 			let idx = 0;
 			for ( let siblingName in self.siblings ) {
@@ -287,28 +287,70 @@ class Trackball {
 
 	}
 
+	/**
+	 *  Trackball is a reflection of the screen, so to position things
+	 *  on it, a reflection is required, not just the obvous rotations.
+	 */
 	positionPointers() {
 
-		this.positionNorthPointer();
+		this.positionCamera();
 
 		if ( DecoratedPlanet.homePlanet ) {
 
-			this.positionPlanetGroup( DecoratedPlanet.homePlanet, this.planetGroup );
+			if ( ssettings.get( 'view', 'coordStyle' ) === 'ICRF' ) {
 
-			let parentPlanet = DecoratedPlanet.homePlanet.parentPlanet;
-			if ( DecoratedPlanet.homePlanet !== planets.sun && ! parentPlanet ) {
+				this.poleGroup.quaternion.set( 0, 0, 0, 1 );
+				this.ecliptic.quaternion.setFromAxisAngle( Utils.xaxis, j2000obliquityRadians );
 
-				parentPlanet = planets.sun;
+			} else {
+
+				this.positionPlanetGroup( DecoratedPlanet.homePlanet, this.planetGroup );
+
+				let parentPlanet = DecoratedPlanet.homePlanet.parentPlanet;
+				if ( DecoratedPlanet.homePlanet !== planets.sun && ! parentPlanet ) {
+
+					parentPlanet = planets.sun;
+
+				}
+
+				if ( parentPlanet ) {
+
+					this.positionPlanetGroup( parentPlanet, this.parentGroup );
+
+				}
+
+				let planet = DecoratedPlanet.homePlanet;
+				if ( parentPlanet && parentPlanet !== planets.sun ) {
+
+					// Moons
+					parentPlanet.computeOrbitalPole( undefined, orbitalPole );
+					//self.ecliptic.quaternion.copy( parentPlanet.orbitQ );
+
+				} else {
+
+					planet.computeOrbitalPole( undefined, orbitalPole );
+					//self.ecliptic.quaternion.copy( planet.orbitQ );
+
+				}
+
+				orbitalPole.z *= - 1;
+				this.ecliptic.quaternion.setFromUnitVectors( Utils.yaxis, orbitalPole );
+
+				vtr.copy( planet.northPole );
+				vtr.z *= - 1;
+				sph.setFromVector3( vtr );
+				this.poleGroup.quaternion.setFromUnitVectors( Utils.yaxis, vtr );
+
+				vtr2.copy( Utils.xaxis ).applyQuaternion( this.poleGroup.quaternion.conjugate() );
+				this.poleGroup.quaternion.conjugate();
+
+				vtr2.z *= - 1;
+				sph.setFromVector3( vtr2 );
+				this.poleGroup.rotateOnWorldAxis( vtr, - sph.theta + Math.PI / 2 ); // reflect?
 
 			}
 
-			if ( parentPlanet ) {
-
-				this.positionPlanetGroup( parentPlanet, this.parentGroup );
-
-			}
-
-			if ( this.siblings ) {
+			 if ( this.siblings ) {
 
 				let idx = 0;
 				for ( let siblingName in this.siblings ) {
@@ -359,20 +401,23 @@ class Trackball {
 
 	}
 
-	positionNorthPointer() {
+	positionCamera() {
 
 		// Get "real" camera location releative to planet and set our
 		// camera location to be the same.
 		if ( viewer && DecoratedPlanet.homePlanet ) {
 
-			this.poleGroup.rotation.reorder( 'YXZ' );
-			this.poleGroup.rotation.z = 0;
-			this.poleGroup.rotation.x =
-				- Math.PI / 2 + ssettings.get( 'view', 'declination' ) * Math.PI / 180;
-			this.poleGroup.rotation.y =
-				Math.PI / 2 - ssettings.get( 'view', 'bearing' ) * Math.PI / 180;
+			viewer.getViewEquatorial( equ, true );
 
-			this.poleGroup.rotateOnAxis( Utils.yaxis, ssettings.get( 'view', 'rt_ascension' ) * Math.PI / 180 );
+			sph.radius = cameraDistance;
+			sph.decl = equ.decl;
+			sph.ra = - equ.ra;
+			vtr.setFromSpherical( sph );
+
+			vtr.z *= 1;
+			this.camera.position.copy( vtr );
+			this.camera.lookAt( 0, 0, 0 );
+			this.camera.rotateOnWorldAxis( vtr.normalize(), Utils.radians( equ.bearing ) );
 
 		}
 
@@ -380,18 +425,11 @@ class Trackball {
 
 	positionPointer( pos, group ) {
 
-		viewer.camera.worldToLocal( pos );
+		pos.sub( viewer.cameraWorldPosition );
 		pos.normalize();
+		pos.z *= - 1; // reflect in xy-plane.
 
-		cameraDir.copy( Utils.zaxis ).multiplyScalar( - 1 );
-
-		group.rotation.reorder( 'YXZ' );
-		group.rotation.z = 0;
-
-		group.rotation.x = cameraDir.angleTo( pos );
-		group.rotation.y =
-			Math.PI +
-			Math.atan2( pos.dot( Utils.yaxis ), pos.dot( Utils.xaxis ) );
+		group.quaternion.setFromUnitVectors( Utils.yaxis, pos );
 
 	}
 
@@ -420,20 +458,7 @@ class Trackball {
 		const mouseq = new Quaternion();
 
 		domElement.addEventListener( 'mousedown', mousedown, { passive: false } );
-		domElement.addEventListener( 'mousemove', mousemove, { passive: false } );
-		domElement.addEventListener( 'touchstart', touchstart, { passive: false } );
-		//domElement.addEventListener( 'click', dropEvent, { passive: false } );
-
-		// function dropEvent( event ) {
-
-		// 	const point = getIntersectionPoint( event.clientX, event.clientY, start );
-
-		// 	if ( point === undefined ) return;
-
-		// 	event.stopPropagation();
-		// 	self.controls.disable();
-
-		// }
+		domElement.addEventListener( 'touchstart', touchstart, { passive: true } );
 
 		/*
 		 *  Listeners to make trackball control viewer camera.
@@ -450,15 +475,11 @@ class Trackball {
 			event.stopPropagation();
 			self.controls.disable();
 
+			domElement.addEventListener( 'mousemove', mousemove, { passive: false } );
 			domElement.addEventListener( 'mouseup', mouseup, { passive: false } );
 			domElement.addEventListener( 'mouseout', mouseup, { passive: false } );
 
-			// if ( ssettings.get( 'information', 'crosshairs' ) ) {
-
-			// 	let crosshairs = document.getElementById( 'crosshairs' );
-			// 	if ( crosshairs ) crosshairs.style.display = 'block';
-
-			// }
+			API.showCrosshairs();
 
 		}
 
@@ -472,6 +493,7 @@ class Trackball {
 			self.positionPointers();
 
 			// IE needs the parameter for remove to work.
+			domElement.removeEventListener( 'mousemove', mousemove, { passive: false } );
 			domElement.removeEventListener( 'mouseup', mouseup, { passive: false } );
 			domElement.removeEventListener( 'mouseout', mouseup, { passive: false } );
 
@@ -479,6 +501,8 @@ class Trackball {
 			self.globalRender();
 
 			self.controls.enable();
+
+			API.hideCrosshairs();
 
 		}
 
@@ -560,8 +584,7 @@ class Trackball {
 				domElement.addEventListener( 'touchmove', touchmove, { passive: false } );
 				domElement.addEventListener( 'touchend', touchend, { passive: false } );
 
-				let crosshairs = document.getElementById( 'crosshairs' );
-				if ( crosshairs ) crosshairs.style.display = 'block';
+				API.showCrosshairs();
 
 				break;
 
@@ -579,9 +602,7 @@ class Trackball {
 
 			self.positionPointers();
 
-			// IE needs the parameter for remove to work.
-			domElement.removeEventListener( 'touchmove', touchmove, { passive: false } );
-			domElement.removeEventListener( 'touchend', touchend, { passive: false } );
+			API.hideCrosshairs();
 
 			// Avoid jerk after mouseup.
 			self.globalRender();

@@ -76,12 +76,15 @@ class API {
 
 	static rotateEquatorial( ra, decl, bearing ) {
 
-		ra = ra === undefined ? ssettings.get( 'view', 'rt_ascension' ) : ra;
-		decl = decl === undefined
-			? ssettings.get( 'view', 'declination' )
-			: decl;
-		bearing = bearing === undefined ? ssettings.get( 'view', 'bearing' ) : bearing;
-		if ( viewer ) viewer.rotateEquatorial( ra, decl, bearing );
+		if ( viewer ) {
+
+			// If we convert to standard inside
+			// viewer.rotateEquatorial, then it is too expensive to
+			// get local values to fill in any undefineds.
+
+			viewer.rotateEquatorial( ra, decl, bearing );
+
+		}
 
 	}
 
@@ -541,17 +544,9 @@ class API {
 
 	}
 
-	static viewEquatorial( ra, decl, refPlanetName ) {
+	static getViewEquatorial( equ ) {
 
-		let refPlanet = API.getPlanetOrMoon( refPlanetName || 'earth' );
-		viewer.viewEquatorial( ra, decl, refPlanet );
-
-	}
-
-	static getViewEquatorial( refPlanetName, equ ) {
-
-		let refPlanet = API.getPlanetOrMoon( refPlanetName || 'earth' );
-		return viewer.getViewEquatorial( refPlanet, equ );
+		return viewer.getViewEquatorial( equ );
 
 	}
 
@@ -630,13 +625,7 @@ class API {
 	static findAscendingNode( planetName, normal, node ) {
 
 		let planet = API.getPlanetOrMoon( planetName );
-		return planet.findAscendingNode( normal || planet.northPole, node );
-
-	}
-
-	static findLocalRAAN( planetName ) {
-
-		return API.getPlanetOrMoon( planetName ).findLocalRAAN();
+		return planet.findAscendingNode( normal, node );
 
 	}
 
@@ -653,14 +642,13 @@ class API {
 	 *  of the target planet, in the coordinate system of the reference
 	 *  planet.  Return them in out.
 	 */
-	static getRaDecl( planetName, out, refPlanetName ) {
+	static getRaDecl( planetName, out ) {
 
 		let planet = API.getPlanetOrMoon( planetName );
-		let refPlanet = API.getPlanetOrMoon( refPlanetName );
 		let cameraWorldPos = API.getPositionInSolarSystem( viewer.camera, tmp );
 
 		return planet.getRaDeclDistance(
-			time.getTime(), cameraWorldPos, out, refPlanet
+			time.getTime(), cameraWorldPos, out
 		);
 
 	}
@@ -703,6 +691,24 @@ class API {
 	static toggleControlPanel() {
 
 		toggleControlPanel();
+
+	}
+
+	static showCrosshairs() {
+
+		if ( ssettings.get( 'information', 'crosshairs' ) ) {
+
+			let crosshairs = document.getElementById( 'crosshairs' );
+			if ( crosshairs ) crosshairs.style.display = 'block';
+
+		}
+
+	}
+
+	static hideCrosshairs() {
+
+		let crosshairs = document.getElementById( 'crosshairs' );
+		if ( crosshairs ) crosshairs.style.display = 'none';
 
 	}
 

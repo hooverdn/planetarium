@@ -34,17 +34,23 @@ import {
 } from '../../js/three.js/three.module.js';
 
 import CameraWrapper from './CameraWrapper.js';
-import { unit, distance } from './StarBase.js';
+import { unit } from './StarBase.js';
 import { ssettings } from './SSettings.js';
 import DecoratedPlanet, { planets, moons } from './DecoratedPlanet.js';
 import LabelManager from './LabelManager.js';
 import Bands from './Bands.js';
 import Utils from './Utils.js';
 import Annotation from './Annotation.js';
+import { minAlt } from './HtmlController.js';
 
 let viewer;
 
-const MIN_ALT = 1.001;
+function MIN_ALT() {
+
+	return minAlt() === 0 ? 0 : 1.001;
+
+}
+
 const MIN_LAT = - 89.99999;
 const MAX_LAT = 89.99999;
 
@@ -61,11 +67,10 @@ const newCameraWPos = new Vector3();
 const curCameraWPos = new Vector3();
 const localPos = new Vector3();
 const localSpherical = new Spherical();
-
-const wEuler = new Euler( 0, 0, 0, 'YXZ' );
+const sph = new Spherical();
 
 const floatingMode = Utils.floatingMode;
-const freeMode = Utils.freeMode;
+const fixedMode = Utils.fixedMode;
 
 
 function modLat( lat ) {
@@ -257,11 +262,7 @@ class Viewer {
 
 		const floating = ssettings.get( 'location', 'floating' );
 
-		if ( floating === freeMode )
-			this.setLatLongAltFromWorldPosition( this.cameraWorldPosition );
-
 		this.setCameraPosition();
-		DecoratedPlanet.homePlanet.updatePositionAndRotation();
 
 		// set elev and rotation
 		const tracking = ssettings.get( 'view', 'tracking' );
@@ -271,17 +272,18 @@ class Viewer {
 
 		case '':
 		case 'none':
-			if ( floating === freeMode ) {
+			if ( floating === fixedMode ) {
 
-				this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
+				//this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
+				this.rotateCameraByPlanetQuaternion(
+					DecoratedPlanet.homePlanet,
+					this.planetCameraQuaternion
+				);
+				this.computePlanetToCameraQuaternion( DecoratedPlanet.homePlanet );
 
 			} else {
 
-				this.rotateDegrees(
-					ssettings.get( 'view', 'elevation' ),
-					ssettings.get( 'view', 'rotation' ),
-					ssettings.get( 'view', 'roll' )
-				);
+				this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
 
 			}
 
@@ -820,10 +822,6 @@ class Viewer {
 		newHomePlanet = newHomePlanet || planets.earth;
 		let oldHomePlanet = DecoratedPlanet.homePlanet;
 
-		if ( ssettings.get( 'location', 'floating' ) === freeMode )
-			return this.setHomePlanetFree( oldHomePlanet, newHomePlanet );
-
-
 		if ( ! jaunt )
 			return this.setHomePlanetPlain( newHomePlanet );
 
@@ -895,8 +893,7 @@ class Viewer {
 
 		}
 
-		if ( this.tracking === 'point' ||
-			 ( this.tracking === 'none' && ssettings.get( 'location', 'floating' ) === freeMode ) ) {
+		if ( this.tracking === 'point' ) {
 
 			this.camera.getWorldQuaternion( viewer.cameraWorldQuaternion );
 
@@ -961,7 +958,7 @@ class Viewer {
 		// Can't treat camera mode as *fixed* during slow jaunt.
 		// Free seems to work well.
 		const floating = ssettings.get( 'location', 'floating' );
-		if ( floating === freeMode || this.slowJauntIntervalId !== undefined ) {
+		if ( this.slowJauntIntervalId !== undefined ) {
 
 			this.setLatLongAltFromWorldPosition( this.cameraWorldPosition );
 			this.setCameraPosition();
@@ -1012,27 +1009,11 @@ class Viewer {
 		// Difference between tracking a point and not tracking will
 		// be slight, but real, if position is floating.
 		const tracking = ssettings.get( 'view', 'tracking' );
-		const floating = ssettings.get( 'location', 'floating' );
 
 		switch ( tracking ) {
 
 		case 'none':
-			if ( floating === freeMode ) {
-
-				if ( this.cameraWorldQuaternion ) {
-
-					this.setCameraRotationByWorldQuaternion(
-						this.cameraWorldQuaternion
-					);
-
-				}
-
-			} else {
-
-				this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
-
-			}
-
+			this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
 			break;
 
 		case 'point':
@@ -1101,13 +1082,8 @@ class Viewer {
 			homePlanet.computeLightAndRotationOffsets( this.altitude * homePlanet.radius );
 			// Compensate for planet appearing lightOffset behind in time.
 			longitude += homePlanet.rotationOffset;
-
-			// console.log(
-			// 	homePlanet.name,
-			// 	this.longitude.toFixed( 1 ),
-			// 	longitude.toFixed( 1 ),
-			// 	homePlanet.rotationOffset.toFixed( 2 )
-			// );
+			if ( longitude > 180 ) this.longitude -= 360;
+			else if ( longitude < - 180 ) this.longitude += 360;
 
 		}
 
@@ -1126,7 +1102,7 @@ class Viewer {
 			this.cameraInnerGroup.position.set(
 				0,
 				Math.max( this.altitude * homePlanet.radius,
-						  MIN_ALT * homePlanet.radiusAtLatLong( latitude, longitude ) ),
+						  MIN_ALT() * homePlanet.radiusAtLatLong( latitude, longitude ) ),
 				0
 			);
 			this.camera.updateWorldMatrix( true );
@@ -1157,15 +1133,15 @@ class Viewer {
 		this.latitude = latitude === undefined ?
 			this.latitude :
 			modLat( latitude );
-		this.longitude = longitude === undefined ?
-			this.longitude :
-			longitude;
+		if ( longitude !== undefined ) this.longitude = longitude;
 
 		const homePlanet = DecoratedPlanet.homePlanet;
 		if ( homePlanet ) {
 
 			homePlanet.computeLightAndRotationOffsets( this.altitude * homePlanet.radius );
 			longitude += homePlanet.rotationOffset;
+			if ( longitude > 180 ) longitude -= 360;
+			else if ( longitude < - 180 ) longitude += 360;
 
 		}
 
@@ -1178,7 +1154,7 @@ class Viewer {
 			this.cameraInnerGroup.position.set(
 				0,
 				Math.max( this.altitude * homePlanet.radius,
-						  MIN_ALT * homePlanet.radiusAtLatLong( this.latitude, longitude ) ),
+						  MIN_ALT() * homePlanet.radiusAtLatLong( this.latitude, longitude ) ),
 				0
 			);
 
@@ -1213,27 +1189,6 @@ class Viewer {
 		this.camera.updateWorldMatrix( true );
 
 		this.setLatLongAlt( lat, longt, alt, false );
-
-	}
-
-	rotate( elevation, rotation, roll ) {
-
-		Utils.rotate( this.camera, elevation, rotation + Math.PI / 2, roll );
-		this.camera.updateWorldMatrix( true );
-		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
-		this.computePlanetToCameraQuaternion();
-
-		this.saveViewElements();
-
-	}
-
-	rotateDegrees( elevation, rotation, roll ) {
-
-		this.rotate(
-			Utils.radians( elevation ),
-			Utils.radians( rotation ),
-			Utils.radians( roll )
-		);
 
 	}
 
@@ -1273,7 +1228,7 @@ class Viewer {
 
 		// Set lat and long, without rotation.
 		let zenith = Utils.yaxis.clone().applyQuaternion( this.cameraGroup.quaternion );
-		let sph = new Spherical().setFromVector3( zenith );
+		sph.setFromVector3( zenith );
 		this.longitude = Utils.degrees( sph.theta ) - 90;
 		this.latitude = 90 - Utils.degrees( sph.phi );
 
@@ -1284,6 +1239,9 @@ class Viewer {
 			this.longitude -= homePlanet.rotationOffset;
 
 		}
+
+		if ( this.longitude > 180 ) this.longitude -= 360;
+		if ( this.longitude < - 180 ) this.longitude += 360;
 
 		this.setCameraPosition();
 
@@ -1321,92 +1279,41 @@ class Viewer {
 
 }
 
-Viewer.prototype.rotateEquatorial = function () {
+let euler = new Euler( 0, 0, 0, 'YXZ' );
 
-	const eqQ = new Quaternion();
+function convertLocalCoordsToStandard( ra, decl, bearing, quaternion ) {
 
-	return function ( ra, decl, bearing ) {
+	decl = Utils.clamp( decl, - 89.99999, 89.99999 );
+	euler.set(
+		Utils.radians( decl ),
+		Utils.radians( ra - 90 ),
+		Utils.radians( bearing ),
+		'YXZ'
+	);
+	quaternion.setFromEuler( euler );
 
-		ra += DecoratedPlanet.homePlanet.findLocalRAAN();
-		eqQ.multiplyQuaternions(
-			DecoratedPlanet.homePlanet.poleQ,
-			this.cameraWorldQuaternion
-		);
+	if ( ssettings.get( 'view', 'coordStyle' ) === 'Home Planet' ) {
 
-		wEuler.setFromQuaternion( eqQ, 'YXZ' );
-		wEuler.x = Utils.radians( decl );
-		wEuler.y = Utils.radians( ra - 90 );
-		if ( bearing !== undefined ) {
+		let q2 = DecoratedPlanet.homePlanet.poleQ.conjugate();
+		quaternion.premultiply( q2 );
+		q2.conjugate();
 
-			wEuler.z = Utils.radians( bearing );
+	}
 
-		}
+	return quaternion;
 
-		this.cameraWorldQuaternion.setFromEuler( wEuler );
-		this.cameraWorldQuaternion.premultiply(
-			DecoratedPlanet.homePlanet.poleQ.conjugate()
-		);
-		DecoratedPlanet.homePlanet.poleQ.conjugate();
+}
 
-		this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
-		this.computePlanetToCameraQuaternion();
-		this.saveViewElements();
+Viewer.prototype.rotateEquatorial = function ( ra, decl, bearing ) {
 
-	};
+	convertLocalCoordsToStandard( ra, decl, bearing, this.cameraWorldQuaternion );
 
-}();
+	this.setCameraRotationByWorldQuaternion( this.cameraWorldQuaternion );
+	this.computePlanetToCameraQuaternion();
+	this.saveViewElements();
 
-Viewer.prototype.viewEquatorial = function () {
+};
 
-	const sphTmp = new Spherical();
-	const wPosTmp = new Vector3();
-
-	return function ( ra, decl, refPlanet ) {
-
-		sphTmp.set(
-			distance,
-			Utils.radians( 90 - decl ),
-			Utils.radians( ra + 90 )
-		);
-		wPosTmp.setFromSpherical( sphTmp );
-		let pole = new Vector3().setFromSpherical( refPlanet.northPole );
-		let q = new Quaternion().setFromUnitVectors( Utils.yaxis, pole );
-		wPosTmp.applyQuaternion( q );
-		// if ( refPlanet ) {
-
-		// 	refPlanet.updateWorldMatrix( true );
-		// 	refPlanet.posGroup.localToWorld( wPosTmp );
-
-		// }
-
-		this.viewWPos( wPosTmp, pole );
-
-	};
-
-}();
-
-Viewer.prototype.viewWPos = function () {
-
-	const wPosTmp = new Vector3();
-	const qTmp = new Quaternion();
-	return function ( wPos, upDir ) {
-
-		// If we don't have a home planet yet, we can't find direction
-		// to a planet in terms of elevation and rotation.
-		if ( ! DecoratedPlanet.homePlanet ) return;
-
-		if ( wPos instanceof Spherical )
-			wPos = wPosTmp.setFromSpherical( wPos );
-
-		this.getQuaternionToWorldPosition( this.camera, wPos, upDir, qTmp );
-		this.setCameraRotationByWorldQuaternion( qTmp );
-		this.camera.quaternion.normalize();
-
-		this.saveViewElements();
-
-	};
-
-}();
 
 /**
  *  Find a quaternion from the camera to a given world position
@@ -1505,58 +1412,11 @@ Viewer.prototype.getQuaternionToPlanet = function () {
 // But updates are still changing it.
 Viewer.prototype.saveViewElements = function () {
 
-	const euler = new Euler( 0, 0, 0, 'YXZ' );
-	const eqQ = new Quaternion();
-
 	return function () {
-
-		euler.setFromQuaternion( this.camera.quaternion, 'YXZ' );
-
-		let elevation = Utils.clamp( Utils.degrees( euler.x ), - 90, 90 );
-		let rotation = Utils.degrees( euler.y ) - 90;
-		let roll = this.noRoll() ? 0 : Utils.degrees( euler.z );
-
-		if ( rotation > 180 ) rotation -= 360;
-		else if ( rotation < - 180 ) rotation += 360;
-
-		if ( Math.abs( elevation ) > 89.8 && roll === 0 ) {
-
-			// A hack to prevent roll from getting lumped into
-			// rotation in gimbal lock situation.
-			// A better solution would be to make set from quaternion
-			// give the closest solution to the old rotation.
-			let oldRotation = ssettings.get( 'view', 'rotation' );
-			roll = rotation - oldRotation;
-			rotation = oldRotation;
-
-		}
-
-		ssettings.set( 'view', 'elevation', elevation, false );
-		ssettings.set( 'view', 'rotation', rotation, false );
-		ssettings.set( 'view', 'roll', roll, false );
 
 		this.camera.updateWorldMatrix( true );
 		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
 		this.camera.getWorldPosition( this.cameraWorldPosition );
-
-		eqQ.multiplyQuaternions(
-			DecoratedPlanet.homePlanet.poleQ,
-			this.cameraWorldQuaternion
-		);
-
-		wEuler.setFromQuaternion( eqQ, 'YXZ' );
-		let ra = Utils.degrees( Math.PI / 2 + wEuler.y );
-		ra -= DecoratedPlanet.homePlanet.findLocalRAAN();
-		if ( ra < 0 ) ra += 360;
-		if ( ra > 360 ) ra -= 360;
-		let decl = Utils.clamp( Utils.degrees( wEuler.x ), - 90, 90 );
-		let bearing = Utils.degrees( wEuler.z );
-		if ( bearing < - 180 ) bearing += 360;
-		if ( bearing > 180 ) bearing -= 360;
-
-		ssettings.set( 'view', 'declination', decl, false );
-		ssettings.set( 'view', 'rt_ascension', ra, false );
-		ssettings.set( 'view', 'bearing', bearing, true );
 
 		ssettings.set(
 			'view', 'cwq',
@@ -1568,7 +1428,10 @@ Viewer.prototype.saveViewElements = function () {
 			Utils.positionToObject( this.cameraWorldPosition )
 		);
 
-		if ( this.trackedPlanet ) this.savePlanetCameraQuaternion();
+		if ( ! this.trackedPlanet )
+			this.computePlanetToCameraQuaternion( DecoratedPlanet.homePlanet );
+
+		this.savePlanetCameraQuaternion();
 
 		this.fireViewListeners();
 
@@ -1682,24 +1545,41 @@ Viewer.prototype.rotateCameraByPlanetQuaternion = function () {
 
 Viewer.prototype.getViewEquatorial = function () {
 
-	const pole = new Vector3();
+	const node = new Vector3();
+	const sph = new Spherical();
 	const q = new Quaternion();
 	const euler = new Euler();
-	return function ( refPlanet, equ ) {
+	return function ( equ, icrf ) {
 
 		equ = equ || {};
 
-		pole.setFromSpherical( refPlanet.northPole );
-		q.setFromUnitVectors( pole, Utils.yaxis );
-		q.multiply( this.cameraWorldQuaternion );
-		euler.setFromQuaternion( q, 'YXZ' );
-		let ra = Utils.degrees( Math.PI / 2 + euler.y );
-		if ( ra < 0 ) ra += 360;
-		if ( ra > 360 ) ra -= 360;
-		let decl = Utils.clamp( Utils.degrees( euler.x ), - 90, 90 );
+		q.copy( this.cameraWorldQuaternion );
 
+		// Adjust RA so prime meridian has RA == 0.
+		let longt = 0;
+		if ( ! icrf && ssettings.get( 'view', 'coordStyle' ) === 'Home Planet' ) {
+
+			let poleQ = DecoratedPlanet.homePlanet.poleQ;
+			q.premultiply( poleQ );
+			node.copy( Utils.xaxis );
+			node.applyQuaternion( poleQ );
+			sph.setFromVector3( node );
+			longt = sph.theta - Math.PI / 2;
+
+		}
+
+		euler.setFromQuaternion( q, 'YXZ' );
+
+		let ra = 90 + Utils.degrees( euler.y - longt );
+		if ( ra < 0 ) ra += 360;
+		if ( ra >= 360 ) ra -= 360;
 		equ.ra = ra;
-		equ.decl = decl;
+
+		equ.decl = Utils.clamp( Utils.degrees( euler.x ), - 89.99999, 89.99999 );
+		equ.bearing = Utils.degrees( euler.z );
+
+		if ( equ.bearing > 180 ) equ.bearing -= 360;
+		else if ( equ.bearing <= - 180 ) equ.bearing += 360;
 
 		return equ;
 

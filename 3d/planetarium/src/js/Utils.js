@@ -45,7 +45,6 @@ class Utils {
 
 Utils.fixedMode = 0;
 Utils.floatingMode = 1;
-Utils.freeMode = 2;
 
 Utils.floatModeNames = [ 'Fixed', 'Floating', 'Free' ];
 
@@ -56,6 +55,9 @@ Utils.origin = new Vector3( 0, 0, 0 );
 Utils.xaxis = new Vector3( 1, 0, 0 );
 Utils.yaxis = new Vector3( 0, 1, 0 );
 Utils.zaxis = new Vector3( 0, 0, 1 );
+Utils.yaxisSpherical = new Spherical( 1, 0, 0 );
+Utils.zaxisSpherical = new Spherical( 1, Math.PI / 2, 0 );
+
 // useful because it is default direction of camera.
 Utils.negZaxis = new Vector3( 0, 0, - 1 );
 Utils.xaxis4 = new Vector4( 1, 0, 0, 0 );

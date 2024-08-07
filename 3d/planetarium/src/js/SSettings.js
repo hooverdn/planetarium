@@ -28,6 +28,45 @@ function deepCopy( obj ) {
 
 }
 
+/**
+ *  I think this function covers arrays, though not efficiently,
+ *  because they are objects, too.  But we don't presently have any
+ *  arrays, anyway.
+ */
+function equal( a, b ) {
+
+	if ( typeof a !== 'object' ) return a === b;
+
+	if ( typeof b !== 'object' ) return false;
+
+	let key;
+
+	for ( key in a ) {
+
+		if ( a.hasOwnProperty( key ) ) {
+
+			if ( ! b.hasOwnProperty( key ) || a[ key ] !== b[ key ] )
+				return false;
+
+		}
+
+	}
+
+	for ( key in b ) {
+
+		if ( b.hasOwnProperty( key ) ) {
+
+			if ( ! a.hasOwnProperty( key ) || a[ key ] !== b[ key ] )
+				return false;
+
+		}
+
+	}
+
+	return true;
+
+}
+
 
 class SSettings {
 
@@ -351,7 +390,7 @@ class SSettings {
 		// }
 
 		if ( ! this.settings[ section ] ||
-			 this.settings[ section ][ item ] !== value ) {
+			 ! equal( this.settings[ section ][ item ], value ) ) {
 
 			if ( ! this.settings[ section ] ) {
 
@@ -370,10 +409,11 @@ class SSettings {
 
 					 }
 
-				 } else if ( typeof this.settings[ section ][ item ] === 'object' &&
-				 typeof value === 'object' ) {
+			} else if ( typeof this.settings[ section ][ item ] === 'object' &&
+						typeof value === 'object' ) {
 
-				// for an object, should we copy?
+				// For an object, should we copy?  This assumes that
+				// existing setting has the same fields as value;
 				Object.assign( this.settings[ section ][ item ], value );
 
 			} else {
@@ -486,21 +526,17 @@ var defaultSettings = {
 		cwp: { x: 0, y: 0, z: 0 },
 		jauntSpeed: NORMAL,
 		jauntAltFactor: 100,
+		altBase: 'Surface',
 	},
 	view: {
 		tracking: 'none',
 		'view-decimals': '1',
-		elevation: - 89,
-		rotation: 0,
-		roll: 0,
 		noroll: false,
-		declination: 0,
-		rt_ascension: 0,
-		bearing: 0,
 		zoom: 1,
 		cwq: { x: 0, y: 0, z: 0, w: 1 },
 		pcq: { x: 0, y: 0, z: 0, w: 1 },
 		baseTimeUpdateInterval: 1250,
+		coordStyle: 'Home Planet',
 	},
 	time: {
 		realtime: true,
@@ -518,6 +554,7 @@ var defaultSettings = {
 		sunmoonmag: 5,
 		sunbrightness: 2,
 		magstyle: 'Gradual',
+		planetsize: 'Normal',
 	},
 	stars: {
 		starbrightness: 60,
@@ -538,8 +575,8 @@ var defaultSettings = {
 };
 
 let ssettingsOptions = {
-	location: [ 'floatModeCt', 'jauntAltFactor', ],
-	//view: [ 'baseTimeUpdateInterval', ],
+	location: [ 'floatModeCt', 'jauntAltFactor', 'altBase' ],
+	view: [ 'coordStyle', ], //'baseTimeUpdateInterval', ],
 	information: [ 'labelpalette', 'controlpanel', 'os_controls_on', ],
 };
 

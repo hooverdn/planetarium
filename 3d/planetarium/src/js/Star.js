@@ -203,16 +203,6 @@ class Star {
 		tmp.setFromSpherical( sphTmp );
 		let ra = Utils.degrees( sphTmp.theta ) + 90;
 
-		if ( DecoratedPlanet.homePlanet ) {
-
-			tmp.applyQuaternion( DecoratedPlanet.homePlanet.poleQ.conjugate() );
-			DecoratedPlanet.homePlanet.poleQ.conjugate();
-			sphTmp.setFromVector3( tmp );
-			ra = Utils.degrees( sphTmp.theta ) + 90;
-			ra -= DecoratedPlanet.homePlanet.findLocalRAAN();
-
-		}
-
 		if ( ra < 0 ) ra += 360;
 		else if ( ra > 360 ) ra -= 360;
 

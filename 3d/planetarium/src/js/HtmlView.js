@@ -25,11 +25,8 @@
 import Utils from './Utils.js';
 import API from './API.js';
 import Annotation from './Annotation.js';
-
+import { minAlt } from './HtmlController.js';
 const floatModeNames = Utils.floatModeNames;
-
-let isMobile = navigator && navigator.userAgent ?
-	navigator.userAgent.indexOf( 'Mobile' ) >= 0 : false;
 
 const roundToStepAsString = Utils.roundToStepAsString;
 
@@ -93,6 +90,8 @@ function capitalize( str ) {
 
 }
 
+let obj = {};
+
 class HtmlView {
 
 	static init() {
@@ -132,6 +131,12 @@ class HtmlView {
 			Thizz.setNumberLogarithmic( 'location', 'altitude', val );
 			//Thizz.setVisibilityByAltitude( val );
 			Thizz.setNoRoll();
+
+		} );
+		API.addSettingsListener( 'location', 'altBase', function ( sb ) {
+
+			Thizz.setValue( 'location', 'altBase', sb );
+			Thizz.setNumberLogarithmic( 'location', 'altitude' );
 
 		} );
 		API.addSettingsListener( 'location', 'location-decimals', function ( decimals ) {
@@ -256,34 +261,9 @@ class HtmlView {
 
 		API.addSettingsListener( 'view', 'tracking', Thizz.setTracking );
 
-		API.addSettingsListener( 'view', 'declination', function ( decl ) {
+		API.addSettingsListener( 'view', 'cwq', function () {
 
-			Thizz.setNumber( 'view', 'declination', decl );
-			Thizz.setRaAndDecl(
-				API.getSetting( 'view', 'rt_ascension' ),
-				decl,
-				API.getSetting( 'view', 'bearing' )
-			);
-
-		} );
-		API.addSettingsListener( 'view', 'rt_ascension', function ( ra ) {
-
-			Thizz.setNumber( 'view', 'rt_ascension', ra );
-			Thizz.setRaAndDecl(
-				ra,
-				API.getSetting( 'view', 'declination' ),
-				API.getSetting( 'view', 'bearing' )
-			);
-
-		} );
-		API.addSettingsListener( 'view', 'bearing', function ( bearing ) {
-
-			Thizz.setNumber( 'view', 'bearing', bearing );
-			Thizz.setRaAndDecl(
-				API.getSetting( 'view', 'rt_ascension' ),
-				API.getSetting( 'view', 'declination' ),
-				bearing
-			);
+			Thizz.setViewEquatorial();
 
 		} );
 		API.addSettingsListener( 'view', 'zoom', function ( val ) {
@@ -292,6 +272,15 @@ class HtmlView {
 			Thizz.setPlanetOptionVisibility( undefined, val );
 
 		} );
+		API.addSettingsListener(
+			'view', 'coordStyle',
+			( sb ) => {
+
+				Thizz.setValue( 'view', 'coordStyle', sb );
+				Thizz.setViewEquatorial();
+
+			}
+		);
 
 		API.addSettingsListener( 'information', 'lines', function ( val ) {
 
@@ -438,7 +427,7 @@ class HtmlView {
 
 	static setNumber( section, item, value ) {
 
-		value = value || API.getSetting( section, item );
+		value = value === undefined ? API.getSetting( section, item ) : value;
 
 		const range = document.getElementById( item + '-range' );
 		if ( range ) range.value = roundToStepAsString( value, range.step );
@@ -496,7 +485,6 @@ class HtmlView {
 
 				case 'rt_ascension':
 				case 'declination':
-
 					if ( roundedString.length < 6 ) {
 
 						roundedString = blanks[ 6 - roundedString.length ] + roundedString;
@@ -518,12 +506,12 @@ class HtmlView {
 	static setNumberLogarithmic( section, item, value ) {
 
 		value = value === undefined ? API.getSetting( section, item ) : value;
-		let offset = section === 'location' && item === 'altitude' ? 1 : 0;
+		let offset = section === 'location' && item === 'altitude' ? minAlt() : 0;
 
 		var number = document.getElementById( item + '-number' );
 		if ( number ) {
 
-			const roundedString = roundToStepAsString( value - offset, number.step );
+			const roundedString = roundToStepAsString( Math.max( 0, value - offset ), number.step );
 			if ( number.value == value - offset || number.value === roundedString )
 				return; // neither number nor range needs update
 
@@ -536,7 +524,7 @@ class HtmlView {
 		var range = document.getElementById( item + '-range' );
 		if ( range ) {
 
-			const log = Math.log10( value );
+			const log = Math.max( Math.log10( Math.max( 1, value + 1 - offset ) ), 0.1 );
 			range.value = roundToStepAsString( log, range.step );
 
 		}
@@ -667,36 +655,12 @@ class HtmlView {
 
 	}
 
-	static setRaAndDecl( ra, decl, bearing ) {
+	static setViewEquatorial() {
 
-		ra = ra || API.getSetting( 'view', 'rt_ascension' );
-		decl = decl || API.getSetting( 'view', 'declination' );
-		bearing = bearing || API.getSetting( 'view', 'bearing' );
-		let elem = document.getElementById( 'os-RA' );
-		if ( elem ) {
-
-			elem.innerHTML =
-				'RA: ' + roundToStepAsString( ra, 0.01 );
-
-		}
-
-		elem = document.getElementById( 'os-D' );
-		if ( elem ) {
-
-			elem.innerHTML =
-				'D: ' + roundToStepAsString( decl, 0.01 );
-
-		}
-		// elem = document.getElementById( 'os-B' );
-		// if ( elem ) {
-
-		// 	elem.innerHTML =
-		// 		'Bearing: ' + roundToStepAsString( bearing, 0.01 );
-
-		// }
-		Thizz.setNumber( 'view', 'declination', decl );
-		Thizz.setNumber( 'view', 'rt_ascension', ra );
-		Thizz.setNumber( 'view', 'bearing', bearing );
+		API.getViewEquatorial( obj );
+		Thizz.setNumber( 'view', 'declination', obj.decl );
+		Thizz.setNumber( 'view', 'rt_ascension', obj.ra );
+		Thizz.setNumber( 'view', 'bearing', obj.bearing );
 
 	}
 
@@ -964,16 +928,14 @@ class HtmlView {
 		//Thizz.setNumber( 'view', 'rotation' );
 		//Thizz.setNumber( 'view', 'roll' );
 		Thizz.setValue( 'view', 'view-decimals' );
-		Thizz.setNumber( 'view', 'declination' );
-		Thizz.setNumber( 'view', 'rt_ascension' );
-		Thizz.setNumber( 'view', 'bearing' );
 		Thizz.setNumberLogarithmic( 'view', 'zoom' );
 		Thizz.setNumber( 'view', 'baseTimeUpdateInterval' );
 		Thizz.setPlanetOptionVisibility();
+		Thizz.setValue( 'view', 'coordStyle' );
 		//Thizz.setVisibilityByAltitude( API.getSetting( 'location', 'altitude' ) );
 		Thizz.setNoRoll();
 
-		//Thizz.setRaAndDecl();
+		Thizz.setViewEquatorial();
 
 	}
 	static setTimeValues() {
@@ -1090,26 +1052,11 @@ class HtmlView {
 		}
 
 	}
-	static initValues( window, isMobileIn ) {
-
-		isMobile = isMobileIn;
+	static initValues() {
 
 		// initialize controls from settings
 		Thizz.setLocationValues();
-		// function timeoutFunc() {
 
-		// 	if ( geolocateDone ) {
-
-		// 		Thizz.initOtherValues();
-
-		// 	} else {
-
-		// 		setTimeout( timeoutFunc, 100 );
-
-		// 	}
-
-		// }
-		// timeoutFunc();
 		Thizz.initOtherValues();
 
 		if ( HtmlView.initValuesCallback ) HtmlView.initValuesCallback();
@@ -1150,6 +1097,7 @@ class HtmlView {
 		Thizz.setValue( 'location', 'floatModeCt' );
 		Thizz.setValue( 'location', 'jauntSpeed' );
 		Thizz.setNumber( 'location', 'jauntAltFactor' );
+		Thizz.setValue( 'location', 'altBase' );
 
 		if ( document.getElementById( 'home-planet' ) ) {
 

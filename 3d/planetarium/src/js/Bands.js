@@ -29,6 +29,7 @@ import {
 	Mesh,
 	MeshBasicMaterial,
 	Spherical,
+	Quaternion,
 	Vector3,
 } from '../../js/three.js/three.module.js';
 
@@ -36,6 +37,10 @@ import { ssettings, } from './SSettings.js';
 import { unit, distance } from './Star.js';
 import { planets, moons } from './DecoratedPlanet.js';
 import Utils from './Utils.js';
+import { j2000obliquityRadians } from './Planet.js';
+
+const node = new Vector3();
+const sph = new Spherical();
 
 /**
  *  A class to help manage lines of longitude and latitude and the ecliptic.
@@ -58,6 +63,32 @@ class Bands {
 		this._createEcliptic();
 
 		Bands.bands = this;
+
+		ssettings.addListener(
+			'view', 'coordStyle',
+			() => Bands.bands.setPlanet( this.planet ) );
+
+		this.icrf = ssettings.get( 'view', 'coordStyle' ) === 'ICRF';
+
+	}
+
+	orientAll() {
+
+		if ( ! this.icrf && this.planet && this.planet.hasPrecession ) {
+
+			const poleQ = this.planet.poleQ;
+			this.orientBands( poleQ );
+
+			const eclipticPlanet =
+				( this.planet.parentPlanet === undefined ||
+				  this.planet === planets.moon )
+					? this.planet : this.planet.parentPlanet;
+
+			this.orientEcliptic( eclipticPlanet.orbitQ );
+
+			//this.parent.updateMatrixWorld( true, true );
+
+		}
 
 	}
 
@@ -205,20 +236,35 @@ class Bands {
 	// Rotate bands around an axis, which will normally be the planet's axis
 	rotateBands( axis, angle ) {
 
-		this._bandGroup.rotateOnAxis( Utils.yaxis, angle );
+		this._bandGroup.rotateOnAxis( axis, angle );
 
 	}
 
-	orientBands( phi, theta ) {
+	orientBands( poleQ ) {
 
-		this._bandGroup.rotation.set( 0, theta + Math.PI / 2, phi );
+		if ( poleQ ) {
+
+			this._bandGroup.quaternion.copy( poleQ ).conjugate();
+
+			// Rotate bands so prime meridian has RA == 0.
+			node.copy( Utils.xaxis ).applyQuaternion( poleQ );
+			sph.setFromVector3( node );
+			this.rotateBands( Utils.yaxis, sph.theta - Math.PI / 2 );
+
+		} else {
+
+			this._bandGroup.quaternion.set( 0, 0, 0, 1 );
+
+		}
+
+		// Should use updateWorldMatrix ?
 		this._bandGroup.updateMatrixWorld();
 
 	}
 
-	orientEcliptic( phi, theta ) {
+	orientEcliptic( orbitQ ) {
 
-		this._eclipticMesh.rotation.set( 0, theta + Math.PI / 2, phi );
+		this._eclipticMesh.quaternion.copy( orbitQ );
 
 	}
 
@@ -226,11 +272,9 @@ class Bands {
 
 Bands.prototype.setPlanet = function () {
 
-	const sph = new Spherical();
-	const axis = new Vector3();
-	const node = new Vector3();
+	const q = new Quaternion();
 
-	return function ( planet ) {
+	return function setPlanet( planet ) {
 
 		if ( typeof planet === 'string' ) {
 
@@ -238,23 +282,26 @@ Bands.prototype.setPlanet = function () {
 
 		}
 
-		let northPole = planet.northPole;
-		planet.findAscendingNode( northPole, node );
-		this.orientBands( northPole.phi, northPole.theta );
-		if ( planet.parentPlanet ) {
+		this.planet = planet;
 
-			planet.parentPlanet.computeOrbitalPole( undefined, sph );
+		if ( ssettings.get( 'view', 'coordStyle' ) === 'ICRF' ) {
 
-		} else {
-
-			planet.computeOrbitalPole( undefined, sph );
+			this.icrf = true;
+			this.orientBands();
+			this.orientEcliptic( q.setFromAxisAngle( Utils.xaxis, j2000obliquityRadians ) );
+			return;
 
 		}
 
-		this.orientEcliptic( sph.phi, sph.theta );
-		this._bandGroup.worldToLocal( node );
-		sph.setFromVector3( node );
-		this.rotateBands( axis, sph.theta - Math.PI / 2 );
+		this.icrf = false;
+		const poleQ = planet.poleQ;
+
+		this.orientBands( poleQ );
+
+		const eclipticPlanet =
+			( planet.parentPlanet === undefined || planet === planets.moon )
+				? planet : planet.parentPlanet;
+		this.orientEcliptic( eclipticPlanet.orbitQ );
 
 	};
 

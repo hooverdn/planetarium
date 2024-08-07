@@ -22,14 +22,23 @@
  * WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 
-import API, { DISABLED } from './API.js';
+import {
+	MOUSE,
+} from '../../js/three.js/three.module.js';
+
+import API from './API.js';
 import Utils from './Utils.js';
-import { MOUSE } from '../../js/three.js/three.module.js';
 
 const roundToStepAsString = Utils.roundToStepAsString;
 let dateTimeInterval = undefined;
 let dateTimeTimeout = undefined;
 let altInterval = undefined;
+
+function minAlt() {
+
+	return API.getSetting( 'location', 'altBase' ) === 'Center' ? 0 : 1;
+
+}
 
 function getTimeUnit( ev ) {
 
@@ -71,6 +80,9 @@ class HtmlController {
 
 			}
 
+			let ra;
+			let decl;
+			let bearing;
 			switch ( section + '-' + item ) {
 
 			case 'location-latitude':
@@ -81,24 +93,25 @@ class HtmlController {
 				API.setLatLong( undefined, value );
 				break;
 
-			case 'view-elevation':
-				API.rotate( value, undefined, undefined );
-				break;
-
-			case 'view-rotation':
-				API.rotate( undefined, value, undefined );
-				break;
-
 			case 'view-declination':
-				API.rotateEquatorial( undefined, value );
+				ra = document.getElementById( 'rt_ascension-number' ).value;
+				bearing = document.getElementById( 'bearing-number' ).value;
+
+				API.rotateEquatorial( ra, value, bearing );
 				break;
 
 			case 'view-rt_ascension':
-				API.rotateEquatorial( value, undefined );
+				decl = document.getElementById( 'declination-number' ).value;
+				bearing = document.getElementById( 'bearing-number' ).value;
+
+				API.rotateEquatorial( value, decl, bearing );
 				break;
 
 			case 'view-bearing':
-				API.rotateEquatorial( undefined, undefined, value );
+				ra = document.getElementById( 'rt_ascension-number' ).value;
+				decl = document.getElementById( 'declination-number' ).value;
+
+				API.rotateEquatorial( ra, decl, value );
 				break;
 
 			case 'view-roll':
@@ -128,18 +141,10 @@ class HtmlController {
 			let val = Math.pow( 10, parseFloat( input.value ) );
 			if ( isNaN( val ) ) return;
 
-			var disp = document.getElementById( item + '-' + type2 );
-			if ( disp ) {
-
-				// This is only used for altitude - subtract 1 so
-				// surface is shown as altitude 0.
-				disp.value = roundToStepAsString( val - 1, disp.step );
-
-			}
-
 			switch ( section + '-' + item ) {
 
 			case 'location-altitude':
+				val -= 1 - minAlt();
 				API.setAltitude( val );
 				break;
 
@@ -169,40 +174,41 @@ class HtmlController {
 
 			let valOld = API.getSetting( section, item );
 			let val = parseFloat( input.value );
+			let val1 = val;
+			let val2 = val;
 
 			// surface is alt 0 on UI but 1 in settings.
-			if ( section === 'location' && item === 'altitude' ) val += 1;
+			if ( section === 'location' && item === 'altitude' ) val1 += minAlt();
 
-			if ( val !== max && val !== min ) {
+			if ( val <= max && val >= min ) {
 
-				if ( Math.abs( val - ( valOld + step ) ) < step / 2 ) {
+				if ( Math.abs( val1 - ( valOld + step ) ) < step / 2 ) {
 
-					val = Math.min( valOld * ( 1 + step ), max );
-					input.value = roundToStepAsString( val, step );
+					val1 = Math.min( Math.max( valOld * ( 1 + step ), valOld + step ), max );
+					input.value = roundToStepAsString( val1, step );
 
-				} else if ( Math.abs( val - ( valOld - step ) ) < step / 2 ) {
+				} else if ( Math.abs( val1 - ( valOld - step ) ) < step / 2 ) {
 
-					val = Math.max( valOld * ( 1 - step ), min );
-					input.value = roundToStepAsString( val, step );
+					val1 = Math.max( Math.min( valOld * ( 1 - step ), valOld - step ), min );
+					input.value = roundToStepAsString( val1, step );
 
 				}
 
 			}
 
-			var disp = document.getElementById( item + '-' + type2 );
-			if ( disp ) {
+			if ( isNaN( val ) ) {
 
-				let log = Math.log10( input.value );
-				disp.value = roundToStepAsString( log, disp.step );
+				console.log(
+					`updateNumberLogarithmic( ${section}, ${item}, ${type1}, ${type2} ), isNaN`
+				);
+				return;
 
 			}
-
-			if ( isNaN( val ) ) return;
 
 			switch ( section + '-' + item ) {
 
 			case 'location-altitude':
-				API.setAltitude( val );
+				API.setAltitude( val1 );
 				break;
 
 			case 'view-zoom':
@@ -451,6 +457,54 @@ class HtmlController {
 
 	}
 
+	static updateCoordStyle() {
+
+		let coordStyle = undefined;
+
+		switch ( document.getElementById( 'coordStyle' ).value ) {
+
+		case 'ICRF':
+			coordStyle = 'Home Planet';
+			break;
+
+		default: // 'Home Planet'
+			coordStyle = 'ICRF';
+			break;
+
+		}
+
+		if ( coordStyle )
+			API.setSetting( 'view', 'coordStyle', coordStyle );
+
+	}
+
+	static updateAltBase() {
+
+		let altBase = undefined;
+		let alt = API.getSetting( 'location', 'altitude' );
+
+		switch ( document.getElementById( 'altBase' ).value ) {
+
+		case 'Center':
+			altBase = 'Surface';
+			alt = Math.max( 1, alt );
+			break;
+
+		default: // 'Surface'
+			altBase = 'Center';
+			break;
+
+		}
+
+		if ( altBase ) {
+
+			API.setSetting( 'location', 'altBase', altBase );
+			API.setAltitude( alt );
+
+		}
+
+	}
+
 	static updateOsControls() {
 
 		let osControlsState;
@@ -656,8 +710,9 @@ class HtmlController {
 
 		altInterval = window.setInterval( () => {
 
-			let val = Math.min( API.getAltitude() * ( 1 + step ), max );
-			API.setAltitude( val );
+			let offset = 1 - minAlt();
+			let val = Math.min( ( API.getAltitude() + offset ) * ( 1 + step ), max );
+			API.setAltitude( val - offset );
 
 		}, 50 );
 
@@ -685,8 +740,9 @@ class HtmlController {
 
 		altInterval = window.setInterval( () => {
 
-			let val = Math.max( API.getAltitude() * ( 1 - step ), min );
-			API.setAltitude( val );
+			let offset = 1 - minAlt();
+			let val = Math.max( ( API.getAltitude() + offset ) * ( 1 - step ), min );
+			API.setAltitude( val - offset );
 
 		}, 50 );
 
@@ -948,3 +1004,4 @@ class HtmlController {
 let Thizz = HtmlController;
 
 export default HtmlController;
+export { minAlt };

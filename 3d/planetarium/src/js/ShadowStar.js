@@ -538,14 +538,14 @@ ShadowStar.prototype.updatePositionEtc = function () {
 		this.normal.copy( diff ).normalize();
 		if ( parent === this.planet ) { // Sun
 
-			this.xVtr.copy( this.planet.northPoleDir );
+			this.xVtr.copy( this.planet.northPole );
 
 		} else {
 
 			this.xVtr.subVectors( planetWPos, parentWPos ).normalize();
 			this.xVtr.projectOnPlane( this.normal ).normalize();
 			// XXX: should use home planet's ecliptic pole?
-			parentNPole.copy( parent.northPoleDir );
+			parentNPole.copy( parent.northPole );
 			if ( parentNPole.dot( this.xVtr ) <= 0 )
 				parentNPole.multiplyScalar( - 1 );
 			parentNPole.projectOnPlane( this.normal );
