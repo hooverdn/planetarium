@@ -1500,7 +1500,9 @@ function moon_keplerEclipticCoords( unixtime, T ) {
 	const xpr = a * ( cosd( E ) - e );
 	const ypr = a * Math.sqrt( 1 - e * e ) * sind( E );
 
-	// coords in J2000 earth ecliptic plane, x-axis pointing to spring equinox
+	// ELP produces Coords in earth ecliptic plane of date, x-axis
+	// pointing to spring equinox of date.  We will treat ecliptic
+	// plane as fixed (i.e. that of J2000).
 	const xecl =
         ( cosd( omega ) * cosd( oMega ) -
 		  sind( omega ) * sind( oMega ) * cosd( i ) ) * xpr +
@@ -1515,8 +1517,15 @@ function moon_keplerEclipticCoords( unixtime, T ) {
 
 	const zecl = sind( omega ) * sind( i ) * xpr +
 		cosd( omega ) * sind( i ) * ypr;
+
+	// Rotate so xecl2 and yecl2 are the values with x-axis pointing
+	// to J2000 equinox.
+	const precessionDegrees = earth.precession( T );
+	const xecl2 = xecl * cosd( precessionDegrees ) + yecl * sind( precessionDegrees );
+	const yecl2 = yecl * cosd( precessionDegrees ) - xecl * sind( precessionDegrees );
+
 	this.ecl.setA(
-		xecl / ( AU * 1000 ), yecl / ( AU * 1000 ), zecl / ( AU * 1000 ) );
+		xecl2 / ( AU * 1000 ), yecl2 / ( AU * 1000 ), zecl / ( AU * 1000 ) );
 
 	this.ecl.applyQuaternion( this.refQ );
 
