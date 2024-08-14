@@ -41,7 +41,7 @@
       </div>
     </div>
 
-	<h1 style="margin-block-end: 0em; margin-top: 2ex">The DOGULEAN Planetarium 3.4.3</h1>
+	<h1 style="margin-block-end: 0em; margin-top: 2ex">The DOGULEAN Planetarium 3.5.0</h1>
 
 	<h2 style="margin-top: 1.5ex">Quick Reference</h2>
 
@@ -124,11 +124,14 @@ Your Location consists of:
 	  <tr>
 		<th rowspan="2">Home Planet or Moon</th>
 		<td>"Home" drop menu on control panel.
-		  <p>Will contain all planets plus moons of current planet.</td>
+		  <p>Will contain all planets plus moons of current planet.
+		</td>
 		<td></td>
 		<td>Sun will stay in the same
 		  position (on or off screen) and new Home Planet will be in
-		  same position (on or off screen) as the old Home Planet was.</td>
+		  same position (on or off screen) as the old Home Planet was.
+		  <p>Use touch or mouse wheel to scroll.
+		</td>
 	  </tr>
 	  <tr>
 		<td></td>
@@ -357,7 +360,9 @@ left corner of the planetarium window.
 		<td></td>
 		<td>Bring selected planet to center of Planetarium window,
 		  with its north pole pointing up. <p><b>The planet you are looking at
-			  may be behind your home planet!</b></td>
+			  may be behind your home planet!</b>
+		  <p>Use touch or mouse wheel to scroll.
+		</td>
 	  </tr>
 	  <tr>
 		<th>Track<br>(the stars or a planet)</th>
@@ -370,6 +375,7 @@ left corner of the planetarium window.
 		  <p><b>If you change planets using the Planet drop menu</b> on the Control Panel,
 			<b>the tracked planet, not the Sun,</b> will
 			stay in the same place on or off screen.
+		  <p>Use touch or mouse wheel to scroll.
 		</td>
 	  </tr>
 	  <tr class="advanced">
@@ -821,7 +827,7 @@ How to get information about what you are seeing.
 				the Moon is Home Planet, will be magnified by the
 				amount on the Planets line.
 			  </li>
-			  <li>
+			  <li>f
 				All moons, except Earth's Moon
 				will be magnified by the amount on the Other Moons line.
 			  </li>
@@ -831,6 +837,19 @@ How to get information about what you are seeing.
 			reduced to 1.
 		</td>
 	  </tr>
+	  <tr>
+		<th>Coord. Style</th>
+		<td>Home Planet (default): Lines onscreen and coordinates (RA,
+		  Decl) as given under View are those relative to the home planet.
+		  <p>ICRF: Lines and coordinates are those given by the ICRF
+			standard, i.e. those relative to Earth on Jan. 1, 2000.
+		</td>
+	  </tr>
+	  <tr>
+		<th>Alt. Base</th>
+		<td>Whether altitude 0 is the Surface (default) or the Center
+		  of the Home Planet.
+		</td>
 	  <!--
 	  <tr>
 		<th>Free mode (Enabled/Disabled)</th>
@@ -867,9 +886,8 @@ How to get information about what you are seeing.
 	Time</i>) and for <i>Fixed</i> or <i>Floating</i> position mode,
 	and date-time components with arrows to adjust those components.
 	These controls work about the same as the equivalent ones on the
-	Control Panel, except that home planet is not a drop menu, it is
-	just the name of the current home planet.
-
+	Control Panel.
+	
 	<p>The idea of the Offscreen Controls is that they should be just
 	enough to support a beatific meditative state when you close the
 	control panel and go jaunting around the Solar System.  Let
