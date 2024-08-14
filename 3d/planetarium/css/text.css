@@ -267,3 +267,13 @@ input[type=button] {
 	padding: 5px 10px;
 	box-shadow: 0.15ex 0.15ex 0px hsl(98, 17%, 20%), 5px 5px 8px rgba(0,0,0,0.4); //rgb(0, 51, 102);
 }
+
+ul.no-bullets {
+  list-style-type: none; /* Remove bullets */
+  padding: 0; /* Remove padding */
+  margin: 0; /* Remove margins */
+}
+
+ul.disc {
+	list-style-type: disc;
+}
