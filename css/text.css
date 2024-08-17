@@ -42,8 +42,17 @@ h3 {
     margin-top: 3ex;
 }
 
+h4 {
+    margin-top: 3ex;
+}
+
+h5 {
+    margin-top: 3ex;
+    margin-bottom: 1ex;
+}
+
 p {
-	margin-top: 2ex;
+	margin-bottom: 1ex;
 }
 
 table.center {
