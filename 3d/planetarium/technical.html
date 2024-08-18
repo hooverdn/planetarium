@@ -50,18 +50,21 @@
     <h4>An Interactive 3-D Solar System Model and Star Map Implemented in WebGL and three.js</h4>
 
     <p>
-      The idea of implementing a planetarium using a 3-D graphics system
-      is an obvious one.  The basic idea is:
+      The general plan is straightforward.
       <ul>
-		<li>Put the "fixed" stars far away at positions given in a star catalog.</li>
-		<li>Put the Sun in the middle.</li>
-		<li>Compute the heliocentric positions of the planets and the
-          geocentric position of our Moon.</li>
-		<li>Put a "camera" at the observer's location and let
-          the observer point it in the desired direction.</li>
-		<li>Let the 3-D system do the rest.</li>
+		<li>The Sun is at the center.
+		<li>The stars are placed far away on a very large sphere, at
+		  positions given in a star catalog.</li>
+		<li>At any given time, the planets are placed at heliocentric
+          positions computed using Keplerian orbital elements and the
+          moons of each planet are placed relative to it at positions
+          computed using another set of orbital elements.</li>
+		<li>The observer views the scene through a "camera".  The
+          observer can set the camera&rsquo;s location and point it in
+          the desired direction.</li>
+		<li>The 3-D system does the rest.</li>
       </ul>
-      This model will be much the same as Kepler's model of the solar
+      This model will be much the same as Kepler&rsquo;s model of the solar
       system, and the method of computing the positions of the planets
       is just a modernization of his in which the orbital elements change with
       time.
@@ -74,17 +77,17 @@
 
     <h4>Stars</h4>
 
-    <p>
-      Star data comes from version 5 of
+    <h5>Star catalog</h5>
+      All star data comes from version 5 of
       the <a href="http://tdc-www.harvard.edu/catalogs/bsc5.html"
       target="_blank">Yale Bright Star Catalog</a>.  (Since the
       identifiers in the catalog are called Harvard Revised Numvers,
       it seems as though one university must have won the catalog
       from the other, presumably in a bet on the Big Game.)  The
-      Planetarium includes all 9096 normal stars in the catalog (not
-      novas, not galaxies, not globular clusters).
-    </p>
-    <p>
+      Planetarium includes all 9096 normal stars in the catalog.  (Not
+      novas, not galaxies, not globular clusters.)
+
+    <h5>Star brightness</h5>
       We convert star magnitudes to brightness according to the
       formula in the
       Wikipedia <a href="https://en.wikipedia.org/wiki/Magnitude_(astronomy)"
@@ -92,54 +95,67 @@
       article.  Converting the brightness number to screen values is a
       matter of judgement which depends on the value chosen for a
       reference brightness.
-    </p>
-    <p>
-      Star colors are derived from the <i>B &ndash; V</i>&thinsp;
-      color index of the star using a rough method derived from the
+
+	<h5>Star colors</h5>
+	<p>
+      We derive star colors from the <i>B &ndash; V</i>&thinsp;
+      color index of the star using a rough, but probably satisfactory, method, derived from the
       table in a
       Cornell <a href="http://curious.astro.cornell.edu/physics/78-the-universe/stars-and-star-clusters/general-questions/372-how-does-the-color-index-of-a-star-relate-to-its-actual-color-intermediate"
-      target="_blank">Ask an Astronomer</a> answer.  I see methods
-      given on Stack Exchange that might be better, they involve
+				 target="_blank">Ask an Astronomer</a> answer.
+	</p>
+	<p>
+	  I see methods
+      given on Stack Exchange that may be better.  They involve
       converting <i>B &ndash; V</i>&thinsp; to the star&lsquo;s
       temperature and then a large-ish table to convert temperature to
       color.
     </p>
+
+	<h5>Color of the Sun and stars when viewed from space</h5>
 	<p>
 	  I read that, viewed from space, the Sun looks white.  Going by
 	  the RBG color that the Planetarium computes from its <i>B
 	  &ndash; V</i> value, that would mean that about half of the
-	  Sun's blue light is scattered by Earth's atmosphere (making the
-	  sky blue).  Therefore, when the viewer is off the Earth's
-	  surface, I have doubled the blue component of a star's RGB color
-	  to approximate what its color would be from space.  That means
-	  that, when you are in space, the Planetarium makes stars look
-	  bluer than the <i>B &ndash; V</i> value in the catalog
-	  indicates.  All this is rather rough, but compare how the Big
-	  Dipper looks from space in the Planetarium with the NASA
-	  photo <a href="https://www.flickr.com/photos/nasa2explore/9507785817"
-	  target="_blank">ISS006-E-40544</a>, taken from the International
-	  Space Station.  The Planetarium comes pretty close to the photo.
+	  Sun&rsquo;s blue light is scattered by Earth&rsquo;s atmosphere (making the
+	  sky blue).  Therefore, when the viewer is off the Earth&rsquo;s
+	  surface, I have doubled the blue component of a star&rsquo;s RGB color
+	  to approximate what its color would be when it has not been
+	  filtered by Earth&lsquo;s atmosphere.
 	</p>
 	<p>
-	  If relatively close double stars are placed on screen in the
-	  positions given by the catalog, they don't look as bright as
-	  they ought because they overlap substantially or completely.  As
-	  a simple fix for this problem, the Planetarium enlarges the star
-	  that is behind so that its <i>visible</i> area is about the same
-	  as its unenlarged area was.  As zoom increases, the planetarium
-	  increases apparent star radius more slowly than apparent
-	  distance between stars. That makes stars overlap less, and
-	  creates less need to enlarge one of them, until they no longer
-	  overlap at all.
+	  All this is rather rough.  But we can compare how the Big Dipper looks
+	  (from space) in the Planetarium, with NASA
+	  photo <a href="https://www.flickr.com/photos/nasa2explore/9507785817"
+	  target="_blank">ISS006-E-40544</a>, taken from the International
+	  Space Station.  The Planetarium view comes off pretty well.
 	</p>
+
+	<h5>Double stars</h5>
+	<p>
+	  If we simply place double stars onscreen in the
+	  positions given by the catalog, they don&rsquo;t look as bright as
+	  they ought, because they overlap, one blocking out part of the other.
+	</p>
+	<p>
+	  We address this problem by enlarging the star that is behind so
+	  that its <i>visible</i> area, not overlapped by the
+	  star in front, is about the same as its unenlarged area was.  As
+	  zoom increases, the planetarium increases apparent star radius
+	  more slowly than apparent distance between stars. That makes
+	  stars overlap less, and creates less need to enlarge one of
+	  them, until they no longer overlap at all.
+	</p>
+	<h5>Star names</h5>
     <p>
       Most common names of stars come from the
       Wikipedia <a href="https://en.wikipedia.org/wiki/List_of_proper_names_of_stars"
 				   target="_blank">Proper Names of Stars</a> article.
     </p>
 
-      <h4>Planets</h4>
+    <h4>Planets</h4>
 
+	<h5>Planet positions</h5>
     <p>
       For proper planets (not the Sun, which is at the origin, or
       moons of various planets), positions are computed from their
@@ -150,186 +166,209 @@
 	  by E. M. Standish.
 	</p>
 	<p>
-	  Thanks to the miracle of the WebGL graphics engine, we only need
-      to compute the heliocentric positions of the planets.  The WebGL
-      engine does the work of converting those to positions in the sky
-      relative to the observer, wherever that observer may be.
+	  We only need to compute the heliocentric positions of the
+      planets.  The WebGL engine does the work of converting those to
+      positions in the sky relative to the observer, wherever that
+      observer may be.
     </p>
+
+	<h5>Orbit of Earth&lsquo;s Moon</h5>
     <p>
-      The orbit of the Moon around the Earth is much more difficult to
-      compute, because the Moon is subject to gravitational pull of
-      both Earth and Sun, to the influence of the tides, and to much
-      else.  I have borrowed Javascript code to do this from Martin
-      V&eacute;zina's <a href="https://github.com/mgvez/planet-positions"
-      target="_blank">Planet Positions</a> project, which was itself
-      translated from Matlab code by David Eagle, but it is a straight
-      forward implementation of the &ldquo;Tables for Osculating
-      Orbital Elements&rdquo; section in the ELP book, <i>Lunar Tables
-      and Programs From 4000 B.C. TO A.D. 8000</i>&thinsp; by Michelle
-      Chapront-Touz&eacute; and Jean Chapront.  Using the osculating
-      orbital elements seems to be slightly more accurate than using
-      abbreviated form of ELP given by Meeus in chapter 47 of
-      his <i>Astronomical Algorithms</i>.  Implementing full ELP is
-      beyond our scope for now.
-      day.
+	  We need an especially good approximation of the orbit of the Moon around the Earth
+	  because its position is easily observed and also documented in
+	  historical observations of eclipses.
+	</p>
+	<p>
+	  To do this, I have borrowed Javascript code this from Martin
+	  V&eacute;zina&rsquo;s <a href="https://github.com/mgvez/planet-positions"
+						 target="_blank">Planet Positions</a> project, which was itself
+	  translated from Matlab code by David Eagle.  But this code is a
+	  straightforward implementation of the &ldquo;Tables for
+	  Osculating Orbital Elements&rdquo; section in the ELP
+	  book, <i>Lunar Tables and Programs From 4000 B.C. TO
+		A.D. 8000</i>&thinsp; by Michelle Chapront-Touz&eacute; and Jean
+	  Chapront.
+	</p>
+
+	<p>
+	  Using the osculating orbital elements seems to be
+	  slightly more accurate than using the abbreviated form of ELP given
+	  by Meeus in chapter 47 of his <i>Astronomical Algorithms</i>.
+	  Implementing full ELP is beyond our scope for now.
     </p>
+
+	<h5>Positions of other moons</h5>
 	<p>
 	  We take the orbital elements of other moons from
 	  <a href="https://ssd.jpl.nasa.gov/?sat_elem">Planetary Satellite
 		Mean Orbital Parameters</a> at JPL.  These do not represent
-		the moons' orbits very accuratlely, but give a good
-		qualitative picture.  They cannot be very accurate because a
-		planet's moons perturb each other&rsquo;s orbits and the Keplerian
-		orbital elements cannot represent that.  I did some extensive,
-		though not exhaustive testing on accuracy, discussed below
+		all the moons&rsquo; orbits very accurately, but for many are
+		fairly good.  They cannot be very accurate because a
+		planet&rsquo;s moons perturb each other&rsquo;s orbits,
+		something that the Keplerian orbital elements cannot
+		represent.  We have done some extensive, though not exhaustive
+		testing on accuracy, discussed below
 		under <a href="#accuracy">Accuracy</a>.
 	</p>
+
+	<h5>Precession of Earth&lsquo;s equinoxes</h5>
 	<p>
 	  Starting in 3.5.0, precession of the Equinoxes is modeled for
 	  Earth only.  For Earth, we must model precession to get both an
 	  accurate position for the Earth and accurate times for the
-	  Equinoxes, and maybe for eclipses, too.
+	  equinoxes.
 	</p>
+
+	<h5>Planet data</h5>
     <p>
-      Data on radii, oblateness, and rotation rates of planets are taken
-      from <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" target="_blank">NASA
+	  Data on radii, oblateness, and rotation rates of planets are taken
+	  from <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" target="_blank">NASA
         planetary fact sheets</a>.  Information on radii and rotation
-      of their moons is taken from the satellite fact sheets linked to
-      each planet fact sheet.
+	  of their moons is taken from the satellite fact sheets linked to
+	  each planet fact sheet.
     </p>
+
+	<h5>Longitude</h5>
 	<p>
 	  For planets that have visible features with known longitude
 	  &ndash; Mercury, Earth, and Mars &ndash; I have made the line of
-	  longitude zero correspond to the proper place on planet's image,
-	  which has always been either the left edge or the middle.  I
+	  longitude zero correspond to the proper place on the planet&rsquo;s image.
+	  That has always been either the left edge or the middle.  I
 	  also found a map of Jupiter that gave longitudes and latitudes
-	  and followed that for longitude, though I don't know how useful
+	  and followed that for longitude, though I don&rsquo;t know how useful
 	  that really is on a planet covered by clouds driven by high
 	  winds.  For the other planets &ndash; Venus, Saturn, Uranus,
-	  Neptune &ndash; longitude is arbitray.
+	  Neptune &ndash; longitude is arbitrary.
 	</p>
-<p>
-  In any case, except for Earth, I don't have any information giving
-  the rotation of a planet at any given epoch and the rotation rates I
-  have are not especially accurate, so how they are rotated in the
-  planetarium will not correspond to how they are actually rotated, if
-  you have a powerful enough telescope to see that.
-</p>
-<p>
-  For synchronously rotating moons, the Planetarium always makes the
-  line of longitude zero point toward the moon's parent planet.  (I
-  understand this is not quite right and may adjust it, eventually.)
-</p>
-<p>
-  When the home planet is a proper planet, its plane pf its orbit
-  around the sun is indicated a purple line.  Declination corresponds
-  to latitude on the planet.  The line of right ascension 0 is the
-  line orthogonal to the equator that passes through the standard
-  (ICRF) spring equinox point, approximately the point where the Sun
-  crossed Earth's equator from south to north in March, 2000.  (This
-  is a change in 3.5.0, in order to use the standard definition of the
-  prime meridian.)
-</p>
-<p>
-  For moons, the purple line represents the parent planet&rsquo;s
-  orbital plane, since that is
-  still the approximate plane of the moon's orbit around the Sun and
-  that is where other planets will be found.  Other than Earth&rsquo;s
-  Moon, most moons have equatorial orbits and little obliquity, so
-  other moons of the same parent will be found along the equator.
-</p>
-<p>
-  Almost all the moons represented rotate (or are thought to rotate)
-  synchronously, once for each orbit around its planet.  The
-  Planetarium represents a few moons for which I don't have rotation
-  information (such as Uranus's moons Ophelia, Cordelia, and
-  Margaret).  For want of anything better, the Planetarium treats
-  their rotation as synchronous, too.
-</p>
-<p>
-  Many of the moons represented in the Planetarium are not very round.
-  For Phobos and Deimos, Thebe, Amalthea, Larissa, and Proteus there
-  are old, not very detailed 3-D models by Philip Stooke, pioneer of
-  the &ldquo;geography&rdquo; of small bodies in the Solar System.  (I
-  found them on the
-  <a href="https://sbnapps.psi.edu/ferret/" target="_blank">Small
-  Bodies Data Ferret</a>.)  I used these models rather than newer,
-  more detailed ones because they are simple, small, and
-  computationally cheap.  When there is a good image of a moon to go
-  with the model (Phobos!), they seem pretty adequate.  Even when
-  there is no image, they are definitely more realistic than prolate
-  ellipsoids.
-</p>
+	<p>
+	  For synchronously rotating moons (currently, that is all of them), the
+	  Planetarium always makes the line of longitude zero point
+	  toward the moon&rsquo;s parent planet.  (I understand this is not
+	  quite right and may adjust it, eventually.)
+	</p>
 
-<p>
-  The Planetarium represents non-spherical moons that have no 3-D model
-  as ellipsoids with axes as given in the "Bulk parameters"
-  section of their parent planet's "Satellite Fact Sheet"
-  under the <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
-  target="_blank">NASA
-  Planetary Fact Sheets</a> page.  For example, for Jupiter, the
-  satellite fact sheet page is
-  <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
-  target="_blank">Jovian Satellite Fact Sheet Page</a>.
-</p>
+	<h5>Rotation</h5>
+	<p>
+	  Except for Earth, I don&rsquo;t have any information giving
+	  the rotation of a planet at any given epoch.  The rotation rates I
+	  have are also not especially accurate, so how planets are rotated in the
+	  planetarium will not correspond to how they are actually rotated.
+	</p>
+	<p>
+	  Almost all the moons represented in the Planetarium rotate (or
+	  are thought to rotate) synchronously, once for each orbit around
+	  its planet.  The Planetarium represents a few moons for which I
+	  don&rsquo;t have rotation information (such as Uranus&rsquo;s moons Ophelia,
+	  Cordelia, and Margaret).  For want of anything better, the
+	  Planetarium treats their rotation as synchronous, too.
+	</p>
 
-<p>
-  Planet images (textures) come from various sources.
-  <ul>
-	<li>
-	  Mercury, Mars, the front side of Saturn's rings, Uranus
-	  and the reverse side of its rings, and Neptune from
-	  <a href="http://planetpixelemporium.com"
-		 target="_blank">JHT's Planetary Pixel Emporium</a>.
-	</li>
-	<li>
-	  Venus, Jupiter (Cassini image), Saturn, Neptune, Io, Europa, Ganymede, Callisto, from
-	  <a href="https://bjj.mmedia.is" target="_blank">Björn
-	  Jónsson's</a> Planetary Maps.  I found this site's discussions,
-	  about how images are put together, very helpful.  In particular,
-	  it explains different images of the same planet often look quite
-	  different.
-	</li>
-	<li>
-	  The Earth image is the familiar
-	  <a href="https://visibleearth.nasa.gov/view.php?id=57735"
-		 target="_blank">Blue Marble</a> from
-	  <a href="https://visibleearth.nasa.gov" target="_blank">NASA
-		Visible Earth</a>.
-	</li>
-	<li>
-	  The moon image and an accompanying bump map come from
-	  <a href="https://svs.gsfc.nasa.gov/4720" target="_blank">NASA Scientific
-		Visualization Studio CGI Moon Kit</a>.
-	</li>
-	<li>
-	  Images for
-	  Phobos, Deimos,
-	  Prometheus, Miranda, Titania, Oberon, Triton,
-	  and Proteus
-	  from USGS Astropedia Annex, originally from NASA.  I originally
-	  found many of them via the excellent
-	  <a href="https://solarviews.com/cap/index/index.html"
-		 target="_blank">Solar Views</a> site.
-	</li>
-	<li>
-	  Images for Enceladus, Mimas, Iapetus, Tethys, Mimas, Iapetus, and
-	  Tethys are from
-	  <a href="https://solarsystem.nasa.gov" target="_blank">
-		NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary
-		Institute</a>.
-	</li>
+	<h5>Lines of RA, Declination, and Orbital plane</h5>
+	<p>
+	  When the home planet is a proper planet, a purple line indicates
+	  the plane of its orbit around the Sun.  Declination corresponds
+	  to latitude on the planet.  The line of right ascension 0 is the
+	  line orthogonal to the equator that passes through the standard
+	  (ICRF) spring equinox point, approximately the point where the Sun
+	  crossed Earth&rsquo;s equator from south to north in March, 2000.  (This
+	  is a change in 3.5.0, in order to use the standard definition of the
+	  prime meridian.)
+	</p>
+	<p>
+	  For moons, the purple line represents the parent planet&rsquo;s
+	  orbital plane, since that is still the approximate plane of the
+	  moon&rsquo;s orbit around the Sun and that is where other planets will
+	  be found.  Other than Earth&rsquo;s Moon, most moons have
+	  equatorial orbits and little obliquity, so other moons of the
+	  same parent will be found along the equator.
+	</p>
 
-	<li>
-	  The image of Rhea is a superposition of a black-and-white image from
-	  <a href="https://solarsystem.nasa.gov" target="_blank">
-		NASA/JPL</a> and one from <a href="https://bjj.mmedia.is"
-		target="_blank">Björn Jónsson</a> that gives color.
-	</li>
-  </ul>
-</p>
+	<h5>Non-spherical moons</h5>
+	<p>
+	  Many of the moons represented in the Planetarium are not very round.
+	  For Phobos and Deimos, Thebe, Amalthea, Larissa, and Proteus there
+	  are old, not very detailed 3-D models by Philip Stooke, pioneer of
+	  the &ldquo;geography&rdquo; of small bodies in the Solar System.  (I
+	  found them on the
+	  <a href="https://sbnapps.psi.edu/ferret/" target="_blank">Small
+		Bodies Data Ferret</a>.)  I used these models rather than newer,
+	  more detailed ones because they are simple, small, and
+	  computationally cheap.  When there is a good image of a moon to go
+	  with the model (Phobos!), they seem pretty adequate.  Even when
+	  there is no image, they are definitely more realistic than prolate
+	  ellipsoids.
+	</p>
 
-<h4>Speed of Light</h4>
+	<p>
+	  The Planetarium represents non-spherical moons that have no 3-D model
+	  as ellipsoids with axes as given in the "Bulk parameters"
+	  section of their parent planet&rsquo;s "Satellite Fact Sheet"
+	  under the <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/"
+				   target="_blank">NASA
+		Planetary Fact Sheets</a> page.  For example, for Jupiter, the
+	  satellite fact sheet page is
+	  <a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html"
+		 target="_blank">Jovian Satellite Fact Sheet Page</a>.
+	</p>
+
+	<h5>Planet images</h5>
+	<p>
+	  Planet images (cylinder maps) come from various sources.
+	  <ul>
+		<li>
+		  Mercury, Mars, the front side of Saturn&rsquo;s rings, Uranus
+		  and the reverse side of its rings, and Neptune from
+		  <a href="http://planetpixelemporium.com"
+			 target="_blank">JHT&rsquo;s Planetary Pixel Emporium</a>.
+		</li>
+		<li>
+		  Venus, Jupiter (Cassini image), Saturn, Neptune, Io, Europa, Ganymede, Callisto, from
+		  <a href="https://bjj.mmedia.is" target="_blank">Björn
+			Jónsson&rsquo;s</a> Planetary Maps.  This site&rsquo;s
+		  has very helpful discussions about how images are put together.
+		  In particular, it explains different images of
+		  the same planet often look quite different.
+		</li>
+		<li>
+		  The Earth image is the familiar
+		  <a href="https://visibleearth.nasa.gov/view.php?id=57735"
+			 target="_blank">Blue Marble</a> from
+		  <a href="https://visibleearth.nasa.gov" target="_blank">NASA
+			Visible Earth</a>.
+		</li>
+		<li>
+		  The moon image and an accompanying bump map come from
+		  <a href="https://svs.gsfc.nasa.gov/4720" target="_blank">NASA Scientific
+			Visualization Studio CGI Moon Kit</a>.
+		</li>
+		<li>
+		  Images for
+		  Phobos, Deimos,
+		  Prometheus, Miranda, Titania, Oberon, Triton,
+		  and Proteus
+		  from USGS Astropedia Annex, originally from NASA.  I originally
+		  found many of them via the excellent
+		  <a href="https://solarviews.com/cap/index/index.html"
+			 target="_blank">Solar Views</a> site.
+		</li>
+		<li>
+		  Images for Enceladus, Mimas, Iapetus, Tethys, Mimas, Iapetus, and
+		  Tethys are from
+		  <a href="https://solarsystem.nasa.gov" target="_blank">
+			NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary
+			Institute</a>.
+		</li>
+
+		<li>
+		  The image of Rhea is a superposition of a black-and-white image from
+		  <a href="https://solarsystem.nasa.gov" target="_blank">
+			NASA/JPL</a> and one from <a href="https://bjj.mmedia.is"
+										 target="_blank">Björn Jónsson</a> that gives color.
+		</li>
+	  </ul>
+	</p>
+
+	<h4>Speed of Light</h4>
 
 	<p>
 	  As of version 3.3, the Planetarium models the speed of light as
@@ -354,167 +393,101 @@
 	<h3>Issues and Limitations</h3>
 
 	<p>Here are <i>some</i> things the Planetarium is not doing right.
-    <ul>
-      <li>
-        Objects are distorted (stretched), especially far from the
-        center of the screen.  This is due to the nature of the
-        projection of the model onto the screen,
-      </li>
-      <li>
-        So far, neither the Milky Way nor Messier objects (nebulae)
-        are represented.  Will the Milky way ever be?  If you expect
-        zooming in to resolve individual stars in the Milky Way, then
-        it will not happen until incredible computing power is
-        available on most systems.  Messier objects will have to be
-        treated on an individual basis.  So don't hold your breath.
-      </li>
-      <li>
-        Except for the color shift toward blue when going from the
-        surface of the Earth to space, atmospheres are not modeled.
-      </li>
-      <li>
-        Oblateness is modeled as far as shape but does not affect
-        which way is considered "up".
-      </li>
-	  <li>
-		Except for Earth and synchronous moons, current rotation of a
-		planet will not correspond to how the planet is actually
-		rotated.
-	  </li>
-	  <li>
-		The Planetarium does not model the precession of the rotational
-		axes of any bodies.
-	  </li>
-	  <li>
-		Chaotic behavior of orbits of moons &ndash; mutual
-		perturbation of nearby moons, swapping of orbits by Janus and
-		Epimetheus &ndash; are not modeled by the Planetarium.
-	  </li>
-    </ul>
+	  <ul>
+		<li>
+		  Objects are distorted (stretched), especially far from the
+		  center of the screen.  This is due to the nature of the
+		  projection of the model onto the screen,
+		</li>
+		<li>
+		  Neither the Milky Way nor Messier objects (nebulae)
+		  are represented.
+		</li>
+		<li>
+		  Except for the color shift toward blue when going from the
+		  surface of the Earth to space, atmospheres are not modeled.
+		</li>
+		<li>
+		  Oblateness is modeled as far as shape but does not affect
+		  which direction is considered "up".
+		</li>
+		<li>
+		  Except for Earth and synchronous moons, current rotation of
+		  a planet will not correspond to how the planet is actually
+		  rotated.
+		</li>
+		<li>
+		  The Planetarium does not model the precession of the rotational
+		  axes of any bodies except Earth.
+		</li>
+		<li>
+		  Chaotic behavior of orbits of moons &ndash; mutual
+		  perturbation of nearby moons, swapping of orbits by Janus and
+		  Epimetheus &ndash; are not modeled.
+		</li>
+	  </ul>
+
+	  <h3 id="accuracy">Accuracy of Planet and Moon Positions</h3>
+
+	  The point of this section is to give a partial anwser to the
+	  question: &ldquo;How realistic are the things you see in the
+	  Planetarium.&rdquo;  In particular, the triple eclipse of the Sun
+	  by Callisto (or Ganymede), which I love to harp on, does it really
+	  happen?  (Yes.)
 
 
-	<h3>Changes In 3.5.0</h3>
+	  <h4>Planets</h4>
 
-	I mean 3.5.0 to be the last major version of the Planetarium.
-	Consequently I have worked rather hard on making it more accurate
-	or at least getting a good idea of how accurate it is.  In
-	particular, I have extensively compared it against ephemerides
-	generated by the NASA/JPL Horizons web site more accurate
+	  We compare ICRF RA and Decl given by Planetarium with that if
+	  NASA/JPL Horizons, when each planet is viewed from the center of
+	  the Sun.  "The epoch" is J2000, approximately 12:00 noon on
+	  Jan. 1, 2000 and ICRF essentially means Earth coordinates at that
+	  time.
 
-	In the end, I made a lot more changes than I planned to, though
-	most of them are not very visible.
-
-	<ul>
-	  <li>
-		We updated the orbital elements used for moons (other than
-		Earth's Moon) to the current NASA/JPL page.
-	  </li>
-	  <li>
-		The moons of Uranus go aroung the other way now (clockwise
-		around Uranus's north pole).  I had an excessively long
-		conversation with JPL about this and, anyway, it is clear in
-		the new orbital elements.
-	  </li>
-	  <li>
-		The prime meridians for moons and planets has been changed to
-		the standard, the meridian that passes through Earth's
-		ascending node as of Jan. 1, 2000. <hr>
-		This way that a planet's prime meridian does not go through
-		its ascending node.  That looks messy, but for Earth, at
-		least, it shows how much the equinox is precessing.
-	  </li>
-	  <li>
-		I have implemented precession of the equinoxes for Earth.
-		This was necessary because, from one spring equinox to the
-		next, the Earth does not orbit a full 360&deg;.  In order to
-		get the equinox to occur on schedule, we have to model the
-		Earth's wobble on its axis.
-	  </li>
-	  <li>
-		We are now using the equinox of date (the equinox at the given
-		time, computed from the equinox of Jan 1, 2000, using a
-		precession calculation) to compute the position of the Moon
-		relative to Earth's center using ELP.  As specified.  This
-		makes eclipses quite accurate over a hundred
-		years back.
-	  </li>
-	  <li>
-		There are two new options, one to put altitude 0 at the center
-		of the home planet and one to use lines and coordinates (right
-		ascension and declination) according to the ICRF standard,
-		i.e. Earth coordinates of Jan. 1, 2000.  These are to help
-		compare positions of planets (viewed from the center of the
-		SUn) and moons (viewed from the center of their parent planet)
-		to those given by Horizons.
-	  </li>
-	</ul>
-
-	<h3 id="accuracy">Accuracy of Planet and Moon Positions</h3>
-
-	The point of this section is to give a partial anwser to the
-	question: &ldquo;How realistic are the things you see in the
-	Planetarium.&rdquo;  In particular, the triple eclipse of the Sun
-	by Callisto (or Ganymede) which I love to harp on, does it really
-	happen?  (Yes.)
+	  <ul>
+		<li>
+		  Mercury, Venus, Earth, Mars are within a less than 0.01&deg;
+		  within 200 years of the epoch.
+		</li>
+		<li>
+		  Jupiter is withing 0.2&deg; within 100 years of the epoch
+		</li>
+		<li>
+		  Saturn is withing 1&deg; within 100 years of the epoch
+		</li>
+		<li>
+		  Uranus, Neptune are withing 0.01&deg; within 100 years of the epoch
+		</li>
+	  </ul>
+	  Conclusion: All but Jupiter and Saturn are stunningly accurate
+	  (from my point of view).  What is the issue with Jupiter and
+	  Saturn?  Maybe that they have, proportionately, a larger mass of
+	  moons.  (For Earth, the Moon&rsquo;s position and mass is taken
+	  account of in the way its position is calculated.)
 
 
-	<h4>Planets</h4>
+	  <h4>Moons</h4>
 
-	We compare ICRF RA and Decl given by Planetarium with that if
-	NASA/JPL Horizons, when each planet is viewed from the center of
-	the Sun.  "The epoch" is J2000, approximately 12:00 noon on
-	Jan. 1, 2000 and ICRF essentially means Earth coordinates at that
-	time.
-
-	Error when viewing one planet from another might be something like
-	the sum of their indivitual errors.
-
-	<ul>
-	  <li>
-		Mercury, Venus, Earth, Mars are within a less than 0.01&deg;
-		within 200 years of the epoch.
-	  </li>
-	  <li>
-		Jupiter is withing 0.2&deg; within 100 years of the epoch
-	  </li>
-	  <li>
-		Saturn is withing 1&deg; within 100 years of the epoch
-	  </li>
-	  <li>
-		Uranus, Neptune are withing 0.01&deg; within 100 years of the epoch
-	  </li>
-	</ul>
-	Conclusion:  All but Jupiter and Saturn are stunningly accurate
-	(from my point of view).  What is the issue with them?  Maybe that
-	they have, proportionately, a larger mass of moons.  (For Earth,
-	the Moon's position and mass is taken account of in the way its position is calculated.)
-
-
-	<h4>Moons</h4>
-
-	Except for Earth&rsquo;s Moon, the orbits of moons about their
-	planets are calculated using Keplerian orbital elements, relative
-	to the center of their parent planet..
+	  Except for Earth&rsquo;s Moon, the orbits of moons about their
+	  planets are calculated using Keplerian orbital elements, relative
+	  to the center of their parent planet..
 
 	<p>There are several reasons why positions calculated for moons
-	are less accurate than those for planets.
+	  are less accurate than those for planets.
 
 	  <ol>
-		<li>The elements for planets linear
+		<li>The elements for planets have linear
 		  adjustments over time.  The elements for moons do not.
 
-		<li>It looks like the moons&rsquo; periods (how long it takes
-		  for one orbit) are not given with enough precision.  That
-		  means that with time, the Planetarium orbit of a moon will
-		  fall out of sync with the true orbit, giving errors that are
-		  very large, but not very meaningful for the qualitative
-		  behavior of the moon.  We observe a rapid decay of accuracy
-		  in most cases of moon&rsquo;s that have a short orbital period.
-
 		<li>When a planet has many moons they jostle each other around
-		  (&ldquo;perturb each other&srquo;s orbits&rdquo;), sonething that
+		  (&ldquo;perturb each other&rsquo;s orbits&rdquo;), sonething that
 		  orbital elements cannot easily represent.
 
+		<li>It looks like the moons&rsquo; orbits as computed in the
+		  Planetarium often fall out of sync with the true orbit after
+		  rather few orbits.  Maybe it would help to improve the
+		  precision of the orbital periods given in the moons&lsquo;
+		  orbital elements.
 	  </ol>
 
 	  What we can best hope for is that, starting at the epoch,
@@ -522,118 +495,119 @@
 	  together for a number of orbits.  Second best is that the same
 	  happens, but with some fixed time offset between the positions.
 
-	  <p>That would mean that the Planetarium orbit is at least
-		qualitatively right, and that at least I haven&srquo;t miscopied
-		the orbital elements.
+	<p>That would mean that the Planetarium orbit is at least
+	  qualitatively right, and that at least I haven&rsquo;t miscopied
+	  the orbital elements.
 
-	  <p>We see this for almost all moons.  The obvious exceptions are
-		Janus, Mimas, and Tethys.  It would be interesting to have a
-		model where we could watch them being jostled around by their
-		neighboring moons, but that is currently beyond my scope.
+	<p>We see this for almost all moons.  The obvious exceptions are
+	  Janus, Mimas, Tethys, and maybe the inner moons of Jupiter.  It
+	  would be interesting to have a model where we could watch them
+	  being jostled around by their neighboring moons.
 
-	<ul class="no-bullets">
-	  <li>Earth.
-		<ul class="disc">
-		  <li>Moon: Accurate to about 0.02&deg; with 200 years of epoch.
-		</ul>
+	  <div style="margin: 1.5em 0">
+	  <ul class="no-bullets">
+		<li>Earth.
+		  <ul class="disc">
+			<li>Moon: Accurate to about 0.02&deg; with 200 years of epoch.
+		  </ul>
 
-	  <li>Mars
-		<ul class="disc">
+		<li>Mars
+		  <ul class="disc">
 
-		  <li>Phobos: Near the epoch, accurate to withing 0.5 degrees.
-			Accuracy of RA decays rapidly &ndash; apparently the period
-			given in the orbital elements is not very precise.
+			<li>Phobos: Near the epoch, accurate to withing 0.5 degrees.
+			  Accuracy of RA decays rapidly &ndash; apparently the period
+			  given in the orbital elements is not very precise.
 
-		  <li>Deimos: Within 0.5&deg; near the epoch.
+			<li>Deimos: Within 0.5&deg; near the epoch.
 
-		</ul>
+		  </ul>
 
-	  <li>Jupiter
-		<ul class="disc">
-		  <li>Thebe: Within 5&deg; near epoch, Decl much closer.
-		  <li>Europa, Io, Amalthea: RA within 10&deg; near epoch, Decl
-		  much closer.
-		  <li>Callisto, Ganymede: Within 0.5&deg; near the epoch.
-		</ul>
+		<li>Jupiter
+		  <ul class="disc">
+			<li>Thebe: Within 5&deg; near epoch, Decl much closer.
+			<li>Europa, Io, Amalthea: RA within 10&deg; near epoch, Decl
+			  much closer.
+			<li>Callisto, Ganymede: Within 0.5&deg; near the epoch.
+		  </ul>
 
-	  <li>Saturn
-		<ul class="disc">
-		  <li>Pan: Within 0.2&deg; near the epoch.
-		  <li>Daphnis: Within 0.1&deg; near the epoch.
-		  <li>Atlas: Within 2&deg; near epoch.
-		  <li>Prometheus, Pandora: Within 0.2&deg; near epoch,
-			about an hour time offset.
-		  <li>Janus: High error.
-		  <li>Epimmetheus: Within 4&deg; near epoch, with time offset of about
-			40 min.
-		  <li>Mimas: Within a few degrees near epoch, decaying
-			rapidly.
-		  <li>Pallene, Enceladus: Within a degree near epoch.
-		  <li>Tethys: Rapidly diverges after epoch.
-		  <li>Rhea: Within a degree near epoch with about 2 days time offset.
-		  <li>Titan: Within 2&deg; near epoch, but 7 days off.
-		  <li>Iapetus: Within 2&deg; near epoch, with about 32 days
-		  time offset.
-		</ul>
+		<li>Saturn
+		  <ul class="disc">
+			<li>Pan: Within 0.2&deg; near the epoch.
+			<li>Daphnis: Within 0.1&deg; near the epoch.
+			<li>Atlas: Within 2&deg; near epoch.
+			<li>Prometheus, Pandora: Within 0.2&deg; near epoch,
+			  about an hour time offset.
+			<li>Janus: High error.
+			<li>Epimetheus: Within 4&deg; near epoch, with time offset of about
+			  40 min.
+			<li>Mimas: Within a few degrees near epoch, decaying
+			  rapidly.
+			<li>Pallene, Enceladus: Within a degree near epoch.
+			<li>Tethys: Rapidly diverges after epoch.
+			<li>Rhea: Within a degree near epoch with about 2 days time offset.
+			<li>Titan: Within 2&deg; near epoch, but 7 days off.
+			<li>Iapetus: Within 2&deg; near epoch, with about 32 days
+			  time offset.
+		  </ul>
 
-	  <li>Uranus
-		<ul class="disc">
-		  <li>Cordelia, Ophelia: Within a degree near epoch, but with time
-			offset of several hours.
-		  <li>Miranda: Within 3&deg; near epoch.
-		  <li>Ariel, Umbriel: Within 0.2&deg; near epoch.
-		  <li>Titania: Within 1&deg; near epoch.
-		  <li>Oberon: Within 0.1&deg; near epoch.
-		</ul>
+		<li>Uranus
+		  <ul class="disc">
+			<li>Cordelia, Ophelia: Within a degree near epoch, but with time
+			  offset of several hours.
+			<li>Miranda: Within 3&deg; near epoch.
+			<li>Ariel, Umbriel: Within 0.2&deg; near epoch.
+			<li>Titania: Within 1&deg; near epoch.
+			<li>Oberon: Within 0.1&deg; near epoch.
+		  </ul>
 
-	  <li>Neptune
-		<ul class="disc">
-		  <li>Larissa: Within 2&deg; near epoch.  Accuracy decays
-			significantly with each orbit.
-		  <li>Proteus: Within 1&deg; near epoch, but decays with each
-			orbit.
-		  <li>Triton: Within 0.02&deg; near epoch.
-		</ul>
+		<li>Neptune
+		  <ul class="disc">
+			<li>Larissa: Within 2&deg; near epoch.  Accuracy decays
+			  significantly with each orbit.
+			<li>Proteus: Within 1&deg; near epoch, but decays with each
+			  orbit.
+			<li>Triton: Within 0.02&deg; near epoch.
+		  </ul>
 
-	</ul>
-
+	  </ul>
+	  </div>
 
 	<p style="margin: 4ex 0em;">
-    &Delta;&Omicron;&Gamma;&Omicron;&Upsilon;&Lambda;&Eta;&Sigma;
+	  &Delta;&Omicron;&Gamma;&Omicron;&Upsilon;&Lambda;&Eta;&Sigma;
 
-    <footer class="footer">
-      <div style="margin: 2em">
-			  <img src="images/canismajor.png">
-      </div>
-      <div>
-        <script>
-		  var _ = '@';
-          var a = 'd';
-          var h = 'z';
-          var d = 'u';
-          var t3 = '6';
-          var c = 'g';
-          var f = 'e';
-          var t4 = '4';
-          var b = 'o';
-          var b1 = 'a';
-          var bb = 'w';
-          var e = 'l';
-          var t1 = '&';
-          var g = 'e';
-          var m = "gmail";
-          var n = "com";
-          var t2 = '#';
-          document.write( a + b + c + d + e + f + g + h + t1 + t2 + t3 +t4
-          + m + '.' + n + '<br/>');
-          document.write('twitter: ' + _ + a + b1 + bb + c + d + e + f + g + h + '<br/>');
-        </script>
-      </div>
-    </footer>
-    <script type="text/javascript">
-      //document.addEventListener( "contextmenu", function (e) {
-      //    e.preventDefault();
-      //});
-    </script>
+	  <footer class="footer">
+		<div style="margin: 2em">
+		  <img src="images/canismajor.png">
+		</div>
+		<div>
+		  <script>
+			var _ = '@';
+			var a = 'd';
+			var h = 'z';
+			var d = 'u';
+			var t3 = '6';
+			var c = 'g';
+			var f = 'e';
+			var t4 = '4';
+			var b = 'o';
+			var b1 = 'a';
+			var bb = 'w';
+			var e = 'l';
+			var t1 = '&';
+			var g = 'e';
+			var m = "gmail";
+			var n = "com";
+			var t2 = '#';
+			document.write( a + b + c + d + e + f + g + h + t1 + t2 + t3 +t4
+							+ m + '.' + n + '<br/>');
+			document.write('twitter: ' + _ + a + b1 + bb + c + d + e + f + g + h + '<br/>');
+																						  </script>
+		</div>
+	  </footer>
+	  <script type="text/javascript">
+		//document.addEventListener( "contextmenu", function (e) {
+		//    e.preventDefault();
+		//});
+	  </script>
   </body>
 </html>
