@@ -713,7 +713,6 @@ class Viewer {
 				this.resolveJauntSpeed( oldHomePlanet, newHomePlanet );
 			if ( jauntSpeed !== oldJauntSpeed && jauntSpeed < 100000 ) {
 
-				console.log( 'jauntSpeed', jauntSpeed );
 				// changed, not instant
 				oldJauntSpeed = jauntSpeed;
 				Annotation.error(
@@ -733,7 +732,6 @@ class Viewer {
 
 			let now = Date.now();
 			elapsed += Math.round( now - lastMillis ) * jauntSpeed;
-			if ( jauntSpeed > 10000 ) console.log( 'elapsed', elapsed );
 			lastMillis = now;
 
 			if ( newHomePlanet.parentPlanet )
@@ -1280,6 +1278,7 @@ class Viewer {
 }
 
 let euler = new Euler( 0, 0, 0, 'YXZ' );
+const node = new Vector3();
 
 function convertLocalCoordsToStandard( ra, decl, bearing, quaternion ) {
 
@@ -1290,13 +1289,22 @@ function convertLocalCoordsToStandard( ra, decl, bearing, quaternion ) {
 		Utils.radians( bearing ),
 		'YXZ'
 	);
-	quaternion.setFromEuler( euler );
 
 	if ( ssettings.get( 'view', 'coordStyle' ) === 'Home Planet' ) {
 
-		let q2 = DecoratedPlanet.homePlanet.poleQ.conjugate();
-		quaternion.premultiply( q2 );
-		q2.conjugate();
+		let poleQ = DecoratedPlanet.homePlanet.poleQ;
+		node.copy( Utils.xaxis );
+		node.applyQuaternion( poleQ );
+		sph.setFromVector3( node );
+		euler.y = Utils.radians( ra ) + sph.theta - Math.PI;
+
+		quaternion.setFromEuler( euler );
+		quaternion.premultiply( poleQ.conjugate() );
+		poleQ.conjugate();
+
+	} else {
+
+		quaternion.setFromEuler( euler );
 
 	}
 
@@ -1546,7 +1554,6 @@ Viewer.prototype.rotateCameraByPlanetQuaternion = function () {
 Viewer.prototype.getViewEquatorial = function () {
 
 	const node = new Vector3();
-	const sph = new Spherical();
 	const q = new Quaternion();
 	const euler = new Euler();
 	return function ( equ, icrf ) {
