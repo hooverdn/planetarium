@@ -23931,3 +23931,49 @@ Time listener that we add or remove depending on ecliptic.  Orients
 bands and ecliptic.
 
 Check poles in Planet.js to see that they update properly.
+
+Test a number of eclipses.
+
+
+Aug 9/24
+
+Update copyright notices.
+
+
+Aug 10/24
+
+Get drop menus to scroll.
+
+
+Aug 12/24
+
+Prometheus in front of Titan
+2000 Jan 3, 1200, from center of Saturn.
+
+
+Aug 16/24
+
+Update Transits 2024 and change its link on index.html
+
+Enlarge stars on canis major image?
+
+
+Aug 18/24
+
+Problem setting RA with textbox. x fixed
+
+Problems when deleting in minutes box.  Not found?
+
+
+Aug 24/24
+
+Thoughts on videos:
+
+No intro, just bug in one corner with "Dogulean Planetarium" and URL.
+Maybe disappearing "please like ...".
+Multiple camera views, perhaps built-in, perhaps composite.
+
+If multi-camera, how do we control?
+Choose camera being controlled.
+
+
