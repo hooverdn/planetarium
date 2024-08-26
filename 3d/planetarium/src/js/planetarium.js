@@ -61,7 +61,7 @@ import Utils from './Utils.js';
 //import Script from './ScriptTrEuropaJupiter.js';
 //import Script from './ScriptTrEuropaEuropa.js';
 //import Script from './ScriptTrTitan.js';
-//import Script from './ScriptTrUranus.js';
+//import LScript from './LScriptTrUranus.js';
 //import Script from './ScriptTrTriton.js';
 import TitlePage from './TitlePage.js';
 import Trackball from './Trackball.js';
