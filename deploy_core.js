@@ -48,7 +48,7 @@ fs.mkdirs( destDir, function ( err ) {
 			'mars_1k_color.jpg', 'mars_1k_normal.jpg',
 			'saturnringcolor.jpg', 'saturnringpattern.gif',
 			'Backlit_Saturn_Ring_Section2.jpg',
-			'UranusAlphaBeta.png',
+			'TitanAndSaturn.png',
 			'uranusmap.jpg',
 			'uranusringcolour.jpg', 'uranusringcolour1.jpg',
 			'uranusringtrans1.gif',
