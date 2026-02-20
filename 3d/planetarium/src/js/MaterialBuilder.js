@@ -54,6 +54,8 @@ uniform float metalness;
 uniform float opacity;
 
 uniform float sunRadius;
+uniform float colorMax;
+
 #if NUM_SHADOW_PLANETS > 0
 	uniform vec3 sPlanetCenters[NUM_SHADOW_PLANETS];
 	uniform float sPlanetRadii[NUM_SHADOW_PLANETS];
@@ -587,6 +589,14 @@ void main() {
 
 		getPointLightInfo( pointLight, geometry, directLight );
 
+		// Adjust pointLight
+		float dotNL = saturate( dot( geometry.normal, directLight.direction ) );
+		if (dotNL > 0.0) {
+			float maxColor = max(directLight.color.r,
+								 max(directLight.color.g,directLight.color.b));
+			float factor = colorMax / (maxColor*dotNL);
+			if (factor < 1.0) directLight.color *= factor;
+		}
 		RE_Direct( directLight, geometry, material, reflectedLight );
 #ifdef FWD_SCATTER
 		geometry.normal *= - 1.0;
@@ -614,11 +624,13 @@ void main() {
 	// side of the shineback planet is visible.
 	float horizonAngle = asin( min( 1.0, shinebackRadius / planetDist ) );
 	angle = max( 0.0, angle - horizonAngle );
+	//shinebackLight.color = shinebackColor * ( angle / PI ) * ( 1.0 - shinebackEclipsed ) *
+	//				   shinebackRadius * shinebackRadius * sunIntensity * 7.0 * SHINE_BACK_FF;
 	shinebackLight.color = shinebackColor * ( angle / PI ) * ( 1.0 - shinebackEclipsed ) *
-					   shinebackRadius * shinebackRadius * sunIntensity * 7.0 * SHINE_BACK_FF;
+					   shinebackRadius * shinebackRadius * min(sunIntensity, colorMax) * 7.0 * SHINE_BACK_FF;
 	// PointLight.distance is cutoff distance, not distance of light.  0.0 = infinite.
 	shinebackLight.distance = 0.0;
-	shinebackLight.decay = 1.0;
+	shinebackLight.decay = 2.0;
 	getPointLightInfo( shinebackLight, geometry, directLight );
 	RE_Direct( directLight, geometry, material, reflectedLight );
 #endif // SHINE_BACK
@@ -697,6 +709,7 @@ class MaterialBuilder {
 			uvTransform: { value: new Matrix3() },
 			sunRadius: { value: 0.0 },
 			brightnessFactor: { value: 3.2 },
+			colorMax: { value: 3.0 },
 		};
 
 		this.materialParams = {
@@ -745,6 +758,12 @@ class MaterialBuilder {
 		this.myUniforms.shinebackColor = { value: new Color( color ) };
 		this.myUniforms.shinebackEclipsed = { value: 0.0 };
 		this.myUniforms.sunIntensity = { value: 1.0 };
+
+	}
+
+	setColorMax( colorMax ) {
+
+		this.myUniforms.colorMax.value = colorMax;
 
 	}
 

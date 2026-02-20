@@ -595,7 +595,9 @@ class DecoratedPlanet {
 		this.getRaDeclDistance(
 			unixtime, fromPosition, raDeclDist, refPlanet );
 
-		const distance = ( raDeclDist.distance - this.planet.radius ) / unit;
+		// Don't subtract radius if we are getting distance from where we are now?
+		//const distance = ( raDeclDist.distance - this.planet.radius ) / unit;
+		const distance = raDeclDist.distance / unit;
 		const distanceStr = distance <= 0.01 ?
 			  Utils.formatNumber( Math.round( distance * AU ) ) + ' KM' :
 			  distance.toFixed( 2 ) + ' AU';
@@ -713,6 +715,7 @@ class DecoratedPlanet {
 		builder.setRingMaterial(
 			ringsMap, ringsAlphaMap, new Color( rings.color || 0xffffff ), 5.0,
 		);
+		if ( rings.colorMax ) builder.setColorMax( rings.colorMax );
 		builder.addShadowPlanets( shadowNames.length );
 		if ( rings.oppositionSurge ) {
 
@@ -957,6 +960,8 @@ class DecoratedPlanet {
 			builder.setOppositionSurge( angle, amount );
 
 		}
+
+		if ( textureData.colorMax ) builder.setColorMax( textureData.colorMax );
 
 		if ( shinebackPlanet ) {
 
@@ -1304,12 +1309,13 @@ const textures = {
 	'Mars': {
 		path: 'images/mars_1k_color.jpg',
 		normal: 'images/mars_1k_normal.jpg',
+		colorMax: 4.0,
 		//shadowingPlanets: [ 'Phobos' ],
 		rotationDegrees: 180,
 	},
 	'Jupiter': {
-		path: 'images/jonsson/jupiter_css.jpg',
-		//path: 'images/jupiter_rgb_cyl_www_quarter.jpg',
+		//path: 'images/jonsson/jupiter_css.jpg',
+		path: 'images/jupiter_rgb_cyl_www_quarter.jpg',
 		shadowingPlanets: [ 'Io', 'Ganymede', 'Europa', 'Callisto', ],
 		irregularShadows: [ 'Amalthea', 'Thebe' ],
 		rotationDegrees: 180,
@@ -1317,6 +1323,7 @@ const textures = {
 	'Saturn': {
 		path: 'images/jonsson/saturn.jpg',
 		rotationDegrees: 180,
+		colorMax: 2.0,
 		//path: 'images/saturnmap.jpg', rotationDegrees: 180, albedoAdj: 0.37,
 		shadowingPlanets: [
 			'Titan', 'Rhea', 'Iapetus',
@@ -1326,6 +1333,7 @@ const textures = {
 				map: 'images/saturnringcolor.jpg',
 				alphaMap: 'images/saturnringpattern.gif',
 				alphaFF: 2.5,
+				colorMax: 2.0,
 				fwdScatterMap: 'images/Backlit_Saturn_Ring_Section2.jpg',
 				fwdScatterPremult: true,
 				fwdScatterFF: 20.0,
@@ -1339,6 +1347,7 @@ const textures = {
 			{	// Janus-Epimetheus ring
 				map: 'images/grey.jpg',
 				alphaMap: 'images/grey.jpg',
+				colorMax: 2.0,
 				fwdScatterFF: 80.0,
 				shadowingPlanets: [ 'Saturn', ],
 				dusty: true,
@@ -1351,6 +1360,7 @@ const textures = {
 				map: 'images/white.jpg',
 				color: 0x7c84a6, //0x364253, //0xA7B3F5, //0x353952,
 				alphaMap: 'images/grey.jpg',
+				colorMax: 2.0,
 				shadowingPlanets: [ 'Saturn', ],
 				fwdScatterFF: 80.0,
 				dusty: true,
@@ -1363,6 +1373,7 @@ const textures = {
 				map: 'images/white.jpg',
 				color: 0x51637d, //0x7c84a6, //0x364253, //0xA7B3F5, //0x353952,
 				alphaMap: 'images/grey.jpg',
+				colorMax: 2.0,
 				shadowingPlanets: [ 'Saturn', ],
 				fwdScatterFF: 80.0,
 				dusty: true,
@@ -1375,6 +1386,7 @@ const textures = {
 				map: 'images/white.jpg',
 				color: 0x559fd2, //0x72d4ff, // 0x396a8c, // 0xA7BDF5, // 0x333e5a,
 				alphaMap: 'images/grey.jpg',
+				colorMax: 2.0,
 				shadowingPlanets: [ 'Saturn', ],
 				fwdScatterFF: 80.0,
 				//oppositionSurge: { angle: 22.5, amount: 2.5 },
