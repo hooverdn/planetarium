@@ -594,8 +594,15 @@ void main() {
 		if (dotNL > 0.0) {
 			float maxColor = max(directLight.color.r,
 								 max(directLight.color.g,directLight.color.b));
-			float factor = colorMax / (maxColor*dotNL);
-			if (factor < 1.0) directLight.color *= factor;
+			float factor = maxColor*dotNL;
+			const float margin = 0.12;
+			if (factor > (1.0 + margin) * colorMax) {
+				directLight.color *= colorMax / factor;
+			} else if (factor > (1.0 - margin) * colorMax) {
+
+				directLight.color *=
+					(1.0 - margin) * colorMax / ((factor + (1.0 - margin) * colorMax)/2.0);
+			}
 		}
 		RE_Direct( directLight, geometry, material, reflectedLight );
 #ifdef FWD_SCATTER
