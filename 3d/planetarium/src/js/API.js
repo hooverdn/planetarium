@@ -727,11 +727,16 @@ API.getLocalTimeOffsetMins = function () {
 
 }();
 
+const secondInMillis = 1000;
+const minuteInMillis = 60 * secondInMillis;
+const hourInMillis = 60 * minuteInMillis;
+const dayInMillis = 24 * hourInMillis;
+
 API.changeTimeComponent = function () {
 
 	const dateObj = new Date();
 
-	return function ( field, change ) {
+	return function ( field, newValue ) {
 
 		let offset = 0;
 		let local_time = ssettings.get( 'time', 'local_time' );
@@ -744,43 +749,77 @@ API.changeTimeComponent = function () {
 
 		API.getDateObject( offset, dateObj );
 
+		let change = 0;
+
 		switch ( field ) {
 
 		case 'year':
-			let value = change;
+			let value = newValue;
 			if ( value < 0 ) value += 1; // ??? should have negative years
 			if ( local_time ) dateObj.setFullYear( value );
 			else dateObj.setUTCFullYear( value );
 			break;
 
 		case 'month':
-			if ( local_time ) dateObj.setMonth( change - 1 );
-			else dateObj.setUTCMonth( change - 1 );
+			if ( local_time ) dateObj.setMonth( newValue - 1 );
+			else dateObj.setUTCMonth( newValue - 1 );
 			break;
 
 		case 'date':
-			if ( local_time ) dateObj.setDate( change );
-			else dateObj.setUTCDate( change );
+			if ( local_time ) {
+
+				change = ( newValue - dateObj.getDate() ) * dayInMillis;
+
+			} else {
+
+				dateObj.setUTCDate( newValue );
+
+			}
+
 			break;
 
 		case 'hours':
-			if ( local_time ) dateObj.setHours( change );
-			else dateObj.setUTCHours( change );
+			if ( local_time ) {
+
+				change = ( newValue - dateObj.getHours() ) * hourInMillis;
+
+			} else {
+
+				dateObj.setUTCHours( newValue );
+
+			}
+
 			break;
 
 		case 'minutes':
-			if ( local_time ) dateObj.setMinutes( change );
-			else dateObj.setUTCMinutes( change );
+			if ( local_time ) {
+
+				change = ( newValue - dateObj.getMinutes() ) * minuteInMillis;
+
+			} else {
+
+				dateObj.setUTCMinutes( newValue );
+
+			}
+
 			break;
 
 		case 'seconds':
-			if ( local_time ) dateObj.setSeconds( change );
-			else dateObj.setUTCSeconds( change );
+			if ( local_time ) {
+
+				change = ( newValue - dateObj.getSeconds() ) * secondInMillis;
+
+			} else {
+
+				dateObj.setUTCSeconds( newValue );
+
+			}
+
 			break;
 
 		}
 
-		API.setTime( dateObj.getTime() - offset );
+		API.setTime( dateObj.getTime() + change - offset );
 
 	};
 
