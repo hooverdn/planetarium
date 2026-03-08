@@ -1044,7 +1044,7 @@ class HtmlView {
 
 			document.getElementById( 'timezone-span' ).innerHTML =
 				local_time ?
-					'Local' :
+					'Local (' + ( offset >= 0 ? '+' + offset : offset ) + ')' :
 					( offset === '0' ? 'UTC' :
 					  offset > 0 ? 'U +' + offset :
 					  'U ' + offset );
