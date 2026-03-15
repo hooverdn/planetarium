@@ -103,87 +103,42 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		let element = document.getElementById( id );
 		if ( element !== null ) {
 
-			function touchstartListener( ev ) {
+			function pointerdownListener( ev ) {
 
-				//ev.preventDefault();
-				//ev.stopPropagation();
 				element.addEventListener(
-					'touchend',
-					touchendListener, { passive: true } );
-				element.addEventListener(
-					'touchmove',
-					touchmoveListener, { passive: true } );
+					'pointerup',
+					pointerupListener,
+					false );
 
 			}
 
-			function touchendListener( ev ) {
+			function pointerupListener( ev ) {
 
-				//ev.preventDefault();
-				//ev.stopPropagation();
-				element.removeEventListener( 'touchend', touchendListener, { passive: true } );
-				element.removeEventListener( 'touchmove', touchmoveListener, { passive: true } );
+				ev.preventDefault();
+				element.removeEventListener( 'pointerup', pointerupListener, false );
 				handler( ev );
 
 			}
 
-			// Essentially a touchout listener, except that there is
-			// no touchout event.
-			function touchmoveListener( ev ) {
+			function pointeroutListener( ev ) {
 
-				let touch = ev.touches[ 0 ];
-				if ( element !== document.elementFromPoint( touch.pageX, touch.pageY ) ) {
+				ev.preventDefault();
+				element.removeEventListener( 'pointerup', pointerupListener, false );
 
-					element.removeEventListener( 'touchend', touchendListener, { passive: true } );
-					element.removeEventListener( 'touchmove', touchmoveListener, { passive: true } );
+				if ( ev.target.hasPointerCapture( ev.pointerId ) ) {
+
+					ev.target.releasePointerCapture( ev.pointerId );
 
 				}
 
 			}
 
-			function touchcancelListener( ev ) {
-
-				//ev.preventDefault();
-				element.removeEventListener( 'touchend', touchendListener, { passive: true } );
-				element.removeEventListener( 'touchmove', touchmoveListener, { passive: true } );
-
-			}
-
-			element.addEventListener( 'touchstart', touchstartListener, { passive: true } );
 			element.addEventListener(
-				'touchcancel',
-				touchcancelListener, { passive: true } );
-
-
-			function mousedownListener( ev ) {
-
-				element.addEventListener(
-					'mouseup',
-					mouseupListener,
-					false );
-
-			}
-
-			function mouseupListener( ev ) {
-
-				ev.preventDefault();
-				element.removeEventListener( 'mouseup', mouseupListener, false );
-				handler( ev );
-
-			}
-
-			function mouseoutListener( ev ) {
-
-				ev.preventDefault();
-				element.removeEventListener( 'mouseup', mouseupListener, false );
-
-			}
-
+				'pointerdown',
+				pointerdownListener, false );
 			element.addEventListener(
-				'mousedown',
-				mousedownListener, false );
-			element.addEventListener(
-				'mouseout',
-				mouseoutListener, false );
+				'pointerout',
+				pointeroutListener, false );
 
 		}
 
