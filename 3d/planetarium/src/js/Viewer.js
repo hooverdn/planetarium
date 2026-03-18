@@ -1190,6 +1190,27 @@ class Viewer {
 
 	}
 
+	rotate( elevation, rotation, roll ) {
+
+		Utils.rotate( this.camera, elevation, rotation + Math.PI / 2, roll );
+		this.camera.updateWorldMatrix( true );
+		this.camera.getWorldQuaternion( this.cameraWorldQuaternion );
+		this.computePlanetToCameraQuaternion();
+
+		this.saveViewElements();
+
+	}
+
+	rotateDegrees( elevation, rotation, roll ) {
+
+		this.rotate(
+			Utils.radians( elevation ),
+			Utils.radians( rotation ),
+			Utils.radians( roll )
+		);
+
+	}
+
 	updateProjectionMatrix() {
 
 		this.camera.updateProjectionMatrix();
@@ -1535,17 +1556,22 @@ Viewer.prototype.rotateCameraByPlanetQuaternion = function () {
 	const planetWQ = new Quaternion();
 	return function ( planet, postQ ) {
 
-		planet = planet || this.trackedPlanet;
-		this.getQuaternionToPlanet( planet, planetWQ );
+		planet = planet || this.trackedPlanet || DecoratedPlanet.homePlanet;
 
-		if ( postQ ) {
+		if ( planet ) {
 
-			planetWQ.multiply( postQ );
+			this.getQuaternionToPlanet( planet, planetWQ );
+
+			if ( postQ ) {
+
+				planetWQ.multiply( postQ );
+
+			}
+
+			this.setCameraRotationByWorldQuaternion( planetWQ );
+			this.camera.quaternion.normalize();
 
 		}
-
-		this.setCameraRotationByWorldQuaternion( planetWQ );
-		this.camera.quaternion.normalize();
 
 	};
 

@@ -24,6 +24,7 @@
 
 import {
 	Vector3,
+	Quaternion,
 } from '../../js/three.js/three.module.js';
 import { ssettings } from './SSettings.js';
 import SettingsXfer from './SettingsXfer.js';
@@ -39,6 +40,7 @@ import { initialized, toggleControlPanel } from './planetarium.js';
 
 let devicePosition = undefined;
 let tmp = new Vector3();
+let pcq = new Quaternion();
 
 const DISABLED = 0;
 const POINTER = 1;
@@ -65,14 +67,14 @@ class API {
 
 	}
 
-	static rotate( elev, rot, roll ) {
+	// static rotate( elev, rot, roll ) {
 
-		elev = elev === undefined ? ssettings.get( 'view', 'elevation' ) : elev;
-		rot = rot === undefined ? ssettings.get( 'view', 'rotation' ) : rot;
-		roll = roll === undefined ? ssettings.get( 'view', 'roll' ) : roll;
-		if ( viewer ) viewer.rotateDegrees( elev, rot, roll );
+	// 	elev = elev === undefined ? ssettings.get( 'view', 'elevation' ) : elev;
+	// 	rot = rot === undefined ? ssettings.get( 'view', 'rotation' ) : rot;
+	// 	roll = roll === undefined ? ssettings.get( 'view', 'roll' ) : roll;
+	// 	if ( viewer ) viewer.rotateDegrees( elev, rot, roll );
 
-	}
+	// }
 
 	static rotateEquatorial( ra, decl, bearing ) {
 
@@ -253,25 +255,25 @@ class API {
 
 	}
 
-	static lookDown() {
+	// static lookDown() {
 
-		viewer.rotateDegrees(
-			- 90,
-			ssettings.get( 'view', 'rotation' ),
-			ssettings.get( 'view', 'roll' )
-		);
+	// 	viewer.rotateDegrees(
+	// 		- 90,
+	// 		ssettings.get( 'view', 'rotation' ),
+	// 		ssettings.get( 'view', 'roll' )
+	// 	);
 
-	}
+	// }
 
-	static straighten() {
+	// static straighten() {
 
-		viewer.rotateDegrees(
-			ssettings.get( 'view', 'elevation' ),
-			ssettings.get( 'view', 'rotation' ),
-			0
-		);
+	// 	viewer.rotateDegrees(
+	// 		ssettings.get( 'view', 'elevation' ),
+	// 		ssettings.get( 'view', 'rotation' ),
+	// 		0
+	// 	);
 
-	}
+	// }
 
 	static setColorScheme( labelpalette ) {
 
@@ -383,12 +385,17 @@ class API {
 		ssettings.restoreDefaults( 'view', false );
 		if ( initialized ) {
 
+			//viewer.setInitialHomePlanet( ssettings.get( 'location', 'planet' ) );
 			viewer.setTracking( ssettings.get( 'view', 'tracking' ) );
-			viewer.rotateDegrees(
-				ssettings.get( 'view', 'elevation' ),
-				ssettings.get( 'view', 'rotation' ),
-				ssettings.get( 'view', 'roll' )
-			);
+			const obj = ssettings.get( 'view', 'pcq' );
+			pcq.set( obj.x, obj.y, obj.z, obj.w );
+			viewer.rotateCameraByPlanetQuaternion( undefined, pcq );
+			//viewer.rotateCameraPosition( q );
+			// viewer.rotateDegrees(
+			// 	ssettings.get( 'view', 'elevation' ),
+			// 	ssettings.get( 'view', 'rotation' ),
+			// 	ssettings.get( 'view', 'roll' )
+			// );
 
 			Bands.bands.setZoom( ssettings.get( 'view', 'zoom' ) );
 			let zoom = ssettings.get( 'view', 'zoom' );
@@ -406,27 +413,32 @@ class API {
 		}
 
 	}
+
 	static isRealTime() {
 
 		return ssettings.get( 'time', 'realtime' ) &&
 			time.getRate() === 1 && ! time.stopped;
 
 	}
+
 	static isLocalTime() {
 
 		return ssettings.get( 'time', 'local_time' );
 
 	}
+
 	static isTimeStopped() {
 
 		return time.stopped;
 
 	}
+
 	static getTimeRate() {
 
 		return time.getRate();
 
 	}
+
 	static setTimeRate( rate, doCallbacks ) {
 
 		let rate2 = rate === undefined ? ssettings.get( 'time', 'rate' ) : rate;
