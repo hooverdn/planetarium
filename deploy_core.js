@@ -46,6 +46,7 @@ fs.mkdirs( destDir, function ( err ) {
 			'mercurymap.jpg', 'land_ocean_ice_cloud_2048.jpg',
 			'lroc_color_poles_2k.jpg', 'ldem_3_8bit.jpg',
 			'mars_1k_color.jpg', 'mars_1k_normal.jpg',
+			'jupiter_rgb_cyl_www_quarter.jpg',
 			'saturnringcolor.jpg', 'saturnringpattern.gif',
 			'Backlit_Saturn_Ring_Section2.jpg',
 			'TitanAndSaturn.png',
@@ -70,7 +71,7 @@ fs.mkdirs( destDir, function ( err ) {
 			'Pandora-PIA07632-color.jpg', 'mimascyl1.jpg',
 		],
 		'3d/planetarium/images/jonsson': [
-			'venus.jpg', 'jupiter_css.jpg', 'saturn.jpg', 'neptune.jpg',
+			'venus.jpg', 'saturn.jpg', 'neptune.jpg',
 			'io.jpg', 'ganymede.jpg', 'europa.jpg', 'callisto.jpg',
 			'rhea_a_rotated_lightness.jpg',
 		],
