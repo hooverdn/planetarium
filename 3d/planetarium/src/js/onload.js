@@ -58,10 +58,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 	}
 
 	const input = 'input'; // isAndroid || isMobile || iOS() ? 'change' : 'input';
-	// Disable mouse events because touch events generate them,
-	// and we don't want duplicates.  This is a very rough test.
-	//disableMouseEvents = isMobile || isAndroid;
-	//disablePPointerEvents = false;
 
 	if ( isAndroid || isMobile ) {
 
@@ -93,11 +89,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 	}
 
-	// Enable a button to act on mouseup and touchend.
-	//
-	// We don't use click events because if one touches a button too
-	// long, a contextmenu event is generated and there is no click
-	// event.
+	// Enable a button to act on pointerup.
 	function enableButton( id, handler ) {
 
 		let element = document.getElementById( id );
@@ -144,12 +136,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 	}
 
-	function preventMouseWheelDefault( ev ) {
-
-		if ( ev.button === 1 ) ev.preventDefault();
-
-	}
-
 	function dropEvent( ev ) {
 
 		// is there a reason not to stop propagation here?
@@ -193,62 +179,36 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		let top = undefined;
 		let y = undefined;
 		const controls = document.getElementById( 'controls' );
-		controls.addEventListener( 'mousedown', function ( ev ) {
+		controls.addEventListener( 'pointerdown', function ( ev ) {
 
 			controls.style.cursor = 'grabbing';
 			controls.style.userSelect = 'none';
 
 			top = controls.scrollTop;
 			y = ev.clientY;
-			controls.addEventListener( 'mousemove', mouseMoveHandler, true );
-			controls.addEventListener( 'mouseup', mouseUpHandler, true );
-			controls.addEventListener( 'mouseleave', mouseUpHandler, false );
+			controls.addEventListener( 'pointermove', pointerMoveHandler, true );
+			controls.addEventListener( 'pointerup', pointerUpHandler, true );
+			controls.addEventListener( 'pointerleave', pointerUpHandler, false );
+			controls.addEventListener( 'pointercancel', pointerUpHandler, { passive: true } );
+
 
 		}, true );
 
-		function mouseMoveHandler( ev ) {
+		function pointerMoveHandler( ev ) {
 
 			const dy = ev.clientY - y;
 			controls.scrollTop = top - dy;
-			API.annotate( 'Left mouse drag', 'quickfade' );
+			API.annotate( 'Left pointer drag', 'quickfade' );
 
 		}
 
-		function mouseUpHandler() {
+		function pointerUpHandler() {
 
 			controls.style.cursor = 'grab';
-			controls.removeEventListener( 'mousemove', mouseMoveHandler, true );
-			controls.removeEventListener( 'mouseup', mouseUpHandler, true );
-			controls.removeEventListener( 'mouseleave', mouseUpHandler, false );
-
-		}
-
-		controls.addEventListener( 'touchstart', function ( ev ) {
-
-			controls.style.userSelect = 'none';
-
-			top = controls.scrollTop;
-			y = ev.touches[ 0 ].clientY;
-			controls.addEventListener( 'touchmove', touchmoveHandler, { passive: true } );
-			controls.addEventListener( 'touchend', touchendHandler, { passive: true } );
-			controls.addEventListener( 'touchcancel', touchendHandler, { passive: true } );
-
-		}, { passive: true } );
-
-		function touchmoveHandler( ev ) {
-
-			const dy = ev.touches[ 0 ].clientY - y;
-			controls.scrollTop = top - dy;
-			if ( dy > 10 )
-				API.annotate( 'Touch-drag', 'quickfade' );
-
-		}
-
-		function touchendHandler() {
-
-			controls.removeEventListener( 'touchmove', touchmoveHandler, { passive: true } );
-			controls.removeEventListener( 'touchend', touchendHandler, { passive: true } );
-			controls.removeEventListener( 'touchcancel', touchendHandler, { passive: true } );
+			controls.removeEventListener( 'pointermove', pointerMoveHandler, true );
+			controls.removeEventListener( 'pointerup', pointerUpHandler, true );
+			controls.removeEventListener( 'pointerleave', pointerUpHandler, false );
+			controls.removeEventListener( 'pointercancel', pointerUpHandler, { passive: true } );
 
 		}
 
@@ -272,6 +232,15 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		// 	return;
 
 		// }
+		addListenerById( 'controls', 'wheel', ev => {
+
+			ev.preventDefault();
+
+			const controls = document.getElementById( 'controls' );
+			controls.scrollTop += ev.deltaY;
+			API.annotate( 'Mouse wheel', 'quickfade' );
+
+		} );
 
 		if ( navigator.userAgent.indexOf( 'MSIE' ) >= 0
 			 || navigator.userAgent.indexOf( 'Trident/' ) >= 0 ) {
@@ -441,9 +410,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'latitude-number', 'blur', HtmlView.blurNumber );
 
 		addListenerById(
-			'latitude-number', 'mouseup', preventMouseWheelDefault );
-
-		addListenerById(
 			'longitude-range', input,
 			() => HC.updateNumber(
 				'location', 'longitude', 'range', 'number' ) );
@@ -454,9 +420,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 				'location', 'longitude', 'number', 'range', - 180, 180 ) );
 
 		addListenerById( 'longitude-number', 'blur', HtmlView.blurNumber );
-
-		addListenerById(
-			'longitude-number', 'mouseup', preventMouseWheelDefault );
 
 		addListenerById(
 			'altitude-range', input,
@@ -471,9 +434,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById( 'altitude-number', 'blur', HtmlView.blurNumber );
 
 		addListenerById(
-			'altitude-number', 'mouseup', preventMouseWheelDefault );
-
-		addListenerById(
 			'jauntSpeed', input,
 			() => HC.updateValue( 'location', 'jauntSpeed' ) );
 
@@ -482,8 +442,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			() => HC.updateNumber(
 				'location', 'jauntAltFactor', 'number', 'range' ) );
 		addListenerById( 'jauntAltFactor-number', 'blur', HtmlView.blurNumber );
-		addListenerById(
-			'jauntAltFactor-number', 'mouseup', preventMouseWheelDefault );
 
 		enableButton( 'geolocate', HC.geolocate );
 
@@ -501,39 +459,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			() => HC.updateNumber(
 				'view', 'baseTimeUpdateInterval', 'number', 'range' ) );
 
-		// addListenerById( 'viewMode', 'click', HC.cycleViewMode );
-		// addListenerById( 'equMode', 'click', HC.toggleEquMode );
-
-		// addListenerById(
-		// 	'elevation-range', input,
-		// 	() => HC.updateNumber( 'view', 'elevation', 'range', 'number' ) );
-		// addListenerById(
-		// 	'elevation-number', input,
-		// 	() => HC.updateNumber( 'view', 'elevation', 'number', 'range' ) );
-		// addListenerById(
-		// 	'elevation-number', 'mouseup', preventMouseWheelDefault );
-		// addListenerById( 'elevation-number', 'blur', HtmlView.blurNumber );
-
-		// addListenerById(
-		// 	'rotation-range', input,
-		// 	() => HC.updateNumber( 'view', 'rotation', 'range', 'number' ) );
-		// addListenerById(
-		// 	'rotation-number', input,
-		// 	() => HC.updateNumber(
-		// 		'view', 'rotation', 'number', 'range', - 180, 180 ) );
-		// addListenerById(
-		// 	'rotation-number', 'mouseup', preventMouseWheelDefault );
-		// addListenerById( 'rotation-number', 'blur', HtmlView.blurNumber );
-
-		// addListenerById(
-		// 	'roll-range', input,
-		// 	() => HC.updateNumber( 'view', 'roll', 'range', 'number' ) );
-		// addListenerById(
-		// 	'roll-number', input,
-		// 	() => HC.updateNumber(
-		// 		'view', 'roll', 'number', 'range', - 180, 180 ) );
-		// addListenerById( 'roll-number', 'mouseup', preventMouseWheelDefault );
-		// addListenerById( 'roll-number', 'blur', HtmlView.blurNumber );
 
 		enableButton( 'rollable', HC.toggleRoll );
 
@@ -544,12 +469,10 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'declination-number', input,
 			() => HC.updateNumber( 'view', 'declination', 'number', 'range' ) );
 		addListenerById( 'declination-number', 'blur', HtmlView.blurNumber );
-		addListenerById(
-			'declination-number', 'mouseup', preventMouseWheelDefault );
-		addListenerById( 'declination-number', 'mouseenter', API.showCrosshairs );
-		addListenerById( 'declination-number', 'mouseleave', API.hideCrosshairs );
-		addListenerById( 'declination-range', 'mouseenter', API.showCrosshairs );
-		addListenerById( 'declination-range', 'mouseleave', API.hideCrosshairs );
+		addListenerById( 'declination-number', 'pointerenter', API.showCrosshairs );
+		addListenerById( 'declination-number', 'pointerleave', API.hideCrosshairs );
+		addListenerById( 'declination-range', 'pointerenter', API.showCrosshairs );
+		addListenerById( 'declination-range', 'pointerleave', API.hideCrosshairs );
 
 		addListenerById(
 			'rt_ascension-range', input,
@@ -566,12 +489,10 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		// 	() => HC.updateNumber(
 		// 		'view', 'rt_ascension', 'number', 'range', - 180, 180 ) );
 		addListenerById( 'rt_ascension-number', 'blur', HtmlView.blurNumber );
-		addListenerById(
-			'rt_ascension-number', 'mouseup', preventMouseWheelDefault );
-		addListenerById( 'rt_ascension-number', 'mouseenter', API.showCrosshairs );
-		addListenerById( 'rt_ascension-number', 'mouseleave', API.hideCrosshairs );
-		addListenerById( 'rt_ascension-range', 'mouseenter', API.showCrosshairs );
-		addListenerById( 'rt_ascension-range', 'mouseleave', API.hideCrosshairs );
+		addListenerById( 'rt_ascension-number', 'pointerenter', API.showCrosshairs );
+		addListenerById( 'rt_ascension-number', 'pointerleave', API.hideCrosshairs );
+		addListenerById( 'rt_ascension-range', 'pointerenter', API.showCrosshairs );
+		addListenerById( 'rt_ascension-range', 'pointerleave', API.hideCrosshairs );
 
 		addListenerById(
 			'bearing-range', input,
@@ -583,16 +504,11 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'bearing-number', input,
 			() => HC.updateNumber(
 				'view', 'bearing', 'number', 'range', - 180, 180 ) );
-		// addListenerById(
-		// 	'bearing-number', 'change',
-		// 	() => HC.updateNumber(
-		// 		'view', 'bearing', 'number', 'range', - 180, 180 ) );
 		addListenerById( 'bearing-number', 'blur', HtmlView.blurNumber );
-		addListenerById( 'bearing-number', 'mouseup', preventMouseWheelDefault );
-		addListenerById( 'bearing-number', 'mouseenter', API.showCrosshairs );
-		addListenerById( 'bearing-number', 'mouseleave', API.hideCrosshairs );
-		addListenerById( 'bearing-range', 'mouseenter', API.showCrosshairs );
-		addListenerById( 'bearing-range', 'mouseleave', API.hideCrosshairs );
+		addListenerById( 'bearing-number', 'pointerenter', API.showCrosshairs );
+		addListenerById( 'bearing-number', 'pointerleave', API.hideCrosshairs );
+		addListenerById( 'bearing-range', 'pointerenter', API.showCrosshairs );
+		addListenerById( 'bearing-range', 'pointerleave', API.hideCrosshairs );
 
 		addListenerById(
 			'zoom-range', input,
@@ -605,17 +521,12 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			() => HC.updateNumberLogarithmic(
 				'view', 'zoom', 'number', 'range' )
 		);
-		// addListenerById(
-		// 	'zoom-number', 'change',
-		// 	() => HC.updateNumberLogarithmic(
-		// 		'view', 'zoom', 'number', 'range' )
-		// );
+
 		addListenerById( 'zoom-number', 'blur', HtmlView.blurNumber );
-		addListenerById( 'zoom-number', 'mouseup', preventMouseWheelDefault );
-		addListenerById( 'zoom-number', 'mouseenter', API.showCrosshairs );
-		addListenerById( 'zoom-number', 'mouseleave', API.hideCrosshairs );
-		addListenerById( 'zoom-range', 'mouseenter', API.showCrosshairs );
-		addListenerById( 'zoom-range', 'mouseleave', API.hideCrosshairs );
+		addListenerById( 'zoom-number', 'pointerenter', API.showCrosshairs );
+		addListenerById( 'zoom-number', 'pointerleave', API.hideCrosshairs );
+		addListenerById( 'zoom-range', 'pointerenter', API.showCrosshairs );
+		addListenerById( 'zoom-range', 'pointerleave', API.hideCrosshairs );
 
 		addListenerById( 'view-planet', 'change',
 						 () => HC.viewPlanet( 'view', 'view-planet' ) );
@@ -630,68 +541,42 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		);
 		enableButton( 'coordStyle', HC.updateCoordStyle );
 		enableButton( 'altBase', HC.updateAltBase );
-		// addListenerById(
-		// 	'restoreViewDefaults', 'touchend', HC.restoreViewDefaults );
 
 		addListenerById( 'gmt_offset', input,
 						 () =>
 						 HC.updateValue( 'time', 'gmt_offset' ) );
-		addListenerById( 'gmt_offset', 'mouseup', preventMouseWheelDefault );
-		addListenerById( 'gmt_offset', 'wheel', HC.scrollNumber );
 
 		addListenerById( 'datetime-year', input, HC.changeTimeNumber );
 		addListenerById( 'datetime-month', input, HC.changeTimeNumber );
 		addListenerById( 'datetime-month-down',
-						 'mousedown',
+						 'pointerdown',
 						 HC.startDecrementDateTime );
 		addListenerById( 'datetime-month-down',
-						 'mouseup',
+						 'pointerup',
 						 HC.stopDecrementDateTime );
 		addListenerById( 'datetime-month-down',
-						 'mouseout',
+						 'pointerout',
 						 HC.stopDecrementDateTime );
 		addListenerById( 'datetime-month-up',
-						 'mousedown',
+						 'pointerdown',
 						 HC.startIncrementDateTime );
 		addListenerById( 'datetime-month-up',
-						 'mouseup',
+						 'pointerup',
 						 HC.stopIncrementDateTime );
 		addListenerById( 'datetime-month-up',
-						 'mouseout',
-						 HC.stopIncrementDateTime );
-		addListenerById( 'datetime-month-down',
-						 'touchstart',
-						 HC.startDecrementDateTime );
-		addListenerById( 'datetime-month-down',
-						 'touchend',
-						 HC.stopDecrementDateTime );
-		addListenerById( 'datetime-month-up',
-						 'touchstart',
-						 HC.startIncrementDateTime );
-		addListenerById( 'datetime-month-up',
-						 'touchend',
+						 'pointerout',
 						 HC.stopIncrementDateTime );
 
 		addListenerById( 'datetime-date', input, HC.changeTimeNumber );
 		addListenerById( 'datetime-hours', input, HC.changeTimeNumber );
 		addListenerById( 'datetime-minutes', input, HC.changeTimeNumber );
 		addListenerById( 'datetime-seconds', input, HC.changeTimeNumber );
-		// addListenerById( 'datetime-year', 'change', HC.changeTimeNumber );
-		// addListenerById( 'datetime-month', 'change', HC.changeTimeNumber );
-		// addListenerById( 'datetime-date', 'change', HC.changeTimeNumber );
-		// addListenerById( 'datetime-hours', 'change', HC.changeTimeNumber );
-		// addListenerById( 'datetime-minutes', 'change', HC.changeTimeNumber );
-		// addListenerById( 'datetime-seconds', 'change', HC.changeTimeNumber );
 
-		//addListenerById( 'real-time', 'click', HC.realTime );
 		enableButton( 'real-time', HC.realTime );
 		enableButton( 'localtime', HC.toggleUTC );
 
 		addListenerById( 'time-rate', input,
 						 () => HC.updateTimeRate( 'time', 'time-rate' ) );
-
-		addListenerById( 'time-rate', 'mouseup', preventMouseWheelDefault );
-		//addListenerById( 'time-rate', 'wheel', HC.scrollTimeRate );
 
 		enableButton( 'time-rate-one', () => HC.updateTimeRate( 'time', 1 ) );
 		enableButton( 'toggle-clock', HC.toggleTimeStopped );
@@ -704,13 +589,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'starbrightness-number', input,
 			() => HC.updateNumber(
 				'stars', 'starbrightness', 'number', 'range' ) );
-		// addListenerById(
-		// 	'starbrightness-number', 'change',
-		// 	() => HC.updateNumber(
-		// 		'stars', 'starbrightness', 'number', 'range' ) );
 		addListenerById( 'starbrightness-number', 'blur', HtmlView.blurNumber );
-		addListenerById(
-			'starbrightness-number', 'mouseup', preventMouseWheelDefault );
 
 		addListenerById(
 			'colorlevel-range', input,
@@ -718,12 +597,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		addListenerById(
 			'colorlevel-number', input,
 			() => HC.updateNumber( 'stars', 'colorlevel', 'number', 'range' ) );
-		// addListenerById(
-		// 	'colorlevel-number', 'change',
-		// 	() => HC.updateNumber( 'stars', 'colorlevel', 'number', 'range' ) );
 		addListenerById( 'colorlevel-number', 'blur', HtmlView.blurNumber );
-		addListenerById(
-			'colorlevel-number', 'mouseup', preventMouseWheelDefault );
 
 		enableButton( 'restoreStarDefaults', HC.restoreStarDefaults );
 
@@ -735,15 +609,8 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'planetmag-number', input,
 			() => HC.updateNumber( 'planets', 'planetmag', 'number', 'range' )
 		);
-		// addListenerById(
-		// 	'planetmag-number', 'change',
-		// 	() => HC.updateNumber( 'planets', 'planetmag', 'number', 'range' )
-		// );
+
 		addListenerById( 'planetmag-number', 'blur', HtmlView.blurNumber );
-		addListenerById(
-			'planetmag-number', 'mouseup',
-			preventMouseWheelDefault
-		);
 
 		addListenerById(
 			'localsystemmag-range', input,
@@ -753,15 +620,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'localsystemmag-number', input,
 			() => HC.updateNumber( 'planets', 'localsystemmag', 'number', 'range' )
 		);
-		// addListenerById(
-		// 	'localsystemmag-number', 'change',
-		// 	() => HC.updateNumber( 'planets', 'localsystemmag', 'number', 'range' )
-		// );
 		addListenerById( 'localsystemmag-number', 'blur', HtmlView.blurNumber );
-		addListenerById(
-			'localsystemmag-number', 'mouseup',
-			preventMouseWheelDefault
-		);
 
 		addListenerById(
 			'sunmoonmag-range', input,
@@ -771,15 +630,8 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			'sunmoonmag-number', input,
 			() => HC.updateNumber( 'planets', 'sunmoonmag', 'number', 'range' )
 		);
-		// addListenerById(
-		// 	'sunmoonmag-number', 'change',
-		// 	() => HC.updateNumber( 'planets', 'sunmoonmag', 'number', 'range' )
-		// );
+
 		addListenerById( 'sunmoonmag-number', 'blur', HtmlView.blurNumber );
-		addListenerById(
-			'sunmoonmag-number', 'mouseup',
-			preventMouseWheelDefault
-		);
 
 		addListenerById(
 			'sunbrightness-range', input,
@@ -791,16 +643,8 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			() => HC.updateNumber(
 				'planets', 'sunbrightness', 'number', 'range' )
 		);
-		// addListenerById(
-		// 	'sunbrightness-number', 'change',
-		// 	() => HC.updateNumber(
-		// 		'planets', 'sunbrightness', 'number', 'range' )
-		// );
 		addListenerById( 'sunbrightness-number', 'blur', HtmlView.blurNumber );
-		addListenerById(
-			'sunbrightness-number', 'mouseup',
-			preventMouseWheelDefault
-		);
+
 		enableButton( 'magstyle', HC.updateMagStyle );
 
 		enableButton(
@@ -838,9 +682,8 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		enableButton( 'restoreDefaults', HC.restoreAllDefaults );
 
-		addListenerById( 'os-time', 'mouseenter', clearShowInfoTimeout );
-		addListenerById( 'os-alt-down', 'mousedown', HC.startDecrementAltitude );
-		addListenerById( 'os-alt-down', 'touchstart', HC.startDecrementAltitude );
+		addListenerById( 'os-time', 'pointerenter', clearShowInfoTimeout );
+		addListenerById( 'os-alt-down', 'pointerdown', HC.startDecrementAltitude );
 		addListenerById( 'os-alt-down',
 						 'keydown', ev => {
 
@@ -852,25 +695,19 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 						 } );
 
-		addListenerById( 'os-alt-down', 'mouseup',
+		addListenerById( 'os-alt-down', 'pointerup',
 						 ev => {
 
 							 HC.stopDecrementAltitude( ev ); blurTarget( ev );
 
 						 } );
-		addListenerById( 'os-alt-down', 'mouseout',
+		addListenerById( 'os-alt-down', 'pointerout',
 						 ev => {
 
 							 HC.stopDecrementAltitude( ev ); blurTarget( ev );
 
 						 } );
-		addListenerById( 'os-alt-down', 'touchend',
-						 ev => {
-
-							 HC.stopDecrementAltitude( ev ); blurTarget( ev );
-
-						 } );
-		addListenerById( 'os-alt-down', 'touchcancel',
+		addListenerById( 'os-alt-down', 'pointercancel',
 						 ev => {
 
 							 HC.stopDecrementAltitude( ev ); blurTarget( ev );
@@ -884,8 +721,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 						 } );
 
-		addListenerById( 'os-alt-up', 'mousedown', HC.startIncrementAltitude );
-		addListenerById( 'os-alt-up', 'touchstart', HC.startIncrementAltitude );
+		addListenerById( 'os-alt-up', 'pointerdown', HC.startIncrementAltitude );
 		addListenerById( 'os-alt-up',
 						 'keydown', ev => {
 
@@ -897,25 +733,19 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 						 } );
 
-		addListenerById( 'os-alt-up', 'mouseup',
+		addListenerById( 'os-alt-up', 'pointerup',
 						 ev => {
 
 							 HC.stopIncrementAltitude( ev ); blurTarget( ev );
 
 						 } );
-		addListenerById( 'os-alt-up', 'mouseout',
+		addListenerById( 'os-alt-up', 'pointerout',
 						 ev => {
 
 							 HC.stopIncrementAltitude( ev ); blurTarget( ev );
 
 						 } );
-		addListenerById( 'os-alt-up', 'touchend',
-						 ev => {
-
-							 HC.stopIncrementAltitude( ev ); blurTarget( ev );
-
-						 } );
-		addListenerById( 'os-alt-up', 'touchcancel',
+		addListenerById( 'os-alt-up', 'pointercancel',
 						 ev => {
 
 							 HC.stopIncrementAltitude( ev ); blurTarget( ev );
@@ -934,14 +764,18 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		enableButton( 'os-real-time', HC.realTime );
 
-		function addTimeTouchListener( unit ) {
+		function addTimeListener( unit ) {
 
 			addListenerById( 'os-' + unit + '-down',
-							 'touchstart',
+							 'pointerdown',
 							 HC.startDecrementDateTime );
 			addListenerById( 'os-' + unit + '-down',
-							 'mousedown',
-							 HC.startDecrementDateTime );
+							 'pointercancel',
+							 ev => {
+
+								 HC.stopDecrementDateTime( ev ); blurTarget( ev );
+
+							 } );
 			addListenerById( 'os-' + unit + '-down',
 							 'keydown', function ( ev ) {
 
@@ -953,24 +787,10 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 							 } );
 			addListenerById( 'os-' + unit + '-down',
-							 'touchend',
-							 ev => {
-
-								 HC.stopDecrementDateTime( ev ); blurTarget( ev );
-
-							 } );
-			addListenerById( 'os-' + unit + '-down',
-							 'touchcancel',
-							 ev => {
-
-								 HC.stopDecrementDateTime( ev ); blurTarget( ev );
-
-							 } );
-			addListenerById( 'os-' + unit + '-down',
-							 'mouseup',
+							 'pointerup',
 							 HC.stopDecrementDateTime );
 			addListenerById( 'os-' + unit + '-down',
-							 'mouseout',
+							 'pointerout',
 							 ev => {
 
 								 HC.stopDecrementDateTime( ev ); blurTarget( ev );
@@ -984,11 +804,15 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 							 } );
 			addListenerById( 'os-' + unit + '-up',
-							 'touchstart',
+							 'pointerdown',
 							 HC.startIncrementDateTime );
 			addListenerById( 'os-' + unit + '-up',
-							 'mousedown',
-							 HC.startIncrementDateTime );
+							 'pointercancel',
+							 ev => {
+
+								 HC.stopIncrementDateTime( ev ); blurTarget( ev );
+
+							 } );
 			addListenerById( 'os-' + unit + '-up',
 							 'keydown', function ( ev ) {
 
@@ -1000,24 +824,10 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 							 } );
 			addListenerById( 'os-' + unit + '-up',
-							 'touchend',
-							 ev => {
-
-								 HC.stopIncrementDateTime( ev ); blurTarget( ev );
-
-							 } );
-			addListenerById( 'os-' + unit + '-up',
-							 'touchcancel',
-							 ev => {
-
-								 HC.stopIncrementDateTime( ev ); blurTarget( ev );
-
-							 } );
-			addListenerById( 'os-' + unit + '-up',
-							 'mouseup',
+							 'pointerup',
 							 HC.stopIncrementDateTime );
 			addListenerById( 'os-' + unit + '-up',
-							 'mouseout',
+							 'pointerout',
 							 ev => {
 
 								 HC.stopIncrementDateTime( ev ); blurTarget( ev );
@@ -1033,12 +843,12 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		}
 
-		addTimeTouchListener( 'year' );
-		addTimeTouchListener( 'month' );
-		addTimeTouchListener( 'date' );
-		addTimeTouchListener( 'hours' );
-		addTimeTouchListener( 'minutes' );
-		addTimeTouchListener( 'seconds' );
+		addTimeListener( 'year' );
+		addTimeListener( 'month' );
+		addTimeListener( 'date' );
+		addTimeListener( 'hours' );
+		addTimeListener( 'minutes' );
+		addTimeListener( 'seconds' );
 
 		// So arrows don't stay highlighed after we click them.
 		// But if we do this, we have to keep the arrow on the
@@ -1050,26 +860,8 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		//addListenerById( 'os-hours', 'mouseout', blurTarget );
 		//addListenerById( 'os-minutes', 'mouseout', blurTarget );
 
-		// addListenerById( 'os-planet', 'change',
-		// 				 ( ev ) => HC.updateValue( 'location', 'planet', ev ) );
-
-		// addListenerById( 'os-view-planet', 'click',
-		// 				 ( ev ) => HC.viewPlanet( 'view', 'view-planet', ev ) );
-
-		// addListenerById( 'os-tracking', 'change',
-		// 				 ( ev ) => HC.updateValue( 'view', 'tracking', ev ) );
-
-		// addListenerById( 'exportImport', 'click', function () {
-
-		// 	let exIm = document.getElementById( 'exIm' );
-		// 	exIm.style.opacity = 1.0;
-		// 	exIm.style.display = '';
-		// 	exIm.style[ 'pointer-events' ] = 'auto';
-
-		// } );
-
 		// Keep double-click on ExIm from changing labels.
-		addListenerById( 'exIm', 'mouseup', dropEvent );
+		addListenerById( 'exIm', 'pointerup', dropEvent );
 
 		addListenerById( 'exportButton', 'click', function () {
 
