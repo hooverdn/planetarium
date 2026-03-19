@@ -234,6 +234,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		// }
 		addListenerById( 'controls', 'wheel', ev => {
 
+			ev.stopPropagation();
 			ev.preventDefault();
 
 			const controls = document.getElementById( 'controls' );
