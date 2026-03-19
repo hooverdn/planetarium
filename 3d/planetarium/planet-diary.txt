@@ -23953,9 +23953,9 @@ Prometheus in front of Titan
 
 Aug 16/24
 
-Update Transits 2024 and change its link on index.html
+Update Transits 2024 and change its link on index.html x
 
-Enlarge stars on canis major image?
+Enlarge stars on canis major image? x
 
 
 Aug 18/24
@@ -23976,4 +23976,124 @@ Multiple camera views, perhaps built-in, perhaps composite.
 If multi-camera, how do we control?
 Choose camera being controlled.
 
+Callisto eclipse now at 2026 Oct 20, starting at about 11:30 UTC.
 
+
+Aug 26/24
+
+Jaunt to moon changed star base radius once.
+
+
+Feb 5/26
+
+Comparing with ESA video (https://www.youtube.com/watch?v=X9RRCP6zeqg):
+
+- moon seems too small and they catch some light on leading edge - we don't
+- Planets need actual mag of about 35x to look comparable to video.
+
+- moons of Jupiter should look about 10x as big relative to Jupiter.
+
+- Toledo weather report about Moon-Venus-Regulus conjunction is off by
+  a day in planetarium.
+  - Moon location looks right on compari9son with location of moon site.
+
+- Is there a problem with altitude?
+
+
+Shadow of Callisto on Jupiter in planetarium
+(https://www.facebook.com/groups/zwoasiusers/posts/2703995349959496/) is just a bit smaller than in photo, probably due to fuzzy edge of shadow in planetarium.
+I.e. penumbra seems too wide.
+
+
+Feb 16/26
+
+On Nov 5-6/22 at 2000h, viewd from Earth, a dot on Mars
+goes backward, whereas at other dates it goes forward.
+- X daylight saving time; maybe warn?
+    or make time change change that much 
+
+For brightness control:
+- There seems to be a bright ring at edge of where brightness control takes effect.
+  - Optical illusion or related to edge-of-eclipse issues.
+- Brightness doesn't get all the way to edge. x Extended range of sun brightness
+
+- Control doesn't work for backshine, other planets.
+  - Or maybe color max has to depend on albedo of relevant planet.
+- Should shineback also involve albedo or is shineback color enough?
+
+Feb 18/26
+
+Need to cap brightness for fwd scatter, too,.
+Probably ring system should inherit parent's colorMax.
+
+glsl rgb-hsl conversion, saved in case we want it.
+
+vec3 rgbToHsl(float r, float g, float b) {
+
+	float cmax = max(max(r, g), b);
+	float cmin = min(min(r, g), b);
+	float delta = cmax - cmin;
+
+	float hue = 0.0;
+	float sat = 0.0;
+	float lum = (cmax + cmin)/2.0;
+
+	if (delta > 0.0) {
+		hue = 60.0 *
+			(cmax == r ? mod((g - b) / delta, 6.0) :
+			 cmax == g ? (b - r) / delta + 2.0 :
+			 (r - g)/ delta + 4.0);
+		if (hue < 0.0) hue += 360.0;
+
+		sat = delta/(1.0 - abs(2.0*lum - 1.0));
+
+	}
+
+	return vec3(hue, sat, lum);
+}
+
+float hueToRgb(const float p, const float q, float t) {
+	if (t < 0.0) t += 1.0;
+	if (t > 1.0) t -= 1.0;
+	if (t < 1.0/6.0) return p + (q - p) * 6.0 * t;
+	if (t < 1.0/2.0) return q;
+	if (t < 2.0/3.0) return p + (q - p) * (2.0/3.0 - t) * 6.0;
+	return p;
+}
+
+vec3 hslToRgb(const float h, const float s, const float l) {
+	float r, g, b;
+
+	if (s == 0.0) {
+		r = g = b = l; // achromatic
+	} else {
+		float q = l < 0.5 ? l * (1.0 + s) : l + s - l * s;
+		float p = 2.0 * l - q;
+		r = hueToRgb(p, q, h + 1.0/3.0);
+		g = hueToRgb(p, q, h);
+		b = hueToRgb(p, q, h - 1.0/3.0);
+	}
+
+	return vec3(r, g, b);
+}
+
+
+Mar 3/26
+
+Getting time right at time change.
+
+On change of a day or less just offset time by that many milliseconds
+and then convert back to local.
+
+What about change by a year or month?  Don't worry about it.
+
+
+Mar 5/26
+
+Date components in Time object.
+When set, notice is change is just one dhms up or down.  If so, change time up or down and extract local time object.
+
+
+Mar 10/26
+
+Problem with eclipses on earth coming from magnifying it with distance.
