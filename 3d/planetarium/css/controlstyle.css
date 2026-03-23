@@ -276,6 +276,13 @@ input[type="number"].d2 {
     width: 2.2em;
     text-align: right;
 }
+input[type="number"].ud2 {
+	-moz-box-sizing: border-box;
+	-webkit-box-sizing: border-box;
+	box-sizing: border-box;
+	width: 2.4em;
+	text-align: right;
+}
 input[type="number"].d3 {
     width: 2.6em;
     text-align: right;
