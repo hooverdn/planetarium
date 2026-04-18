@@ -106,9 +106,9 @@ control panel..
 
 <h3>Location</h3>
 
-Your Location consists of:
+Your Location data consists of:
 <ul>
-  <li>A Home Planet.
+  <li>Your Home Planet.
   <li>Your Altitude (distance from Home Planet's surface), as a number
 	of radii of the planet.  Planets are not perfectly round, so this
 	is an average radius.
@@ -138,8 +138,8 @@ Your Location consists of:
 		<td>Click or touch for 1.5 sec. on another planet or moon ("jaunting").</td>
 		<td>Jaunting will take you along the line to the planet or moon that you click on.
 		  Ideally you should end up at a point the same distance above the surface of new planet
-		  as you were above this surface of the old one, but may be
-		  modified so you do not end up too close to or far from the
+		  as you were above the surface of the old one, but this distance may be
+		  modified so you do not end up too close to or too far from the
 		  new planet.
 		  <p>You will jaunt to the first planet or moon listed in the
 			info bar, unless it is your home planet.
@@ -175,7 +175,7 @@ Your Location consists of:
 		<td>"Fixed" means you stay over the same point on the planet as it turns.
 		  <p>"Floating" means that you don't go around with the planet as
 			it turns.  You still go with it as it orbits the Sun.
-		  <p>When "floating", your longitude will change continuously as time changes.
+		  <p>When "floating", your longitude will change continuously with time.
 		</td>
 	  </tr>
 	  <tr>
@@ -218,7 +218,7 @@ Your Location consists of:
 		<td>
 		  More accurate for setting location on planet than dragging on the planet.
 		  <p>Useful for <a href="./stargazing.html"> stargazing</a> if you want to
-		  view the sky from a specific place that is not where you are.
+		  view the sky from a specific place.
 		</td>
 	  </tr>
 	  <tr class="advanced">
@@ -240,7 +240,7 @@ Your Location consists of:
 			  <li>Jaunt speed is usually 0.1<i>c</i> among moons of
 				one mother planet (<i>c</i> = speed of light).  We use
 				a higher speed (up to 1.0<i>c</i>) for moons that are
-				distant from their mother planet.
+				distant from the mother planet.
 			  <li>100<i>c</i> between inner planets.
 			  <li>1000<i>c</i> going to or from Uranus or Neptune.
 			  <li>Otherwise, 500<i>c</i> going to or from Jupiter or Saturn.
@@ -279,7 +279,7 @@ Your Location consists of:
 
 <h3><a name="view">View</a></h3>
 
-The View consists of:
+The View data consists of:
 <ul>
   <li>The View Point (point at the center of the planetarium window),
 	given by its Right Ascension (RA) and Declination (Dec. or just
@@ -290,12 +290,13 @@ The View consists of:
 	"up" on the Planetarium screen.
   <li>Zoom, the amount everything in the planetarium window is magnified.
 	(The power of the telescope you are looking through.)
-  <li>What, if anything you are Tracking.  If you are tracking
+  <li>What, if anything, you are Tracking.  If you are tracking
 	something, then as time goes by it stays at the same place on (or
 	off) screen, with its north pole pointing in the same direction.
 </ul>
-The <b>trackball</b> is the little grey ball at the upper
-left corner of the planetarium window.
+The <b>trackball</b> is the little grey ball at the upper left corner
+of the planetarium window.  You can turn it by dragging on it, and
+that changes the direction you are looking.
 <ul>
   <li>The large blue dot shows the direction toward our home planet or
 	moon, "down".  The greyed out blue dot show the opposite direction,
@@ -304,17 +305,17 @@ left corner of the planetarium window.
 	dot to the bottom of the trackball to find the horizon.
   <li>A black dot indicates the direction of the home planet's
 	celestial north pole.  A dark grey dot shows the direction of the
-	celestial south pole.  Note that if you are looking down at the
+	celestial south pole.  If you are looking down at the
 	planet's north pole, then you are looking in the general direction
 	of the celestial south pole.
-  <li>The small blue dots indicate the directions of our planet's
+  <li>The small blue dots indicate the directions to our planet's
 	moons, if it has any.  If our home planet is the Sun, its "moons"
 	are the planets that orbit it.
   <li>The large white dot indicates the direction of our home planet's
 	parent planet.  For <i>planets</i> other than the Sun, the parent is the
 	Sun.  The Sun has no parent.  The light grey dot shows the
 	direction away from the parent planet.
-  <li>The small white dots show the directions of the parent planet's
+  <li>The small white dots show the directions to the parent planet's
 	other moons, the siblings of our home planet.
 </ul>
 
@@ -332,7 +333,7 @@ left corner of the planetarium window.
 		  Left mouse or one-finger drag anywhere off of home planet and trackball.
 		  <p>Left drag on trackball will change it faster.
 		  <p>While dragging, a white cross will
-			appear in the middle of it, in case you want to
+			appear in the middle of the screen, in case you want to
 			put something there.
 		</td>
 		<td>Equatorial coordinates of view point are shown on "View" line.<br>
@@ -340,7 +341,7 @@ left corner of the planetarium window.
 		  D = Dec = Declination = sky version of latitude </td>
 	  </tr>
 	  <tr>
-		<th>Look At<br>(a planet)</th>
+		<th>Look At<br>(a moon or planet)</th>
 		<td>"Look At" drop menu.</td>
 		<td></td>
 		<td>Bring selected planet to center of Planetarium window,
@@ -353,8 +354,8 @@ left corner of the planetarium window.
 		<th>Track<br>(the stars or a planet)</th>
 		<td>"Track" drop menu.</td>
 		<td></td>
-		<td>Tracking Stars keeps the same view point at the center
-		  of the screen as time passes.
+		<td>Tracking Stars keeps the view point the same
+		  as time passes.
 		  <p>Tracking a moon or planet or Sun keeps that object at the
 		  same point on or off screen.
 		  <p><b>If you change planets using the Planet drop menu</b> on the Control Panel,
@@ -371,7 +372,7 @@ left corner of the planetarium window.
 		<td>Slider and number box</td>
 		<td>Turn mouse wheel with mouse anywhere off of home planet</td>
 		<td>Increasing zoom increases screen refresh rate.<br>
-		  That causes the Planetarium to use more your computer&lsquo;s power.
+		  That causes the Planetarium to use more of your computer&lsquo;s power.
 		</td>
 	  </tr>
 	  <tr>
@@ -391,7 +392,7 @@ left corner of the planetarium window.
 		<td>
 		  <b>RA</b> (Right Ascension) and <b>Dec</b>, or just <b>D</b>,
 		  (Declination) are
-		  the equatorial coordinates of the point in the sky you are
+		  the equatorial coordinates of the point in the sky that you are
 		  looking at.  They are planet specific &ndash; the same point
 		  will have different coordinates on different planets.
 		</td>
@@ -435,7 +436,7 @@ left corner of the planetarium window.
 		  will always point toward the zenith, the point directly
 		  overhead.  The zenith can go no lower than the center of the
 		  screen.  If you want to see the part of the sky that is
-		  beyond it, drag horizontally.
+		  beyond it, drag horizontally to rotate the view, then move the zenith up.
 		  <p>Useful for <a href="./stargazing.html"> stargazing</a>.
 		</td>
 	  </tr>
@@ -456,7 +457,7 @@ left corner of the planetarium window.
 		  Planetarium Date and Time. It should be obvious how to set
 		  most of these.
 		  <br>The arrows to the right and left
-		  of the months drop menu box will move forward or back through the
+		  of the months drop menu will move you forward or back through the
 		  months.
 		  <br>A day is ALWAYS 24 hours!  If changing by a day
 		  crosses between summer and winter time, both the hour and the
@@ -494,15 +495,15 @@ left corner of the planetarium window.
 		<th>Clock Running/Stopped</th>
 		<td>Stopping the clock is useful if you have some setup that
 		  must be done at or near a particular time.
-		  <p>"Use Real Time" will restart the clock.
+		  <p>"Use Real Time" will start the clock if it is stopped.
 		</td>
 	  </tr>
 	</table>
 
 	<h3>Planet Max Magnification</h3>
 
-	This section mainly covers how much larger planets will
-	appear than they should, in different situations.
+	This section mainly covers how planets will
+	appear larger than they should in different situations.
 
 	<p>There are two reasons why we need to magnify planets so we can see them well.
 	<ul>
@@ -568,13 +569,14 @@ left corner of the planetarium window.
 
 	<h3>Stars</h3>
 
-	There are settings for star brightness and color intensity.  You
+	These are settings for star brightness and color intensity.  You
 	probably won't want to use them very often, so they are
 	"advanced".
 
-<p>On the surface of the Earth, star colors should be as they appear
-  from Earth.  In space stars appear bluer.  The Earth's atmosphere
-  absorbs about half of their blue light.
+<p>Viewed from the surface of the Earth, with default color intensity,
+  star colors should be about as they appear from Earth.  Viewed from
+  space, stars will appear bluer, because the Earth's atmosphere absorbs
+  about half of their blue light.
 
 	<table class="summary advanced">
 	  <tr>
@@ -591,7 +593,7 @@ left corner of the planetarium window.
 		<td>
 		  Intensity of star colors.
 		  <p>Try turning it up to 10 to see the most garish colors.
-			At Color Level 1, stars are all white.
+			At Color Level 0, all stars are white.
 		</td>
 	  </tr>
 	  <tr>
@@ -671,8 +673,9 @@ How to get information about what you are seeing.
 	<li>Points above the planet's equator will have D > 0&deg;.
 	  Its north pole will have D = 90&deg;.
 	<li>The gold line with RA = 0&deg; is the one that contains the
-	  point where Earth&lsquo;s ecliptic crossed its equator from
-	  south to north at about 12 noon UTC on Jan. 1, 2000.
+	  point where <i>Earth&lsquo;s</i> ecliptic crossed Earth&lsquo;s
+	  equator from south to north at about 12 noon UTC on Jan. 1,
+	  2000.
   </ul>
 	<table class="summary">
 	  <tr>
@@ -749,8 +752,8 @@ How to get information about what you are seeing.
 		<td></td>
 		<td>Stars: name or number, constellation, brightness:<br>
 		  a) as magnitude &ndash; smaller is brighter; negative is possible;
-		  <br>b) as intensity &ndash; bigger is brighter, adding
-		  intensities of several stars<br> &nbsp;&nbsp; gives their total brightness.
+		  <br>b) as intensity &ndash; bigger is brighter; adding
+		  intensities of several stars gives a measure of their total brightness.
 		  <p>Planets: name, distance from viewer to planet's surface,
 			in AU (Astronomical Units) or km, how much the planet is
 			magnified compared to distances between planets and moons.
@@ -775,8 +778,8 @@ How to get information about what you are seeing.
 		<th>Restore Information Defaults</th>
 		<td>Button</td>
 		<td></td>
-		<td>Set Lines, No Labels, Annotations Warn, Trackball
-		  ON, Info Bars All, Crosshairs ON, Controls Tab ON.
+		<td>Set <i>Lines</i>, <i>No Labels</i>, Annotations <i>Warn</i>, Trackball
+		  <i>ON</i>, Info Bars <i>All</i>, Crosshairs <i>ON</i>, Controls Tab <i>ON</i>.
 		</td>
 	  </tr>
 	</table>
@@ -814,8 +817,8 @@ How to get information about what you are seeing.
 		  jaunt.  That is so your new planet will not be
 		  inconveniently small, nor will you be so low that you have
 		  to back off a lot to get a good look at it.
-		  <p>If this factor is 0, you will stay in the same place when
-		  you jaunt &ndash; you will just change home planet.
+		  <p>If this factor is 0, you will stay at the same point in space when
+		  you jaunt &ndash; only your home planet will change.
 		</td>
 	  </tr>
 	  <tr>
@@ -839,11 +842,11 @@ How to get information about what you are seeing.
 			  <li>
 				If the Home Planet is Earth (Moon), then the Moon
 				(Earth) will be magnified by the amount on that row.
-				(That means that, from the Earth's surface, the Moon
-				looks to be the same size as the Sun.)
+				(Hence, from the Earth's surface, the Moon
+				will look to be the same size as the Sun.)
 			  </li>
 			  <li>
-				All other planets, including Earth if neither it nor
+				All other planets, including Earth, if neither it nor
 				the Moon is Home Planet, will be magnified by the
 				amount on the Planets line.
 			  </li>
@@ -862,7 +865,7 @@ How to get information about what you are seeing.
 		<td>Home Planet (default): Lines onscreen and coordinates (RA,
 		  Decl) as given under View are those relative to the home planet.
 		  <p>ICRF: Lines and coordinates are those given by the ICRF
-			standard, i.e. those relative to Earth on at 1200 TDT, Jan. 1, 2000.
+			standard, i.e. those relative to Earth at 1200 TDT, Jan. 1, 2000.
 		</td>
 	  </tr>
 	  <tr>
@@ -874,9 +877,10 @@ How to get information about what you are seeing.
 	  <tr>
 		<th>Restore Option Defaults</th>
 		<td>
-		  Set Label Colors to Equi-spaced, Onscreen Controls to Maybe,
-		  Jaunt Alt. Factor to 100.0, Mag. Style to Gradual,
-		  Coord. Style to Home Planet, Alt. Base to Surface.
+		  Set <i>Label Colors</i> to <i>Equi-spaced</i>, <i>Onscreen
+		  Controls</i> to <i>Maybe</i>, <i>Jaunt Alt. Factor</i> to <i>100.0</i>,
+		  <i>Mag. Style</i> to <i>Gradual</i>, <i>Coord. Style</i> to
+		  <i>Home Planet</i>, <i>Alt. Base</i> to <i>Surface</i>.
 		</td>
 	  </tr>
 	</table>
@@ -903,7 +907,7 @@ How to get information about what you are seeing.
 
 	<h3><a name="pointers">Pointers</a></h3>
 
-	Summary of how to use other pointer devices to get the same
+	Here is a summary of how to use other pointer devices to get the same
 	results as with a three-button mouse.
 
 	<table class="summary">
@@ -921,7 +925,7 @@ How to get information about what you are seeing.
 		<td>Press down with one finger<p>
 		</td>
 		<td>To left-drag, move mouse or finger while doing this.<p>
-		  With a touchpad, you can press with<br>
+		  With a touchpad, you can press with
 		  one finger and drag with another.</td>
 	  </tr>
 	  <tr>
@@ -947,7 +951,7 @@ How to get information about what you are seeing.
 	  </tr>
 	  <tr>
 		<th>Mouseover<br> star or planet</th>
-		<td>(Brief!) One-finger touch</td>
+		<td>Brief(!) one-finger touch</td>
 		<td>Mouseover</td>
 		<td>Mouseover</td>
 		<td>Display info bar</td>
