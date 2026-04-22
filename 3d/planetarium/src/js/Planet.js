@@ -115,7 +115,6 @@ const earth_keplerEclipticCoords = function () {
 		if ( T === undefined )
 			T = julianCenturiesSinceEpoch( unixtime, j2000_millis );
 
-		planetObjects[ 'earth-moon' ].keplerEclipticCoords( unixtime, T );
 		moon.keplerEclipticCoords( unixtime, T );
 
 		this.ecl.copy( planetObjects[ 'earth-moon' ].ecl );
