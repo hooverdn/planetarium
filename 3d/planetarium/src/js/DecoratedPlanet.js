@@ -338,7 +338,7 @@ class DecoratedPlanet {
 					this.mag =
 						this.adjustMag(
 							dist,
-							sunMoonMag,
+							ssettings.get( 'planets', 'magstyle' ) === 'Gradual' ? sunMoonMag : 1.0,
 							earthMag,
 							this.planet.radiiToMoon + 2,
 							this.planet.radiiToNearest

@@ -577,6 +577,7 @@ var defaultSettings = {
 let ssettingsOptions = {
 	location: [ 'floatModeCt', 'jauntAltFactor', 'altBase' ],
 	view: [ 'coordStyle', ], //'baseTimeUpdateInterval', ],
+	planets: [ 'magstyle' ],
 	information: [ 'labelpalette', 'controlpanel', 'os_controls_on', ],
 };
 
