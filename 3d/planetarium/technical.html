@@ -4,7 +4,7 @@
 
 <html lang='en'>
   <head>
-    <title>Planetarium Technical Background</title>
+    <title>Planetarium Technical Details</title>
 
     <link rel="stylesheet" href="/css/text.css">
 
@@ -41,7 +41,7 @@
 	  </div>
 	</div>
 
-    <h1 style="margin-block-end: 0em;">The DOGULEAN Planetarium 3.5.0</h1>
+    <h1 style="margin-block-end: 0em;">The DOGULEAN Planetarium 3.5.1</h1>
 
 	<h2 style="margin-top: 1.5ex">Technical Details</h2>
 
@@ -83,7 +83,7 @@
       target="_blank">Yale Bright Star Catalog</a>.  (Since the
       identifiers in the catalog are called Harvard Revised Numvers,
       it seems as though one university must have won the catalog
-      from the other, presumably in a bet on the Big Game.)  The
+      from the other in a bet on the Big Game.)  The
       Planetarium includes all 9096 normal stars in the catalog.  (Not
       novas, not galaxies, not globular clusters.)
 
@@ -117,11 +117,12 @@
 	  I read that, viewed from space, the Sun looks white.  Going by
 	  the RBG color that the Planetarium computes from its <i>B
 	  &ndash; V</i> value, that would mean that about half of the
-	  Sun&rsquo;s blue light is scattered by Earth&rsquo;s atmosphere (making the
-	  sky blue).  Therefore, when the viewer is off the Earth&rsquo;s
-	  surface, I have doubled the blue component of a star&rsquo;s RGB color
-	  to approximate what its color would be when it has not been
-	  filtered by Earth&lsquo;s atmosphere.
+	  Sun&rsquo;s blue light is scattered by Earth&rsquo;s
+	  atmosphere. (That is what makes the sky blue.)  Therefore, when
+	  the viewer is off the Earth&rsquo;s surface, I have doubled the
+	  blue component of a star&rsquo;s RGB color to approximate what
+	  its color would be when it has not been filtered by
+	  Earth&lsquo;s atmosphere.
 	</p>
 	<p>
 	  All this is rather rough.  But we can compare how the Big Dipper looks
@@ -174,15 +175,15 @@
 
 	<h5>Orbit of Earth&lsquo;s Moon</h5>
     <p>
-	  We need an especially good approximation of the orbit of the Moon around the Earth
-	  because its position is easily observed and also documented in
-	  historical observations of eclipses.
+	  We need an especially good approximation of the orbit of the
+	  Moon around the Earth because its position is easily observed
+	  and because we want to represent solar eclipses accurately.
 	</p>
 	<p>
-	  To do this, I have borrowed Javascript code this from Martin
+	  To do this, I have borrowed Javascript code from Martin
 	  V&eacute;zina&rsquo;s <a href="https://github.com/mgvez/planet-positions"
 						 target="_blank">Planet Positions</a> project, which was itself
-	  translated from Matlab code by David Eagle.  But this code is a
+	  translated from Matlab code by David Eagle.  This code is, in turn, a
 	  straightforward implementation of the &ldquo;Tables for
 	  Osculating Orbital Elements&rdquo; section in the ELP
 	  book, <i>Lunar Tables and Programs From 4000 B.C. TO
@@ -193,7 +194,7 @@
 	<p>
 	  Using the osculating orbital elements seems to be
 	  slightly more accurate than using the abbreviated form of ELP given
-	  by Meeus in chapter 47 of his <i>Astronomical Algorithms</i>.
+	  by Meeus in chapter 47 of his book <i>Astronomical Algorithms</i>.
 	  Implementing full ELP is beyond our scope for now.
     </p>
 
@@ -203,18 +204,18 @@
 	  <a href="https://ssd.jpl.nasa.gov/?sat_elem">Planetary Satellite
 		Mean Orbital Parameters</a> at JPL.  These do not represent
 		all the moons&rsquo; orbits very accurately, but for many are
-		fairly good.  They cannot be very accurate because a
-		planet&rsquo;s moons perturb each other&rsquo;s orbits,
-		something that the Keplerian orbital elements cannot
-		represent.  We have done some extensive, though not exhaustive
-		testing on accuracy, discussed below
+		fairly good.  They <i>cannot</i> be very accurate when a
+		planet has multiple moons, because the moons perturb each
+		other&rsquo;s orbits, something that the Keplerian orbital
+		elements cannot represent.  We have done some extensive,
+		though not exhaustive, testing on accuracy, discussed below
 		under <a href="#accuracy">Accuracy</a>.
 	</p>
 
 	<h5>Precession of Earth&lsquo;s equinoxes</h5>
 	<p>
 	  Starting in 3.5.0, precession of the Equinoxes is modeled for
-	  Earth only.  For Earth, we must model precession to get both an
+	  Earth (only).  For Earth, we <i>must</i> model precession to get both an
 	  accurate position for the Earth and accurate times for the
 	  equinoxes.
 	</p>
@@ -243,7 +244,7 @@
 	<p>
 	  For synchronously rotating moons (currently, that is all of them), the
 	  Planetarium always makes the line of longitude zero point
-	  toward the moon&rsquo;s parent planet.  (I understand this is not
+	  toward the moon&rsquo;s parent planet.  (I understand that this is not
 	  quite right and may adjust it, eventually.)
 	</p>
 
@@ -251,15 +252,15 @@
 	<p>
 	  Except for Earth, I don&rsquo;t have any information giving
 	  the rotation of a planet at any given epoch.  The rotation rates I
-	  have are also not especially accurate, so how planets are rotated in the
-	  planetarium will not correspond to how they are actually rotated.
+	  have are also not especially accurate, so the rotation of planets in the
+	  planetarium will not correspond to the real thing.
 	</p>
 	<p>
 	  Almost all the moons represented in the Planetarium rotate (or
 	  are thought to rotate) synchronously, once for each orbit around
 	  its planet.  The Planetarium represents a few moons for which I
 	  don&rsquo;t have rotation information (such as Uranus&rsquo;s moons Ophelia,
-	  Cordelia, and Margaret).  For want of anything better, the
+	  Cordelia, and Margaret).  For want of a better option, the
 	  Planetarium treats their rotation as synchronous, too.
 	</p>
 
@@ -377,8 +378,8 @@
 	<p>
 	  The main effect is unobtrusive &ndash; planets and moons will
 	  appear to be where they were when the light left them, a few
-	  minutes or hours ago.  One may also be able to see a planet turn
-	  or its moons move during a "slow" (non-instantaneous) jaunt.  One
+	  minutes or hours ago.  A planet may appear to turn
+	  or its moons to move during a &ldquo;slow&rdquo; (non-instantaneous) jaunt.  One
 	  can definitely see those two effects when backing away from a
 	  planet using the Altitude control, because it works exponentially.
 	</p>
@@ -386,8 +387,8 @@
 	<p>
 	  The Planetarium does not try to model the red/blue shift of
 	  light color when moving at high velocity.  During a &ldquo;slow&rdquo;
-	  jaunt, we may be moving at 500 or 1000 times the speed of light, so
-	  the shift does not really make sense.
+	  jaunt, we may be moving at 500 or 1000 times the speed of light, in
+	  which case the shift will not really make sense.
 	</p>
 
 	<h3>Issues and Limitations</h3>
@@ -408,8 +409,8 @@
 		  surface of the Earth to space, atmospheres are not modeled.
 		</li>
 		<li>
-		  Oblateness is modeled as far as shape but does not affect
-		  which direction is considered "up".
+		  Oblateness is modeled as far as shape goes but it does not affect
+		  which direction is considered &ldquo;up&rdquo;.
 		</li>
 		<li>
 		  Except for Earth and synchronous moons, current rotation of
@@ -423,100 +424,96 @@
 		<li>
 		  Chaotic behavior of orbits of moons &ndash; mutual
 		  perturbation of nearby moons, swapping of orbits by Janus and
-		  Epimetheus &ndash; are not modeled.
+		  Epimetheus &ndash; is not modeled.
 		</li>
 	  </ul>
 
 	  <h3 id="accuracy">Accuracy of Planet and Moon Positions</h3>
 
-	  The point of this section is to give a partial anwser to the
-	  question: &ldquo;How realistic are the things you see in the
-	  Planetarium.&rdquo;  In particular, the triple eclipse of the Sun
-	  by Callisto (or Ganymede), which I love to harp on, does it really
-	  happen?  (Yes.)
+	  For each planet or moon, we compared
+	  ICRF RA and Decl given by Planetarium with that of NASA/JPL
+	  Horizons, when
+	  <ul>
+		<li>the planet was viewed from the center of the Sun, or</li>
+		<li>the moon was viewd from the center of its parent planet.</li>
+	  </ul>
+
+	<p>The <i>epoch</i> is J2000, i.e. 1200 TDT on Jan. 1, 2000,
+	  shortly before 1200 UTC on that date.  ICRF RA and Decl are
+	  essentially RA and Decl for Earth at that time.
 
 
 	  <h4>Planets</h4>
 
-	  We compare ICRF RA and Decl given by Planetarium with that if
-	  NASA/JPL Horizons, when each planet is viewed from the center of
-	  the Sun.  "The epoch" is J2000, approximately 12:00 noon on
-	  Jan. 1, 2000 and ICRF essentially means Earth coordinates at that
-	  time.
-
 	  <ul>
 		<li>
-		  Mercury, Venus, Earth, Mars are within a less than 0.01&deg;
-		  within 200 years of the epoch.
+		  The coordinates of Mercury, Venus, Earth, Mars are accurate
+		  to 0.01&deg; within 200 years of the epoch.
 		</li>
 		<li>
-		  Jupiter is withing 0.2&deg; within 100 years of the epoch
+		  Jupiter&lsquo;s coordinates are accurate to 0.2&deg; within 100
+		  years of the epoch
 		</li>
 		<li>
-		  Saturn is withing 1&deg; within 100 years of the epoch
+		  Saturn&lsquo;s coordinates are accurate to 1&deg; within 100 years of the epoch
 		</li>
 		<li>
-		  Uranus, Neptune are withing 0.01&deg; within 100 years of the epoch
+		  The coordinates of Uranus and Neptune are accurate to
+		  0.01&deg; within 100 years of the epoch
 		</li>
 	  </ul>
-	  Conclusion: All but Jupiter and Saturn are stunningly accurate
-	  (from my point of view).  What is the issue with Jupiter and
-	  Saturn?  Maybe that they have, proportionately, a larger mass of
-	  moons.  (For Earth, the Moon&rsquo;s position and mass is taken
-	  account of in the way its position is calculated.)
+
+	  Summary: The coordinates of Jupiter are quite accurate,
+	  those of Saturn are fairly accurate, and the rest are, from my
+	  point of view, stunningly accurate.
 
 
 	  <h4>Moons</h4>
 
-	  Except for Earth&rsquo;s Moon, the orbits of moons about their
-	  planets are calculated using Keplerian orbital elements, relative
-	  to the center of their parent planet..
+	  As noted above, the position of Earth's Moon is calculated using
+	  a form of the Chapront-Touz&eacute; and Chapront&rsquo;s ELP
+	  method.  As expected, these positions are remarkably accurate.
 
-	<p>There are several reasons why positions calculated for moons
-	  are less accurate than those for planets.
+	  <p>Positions of all other moons are calculated using orbital
+	  elements
+	  from <a href="https://ssd.jpl.nasa.gov/?sat_elem">Planetary
+	  Satellite Mean Orbital Parameters</a> at JPL.  These orbital
+	  elements are not as accurate as those for the planets, so the
+	  results are less accurate.  In particular, accuracy of RA
+	  degrades with time, probably because the orbital period used is
+	  not all that accurate.  Therefore we worry only about accuracy
+	  of coordinates near the epoch, that is, within a few months or
+	  even days.  I think that accuracy on that scale suffices to show
+	  that behavior is realistic over short periods.
+	  </p>
 
-	  <ol>
-		<li>The elements for planets have linear
-		  adjustments over time.  The elements for moons do not.
+	<p>
+	  In a number of cases the positions of a planet seem to be
+	  reasonably accurate with a time offset, so I have noted that.
+	</p>
 
-		<li>When a planet has many moons they jostle each other around
-		  (&ldquo;perturb each other&rsquo;s orbits&rdquo;), sonething that
-		  orbital elements cannot easily represent.
+	<p>
+	  In some cases the moon positions seem to be chaotic and never
+	  accurate, maybe due to a crowd of moons perturbing each
+	  others&rsquo; orbits.
+	</p>
 
-		<li>It looks like the moons&rsquo; orbits as computed in the
-		  Planetarium often fall out of sync with the true orbit after
-		  rather few orbits.  Maybe it would help to improve the
-		  precision of the orbital periods given in the moons&lsquo;
-		  orbital elements.
-	  </ol>
+	<p>I did these comparisons when the Planetarium was using an earlier
+	version of the moon orbital elements.  The results would be a bit
+	different now.
 
-	  What we can best hope for is that, starting at the epoch,
-	  positions given by the Planetarium and by Horizons stay close
-	  together for a number of orbits.  Second best is that the same
-	  happens, but with some fixed time offset between the positions.
-
-	<p>That would mean that the Planetarium orbit is at least
-	  qualitatively right, and that at least I haven&rsquo;t miscopied
-	  the orbital elements.
-
-	<p>We see this for almost all moons.  The obvious exceptions are
-	  Janus, Mimas, Tethys, and maybe the inner moons of Jupiter.  It
-	  would be interesting to have a model where we could watch them
-	  being jostled around by their neighboring moons.
-
-	  <div style="margin: 1.5em 0">
+	<div style="margin: 1.5em 0">
 	  <ul class="no-bullets">
-		<li>Earth.
+		<li>Earth
 		  <ul class="disc">
-			<li>Moon: Accurate to about 0.02&deg; with 200 years of epoch.
+			<li>Moon: Accurate to about 0.02&deg; within 200 years of epoch.
 		  </ul>
 
 		<li>Mars
 		  <ul class="disc">
 
-			<li>Phobos: Near the epoch, accurate to withing 0.5 degrees.
-			  Accuracy of RA decays rapidly &ndash; apparently the period
-			  given in the orbital elements is not very precise.
+			<li>Phobos: Near the epoch, accurate to within 0.5&deg;.
+			  Accuracy of RA decays rapidly.
 
 			<li>Deimos: Within 0.5&deg; near the epoch.
 
@@ -538,13 +535,13 @@
 			<li>Prometheus, Pandora: Within 0.2&deg; near epoch,
 			  about an hour time offset.
 			<li>Janus: High error.
-			<li>Epimetheus: Within 4&deg; near epoch, with time offset of about
+			<li>Epimetheus: Within 4&deg; near the epoch, with a time offset of about
 			  40 min.
 			<li>Mimas: Within a few degrees near epoch, decaying
 			  rapidly.
-			<li>Pallene, Enceladus: Within a degree near epoch.
+			<li>Pallene, Enceladus: Within 1&deg; near epoch.
 			<li>Tethys: Rapidly diverges after epoch.
-			<li>Rhea: Within a degree near epoch with about 2 days time offset.
+			<li>Rhea: Within 1&deg; near epoch with about 2 days time offset.
 			<li>Titan: Within 2&deg; near epoch, but 7 days off.
 			<li>Iapetus: Within 2&deg; near epoch, with about 32 days
 			  time offset.
@@ -552,7 +549,7 @@
 
 		<li>Uranus
 		  <ul class="disc">
-			<li>Cordelia, Ophelia: Within a degree near epoch, but with time
+			<li>Cordelia, Ophelia: Within 1&deg; near epoch, but with time
 			  offset of several hours.
 			<li>Miranda: Within 3&deg; near epoch.
 			<li>Ariel, Umbriel: Within 0.2&deg; near epoch.
