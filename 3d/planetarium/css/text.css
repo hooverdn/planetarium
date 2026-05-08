@@ -281,7 +281,12 @@ ul.no-bullets {
   list-style-type: none; /* Remove bullets */
   padding: 0; /* Remove padding */
   margin: 0; /* Remove margins */
+
+  li {
+	  padding: 2px 0;
+  }
 }
+
 
 ul.disc {
 	list-style-type: disc;
