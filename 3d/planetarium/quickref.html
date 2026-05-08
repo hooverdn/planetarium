@@ -30,7 +30,7 @@
       <div class="topright">
 		<a href="index.html">Planetarium Main Page</a><br>
         <a href="requirements.html">Requirements</a><br>
-        <a href="technical.html">Technical Background</a><br>
+        <a href="technical.html">Technical Details</a><br>
       </div>
       <div class="topcenter">
 		<button class="enterbutton"
@@ -41,7 +41,7 @@
       </div>
     </div>
 
-	<h1 style="margin-block-end: 0em; margin-top: 2ex">The DOGULEAN Planetarium 3.5.0</h1>
+	<h1 style="margin-block-end: 0em; margin-top: 2ex">The DOGULEAN Planetarium 3.5.1</h1>
 
 	<h2 style="margin-top: 1.5ex">Quick Reference</h2>
 
@@ -71,7 +71,7 @@
 
 The things you are likely to do most can be controlled by clicking or
 dragging on the screen &ndash; for those you will not need to use the
-control panel..
+control panel.
 
 <table class="summary">
 	  <tr>
@@ -82,13 +82,13 @@ control panel..
 		<th>Show</th><td>Double right mouse click <b>or</b>
 		  <p>Long touch (1 sec.), not touching any planet or moon <b>or</b>
 		  <p>Left mouse click or touch on "Control" tab at middle left <b>or</b>
-		  <p>Press <i>Esc</i> key.</td>
+		  <p>Press <code>Esc</code> key.</td>
 	  </tr>
 	  <tr>
 		<th>Hide</th><td>"Hide" button on Control Panel <b>or</b>
 		  <p>Double right mouse click <b>or</b>
 		  <p>Long touch (1 sec.), not touching any planet or moon <b>or</b>
-		  <p>Press <i>Esc</i> key.</td>
+		  <p>Press <code>Esc</code> key.</td>
 	  </tr>
 	  <tr>
 		<th>Restore All Defaults</th>
@@ -432,11 +432,12 @@ that changes the direction you are looking.
 		<td>
 		  Appears only when you are on or near the
 		  surface of a planet.
-		  <p>If you set No Roll, the direction &ldquo;up&rdquo; from the screen bottom
-		  will always point toward the zenith, the point directly
-		  overhead.  The zenith can go no lower than the center of the
-		  screen.  If you want to see the part of the sky that is
-		  beyond it, drag horizontally to rotate the view, then move the zenith up.
+		  <p>If you set <code>No Roll</code>, the direction
+		  &ldquo;up&rdquo; from the screen bottom will always point
+		  toward the zenith, the point directly overhead and zenith
+		  will go no lower than the center of the screen.  If you want
+		  to see the part of the sky that is beyond it, drag
+		  horizontally to rotate the view, then move the zenith up.
 		  <p>Useful for <a href="./stargazing.html"> stargazing</a>.
 		</td>
 	  </tr>
@@ -724,17 +725,17 @@ How to get information about what you are seeing.
 		  Annotations are messages that appear at lower left.  There are three levels.
 		  <ul class="condensed_list">
 			<li>
-			  NONE &ndash; no annotations.
+			  <code>NONE</code> &ndash; no annotations.
 			</li>
 			<li>
-			  WARN &ndash; only annotations needed for the user to
+			  <code>WARN</code> &ndash; only annotations needed for the user to
 			  understand what is happening.  For example, there are
 			  annotations to tell you when a jaunt has really started
 			  and when it ends.
 			</li>
 			<li>
-			  ALL &dash; also annotations that tell about mouse events
-			  and touches.  These useful let let some one watching a
+			  <code>ALL</code> &dash; also annotations that tell about mouse events
+			  and touches.  These help some one watching a
 			  video understand what is happening in the planetarium.
 			</li>
 		</td>
@@ -778,8 +779,8 @@ How to get information about what you are seeing.
 		<th>Restore Information Defaults</th>
 		<td>Button</td>
 		<td></td>
-		<td>Set <i>Lines</i>, <i>No Labels</i>, Annotations <i>Warn</i>, Trackball
-		  <i>ON</i>, Info Bars <i>All</i>, Crosshairs <i>ON</i>, Controls Tab <i>ON</i>.
+		<td>Set: <code>Lines</code>, <code>No Labels</code>, Annotations <code>Warn</code>, Trackball
+		  <code>ON</code>, Info Bars <code>All</code>, Crosshairs <code>ON</code>, Controls Tab <code>ON</code>.
 		</td>
 	  </tr>
 	</table>
@@ -797,9 +798,9 @@ How to get information about what you are seeing.
 	  </tr>
 	  <tr>
 		<th>Onscreen Controls (Yes/No/Maybe)</th>
-		<td>"Yes" means the onscreen controls are always visible;<br>
-		  "No", never visible;<br>
-		  "Maybe" means that they are visible
+		<td><code>Yes</code>: the onscreen controls are always visible;<br>
+		  <code>No</code>: never visible;<br>
+		  <code>Maybe</code>: visible
 		  when the Control Panel is hidden.
 		</td>
 	  </tr>
@@ -824,11 +825,11 @@ How to get information about what you are seeing.
 	  <tr>
 		<th>Mag Style</th>
 		<td>
-		  If the style is <i>Gradual</i>, planet magnification will be as described
+		  If the style is <code>Gradual</code>, planet magnification will be as described
 		  above under <b>Planet Max Magnification</b>, increasing to
 		  the designated value with distance from the relevant planet.
 		  <p>
-			If the style is <i>Exact</i>, each planet will be
+			If the style is <code>Exact</code>, each planet will be
 			magnified as follows when zoom is 1.
 			<ol>
 			  <li>
@@ -836,8 +837,8 @@ How to get information about what you are seeing.
 			  </li>
 			  <li>
 				The Sun will be magnified by the amount on
-				the <it>Sun</it> or <it>Sun/Moon</it> or
-				<it>Sun/Earth</it> line.
+				the <code>Sun</code> or <code>Sun/Moon</code> or
+				<code>Sun/Earth</code> line.
 			  </li>
 			  <li>
 				If the Home Planet is Earth (Moon), then the Moon
@@ -856,31 +857,33 @@ How to get information about what you are seeing.
 			  </li>
 			</ol>
 			The amount by which any of these objects is magnified will
-			be decreased as zoom increases, until the magnification is
+			decrease as zoom increases, until the magnification is
 			reduced to 1.
+			<p>With this option, when you jaunt to a planet, it
+			is likely to become much smaller as soon as the jaunt starts.
 		</td>
 	  </tr>
 	  <tr>
 		<th>Coord. Style</th>
-		<td>Home Planet (default): Lines onscreen and coordinates (RA,
+		<td><code>Home Planet</code> (default): Lines and coordinates (RA,
 		  Decl) as given under View are those relative to the home planet.
-		  <p>ICRF: Lines and coordinates are those given by the ICRF
+		  <p><code>ICRF</code>: Lines and coordinates are those given by the ICRF
 			standard, i.e. those relative to Earth at 1200 TDT, Jan. 1, 2000.
 		</td>
 	  </tr>
 	  <tr>
 		<th>Alt. Base</th>
-		<td>Whether altitude 0 is the Surface (default) or the Center
-		  of the Home Planet.
+		<td>Whether altitude 0 is the <code>Surface</code> (default) or the
+		  <code>Center</code> of the Home Planet.
 		</td>
 	  </tr>
 	  <tr>
 		<th>Restore Option Defaults</th>
 		<td>
-		  Set <i>Label Colors</i> to <i>Equi-spaced</i>, <i>Onscreen
-		  Controls</i> to <i>Maybe</i>, <i>Jaunt Alt. Factor</i> to <i>100.0</i>,
-		  <i>Mag. Style</i> to <i>Gradual</i>, <i>Coord. Style</i> to
-		  <i>Home Planet</i>, <i>Alt. Base</i> to <i>Surface</i>.
+		  Set <i>Label Colors</i> to <code>Equi-spaced</code>, <i>Onscreen
+		  Controls</i> to <code>Maybe</code>, <i>Jaunt Alt. Factor</i> to <code>100.0</code>,
+		  <i>Mag. Style</i> to <code>Gradual</code>, <i>Coord. Style</i> to
+		  <code>Home Planet</code>, <i>Alt. Base</i> to <code>Surface</code>.
 		</td>
 	  </tr>
 	</table>
@@ -890,8 +893,8 @@ How to get information about what you are seeing.
 	When the control panel is closed, onscreen controls may appear at
 	the upper right of the planetarium screen (depending on the
 	Options setting for this).  The onscreen controls show the current
-	home planet, buttons for <i>Real Time</i> (same as <i>Use Real
-	Time</i>) and for <i>Fixed</i> or <i>Floating</i> position mode,
+	home planet, buttons for <code>Real Time</code> (same as <code>Use Real
+	Time</code>) and for <code>Fixed</code> or <code>Floating</code> position mode,
 	and date-time components with arrows to adjust those components.
 	These controls work about the same as the equivalent ones on the
 	Control Panel.
@@ -972,14 +975,15 @@ How to get information about what you are seeing.
 	<table class="summary">
 	  <tr>
 		<th>Open or Close Control Panel</th>
-		<td>Press <i>Escape</i> key.</td>
+		<td>Press <code>Escape</code> key.</td>
 	  </tr>
 	  <tr>
 		<th>Buttons<br> Number Boxes<br> Select Menus</th>
 		<td>
-		  Press <i>Tab</i> until button is highlighted, then
-		  press <i>Enter</i> (buttons) or<br> <i>Up</i> and <i>Down Arrows</i> (number
-		  input boxes and select menus).
+		  Press <code>Tab</code> until button is highlighted, then
+		  press <code>Enter</code> (buttons) or<br> <code>Up</code>
+		  and <code>Down</code> arrows (for number input boxes and select
+		  menus).
 		</td>
 	  </tr>
 	  <tr>
@@ -987,30 +991,30 @@ How to get information about what you are seeing.
 		  Altitude
 		</th>
 		<td>
-		  Press <i>Tab</i> until main Planetarium window is focused, then press
-		  <i>Page Up</i> or <i>Page Down</i>.
+		  Press <code>Tab</code> until main Planetarium window is focused, then press
+		  <code>Page Up</code> or <code>Page Down</code>.
 		</td>
 	  </tr>
 		<th>
 		  View Direction
 		</th>
 		<td>
-		  Press <i>Tab</i> until main Planetarium window is focused, then use
+		  Press <code>Tab</code> until main Planetarium window is focused, then use
 		  arrow keys.
 		</td>
 	  </tr>
 	  <tr>
 		<th>Star, Planet, and Constellation Labels</th>
-		<td>Focus any element that doesn't take text input and press <i>L</i>.</td>
+		<td>Focus any element that doesn't take text input and press <code>L</code>.</td>
 	  </tr>
 	  <tr>
 		<th>Change Star Label Color Scheme</th>
-		<td>Focus any element that doesn't take text input and press <i>C</i>.</td>
+		<td>Focus any element that doesn't take text input and press <code>C</code>.</td>
 	  </tr>
 	  <!--
 	  <tr>
 		<th>Stop or Start Clock</th>
-		<td>Focus any element that doesn't take text input and press <i>T</i>.</td>
+		<td>Focus any element that doesn't take text input and press <codeT</code>.</td>
 	  </tr>
 	  -->
 	</table>
@@ -1116,7 +1120,6 @@ How to get information about what you are seeing.
           var t2 = '#';
           document.write( a + b + c + d + e + f + g + h + t1 + t2 + t3 +t4
           + m + '.' + n + '<br>');
-          document.write('twitter: ' + _ + a + b1 + bb + c + d + e + f + g + h + '<br>');
         </script>
       </div>
     </footer>
