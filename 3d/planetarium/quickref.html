@@ -45,8 +45,13 @@
 
 	<h1 style="margin-top: .5ex">Quick Reference</h2>
 
-	  <h2>The Elements</h2>
+<h2>
+  The Elements
+  <input type="button" id="toggleShortLong-elements" value="Short">
+</h2>
 
+<div id="elements-div">
+  <div class="long" >
 	  Whatever you can do using only a pointer &ndash; mouse, mouse
 	  equivalent, or touch &ndash; and with the onscreen controls and the
 	  trackball.
@@ -209,16 +214,17 @@
 		north pole. you are looking in the general direction of its
 		celestial south pole.
 
+  </div>
+</div>
 
-	  <h2>Control Panel &ndash; Basic and Advanced</h2>
+<h2>
+  Control Panel
+  <input type="button" id="toggleShortLong-controlpanel" value="Short">
+</h2>
 
-	  <div style="font-size: 0.85em; padding-bottom: 2ex">
-		<input type="button" id="toggleButton" value="Basic">
-	  </div>
+<div id=controlpanel-div>
+<div class="long" >
 
-<p>
-  Click the button above to toggle between "Basic" and "Advanced".
-</p>
 <p>
   "Basic" describes only the items on the Control Panel that are
   visible by default.  "Advanced" includes the items that appear when
@@ -230,10 +236,12 @@
 <p>
   The instructions below assume that you have a standard 3-button mouse
   (two buttons and a mouse wheel) or a touch screen.  If that is not
-  what you have, see <a href="#pointers">Pointers</a>, above..
+  what you have, see <a href="#pointers">Pointers</a>, above.
 </p>
 
-<h3>Accessing the Control Panel</h3>
+<h3>
+  Accessing the Control Panel
+</h3>
 
 <table class="summary">
 	  <tr>
@@ -266,15 +274,16 @@
 	  </tr>
 	</table>
 
+</div>
+
 <h3>Sections of the Control Panel</h3>
-<h4>Location 	<input type="button" id="toggleAdvanced-location" class="toggleAdvanced" value="Basic">
+<h4>Location
+  <input type="button" id="toggleAdvanced-location" class="toggleAdvanced" value="Basic">
+  <input type="button" id="toggleShortLong-location" value="Short">
 </h4>
 
 <div id="location-div">
-
-  <div style="font-size: 0.85em; padding-bottom: 2ex">
-  </div>
-
+<div class="long">
   Your Location data consists of:
   <ul>
   <li>Your Home Planet.
@@ -282,8 +291,10 @@
 	of radii of the planet.  Planets are not perfectly round, so this
 	is an average radius.
   <li>The point on the planet below you, given by its longitude and latitude.
-</ul>
-	<table class="summary">
+  </ul>
+</div>
+
+<table class="summary">
 	  <tr>
 		<th class="heading">Location</th>
 		<th>Control Panel</th>
@@ -293,27 +304,34 @@
 	  <tr>
 		<th rowspan="2">Home Planet or Moon</th>
 		<td>"Home" drop menu.
-		  <p>Will contain all planets plus moons of current planet.
+		  <div class="long">
+			<p>Will contain all planets plus moons of current planet.
+		  </div>
 		</td>
 		<td></td>
 		<td>Select new Home Planet.
+		  <div class="long">
 		  <p>Sun will stay in the same
 		  position (on or off screen) and new Home Planet will be in
 		  same position (on or off screen) as the old Home Planet was.
 		  <p>Use mouse wheel or touch to scroll the menu.
+		  </div>
 		</td>
 	  </tr>
 	  <tr>
 		<td></td>
 		<td>Click or touch for 1.5 sec. on destination planet or moon ("jaunting").</td>
-		<td>Jaunting will take you along the line to the planet or moon that you click on.
+		<td>
+		  Jaunting will take you along a straight line to the first
+			planet or moon listed in the info bar when you click,
+			unless it is already your home planet.
+
+		  <div class="long">
 		  Ideally you should end up at a point the same distance above the surface of new planet
 		  as you were above the surface of the old one, but this distance may be
 		  modified so you do not end up too close to or too far from the
 		  new planet.
-		  <p>You will jaunt to the first planet or moon listed in the
-			info bar, unless it is your home planet.
-		  <p>By default, you will jaunting at a speed that depends on
+		  <p>By default, you will jaunt at a speed that depends on
 			your planets or moons of origin and destination &ndash; so
 			you can enjoy the trip without it taking too long.
 			There is an advanced setting that gives you some control of your
@@ -324,7 +342,8 @@
 		  <p>A jaunt in progress will be canceled if you change planets on the
 		  control panel, start a new jaunt by clicking on another
 		  destination planet, or if you reload the planetarium web
-		  page.  Reloading will leave you where you were when you canceled the jaunt.
+			page.  Reloading will leave you where you were when you canceled the jaunt.
+		  </div>
 		</td>
 	  </tr>
 	  <!--
@@ -342,26 +361,28 @@
 		<th>Floating or fixed position</th>
 		<td>"Floating"/"Fixed" toggle button.</td>
 		<td></td>
-		<td>"Fixed" means you stay over the same point on the planet as it turns.
-		  <p>"Floating" means that you don't go around with the planet as
-			it turns.  You still go with it as it orbits the Sun.
-		  <p>When "floating", your longitude will change continuously with time.
+		<td>"Fixed" &ndash; stay over the same point on the planet as it turns.
+		  <p>"Floating" &ndash; the planet turns below you.
+			<span class="long">You still go with it as it orbits the Sun.</span>
+			<div class="long">
+			  <p>When "floating", your longitude will change continuously with time.
+			</div>
 		</td>
 	  </tr>
 	  <tr>
 		<th>Longitude and latitude</th>
 		<td></td>
-		<td>Left mouse or one-finger drag on home planet.
+		<td>Left mouse drag on home planet.
 		  Set altitude to at least  0.1 first, or not much will happen.</td>
-		<td>Longitude and latitude are those of point below you on
-		  your home planet.  They are shown (Long. and Lat.)  beside
-		  the Location heading.</td>
+		<td>Longitude and latitude are shown beside Location heading.
+		  <span class="long">They are those of point below you on
+		  your home planet.</span></td>
 	  </tr>
 	  <tr>
 		<th>Altitude</th>
-		<td>Slider or number box.  The number box has up and down arrows when selected.</td>
-		<td>Turn mouse wheel when info bar listing home planet appears.</td>
-		<td>Distance from Home Planet's center.  Unit is Home Planet's radius.</td>
+		<td>Slider or number box.  <apan class="long">The number box has up and down arrows when selected.</span></td>
+		<td>Turn mouse wheel on home planet.</td>
+		<td>Distance from Home Planet's center.  <span class="long">Unit is Home Planet's radius.</span></td>
 	  </tr>
 	  <!--
 	  <tr class="advanced">
@@ -386,9 +407,11 @@
 		</th>
 		<td>Sliders and number boxes</td><td></td>
 		<td>
-		  More accurate for setting location on planet than dragging on the planet.
-		  <p>Useful for <a href="./stargazing.html"> stargazing</a> if you want to
-		  view the sky from a specific place.
+		  More accurate than dragging on planet.
+		  <span class="long">
+			<p>Useful for <a href="./stargazing.html"> stargazing</a> if you want to
+			view the sky from a specific place.
+		  </span>
 		</td>
 	  </tr>
 	  <tr class="advanced">
@@ -449,10 +472,11 @@
 
 <h4><a name="view">View</a>
 <input type="button" id="toggleAdvanced-view" class="toggleAdvanced" value="Basic">
+  <input type="button" id="toggleShortLong-view" value="Short">
 </h4>
 
 <div id="view-div">
-
+<div class="long">
   The View data consists of:
 <ul>
   <li>The View Point (point at the center of the planetarium window),
@@ -468,6 +492,7 @@
 	something, then as time goes by it stays at the same place on (or
 	off) screen, with its north pole pointing in the same direction.
 </ul>
+</div>
 
 <table class="summary">
 	  <tr>
@@ -480,24 +505,30 @@
 		<th>View Point<br>(Point at center of planetarium window)</th>
 		<td></td>
 		<td>
-		  Left mouse or one-finger drag anywhere off of home planet and trackball.
-		  <p>Left drag on trackball will change it faster.
+		  Left drag anywhere off of home planet and trackball.
+		  Left drag on trackball will change it faster.
+		  <div class="long">
 		  <p>While dragging, a white cross will
 			appear in the middle of the screen, in case you want to
 			put something there.
+		  </div>
 		</td>
-		<td>Equatorial coordinates of view point are shown on "View" line.<br>
-		  RA = "Right Ascension" = sky version of longitude<br>
-		  D = Dec = Declination = sky version of latitude </td>
+		<td>Equatorial coordinates of view point are shown on "View" line.
+		  <span class="long"><br>
+			RA = "Right Ascension" = sky version of longitude<br>
+			D = Dec = Declination = sky version of latitude
+		  </span>
+		</td>
 	  </tr>
 	  <tr>
 		<th>Look At<br>(a moon or planet)</th>
 		<td>"Look At" drop menu.</td>
 		<td></td>
-		<td>Bring selected planet to center of Planetarium window,
-		  with its north pole pointing up. <p><b>The planet you are looking at
+		<td>Bring selected planet to center of Planetarium window.
+		  <span class="long">Its north pole will point up. <p><b>The planet you are looking at
 			  may be behind your home planet!</b>
-		  <p>Use the mouse wheel or touch to scroll the menu.
+			<p>Use the mouse wheel or touch to scroll the menu.
+		  </span>
 		</td>
 	  </tr>
 	  <tr>
@@ -506,31 +537,34 @@
 		<td></td>
 		<td>Tracking Stars keeps the view point the same
 		  as time passes.
-		  <p>Tracking a moon or planet or Sun keeps that object at the
-		  same point on or off screen.
-		  <p><b>If you change planets using the Planet drop menu</b> on the Control Panel,
-			<b>the tracked planet, not the Sun,</b> will
-			stay in the same place on or off screen.
-		  <p><b>Don&lsquo;t forget to set &ldquo;Track&rdquo; to
+		  <p>Tracking a moon, planet, or the Sun keeps it at the
+			same point on or off screen.
+			<div class="long">
+			  <p><b>If you change planets using the Planet drop menu</b> on the Control Panel,
+				<b>the tracked planet, not the Sun,</b> will
+				stay in the same place on or off screen.
+			  <p>Use the mouse wheel or touch to scroll the menu.
+			</div>
+		  <p><b>Set &ldquo;Track&rdquo; to
 			  &ldquo;None&rdquo; when done tracking!!</b>
-		  <p>Use the mouse wheel or touch to scroll the menu.
 		</td>
 	  </tr>
 	  <tr>
-		<th>Zoom<br>
-		  (Screen Magnification)</th>
+		<th>Zoom</th>
 		<td>Slider and number box</td>
 		<td>Turn mouse wheel when the mouse is <i>not</i> over your home planet</td>
-		<td>Increasing zoom increases screen refresh rate.<br>
-		  That causes the Planetarium to use more of your computer&lsquo;s power.
+		<td>Increasing zoom uses more of your computer&lsquo;s power.
+		  <div class="long">That&rsquo;s because it increases the screen refresh rate
+			to keep motions smooth.
+		  <p>Increasing zoom is like increasing the power of the telescope you are looking through.</div>
 		</td>
 	  </tr>
 	  <tr>
 		<th>Roll</th>
 		<td>Slider and number box</td>
-		<td>Left-drag the mouse along the very bottom of the Planetarium window.</td>
+		<td>Left-drag along the very bottom of the Planetarium window.</td>
 		<td>
-		  Roll is an angle defining the direction of "up".
+		  An angle defining the direction of "up".
 		</td>
 	  </tr>
 	  <tr class="advanced">
@@ -595,7 +629,9 @@
 </div>
 
 <h4>Date and Time
-<input type="button" id="toggleAdvanced-datetime" class="toggleAdvanced" value="Basic">
+  <input type="button" id="toggleAdvanced-datetime" class="toggleAdvanced" value="Basic">
+  <input type="button" id="toggleShortLong-datetime" value="Short">
+
 </h4>
 
 <div id="datetime-div">
@@ -609,22 +645,23 @@
 	  <tr>
 		<th>Time settings</th>
 		<td>
-		  Planetarium Date and Time. It should be obvious how to set
+		  Planetarium Date and Time.
+		  <span class="long">It should be obvious how to set
 		  most of these.
 		  <br>The arrows to the right and left
 		  of the months drop menu will move you forward or back through the
-		  months.
+		  months.</span>
 		  <br>A day is ALWAYS 24 hours!  If changing by a day
 		  crosses between summer and winter time, both the hour and the
-		  offset from UTC, which appears after the word "Local",
+		  offset from UTC<span class="long">, which appears after the word "Local",</span>
 		  will change.
 		</td>
 	  </tr>
 	  <tr>
 		<th>Use Real Time</th>
 		<td>
-		  Set planetarium date and time from computer's date and time.<br>
-		  Does not change the timezone.
+		  Set planetarium date and time from computer's date and time.
+		  <span class="long"><br> Does not change the timezone.</span>
 		</td>
 	  </tr>
 	  <tr>
@@ -642,15 +679,19 @@
 		  (UTC &plus;)
 		</th>
 		<td>In case you weant a timezone other than UTC or Local.
-		  <p>"Use Real Time" does not change this.
-		  <p>If this value is non-zero, "Toggle UTC" will set UTC time.
+		  <div class="long">
+			<p>"Use Real Time" does not change this.
+			<p>If this value is non-zero, "Toggle UTC" will set UTC time.
+		  </div>
 		</td>
 	  </tr>
 	  <tr class="advanced">
 		<th>Clock Running/Stopped</th>
-		<td>Stopping the clock is useful if you have some setup that
-		  must be done at or near a particular time.
-		  <p>"Use Real Time" will start the clock if it is stopped.
+		<td>Toggle.  "Use Real Time" will start the clock if it is stopped.
+		  <div class="long">
+			<p>Stopping the clock is useful if you have some setup that
+			must be done at or near a particular time.
+		  </div>
 		</td>
 	  </tr>
 	</table>
@@ -658,34 +699,38 @@
 
 <h4>Planet Max Magnification
 <input type="button" id="toggleAdvanced-maxmag" class="toggleAdvanced" value="Basic">
+  <input type="button" id="toggleShortLong-maxmag" value="Short">
 
 </h4>
 
 <div id="maxmag-div">
-	This section mainly covers how planets will
-	appear larger than they should in different situations.
+  <p>If you put the mouse on a planet or moon, the last item in the info
+	bar, such as "(4.3x)", shows how much it is being
+	magnified at that time, above and beyond zoom.
 
-   <p>There are two reasons why we need to magnify planets
-	in order to see them well.
-	<ul>
-	  <li>A planet on a
-		computer screen is nowhere near as bright as a planet in the sky.
-	  <li>At zoom 1, we are cramming a very big piece of sky into the
-		planetarium screen.  Zoom 20 would give something more like
-		real size, but then we would not see enough of the sky to make
-		out the constellations.
-	</ul>
+	<div class="long">
+	  This section mainly covers how planets will
+	  appear larger than they should in different situations.
 
-<p>By default, the magnification settings apply when a planet or moon
-  is far away and there is no zoom.  As we approach an object or zoom
-  increases, its magnification is reduced until it reaches 1.0.  A
-  negative side effect of changing magnification this way is to reduce
-  the difference in size between nearby and distant objects.  If you
-  don't want that, there is a setting under Options that sets
-  magnification to be the value shown. adjusted only for zoom.
-<p>If you put the mouse on a planet or moon, the last item in the info
-  bar, such as "(4.3x)", shows how much it is being
-  magnified <i>now</i>, above and beyond zoom.
+	  <p>There are two reasons why we need to magnify planets
+		in order to see them well.
+		<ul>
+		  <li>A planet on a
+			computer screen is nowhere near as bright as a planet in the sky.
+		  <li>At zoom 1, we are cramming a very big piece of sky into the
+			planetarium screen.  Zoom 20 would give something more like
+			real size, but then we would not see enough of the sky to make
+			out the constellations.
+		</ul>
+
+	  <p>By default, the magnification settings apply when a planet or moon
+		is far away and there is no zoom.  As we approach an object or zoom
+		increases, its magnification is reduced until it reaches 1.0.  A
+		negative side effect of changing magnification this way is to reduce
+		the difference in size between nearby and distant objects.  If you
+		don't want that, there is a setting under Options that sets
+		magnification to be the value shown. adjusted only for zoom.
+	</div>
 
 	<table class="summary">
 	  <tr>
@@ -734,11 +779,8 @@
 </h4>
 
 <div id="stars-div">
-	These are settings for star brightness and color intensity.  You
-	probably won't want to use them very often, so they are
-	"advanced".
 
-<p>Viewed from the surface of the Earth, with default color intensity,
+<p>Viewed from the surface of the Earth, with default color level,
   star colors should be about as they appear from Earth.  Viewed from
   space, stars will appear bluer, because the Earth's atmosphere absorbs
   about half of their blue light.
@@ -834,6 +876,7 @@
 
 	<h4><a name="information">Information</a>
 	  <input type="button" id="toggleAdvanced-information" class="toggleAdvanced" value="Basic">
+	  <input type="button" id="toggleShortLong-information" value="Short">
 
 	</h4>
 How to get information about what you are seeing.
@@ -892,29 +935,33 @@ How to get information about what you are seeing.
 		<td>Button</td>
 		<td></td>
 		<td>
-		  Annotations are messages that appear at lower left.  There are three levels.
-		  <ul class="condensed_list">
-			<li>
-			  <code>NONE</code> &ndash; no annotations.
-			</li>
-			<li>
-			  <code>WARN</code> &ndash; only annotations needed for the user to
-			  understand what is happening.  For example, there are
-			  annotations to tell you when a jaunt has really started
-			  and when it ends.
-			</li>
-			<li>
-			  <code>ALL</code> &dash; also annotations that tell about mouse events
-			  and touches.  These help some one watching a
-			  video understand what is happening in the planetarium.
-			</li>
+		  Annotations are messages that appear at lower left.
+		  <div class="long">
+			There are three levels.
+			<ul class="condensed_list">
+			  <li>
+				<code>NONE</code> &ndash; no annotations.
+			  </li>
+			  <li>
+				<code>WARN</code> &ndash; only annotations needed for the user to
+				understand what is happening.  For example, there are
+				annotations to tell you when a jaunt has really started
+				and when it ends.
+			  </li>
+			  <li>
+				<code>ALL</code> &dash; also annotations that tell about mouse events
+				and touches.  These help some one watching a
+				video understand what is happening in the planetarium.
+			  </li>
+			</ul>
+		  </div>
 		</td>
 	  </tr>
 	  <tr class="advanced">
 		<th>Trackball On/Off</th>
 		<td>Button</td>
 		<td></td>
-		<td>Toggles the Trackball at upper left of the planetarium window.</td>
+		<td>Toggles whether the Trackball appears at upper left.</td>
 	  </tr>
 
 	  <tr class="advanced">
@@ -958,6 +1005,7 @@ How to get information about what you are seeing.
 
 <h4><a name="options">Options</a>
 <input type="button" id="toggleAdvanced-options" class="toggleAdvanced" value="Basic">
+  <input type="button" id="toggleShortLong-options" value="Short">
 
 </h4>
 
@@ -1229,71 +1277,71 @@ How to get information about what you are seeing.
 
 	  }
 
-	  let advancedOnJSON =
-		  localStorage.getItem( 'quickref_advanced' );
-	  let advancedOn = ( advancedOnJSON && JSON.parse( advancedOnJSON ) ) || {};
-	  if ( ! isObject( advancedOn ) ) advancedOn = {};
+	  function setupAdvanced() {
 
-	  function setAdvanced( section, value ) {
+		  let advancedOnJSON =
+			  localStorage.getItem( 'quickref_advanced' );
+		  let advancedOn = ( advancedOnJSON && JSON.parse( advancedOnJSON ) ) || {};
+		  if ( ! isObject( advancedOn ) ) advancedOn = {};
 
-		  let root = document.getElementById( section + '-div' );
-		  if ( root === null ) return;
+		  function setAdvanced( section, value ) {
 
-		  let advanced = root.getElementsByClassName( 'advanced' );
-		  let display = 'none';
+			  let root = document.getElementById( section + '-div' );
+			  if ( root === null ) return;
 
-		  for ( let idx = 0; idx < advanced.length; idx ++ ) {
+			  let advanced = root.getElementsByClassName( 'advanced' );
+			  let display = value ? 'inline' : 'none';
 
-			  if ( value ) {
+			  for ( let idx = 0; idx < advanced.length; idx ++ ) {
 
-				  switch ( advanced[ idx ].tagName.toLowerCase() ) {
+				  if ( value ) {
 
-				  case 'tr':
-					  display = 'table-row';
-					  break;
+					  switch ( advanced[ idx ].tagName.toLowerCase() ) {
 
-				  case 'table':
-					  display = 'table';
-					  break;
+					  case 'tr':
+						  display = 'table-row';
+						  break;
 
+					  case 'table':
+						  display = 'table';
+						  break;
+
+					  }
 				  }
+				  advanced[ idx ].style.display = display;
+
 			  }
-			  advanced[ idx ].style.display = display;
+			  let button = document.getElementById( "toggleAdvanced-" + section );
+			  if ( button ) {
 
-		  }
-		  let button = document.getElementById( "toggleAdvanced-" + section );
-		  if ( button ) {
+				  button.value = value ? 'Advanced' : 'Basic';
+				  button.style[ 'background-color' ] =
+					  value ? 'hsl( 32, 7.6%, 40%)' : 'hsl( 98, 17.2%, 40% )';
 
-			  button.value = value ? 'Advanced' : 'Basic';
-			  button.style[ 'background-color' ] =
-				  value ? 'hsl( 32, 7.6%, 40%)' : 'hsl( 98, 17.2%, 40% )';
-
-		  }
-
-	  }
-
-	  function toggleAdvanced( section ) {
-
-		  let value = advancedOn[ section ] !== 'true';
-		  setAdvanced( section, value );
-		  advancedOn[ section ] = value ? 'true' : 'false';
-
-		  localStorage.setItem( 'quickref_advanced', JSON.stringify( advancedOn ) );
-
-	  }
-
-	 function  enableToggleAdvanced( section ) {
-
-		  const toggle = document.getElementById( 'toggleAdvanced-' + section );
-		  if ( toggle ) {
-
-			  toggle.addEventListener( 'click', x => toggleAdvanced( section ), false );
+			  }
 
 		  }
 
-	  }
+		  function toggleAdvanced( section ) {
 
-	  window.onload = function () {
+			  let value = advancedOn[ section ] !== 'true';
+			  setAdvanced( section, value );
+			  advancedOn[ section ] = value ? 'true' : 'false';
+
+			  localStorage.setItem( 'quickref_advanced', JSON.stringify( advancedOn ) );
+
+		  }
+
+		  function  enableToggleAdvanced( section ) {
+
+			  const toggle = document.getElementById( 'toggleAdvanced-' + section );
+			  if ( toggle ) {
+
+				  toggle.addEventListener( 'click', x => toggleAdvanced( section ), false );
+
+			  }
+
+		  }
 
 		  enableToggleAdvanced( 'location' );
 		  enableToggleAdvanced( 'view' );
@@ -1308,6 +1356,145 @@ How to get information about what you are seeing.
 			  if ( value === 'true' ) setAdvanced( section, true );
 
 		  } );
+
+	  }
+
+	  function setupShortLong() {
+
+		  let shortLongJSON =
+			  localStorage.getItem( 'quickref_shortLong' );
+		  let shortLong = ( shortLongJSON && JSON.parse( shortLongJSON ) ) || {};
+		  if ( ! isObject( shortLong ) ) shortLong = {};
+
+		  function setShortLong( section, value ) {
+
+			  let root = document.getElementById( section + '-div' );
+			  if ( root === null ) return;
+
+			  let longElems = root.getElementsByClassName( 'long' );
+			  let shortElems = root.getElementsByClassName( 'short' );
+			  let display = 'none';
+
+			  for ( let idx = 0; idx < longElems.length; idx ++ ) {
+
+				  if ( value === 'long' ) {
+
+					  switch ( longElems[ idx ].tagName.toLowerCase() ) {
+
+					  case 'div':
+						  display = 'block';
+						  break;
+
+					  case 'tr':
+						  display = 'table-row';
+						  break;
+
+					  case 'table':
+						  display = 'table';
+						  break;
+
+					  default:
+						  display = 'inline';
+						  break;
+
+					  }
+				  }
+				  longElems[ idx ].style.display = display;
+
+			  }
+
+			  display = 'none';
+
+			  for ( let idx = 0; idx < shortElems.length; idx ++ ) {
+
+				  if ( value === 'short' ) {
+
+					  switch ( longElems[ idx ].tagName.toLowerCase() ) {
+
+					  case 'div':
+						  display = 'block';
+						  break;
+
+					  case 'tr':
+						  display = 'table-row';
+						  break;
+
+					  case 'table':
+						  display = 'table';
+						  break;
+
+					  default:
+						  display = 'inline';
+						  break;
+
+					  }
+
+				  }
+				  longElems[ idx ].style.display = display;
+
+			  }
+
+			  let button = document.getElementById( "toggleShortLong-" + section );
+			  if ( button ) {
+
+				  button.value = value === 'short' ? 'Short' : 'Long';
+				  button.style[ 'background-color' ] =
+					  value === 'short'
+					  ? 'hsl( 32, 7.6%, 40%)' : 'hsl( 98, 17.2%, 40% )';
+
+			  }
+
+		  }
+
+		  function toggleShortLong( section ) {
+
+			  let value = shortLong[ section ] === 'short' ? 'long' : 'short';
+			  setShortLong( section, value );
+			  shortLong[ section ] = value;
+
+			  localStorage.setItem( 'quickref_shortLong', JSON.stringify( shortLong ) );
+
+		  }
+
+		  function  enableToggleShortLong( section ) {
+
+			  // Initialize
+			  if ( ! Object.hasOwn( shortLong, section ) ) {
+
+				  shortLong[ section ] = 'short';
+
+			  }
+
+			  setShortLong( section, shortLong[ section ] );
+
+
+			  const toggle = document.getElementById( 'toggleShortLong-' + section );
+			  if ( toggle ) {
+
+				  toggle.addEventListener( 'click', x => toggleShortLong( section ), false );
+
+			  }
+
+		  }
+
+		  enableToggleShortLong( 'elements' );
+		  enableToggleShortLong( 'controlpanel' );
+		  enableToggleShortLong( 'location' );
+		  enableToggleShortLong( 'view' );
+		  enableToggleShortLong( 'datetime' );
+		  enableToggleShortLong( 'maxmag' );
+		  enableToggleShortLong( 'stars' );
+		  enableToggleShortLong( 'information' )
+;		  enableToggleShortLong( 'options' );
+
+		  localStorage.setItem( 'quickref_shortLong', JSON.stringify( shortLong ) );
+
+	  }
+
+	  window.onload = function () {
+
+		  setupAdvanced();
+		  setupShortLong();
 
 	  };
     </script>
