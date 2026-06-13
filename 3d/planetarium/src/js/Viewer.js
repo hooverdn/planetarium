@@ -315,57 +315,15 @@ class Viewer {
 
 	}
 
-	resolveJauntSpeed( oldHomePlanet, destPlanet ) {
+	resolveJauntSpeed( distanceInAU ) {
 
 		let jauntSpeed = ssettings.get( 'location', 'jauntSpeed' );
 
 		if ( jauntSpeed == 0 ) return 100000;
 
-		let resolved;
-
-		if ( destPlanet.parentPlanet === oldHomePlanet ||
-			 oldHomePlanet.parentPlanet === destPlanet ||
-			 ( oldHomePlanet.parentPlanet &&
-			   ( oldHomePlanet.parentPlanet === destPlanet.parentPlanet ) ) ) {
-
-			if ( destPlanet === moons.callisto || oldHomePlanet === moons.callisto )
-				resolved = 0.2;
-			else if ( destPlanet === moons.iapetus || oldHomePlanet === moons.iapetus )
-				resolved = 0.5;
-			else if ( destPlanet === moons.margaret || oldHomePlanet === moons.margaret )
-				resolved = 1.0;
-			else
-				resolved = 0.1;
-
-		} else {
-
-			const destIsInner = destPlanet === planets.sun || destPlanet.isInnerPlanet();
-			const homeIsInner = oldHomePlanet === planets.sun || oldHomePlanet.isInnerPlanet();
-
-			if ( destIsInner && homeIsInner )
-				resolved = 100;
-
-			else if ( destPlanet === planets.uranus ||
-				 destPlanet === planets.neptune ||
-				 oldHomePlanet === planets.uranus ||
-				 oldHomePlanet === planets.neptune ||
-				 destPlanet.parentPlanet === planets.uranus ||
-				 destPlanet.parentPlanet === planets.neptune ||
-				 oldHomePlanet.parentPlanet === planets.uranus ||
-				 oldHomePlanet.parentPlanet === planets.neptune )
-				resolved = 1000;
-
-			else if ( destPlanet === planets.jupiter ||
-					  destPlanet === planets.saturn ||
-					  oldHomePlanet === planets.jupiter ||
-					  oldHomePlanet === planets.saturn ||
-					  destPlanet.parentPlanet === planets.jupiter ||
-					  destPlanet.parentPlanet === planets.saturn ||
-					  oldHomePlanet.parentPlanet === planets.jupiter ||
-					  oldHomePlanet.parentPlanet === planets.saturn )
-				resolved = 500;
-
-		}
+		let resolved = distanceInAU < 1
+			? 100 * Math.pow( distanceInAU, 0.99 )
+			: 100 * Math.sqrt( distanceInAU );
 
 		return Math.round( 100 * resolved * jauntSpeed ) / 100;
 
@@ -594,8 +552,7 @@ class Viewer {
 
 	setHomePlanetSlowJaunt( oldHomePlanet, newHomePlanet, touch ) {
 
-		let oldJauntSpeed =
-			this.resolveJauntSpeed( oldHomePlanet, newHomePlanet );
+		let oldJauntSpeed = 0.0;
 
 		let fromName = oldHomePlanet.name;
 		let toName = newHomePlanet.name;
@@ -645,6 +602,7 @@ class Viewer {
 
 		const distanceToNewPlanet = oldCameraWPos.distanceTo( wPosNew ) - newRadius;
 		newAltitude = Math.min( newAltitude, 0.95 * distanceToNewPlanet / newRadius + 1.0 );
+		const distanceToNewPosition = distanceToNewPlanet - newAltitude * newRadius;
 
 		if ( newHomePlanet.parentPlanet ) {
 
@@ -710,7 +668,7 @@ class Viewer {
 		this.slowJauntIntervalId = setInterval( () => {
 
 			let jauntSpeed =
-				this.resolveJauntSpeed( oldHomePlanet, newHomePlanet );
+				this.resolveJauntSpeed( distanceToNewPosition / 100 );
 			if ( jauntSpeed !== oldJauntSpeed && jauntSpeed < 100000 ) {
 
 				// changed, not instant
