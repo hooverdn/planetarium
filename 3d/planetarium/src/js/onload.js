@@ -179,6 +179,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		let top = undefined;
 		let y = undefined;
 		const controls = document.getElementById( 'controls' );
+
 		controls.addEventListener( 'pointerdown', function ( ev ) {
 
 			controls.style.cursor = 'grabbing';
@@ -198,6 +199,8 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 			const dy = ev.clientY - y;
 			controls.scrollTop = top - dy;
+			localStorage.cp_scrollTop = controls.scrollTop;
+
 			API.annotate( 'Left pointer drag', 'quickfade' );
 
 		}
@@ -211,6 +214,17 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			controls.removeEventListener( 'pointercancel', pointerUpHandler, { passive: true } );
 
 		}
+
+		controls.scrollTop = localStorage.cp_scrollTop || 0;
+		top = controls.scrollTop;
+
+		// Mobile Safari needs more than 0.5 sec.
+		setTimeout( () => {
+
+			controls.scrollTop = localStorage.cp_scrollTop || 0;
+			top = controls.scrollTop;
+
+		}, 1000 );
 
 	}
 
@@ -276,11 +290,18 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		warning.style.display = 'block';
 
 		let warningAccepted = localStorage.getItem( 'warningAccepted' ) === 'true';
+		let firstTime = true;
 		enableButton( 'continue', function () {
 
 			warning.style.display = 'none';
 			document.body.style.overflow = 'hidden';
-			doOnload();
+
+			if ( firstTime ) {
+
+				doOnload();
+				firstTime = false;
+
+			}
 
 		} );
 
@@ -336,9 +357,12 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 	}
 
-	function enableExpandButton( buttonId, rootId ) {
+	function setupExpandButtons() {
 
-		enableButton( buttonId, function ( ev ) {
+		const cp_expandedJSON = localStorage.cp_expanded;
+		const cp_expanded = cp_expandedJSON ? JSON.parse( cp_expandedJSON ) : {};
+
+		function toggleExpand( buttonId, rootId ) {
 
 			let button = document.getElementById( buttonId );
 			button.value = button.value === '+' ? '-' : '+';
@@ -348,6 +372,37 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 			for ( let idx = 0; idx < advanced.length; idx ++ ) {
 
 				advanced[ idx ].style.display = display;
+
+			}
+
+			cp_expanded[ rootId ] = display;
+			localStorage.cp_expanded = JSON.stringify( cp_expanded );
+
+		}
+
+		function enableExpandButton( buttonId, rootId ) {
+
+			enableButton( buttonId, function ( ev ) {
+
+				toggleExpand( buttonId, rootId );
+
+			} );
+
+		}
+
+		enableExpandButton( 'location-button', 'location' );
+		enableExpandButton( 'view-button', 'view' );
+		enableExpandButton( 'datetime-button', 'datetime' );
+		enableExpandButton( 'planets-button', 'planets' );
+		enableExpandButton( 'stars-button', 'stars' );
+		enableExpandButton( 'information-button', 'information' );
+		enableExpandButton( 'options-button', 'options' );
+
+		Object.entries( cp_expanded ).forEach( ( [ key, value ] ) => {
+
+			if ( value !== 'none' ) {
+
+				toggleExpand( key + '-button', key );
 
 			}
 
@@ -364,7 +419,6 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		}
 
-		setupControlPanelDrag();
 		drawCrosshairs();
 
 		if ( localStorage.getItem( 'masterMode' ) === 'true' ) {
@@ -380,13 +434,7 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 
 		HtmlView.init();
 
-		enableExpandButton( 'location-button', 'location' );
-		enableExpandButton( 'view-button', 'view' );
-		enableExpandButton( 'datetime-button', 'time' );
-		enableExpandButton( 'planets-button', 'planets' );
-		enableExpandButton( 'stars-button', 'stars' );
-		enableExpandButton( 'information-button', 'information' );
-		enableExpandButton( 'options-button', 'options' );
+		setupExpandButtons();
 
 		addListenerById(
 			'planet', input, () => HC.updateValue( 'location', 'planet' ) );
@@ -902,6 +950,8 @@ if ( ! WEBGL.isWebGLAvailable() ) {
 		} );
 
 		init( window, isMobile, isAndroid, isApple );
+
+		setupControlPanelDrag();
 
 		HtmlView.initValuesCallback = function () {
 
