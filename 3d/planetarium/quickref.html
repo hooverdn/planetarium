@@ -50,12 +50,15 @@
   <input type="button" id="toggleShortLong-elements" value="Short">
 </h2>
 
-<div id="elements-div">
-  <div class="long" >
 	  Whatever you can do using only a pointer &ndash; mouse, mouse
 	  equivalent, or touch &ndash; and with the onscreen controls and the
 	  trackball.
 
+	<div id="elements-div">
+	<div class="short">
+	<p>To use a pointer other than a 3-button mouse, expand this section and read "Pointers".
+	</div>
+	<div class="long" >
 	  <h3><a name="pointers">Pointers</a></h3>
 
 	  Here is a summary of how to use various kinds of pointer to get
@@ -134,8 +137,8 @@
 		  </tr>
 		  <tr>
 			<th>Home Planet</th> <td>Drop menu<br> With a button (&#x25bc;
-			&#x25b2;) on each side</td> <td>Set new Home Planet<br>
-			Decrease or increase altitude</td>
+			&#x25b2;) on each side</td> <td>Set new Home Planet.<br>
+			Decrease or increase altitude above current Home Planet.</td>
 		  </tr>
 		  <!--
 			  <tr>
@@ -186,7 +189,7 @@
 			<td>Direction away from home planet&rsquo;s parent.</td>
 		  </tr>
 		  <tr>
-			<th>Small white dots</th><td>Home planet's siblings.</td>
+		<th>Small white dots</th><td>Home planet&rsquo;s siblings.</td>
 		  </tr>
 		  <tr>
 			<th>Big blue dot</th><td>Home planet</td>
@@ -287,7 +290,7 @@
   Your Location data consists of:
   <ul>
   <li>Your Home Planet.
-  <li>Your Altitude (distance from Home Planet's surface), as a number
+	<li>Your Altitude (distance from Home Planet&rsquo;s surface), as a number
 	of radii of the planet.  Planets are not perfectly round, so this
 	is an average radius.
   <li>The point on the planet below you, given by its longitude and latitude.
@@ -334,10 +337,10 @@
 		  <p>By default, you will jaunt at a speed that depends on
 			your planets or moons of origin and destination &ndash; so
 			you can enjoy the trip without it taking too long.
-			There is an advanced setting that gives you some control of your
-			travel speed.
+			There is an advanced Location setting that gives you some
+			control of your travel speed.
 		  <p>To help avoid unintentional jaunting, a warning will appear 1 second
-			before the jaunt starts.  If you don't want to jaunt, lift your finger,
+			before the jaunt starts.  If you don&rsquo;t want to jaunt, lift your finger,
 			release the mouse button, or move the mouse.
 		  <p>A jaunt in progress will be canceled if you change planets on the
 		  control panel, start a new jaunt by clicking on another
@@ -382,7 +385,7 @@
 		<th>Altitude</th>
 		<td>Slider or number box.  <apan class="long">The number box has up and down arrows when selected.</span></td>
 		<td>Turn mouse wheel on home planet.</td>
-		<td>Distance from Home Planet's center.  <span class="long">Unit is Home Planet's radius.</span></td>
+		<td>Distance from Home Planet&rsquo;s center.  <span class="long">Unit is Home Planet&rsquo;s radius.</span></td>
 	  </tr>
 	  <!--
 	  <tr class="advanced">
@@ -660,7 +663,7 @@
 	  <tr>
 		<th>Use Real Time</th>
 		<td>
-		  Set planetarium date and time from computer's date and time.
+		  Set planetarium date and time from computer&rsquo;s date and time.
 		  <span class="long"><br> Does not change the timezone.</span>
 		</td>
 	  </tr>
@@ -728,7 +731,7 @@
 		increases, its magnification is reduced until it reaches 1.0.  A
 		negative side effect of changing magnification this way is to reduce
 		the difference in size between nearby and distant objects.  If you
-		don't want that, there is a setting under Options that sets
+		don&rsquo;t want that, there is a setting under Options that sets
 		magnification to be the value shown. adjusted only for zoom.
 	</div>
 
@@ -755,7 +758,7 @@
 	  </tr>
 	  <tr>
 		<th>Other Moons</th>
-		<td>All moons except Earth's moon.
+		<td>All moons except Earth&rsquo;s moon.
 		</td>
 	  </tr>
 	  <tr class="advanced">
@@ -782,7 +785,7 @@
 
 <p>Viewed from the surface of the Earth, with default color level,
   star colors should be about as they appear from Earth.  Viewed from
-  space, stars will appear bluer, because the Earth's atmosphere absorbs
+  space, stars will appear bluer, because the Earth&rsquo;s atmosphere absorbs
   about half of their blue light.
 
 	<table class="summary advanced">
@@ -884,7 +887,7 @@ How to get information about what you are seeing.
 <div id="information-div">
 <p>
   <ul>
-	<li>Points above the planet's equator will have D > 0&deg;.
+	<li>Points above the planet&rsquo;s equator will have D > 0&deg;.
 	  Its north pole will have D = 90&deg;.
 	<li>The gold line with RA = 0&deg; is the one that contains the
 	  point where <i>Earth&lsquo;s</i> ecliptic crossed Earth&lsquo;s
@@ -902,7 +905,7 @@ How to get information about what you are seeing.
 		<th>Lines</th>
 		<td>Lines button</td>
 		<td></td>
-		<td>Planet's ecliptic (plane of its orbit around the Sun) is
+		<td>Planet&rsquo;s ecliptic (plane of its orbit around the Sun) is
 		  <b style="color:#600060;">purple</b>.<p>  Equator and lines
 		  of RA = 0&deg; and RA = 180&deg; are <b style="color: #999900;">gold</b>.<p>  Other
 		  lines of Right Ascension (RA, "sky longitude") and
@@ -972,7 +975,7 @@ How to get information about what you are seeing.
 		  a) as magnitude &ndash; smaller is brighter; negative is possible;
 		  <br>b) as intensity &ndash; bigger is brighter; adding
 		  intensities of several stars gives a measure of their total brightness.
-		  <p>Planets: name, distance from viewer to planet's surface,
+		  <p>Planets: name, distance from viewer to planet&rsquo;s surface,
 			in AU (Astronomical Units) or km, how much the planet is
 			magnified compared to distances between planets and moons.
 		  <p>1 AU = average distance of Earth from Sun, about 150
@@ -1067,8 +1070,8 @@ How to get information about what you are seeing.
 			  <li>
 				If the Home Planet is Earth (Moon), then the Moon
 				(Earth) will be magnified by the amount on that row.
-				(Hence, from the Earth's surface, the Moon
-				will look to be the same size as the Sun.)
+				(Hence, from the Earth&rsquo;s surface, the Moon
+				will look to be about the same size as the Sun.)
 			  </li>
 			  <li>
 				All other planets, including Earth, if neither it nor
@@ -1076,7 +1079,7 @@ How to get information about what you are seeing.
 				amount on the Planets line.
 			  </li>
 			  <li>
-				All moons, except Earth's Moon,
+				All moons, except Earth&rsquo;s Moon,
 				will be magnified by the amount on the Other Moons line.
 			  </li>
 			</ol>
@@ -1151,16 +1154,16 @@ How to get information about what you are seeing.
 	  </tr>
 	  <tr>
 		<th>Star, Planet, and Constellation Labels</th>
-		<td>Focus any element that doesn't take text input and press <code>L</code>.</td>
+		<td>Focus any element that doesn&rsquo;t take text input and press <code>L</code>.</td>
 	  </tr>
 	  <tr>
 		<th>Change Star Label Color Scheme</th>
-		<td>Focus any element that doesn't take text input and press <code>C</code>.</td>
+		<td>Focus any element that doesn&rsquo;t take text input and press <code>C</code>.</td>
 	  </tr>
 	  <!--
 	  <tr>
 		<th>Stop or Start Clock</th>
-		<td>Focus any element that doesn't take text input and press <codeT</code>.</td>
+		<td>Focus any element that doesn&rsquo;t take text input and press <codeT</code>.</td>
 	  </tr>
 	  -->
 	</table>
@@ -1409,7 +1412,7 @@ How to get information about what you are seeing.
 
 				  if ( value === 'short' ) {
 
-					  switch ( longElems[ idx ].tagName.toLowerCase() ) {
+					  switch ( shortElems[ idx ].tagName.toLowerCase() ) {
 
 					  case 'div':
 						  display = 'block';
@@ -1430,7 +1433,7 @@ How to get information about what you are seeing.
 					  }
 
 				  }
-				  longElems[ idx ].style.display = display;
+				  shortElems[ idx ].style.display = display;
 
 			  }
 
