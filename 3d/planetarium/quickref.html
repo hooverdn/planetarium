@@ -45,8 +45,14 @@
 
 	<h1 style="margin-top: .5ex">Quick Reference</h2>
 
+	<p>Below, a button that says
+	<input type="button" value="Short" style="background-color: hsl( 32, 7.6%, 40%);">
+indicates brief explanations for that section.
+	<p>Pressing the button changes it to <input type="button" value="Long" style="background-color: hsl( 98, 17.2%, 40% );"> and shows fuller explanations,
+more like an actual manual.
+
 <h2>
-  The Elements
+  The <a name="elements">Elements</a>
   <input type="button" id="toggleShortLong-elements" value="Short">
 </h2>
 
@@ -140,13 +146,6 @@
 			&#x25b2;) on each side</td> <td>Set new Home Planet.<br>
 			Decrease or increase altitude above current Home Planet.</td>
 		  </tr>
-		  <!--
-			  <tr>
-			<th>&#x25bc; &#x25b2;</th>
-			<td>Buttons on each side of Home Planet menu</td>
-			<td>Decrease/increase altitude</td>
-			  </tr>
-			  -->
 		  <tr>
 			<th>Fixed/Floating</th>
 			<td>Button</td>
@@ -156,7 +155,7 @@
 		  <tr>
 			<th>Real Time</th><td>Button</td>
 			<td>Set current date-time, by default in
-			  user&lsquo;s local time, with clock runnint</td>
+			  user&lsquo;s local time, with clock running</td>
 		  </tr>
 		  <tr>
 			<th>Date-Time</th>
@@ -213,7 +212,7 @@
 		  </tr>
 		</table>
 
-		Note that if you are looking down at your home planet&squo;s
+		Note that if you are looking down at your home planet&rsquo;s
 		north pole. you are looking in the general direction of its
 		celestial south pole.
 
@@ -229,17 +228,9 @@
 <div class="long" >
 
 <p>
-  "Basic" describes only the items on the Control Panel that are
-  visible by default.  "Advanced" includes the items that appear when
-  you click the "&plus;" buttons beside the section headings on the
-  Control Panel.  <!-- An exception is the "Audio" section, which does not
-  appear at all unless it is requested under "Options". -->
-</p>
-
-<p>
   The instructions below assume that you have a standard 3-button mouse
   (two buttons and a mouse wheel) or a touch screen.  If that is not
-  what you have, see <a href="#pointers">Pointers</a>, above.
+what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elements">Elements</a>.
 </p>
 
 <h3>
@@ -266,7 +257,7 @@
 	  <tr>
 		<th>Restore All Defaults</th>
 		<td>Reset all control settings to their original values,<br>
-		  <i>except</i> for those under "Options".</td>
+		  <b>except for</b> those under "Options".</td>
 	  </tr>
 	  <tr>
 		<th>Expand or shorten a section</th><td>Click on &plus;/&minus; button.</td>
@@ -280,6 +271,14 @@
 </div>
 
 <h3>Sections of the Control Panel</h3>
+<p>
+	For each section, "Basic" means the items that are
+  visible by default.  "Advanced" includes the items that appear when
+  you click the "&plus;" buttons beside the section heading on the
+  Control Panel.  <!-- An exception is the "Audio" section, which does not
+  appear at all unless it is requested under "Options". -->
+</p>
+
 <h4>Location
   <input type="button" id="toggleAdvanced-location" class="toggleAdvanced" value="Basic">
   <input type="button" id="toggleShortLong-location" value="Short">
@@ -385,7 +384,7 @@
 		<th>Altitude</th>
 		<td>Slider or number box.  <apan class="long">The number box has up and down arrows when selected.</span></td>
 		<td>Turn mouse wheel on home planet.</td>
-		<td>Distance from Home Planet&rsquo;s center.  <span class="long">Unit is Home Planet&rsquo;s radius.</span></td>
+		<td>Distance from Home Planet&rsquo;s surface.  <span class="long">Unit is Home Planet&rsquo;s radius.</span></td>
 	  </tr>
 	  <!--
 	  <tr class="advanced">
@@ -428,22 +427,13 @@
 		<td>Drop menu</td>
 		<td></td>
 		<td>
-		  Average speed during a jaunt.
-		  Jaunt speed will be slower near beginning and end,
-		  when there may be more to see.
-		  <p>"Normal" means:
-			<ul>
-			  <li>Jaunt speed is usually 0.1<i>c</i> among moons of
-				one mother planet (<i>c</i> = speed of light).  We use
-				a higher speed (up to 1.0<i>c</i>) for moons that are
-				distant from the mother planet.
-			  <li>100<i>c</i> between inner planets.
-			  <li>1000<i>c</i> going to or from Uranus or Neptune.
-			  <li>Otherwise, 500<i>c</i> going to or from Jupiter or Saturn.
-			</ul>
-			<p>"Half", "Double", and "Triple" mean that multiple of normal speed.
-			<p>"Instant" means that jaunting is completed immediately,
-			like ordinary planet change.
+	      Change jaunt speed. &ldquo;Instant&rdquo; means that jaunting
+		  is completed immediately,	like ordinary planet change.
+		  <div class="long">
+			Jaunt speed will be slower near beginning and end of the jaunt,
+			when there may be more to see.  The mid-jaunt speed will be
+			faster for longer jaunts and shorter for short ones.
+		  </div>
 		</td>
 	  </tr>
 	  </tr>
@@ -649,11 +639,11 @@
 		<th>Time settings</th>
 		<td>
 		  Planetarium Date and Time.
-		  <span class="long">It should be obvious how to set
+		  <div class="long">It should be obvious how to set
 		  most of these.
 		  <br>The arrows to the right and left
 		  of the months drop menu will move you forward or back through the
-		  months.</span>
+		  months.</div>
 		  <br>A day is ALWAYS 24 hours!  If changing by a day
 		  crosses between summer and winter time, both the hour and the
 		  offset from UTC<span class="long">, which appears after the word "Local",</span>
