@@ -46,9 +46,9 @@
 	<h1 style="margin-top: .5ex">Quick Reference</h2>
 
 	<p>Below, a button that says
-	<input type="button" value="Short" style="background-color: hsl( 32, 7.6%, 40%);">
+	<input type="button" value="Short" style="background-color: hsl( 98, 17.2%, 40% );">
 indicates brief explanations for that section.
-	<p>Pressing the button changes it to <input type="button" value="Long" style="background-color: hsl( 98, 17.2%, 40% );"> and shows fuller explanations,
+	<p>Pressing the button changes it to <input type="button" value="Long" style="background-color: hsl( 32, 7.6%, 40%);"> and shows fuller explanations,
 more like an actual manual.
 
 <h2>
@@ -1327,6 +1327,15 @@ How to get information about what you are seeing.
 
 		  function  enableToggleAdvanced( section ) {
 
+			  // Initialize
+			  if ( ! Object.hasOwn( advancedOn, section ) ) {
+
+				  advancedOn[ section ] = 'false';
+
+			  }
+
+			  setAdvanced( section, advancedOn[ section ] === 'true' );
+
 			  const toggle = document.getElementById( 'toggleAdvanced-' + section );
 			  if ( toggle ) {
 
@@ -1433,7 +1442,7 @@ How to get information about what you are seeing.
 				  button.value = value === 'short' ? 'Short' : 'Long';
 				  button.style[ 'background-color' ] =
 					  value === 'short'
-					  ? 'hsl( 32, 7.6%, 40%)' : 'hsl( 98, 17.2%, 40% )';
+					  ? 'hsl( 98, 17.2%, 40% )' : 'hsl( 32, 7.6%, 40%)' ;
 
 			  }
 
