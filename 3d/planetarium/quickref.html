@@ -22,7 +22,7 @@
 
 	<style>
 	  .long {
-		  background-color: hsl( 32, 7.6%, 95%);;
+		  background-color: hsl( 32, 7.6%, 91%);;
 	  }
 	</style>
   </head>
@@ -52,10 +52,11 @@
 	<h1 style="margin-top: .5ex">Quick Reference</h2>
 
 	<p>Below, a button that says
-	<input type="button" value="Short" style="background-color: hsl( 98, 17.2%, 40% );">
+	<span style="padding: 3px; color: white; background-color: hsl( 98, 17.2%, 40% );">Short</span>
 indicates brief explanations for that section.
-	<p>Pressing the button changes it to <input type="button" value="Long" style="background-color: hsl( 32, 7.6%, 40%);"> and shows fuller explanations,
-more like an actual manual.
+	<p style="margin-top: 1ex;">Pressing the button changes it to <span style="padding:3px; color: white; background-color: hsl( 32, 7.6%, 40%);">Long</span> and shows fuller explanations,
+	  more like an actual manual.  The added explanations have a
+	  <span class="long">light gray background</span>.
 
 <h2>
   The <a name="elements">Elements</a>
@@ -276,14 +277,22 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 
 </div>
 
-<h3>Sections of the Control Panel</h3>
-<p>
-	For each section, "Basic" means the items that are
-  visible by default.  "Advanced" includes the items that appear when
-  you click the "&plus;" buttons beside the section heading on the
-  Control Panel.  <!-- An exception is the "Audio" section, which does not
-  appear at all unless it is requested under "Options". -->
-</p>
+<h3> <a name="sectionsOfCp">Sections of the Control Panel</a></h3>
+
+<div class="long">
+	<p>Each section under <a href="#sectionsOfCp">Sections of the Control Panel</a>
+	  has a button that toggles between
+	  <span style="padding: 3px; color: white; background-color: hsl( 98, 17.2%, 40% );">Basic</span> and
+	  <span style="padding: 3px; color: white; background-color: hsl( 32, 7.6%, 40%);">Advanced</span>.
+	  <p style="margin-top: 1ex;"><span style="padding: 3px; color:
+	  white; background-color: hsl( 98, 17.2%, 40% );">Basic</span>
+	  means that only the items on the control panel that are always
+	  visible in that section are explained.
+		<span style="padding: 3px; color: white; background-color:
+		hsl( 32, 7.6%, 40%);">Advanced</span> means that the
+		additional items that appear when you press the
+		&ldquo;&plus;&rdquo; beside that section&rsquo;s heading in the Control Panel are also explained.
+</div>
 
 <h4>Location
   <input type="button" id="toggleAdvanced-location" class="toggleAdvanced" value="Basic">
@@ -340,7 +349,7 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 		  modified so you do not end up too close to or too far from the
 		  new planet.
 		  <p>By default, you will jaunt at a speed that depends on
-			your planets or moons of origin and destination &ndash; so
+			your planet&rsquo;s or moon&rsquo;s of origin and destination &ndash; so
 			you can enjoy the trip without it taking too long.
 			There is an advanced Location setting that gives you some
 			control of your travel speed.
@@ -468,6 +477,7 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 		  <p>By default, MS Edge does not set the correct location.
 		</td>
 	</table>
+</div>
 
 <h4><a name="view">View</a>
 <input type="button" id="toggleAdvanced-view" class="toggleAdvanced" value="Basic">
@@ -591,8 +601,8 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 		<td>Number box</td>
 		<td></td>
 		<td>
-		  Interval between screen refreshed, in milliseconds.  This is a base value.
-		  Actual time rate is this value / (zoom * time rate).
+		  Interval between screen refreshes, in milliseconds.  This is a base value.
+		  Actual refrsh interval is this value / (zoom * time rate).
 		</td>
 	  </tr>
 	  <tr class="advanced">
@@ -666,7 +676,7 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 	  <tr>
 		<th>Toggle UTC</th>
 		<td>Switch between timezone as set on computer (Local) and
-		UTC/GMT.  We show The offset from UTC when timezone is Local.</td>
+		UTC/GMT.  We show the offset from UTC when timezone is Local.</td>
 	  </tr>
 	  <tr class="advanced">
 		<th>Time Rate</th>
@@ -883,12 +893,15 @@ How to get information about what you are seeing.
 <div id="information-div">
 <p>
   <ul>
-	<li>Points above the planet&rsquo;s equator will have D > 0&deg;.
-	  Its north pole will have D = 90&deg;.
+	<li>Points north of the planet&rsquo;s equator will have D >
+	  0&deg;.  Its north pole will have D =
+	  90&deg;.  <span class="long">(D = declination = &ldquo;sky
+	  latitude&rdquo;).</span>
 	<li>The gold line with RA = 0&deg; is the one that contains the
 	  point where <i>Earth&lsquo;s</i> ecliptic crossed Earth&lsquo;s
 	  equator from south to north at about 12 noon UTC on Jan. 1,
-	  2000.
+	  2000.  <span class="long">(RA = right ascension = &ldquo;sky
+	  longitude&rdquo;).</span>
   </ul>
 	<table class="summary">
 	  <tr>
