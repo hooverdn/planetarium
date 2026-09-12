@@ -24097,3 +24097,96 @@ When set, notice is change is just one dhms up or down.  If so, change time up o
 Mar 10/26
 
 Problem with eclipses on earth coming from magnifying it with distance.
+
+
+Mar 19/26
+
+Local time offset going to next line in safari. x fixed
+
+
+Apr 22/26
+
+Call current quickref a manual and make a truly short quickref?
+
+Can we do without magstyle gradual?  It just means a sudden size
+change on jaunt.  That only needs to be explained once and it avoids a
+more complicated explanation.
+No, gradual is good.
+
+There is a bug going to earth in exact mode.
+
+
+Apr 24/26
+
+Was the change of epoch done right for moon elements?
+If not, should we just use the old elements when testing?
+
+A page of "situations" that opens the planetarium page with a given
+set of settings.
+- Must not save those settings in the normal way?
+- Save settings under a given name?
+
+Name for situation.
+
+Premade:
+Initial settings are defaults.  Revert to defaults gives those.
+Enter by a particular link(?)
+
+Managed:
+Create a situtation and settings then are its defaults?
+Or have a "set defaults" for situations?
+Able to destroy created situations?  Issue of accumulating a lot of junk.
+Show name of situation?
+
+
+May 15/26
+
+Make floating mode preserve angle between home planet and its parent?
+or maybe home planet and Sun?
+Fixed already does this for tidally locked moons.
+
+May 18/26
+
+Can I label rings on mouseover?
+
+
+May 20/26
+
+Shouldn't jaunting just take you to same altitude above new planet?
+Should not start new jaunt by clicking on new planet, as at that point
+you are probably far from target planet and a new jaunt will leave you
+in the middle of nowhere.
+- "Same altitude" would mean we may not get closer when jaunting from
+  a moon to a much larger parent.
+
+Can we update distance and mag on info bar as values change?
+
+
+May 21/26
+
+Control panel
+- remember scroll position and what is expanded between sessions.
+
+Quick ref
+- expand sections independently to show advanced, like control panel.
+  Do we need to remember?
+
+
+June 19/26
+
+Should reset-all also reset the CP state?
+
+
+July 7/26
+
+On load, Quick Ref is showing Advanced.
+
+
+Sept 9/26
+
+Quick ref
+
+Except for th, always end with a "."
+
+Accessing control panel - includes 2 other things.  Change name?
+Can change this to just what happens on mouse.
