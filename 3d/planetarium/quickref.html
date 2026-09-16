@@ -75,7 +75,7 @@ indicates brief explanations for that section.
 
 	  These are whatever you can do using only a pointer &ndash; mouse, mouse
 	  equivalent, or touch &ndash; and with the onscreen controls and the
-	  trackball.
+	  trackball.  Expand this section to see how.
 
 	<div id="elements-div">
 	<div class="short">
@@ -408,7 +408,7 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 		<th>Longitude and latitude</th>
 		<td></td>
 		<td>Left mouse drag on home planet.
-		  Set altitude to at least  0.1 first, or not much will happen.</td>
+		  Set altitude to at least  0.1, or not much will happen.</td>
 		<td>Longitude and latitude are shown beside Location heading.
 		  <span class="long">They are those of point below you on
 		  your home planet.</span></td>
@@ -417,7 +417,7 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 		<th>Altitude</th>
 		<td>Slider or number box.  <apan class="long">The number box has up and down arrows when selected.</span></td>
 		<td>Turn mouse wheel on home planet.</td>
-		<td>Distance from Home Planet&rsquo;s surface.  <span class="long">Unit is Home Planet&rsquo;s radius.</span></td>
+		<td>Distance from Home Planet&rsquo;s surface in radii of Home Planet.</td>
 	  </tr>
 	  <!--
 	  <tr class="advanced">
@@ -532,8 +532,8 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 		<th>View Point<br>(Point at center of Planetarium window)</th>
 		<td></td>
 		<td>
-		  Left drag anywhere off of home planet and trackball.
-		  Left drag on trackball will change it faster.
+		  Left drag anywhere off of home planet or trackball.
+		  Left drag on trackball will change view point faster.
 		  <div class="long">
 		  <p>While dragging, a white cross will
 			appear in the middle of the screen.
@@ -566,8 +566,7 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 		  <p>Tracking a moon, planet, or the Sun keeps it at the
 			same position on or off screen.
 			<div class="long">
-			  <p><b>If you change planets using the Planet drop menu</b> on the Control Panel,
-				<b>the tracked planet, not the Sun,</b> will
+			  <p>If you change planets the tracked planet, will
 				stay in the same place on or off screen.
 			  <p>Use the mouse wheel or touch-drag to scroll the menu.
 			</div>
@@ -605,8 +604,7 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 		<td>
 		  <b>RA</b> (Right Ascension) and <b>Dec</b>, or just <b>D</b>,
 		  (Declination) are
-		  the equatorial coordinates of the point in the sky that you are
-		  looking at.  They are planet specific &ndash; the same point
+		  the equatorial coordinates of the view point.  They are planet specific &ndash; the same point
 		  will have different coordinates on different planets.
 		</td>
 	  </tr>
@@ -647,10 +645,10 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 		  surface of a planet.
 		  <p>If you set <code>No&nbsp;Roll</code>, the direction
 		  &ldquo;up&rdquo; from screen center-bottom will always point
-		  toward the zenith, the point directly overhead,  Zenith
-		  will go no lower than the center of the screen.  If you want
-		  to see the part of the sky that is beyond it, drag
-		  horizontally to rotate the view, then move the zenith up.
+		  toward the zenith, the point directly overhead, You can move
+		  the zenith no lower than the center of the screen.  If you want to
+		  see the part of the sky that is beyond the zenith, drag horizontally
+		  to rotate the view, then move the zenith up.
 		  <p>Useful for <a href="./stargazing.html"> stargazing</a>.
 		</td>
 	  </tr>
@@ -830,8 +828,8 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 		<th>Color Level</th>
 		<td>
 		  Intensity of star colors.
-		  <p>Try turning it up to 10 to see the most garish colors.
-			At Color Level 0, all stars are white.
+		  <p>At Color Level 0, all stars are white.  At Level 10, they have
+			the most garish colors.
 		</td>
 	  </tr>
 	  <tr>
@@ -1081,10 +1079,10 @@ How to get information about what you are seeing.
 	  <tr>
 		<th>Jaunt alt. factor</th>
 		<td>
-		  Altitude will not change by more than this factor when you
-		  jaunt.  That is so your new planet will not be
-		  inconveniently small, nor will you be so low that you have
-		  to back off a lot to get a good look at it.
+		  Altitude (in home planet radii) will not change by more than
+		  this factor when you jaunt.  That is so your new planet will
+		  not be inconveniently small, nor will you be so low that you
+		  have to back off a lot to get a good look at it.
 		  <p>If this factor is 0, you will stay at the same point in space when
 		  you jaunt &ndash; only your home planet will change.
 		</td>
@@ -1135,8 +1133,8 @@ How to get information about what you are seeing.
 		<th>Coord. Style</th>
 		<td><code>Home Planet</code> (default): Lines and coordinates (RA,
 		  Decl) as given under View are those relative to the home planet.
-		  <p><code>ICRF</code>: Lines and coordinates are those given by the ICRF
-			standard, i.e. those relative to Earth at 1200 TDT, Jan. 1, 2000.
+		  <p><code>ICRF</code>: Lines and coordinates are those
+		  relative to Earth at 1200 TDT, Jan. 1, 2000.
 		</td>
 	  </tr>
 	  <tr>
