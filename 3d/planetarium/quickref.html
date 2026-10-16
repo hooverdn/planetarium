@@ -288,7 +288,7 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
   <tr>
 	<th>Restore All Defaults Button</th>
 	<td>Reset all control settings to their original values,
-	  <b>except for</b> those under &ldquo;Options&rdquo;.</td>
+	  <b>except for</b> those under <a href="#options">Options</a>.</td>
   </tr>
   <tr>
 	<th>Expand or shorten a section</th><td>Click on &plus;/&minus; button
@@ -339,8 +339,8 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 <table class="summary">
 	  <tr>
 		<th class="heading">Location</th>
-		<th>Control Panel</th>
-		<th>Mouse or Touch</th>
+		<th>Change on Control Panel</th>
+		<th>Change with Mouse or Touch</th>
 		<th>Comments</th>
 	  </tr>
 	  <tr>
@@ -366,8 +366,9 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 		  (&ldquo;jaunting&rdquo;).</td>
 		<td>
 		  Travel along a straight line to the first
-			planet or moon listed in the info bar,
-			unless it is already your home planet.
+		  planet or moon listed in the info bar,
+		  unless it is already your home planet.
+		  It becomes your new home planet.
 
 		  <div class="long">
 			Ideally you should end up at a point the same
@@ -465,9 +466,10 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 	  </tr>
 	  <tr class="advanced">
 		<th>Location Decimals</th>
-		<td>Number box
+		<td>Number box</td>
 		<td></td>
-		<td>Number of decimal places shown in the number boxes under Location.</td>
+		<td>Number of decimal places shown in
+		  Altitude, Longitude, and Latitude number boxes.</td>
 	  </tr>
 	  <tr class="advanced">
 		<th>Jaunt speed</th>
@@ -546,7 +548,7 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 		<th>View Point<br>(Point at center of Planetarium window)</th>
 		<td></td>
 		<td>
-		  Left drag anywhere off of home planet or trackball.
+		  Left drag anywhere off of home planet.
 		  <p>Left drag on trackball will change view point faster.
 		  <div class="long">
 		  <p>While dragging, a white cross will
@@ -585,7 +587,7 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 			  <p>Use the mouse wheel or touch-drag to scroll the menu.
 			</div>
 		  <p><b>Set &ldquo;Track&rdquo; to
-			  &ldquo;None&rdquo; when don't want track any more!!</b>
+			  &ldquo;None&rdquo; when you don't want track any more!!</b>
 			<span class="long">If you forget, it may look like the Planetarium
 			  is acting strangely.</span>
 		</td>
@@ -626,15 +628,17 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 		<th>View Decimals</th>
 		<td>Number box.</td>
 		<td></td>
-		<td>Number of decimal places shown in the number boxes under View.</td>
+		<td>Number of decimal places shown in Zoom, Roll, RA and Dec
+		  number boxes.</td>
 	  </tr>
 	  <tr class="advanced">
 		<th>Refresh Interval</th>
 		<td>Number box.</td>
 		<td></td>
 		<td>
-		  Interval between screen refreshes, in milliseconds.  This is a base value.
-		  Actual refresh interval is this value / (zoom * time rate).
+		  Interval between screen refreshes, in milliseconds.  This is
+		  a base value.  Actual refresh interval is this value / (zoom
+		  * time rate), down to a minimum of 40&nbsp;ms.
 		</td>
 	  </tr>
 	  <tr class="advanced">
@@ -659,10 +663,11 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 		  surface of a planet.
 		  <p>If you set <code>No&nbsp;Roll</code>, the direction
 		  &ldquo;up&rdquo; from screen center-bottom will always point
-		  toward the zenith, the point directly overhead, You can move
-		  the zenith no lower than the center of the screen.  If you want to
-		  see the part of the sky that is beyond the zenith, drag horizontally
-		  to rotate the view, then move the zenith up.
+		  toward the zenith, the point directly overhead,
+		  With <code>No&nbsp;Roll</code>, you will be able to move the
+		  zenith no lower than the center of the screen.  To see more
+		  of the sky that is beyond the zenith, drag horizontally to
+		  rotate the view, then move the zenith up.
 		  <p>Useful for <a href="./stargazing.html"> stargazing</a>.
 		</td>
 	  </tr>
@@ -720,7 +725,7 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 		  UTC Offset<br>
 		  (UTC &plus;)
 		</th>
-		<td>In case you weant a timezone other than UTC or Local.
+		<td>In case you want a timezone other than UTC or Local.
 		  <div class="long">
 			<p>&ldquo;Use Real Time&rdquo; does not change this.
 			<p>If this value is non-zero, &ldquo;Toggle UTC&rdquo; will set UTC time.
@@ -739,14 +744,14 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 	</table>
 </div>
 
-<h4>Planet Max Magnification
+<h4><a name="planetmaxmag">Planet Max Magnification</a>
 <input type="button" id="toggleAdvanced-maxmag" class="toggleAdvanced" value="Basic">
   <input type="button" id="toggleShortLong-maxmag" value="Short">
 
 </h4>
 
 <div id="maxmag-div">
-  <p>If you put the mouse on a planet or moon, the last item in the info
+  <p>If you put the mouse on a planet or moon, the last item in its info
 	bar, such as &ldquo;(4.3x)&rdquo;, shows how much it is being
 	magnified at that time, above and beyond zoom.
 
@@ -770,7 +775,8 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 		increases, its magnification is reduced until it reaches 1.0.
 		<p>A negative side effect of changing magnification this way is to reduce
 		the difference in size between nearby and distant objects.  If you
-		don&rsquo;t want that, there is a setting under Options that causes
+		  don&rsquo;t want that, there is a setting under
+		  <a href="#options">Options</a> that causes
 		magnification to be adjusted only for zoom, not distance.
 	</div>
 
@@ -1087,7 +1093,6 @@ How to get information about what you are seeing.
 		<th>Label Colors (Equi-spaced/Alternate)</th>
 		<td>
 		  Different color schemes for star and constellation labels.
-		  Use whichever you prefer.
 		</td>
 	  </tr>
 	  <tr>
@@ -1103,7 +1108,7 @@ How to get information about what you are seeing.
 		<th>Mag Style</th>
 		<td>
 		  If the style is <code>Gradual</code>, planet magnification will be as described
-		  above under <b>Planet Max Magnification</b>, increasing to
+		  above under <a href="#planetmaxmag">Planet Max Magnification</a>, increasing to
 		  the designated value with distance from the relevant planet.
 		  <p>
 			If the style is <code>Exact</code>, each planet will be
@@ -1144,7 +1149,8 @@ How to get information about what you are seeing.
 	  <tr>
 		<th>Coord. Style</th>
 		<td><code>Home Planet</code> (default): Lines and coordinates (RA,
-		  Decl) are those relative to the home planet, as described under View.
+		  Decl) are those relative to the home planet, as described under
+		  <a href="#view">View</a> (<i>long</i> mode).
 		  <p><code>ICRF</code>: Lines and coordinates are those
 		  relative to Earth at 1200 TDT, Jan. 1, 2000.
 		</td>
