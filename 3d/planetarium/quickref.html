@@ -174,7 +174,7 @@ indicates brief explanations for that section.
 		  <tr>
 			<th>Real Time</th><td>Button</td>
 			<td>Set current date-time, with clock running.<br>
-			  By default, uses the user&lsquo;s local time.
+			  By default, uses the user&rsquo;s local time.
 			  (Can change in Control Panel.)</td>
 		  </tr>
 		  <tr>
@@ -240,7 +240,70 @@ indicates brief explanations for that section.
 		north pole. you are looking in the general direction of its
 		celestial south pole.
 
-  </div>
+		<h3><a name="lines">Lines</a></h3>
+		The main planetarium screen shows scarlet, gold, and grey lines.
+		<ul>
+		  <li>For a planet, the <b style="color:#600060;">scarlet</b>
+		  line is your home planet's <i>ecliptic</i>, the plane of its
+		  orbit around the Sun.  For a moon, it is the ecliptic of the
+		  planet that it orbits (its parent).
+		  <li>The <b style="color: #999900;">gold</b> lines are your
+			home planet&slquo;s equator and its prime and co-prime
+			meridians (lines of Right Ascension (RA, &ldquo;sky
+			longitude&rdquo;) 0&deg; and 180&deg;.
+		  <li>The other lines of Declination (D or Dec.) and RA are
+			<b style="color:#484848;">grey</b>.
+		  <li>Lines of D are spaced by 10&deg;.
+		  <li>Lines of RA are spaced by 15&deg;., the angle that
+			the Earth turns in one hour).
+		  <li>The lines are your home planet&rsquo;s lines, they will
+		  change when you change home planet.
+		  <li>A planet&rsquo;s prime meridian (line of RA = 0) is its
+		  line of RA that passes through the point
+		  where <i>Earth's</i> ecliptic crossed <i>Earth&rsquo;s</i>
+			equator from south to north at about 12 noon UTC on Jan. 1, 2000.
+		  <li>Points north of the planet&rsquo;s equator will have D >
+			0&deg;.  Its north pole will have D =
+			90&deg;.
+		</ul>
+
+		<h3><a name="labels">Star, Planet, and Constellation Labels</a></h3>
+		<ul>
+		  <li>Star labels are color-coded by constellation.  More
+			labels will appear with more zoom.
+		  <li>Planet labels are <b style="color: green; font-size:
+			1.1em;">green</b>.  Moon labels are smaller
+			and <b style="color: hsl(120,40%,32%);">greenish</b>.
+		  <li>Planet and moon labels decrease in size with distance and
+			increase in size with zoom, but less than proportionally.
+		  <li>Planet and moon labels are meant to appear when they are
+		  needed.  Planet labels should appear when you are too far
+		  away to recognize the planet by its appearance.  Moon labels
+		  should disappear when the moon can no longer be seen as
+		  separate from its planet.
+		</ul>
+
+		<h3><a name="infobars">Info Bars</a></h3> When you mouseover
+		or touch a star or planet, an info bar will appear.  Several
+		stars or planets may each have a line on the info bar, if they
+		are close to where you are pointing.
+		<ul>
+		  <li>For stars, the info bar line contains the stars
+			designation (letter or number and constellation, if any),
+			name, if any, magnitude and intensity.  Magnitude and
+			intensity both indicate brightness, but intensity is
+			additive &ndash; the intensity of a double star is the sum
+			of the intensities of its two component stars.
+		  <li>For a moon or planet, its line gives its name, distance
+			in Astronomical Units (AU) or
+			kilometers, and how much it is magnified, above and beyond
+			zoom.
+		  <li>1 AU = average distance of Earth from Sun, about 150
+			  million km or 93 million miles.
+		</ul>
+
+	</div>
+
 </div>
 
 <h2>
@@ -596,7 +659,7 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 		<th>Zoom</th>
 		<td>Slider and number box.</td>
 		<td>Turn mouse wheel when the mouse is <i>not</i> over your home planet.</td>
-		<td>Increasing zoom uses more of your computer&lsquo;s power.
+		<td>Increasing zoom uses more of your computer&rsquo;s power.
 		  <div class="long">That&rsquo;s because when zoom increases, the
 			Planetarium increases the screen refresh rate in order
 			to keep motions looking smooth.
@@ -938,7 +1001,7 @@ How to get information about what you are seeing.
 	  90&deg;.  <span class="long">(D = declination = &ldquo;sky
 	  latitude&rdquo;).</span>
 	<li>The gold line with RA = 0&deg; is the one that contains the
-	  point where <i>Earth&lsquo;s</i> ecliptic crossed <i>Earth&lsquo;s</i>
+	  point where <i>Earth&rsquo;s</i> ecliptic crossed <i>Earth&rsquo;s</i>
 	  equator from south to north at about 12 noon UTC on Jan. 1,
 	  2000.  <span class="long">(RA = right ascension = &ldquo;sky
 	  longitude&rdquo;).</span>
@@ -956,33 +1019,13 @@ How to get information about what you are seeing.
 		<td></td>
 		<td>Whether the home planet&rsquo;s lines of longitude and latitude
 		  and its ecliptic are shown.
-		  <p>Planet&rsquo;s ecliptic (plane of its orbit around the Sun) is
-		  <b style="color:#600060;">purple</b>.<p>  Equator and lines
-		  of RA = 0&deg; and RA = 180&deg; are <b style="color: #999900;">gold</b>.<p>  Other
-		  lines of Right Ascension (RA, &ldquo;sky longitude&rdquo;) and
-		  Declination (D or Dec., &ldquo;sky latitude&rdquo;) are <b style="color:
-		  #484848;">grey</b>
-			<p>Lines of D are spaced by 10&deg;.
-			<p>Lines of RA are spaced by 15&deg; (the angle that
-			  the Earth turns in one hour).
 		</td>
 	  </tr>
 	  <tr>
 		<th>Star, Planet, and Constellation Labels</th>
 		<td>&ldquo;No Labels/All Labels/Planet Labels&rdquo; button.</td>
-		<td>Double-click cycles through label states.</td>
-		<td>Star labels are color-coded by constellation.
-		  More labels will appear with increasing zoom.
-		  <p>Planet labels are <b style="color: green; font-size: 1.1em;">green</b>.
-			Moon labels are smaller and <b style="color: hsl(120,40%,32%);">greenish</b>.
-		  <p>Planet and moon labels decrease in size with distance and
-			increase in size with zoom, but less than proportionally.
-		  <p>Planet and moon labels are meant to appear when they are
-		  needed.  Planet labels should appear when you are too far
-		  away to recognize the planet.  Moon labels should
-		  disappear when the moon can no longer be seen as separate from
-		  its planet.
-		</td>
+		<td>Double-click.</td>
+		<td>Cycle through label states.</td>
 	  </tr>
 	  <tr class="advanced">
 		<th>Annotations</th>
@@ -1025,19 +1068,6 @@ How to get information about what you are seeing.
 		<td>
 		  Whether info bars appear when you mouseover both stars and
 		  planets, planets only, or never.
-		  <div class="long">
-			Info bars contain the following information.
-			<p>Stars: name or number, constellation, brightness:<br>
-			  a) as magnitude &ndash; smaller is brighter; negative is possible;
-			  <br>b) as intensity &ndash; bigger is brighter; adding
-			  intensities of several stars gives a measure of their
-			  total brightness.
-			<p>Planets: name, distance from viewer to planet&rsquo;s surface,
-			  in AU (Astronomical Units) or km, how much the planet is
-			  magnified compared to distances between planets and moons.
-			<p>1 AU = average distance of Earth from Sun, about 150
-			  million km or 93 million miles.
-		  </div>
 		</td>
 	  </tr>
 	  <tr class="advanced">
