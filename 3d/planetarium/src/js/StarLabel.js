@@ -150,7 +150,7 @@ function getTextureData( labels, fontSize, fontStyle, opacity, colorIndex, isPla
 
 	fontStyle = fontStyle || '';
 	if ( fontStyle ) fontStyle += ' ';
-	let font = fontStyle + fontSize + 'px DejaVu Serif';
+	let font = fontStyle + fontSize + 'px sans';
 	let key = JSON.stringify( { labels: labels, font: font, opacity: opacity } );
 
 	let textureData = isPlanetLabel ? undefined : textureCache[ key ];
