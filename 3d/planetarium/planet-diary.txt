@@ -24190,3 +24190,26 @@ Except for th, always end with a "."
 
 Accessing control panel - includes 2 other things.  Change name?
 Can change this to just what happens on mouse.
+
+
+Spet 24/26
+
+Info bars explained on quickref?
+
+
+Oct 15/26
+
+And lines?
+Should there be a general description of what you see?  "Visible features".
+Under *elements*.  Move explan under "Information" over there.
+
+
+Oct 16/26
+
+Use sans-serif font for labels, to make them lower-key?
+
+
+Oct 24/26
+
+Quickref:
+Long on Control panel expands longs on subsections without changing the button.
