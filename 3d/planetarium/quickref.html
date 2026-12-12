@@ -188,8 +188,11 @@ indicates brief explanations for that section.
 
 		<h3>Trackball</h3>
 
-		The grey sphere at upper left is a trackball.  You can change
-		the direction you are looking by dragging on it.
+		The grey sphere at upper left is a trackball.  Its center
+		corresponds to the center of the planetarium window.
+
+		<p>You can change the direction you are looking by dragging on
+		the trackball.
 
 		<table class="summary">
 		  <tr><th>Feature</th><th></th>
@@ -289,18 +292,24 @@ indicates brief explanations for that section.
 		stars or planets may each have a line on the info bar, if they
 		are close to where you are pointing.
 		<ul>
-		  <li>For stars, the info bar line contains the stars
-			designation (letter or number and constellation, if any),
-			name, if any, magnitude and intensity.  Magnitude and
-			intensity both indicate brightness, but intensity is
-			additive &ndash; the intensity of a double star is the sum
-			of the intensities of its two component stars.
 		  <li>For a moon or planet, its line gives its name, distance
 			in Astronomical Units (AU) or
-			kilometers, and how much it is magnified, above and beyond
+			kilometers, and how much it is currently magnified, above and beyond
 			zoom.
 		  <li>1 AU = average distance of Earth from Sun, about 150
 			  million km or 93 million miles.
+		  <li>For stars, the info bar line contains the star&rsquo;s
+			designation (letter or number and constellation, if any),
+			name, if any, magnitude and a number that we will call intensity.
+			Magnitude and intensity both indicate brightness.
+			<ul>
+			  <li>Magnitude can be negative.  Less positive or more
+				negative means that the star is brighter.
+			  <li>Intensity is always a positive number &ndash; larger is brighter.
+				Twice as large is twice as bright.
+			  <li>Intensity is additive &ndash; the intensity of a double
+				star is the sum of the intensities of its two component stars.
+			</ul>
 		</ul>
 
 	  </div>
@@ -370,7 +379,7 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 <h3> <a name="sectionsOfCp">Sections of the Control Panel</a></h3>
 
 <div class="long">
-	<p>Each section has a button that toggles between
+	<p>Most sections have a button that toggles between
 	  <span style="padding: 3px; color: white; background-color: hsl( 98, 17.2%, 40% );">Basic</span> and
 	  <span style="padding: 3px; color: white; background-color: hsl( 32, 7.6%, 40%);">Advanced</span>.
 	  <p style="margin-top: 1ex;"><span style="padding: 3px; color:
@@ -378,9 +387,9 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 	  means that only the items on the control panel that are always
 	  visible in that section are explained.
 		<span style="padding: 3px; color: white; background-color:
-		hsl( 32, 7.6%, 40%);">Advanced</span> means that the
+		hsl( 32, 7.6%, 40%);">Advanced</span> means the
 		additional items that appear when you press the
-		&ldquo;&plus;&rdquo; beside that section&rsquo;s heading in the Control Panel are also explained.
+		&ldquo;&plus;&rdquo; beside that section&rsquo;s heading.
 </div>
 </div>
 
@@ -433,7 +442,7 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 		  Travel along a straight line to the first
 		  planet or moon listed in the <a href="#infobars">info bar</a>,
 		  unless it is already your home planet.
-		  It becomes your new home planet.
+		  It will become your new home planet.
 
 		  <div class="long">
 			Ideally you should end up at a point the same
@@ -446,7 +455,10 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 		  <p>You will jaunt at a speed that depends on the distance
 			you will travel, so that the time spent travelling will
 			reflect the length of the trip without taking too long.
-			There is an advanced Location setting that gives you some
+			Jaunt speed will be slower near beginning and end of the jaunt,
+			when there may be more to see.  The mid-jaunt speed will be
+			faster for longer jaunts and slower for short ones.
+		  <p>There is an advanced Location setting that gives you some
 			control over your jaunt speed.
 		  <p>To help avoid unintentional jaunting, a warning will
 			appear 1 second before the jaunt starts.  If you
@@ -457,8 +469,8 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 		  clicking on another destination planet, or if you reload the
 		  Planetarium web page.  Reloading will leave you at the
 		  position where you were at the time the jaunt was canceled,
-		  usually in the middle of nowhere.  Don&rsquo;t be alarmed!
-		  Just reduce your altitude.
+		  usually in the middle of nowhere.  Don&rsquo;t panic &ndash; 
+		  just reduce your altitude.
 		  </div>
 		</td>
 	  </tr>
@@ -481,7 +493,7 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 		  <p>&ldquo;Floating&rdquo; &ndash; the planet turns below you.
 			<span class="long">You still go with it as it orbits the Sun.</span>
 			<div class="long">
-			  <p>Note that, when &ldquo;floating&rdquo;, your longitude will change continuously with time.
+			  <p>When &ldquo;floating&rdquo;, your longitude will change continuously with time.
 			</div>
 		</td>
 	  </tr>
@@ -543,12 +555,7 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 		<td></td>
 		<td>
 	      Modify jaunt speed. &ldquo;Instant&rdquo; means that jaunting
-		  is completed immediately,	like ordinary planet change.
-		  <div class="long">
-			Jaunt speed will be slower near beginning and end of the jaunt,
-			when there may be more to see.  The mid-jaunt speed will be
-			faster for longer jaunts and shorter for short ones.
-		  </div>
+		  is completed immediately, like ordinary planet change.
 		</td>
 	  </tr>
 	  </tr>
@@ -823,9 +830,6 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 	magnified at that time, above and beyond zoom.
 
 	<div class="long">
-	  This section mainly covers how much planets will
-	  be magnified, above and beyond zoom, in different situations.
-
 	  <p>There are two reasons why we need to magnify planets
 		in order to see them well.
 		<ul>
@@ -843,8 +847,9 @@ what you have, see <a href="#pointers">Pointers</a>, above, under <a href="#elem
 		<p>A negative side effect of changing magnification this way is to reduce
 		the difference in size between nearby and distant objects.  If you
 		  don&rsquo;t want that, there is a setting under
-		  <a href="#options">Options</a> that causes
-		magnification to be adjusted only for zoom, not distance.
+		  <a href="#options">Options</a> that causes magnification to
+		be adjusted only for zoom, not distance.  That mode has its own
+		problems.
 	</div>
 
 	<table class="summary">
@@ -1040,7 +1045,7 @@ How to get information about what you are seeing.
 			  </li>
 			  <li>
 				<code>ALL</code> &dash; also annotations that tell about mouse events
-				and touches.  These help some one watching a
+				and touches.  These help someone watching a
 				a demonstration understand what is happening.
 			  </li>
 			</ul>

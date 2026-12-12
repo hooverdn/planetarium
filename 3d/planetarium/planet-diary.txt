@@ -24213,3 +24213,15 @@ Oct 24/26
 
 Quickref:
 Long on Control panel expands longs on subsections without changing the button.
+
+
+Dec 6/26
+
+Say that center of trackball represents viewpoint.
+More about magnitude vs intensity.
+
+
+Dec 8/26
+
+Change "intensity" to "brightness" in docs and in Elements videos?
+

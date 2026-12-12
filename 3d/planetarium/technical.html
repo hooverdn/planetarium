@@ -9,15 +9,15 @@
     <link rel="stylesheet" href="/css/text.css">
 
 	<script>
-	  function resolveRelativeURL( relPath ) {
+	function resolveRelativeURL( relPath ) {
 
-		  let url = document.location.href;
-		  let idx = url.lastIndexOf( '/' );
-		  if ( idx === -1 ) return relPath; // or should we throw?
+		let url = document.location.href;
+		let idx = url.lastIndexOf( '/' );
+		if ( idx === -1 ) return relPath; // or should we throw?
 
-		  return url.substring( 0, idx + 1 ) + relPath;
+		return url.substring( 0, idx + 1 ) + relPath;
 
-	  }
+	}
 	</script>
   </head>
 
@@ -87,14 +87,18 @@
       Planetarium includes all 9096 normal stars in the catalog.  (Not
       novas, not galaxies, not globular clusters.)
 
-    <h5>Star brightness</h5>
-      We convert star magnitudes to brightness according to the
-      formula in the
+    <h5><a id="intensity">Star intensity</a></h5>
+    We convert star magnitudes to <i>intensity</i> (actually 100 times intensity)
+	according to this formula:
+	<ul style="list-style-type: none">
+	<li><i>intensity</i> = 100 * 10<sup> - (<i>magnitude</i> + 1.46) / 2.5</sup>
+	</ul>
+(This formula comes from the 
       Wikipedia <a href="https://en.wikipedia.org/wiki/Magnitude_(astronomy)"
 				   target="_blank">Magnitude</a>
-      article.  Converting the brightness number to screen values is a
+ article.  The magnitude of Sirius is -1.46, so its intensity is 100.)  Converting the brightness number to screen values is a
       matter of judgement which depends on the value chosen for a
-      reference brightness.
+      reference intensity.
 
 	<h5>Star colors</h5>
 	<p>
